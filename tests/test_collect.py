@@ -172,6 +172,27 @@ class QueryBuildTests(unittest.TestCase):
             collect.extract_seeds({"seeds": ["流量卡", "", "流量卡"]}), ["流量卡"]
         )
 
+    def test_no_duplicated_suffix(self):
+        cfg = {
+            "maxQueries": 36, "minQueryLength": 3, "maxQueryLength": 20,
+            "prefixes": [""], "suffixes": ["办理", "资费", "攻略"],
+        }
+        queries = collect.build_queries(["流量卡办理", "流量卡资费"], cfg)
+        self.assertNotIn("流量卡办理办理", queries)
+        self.assertNotIn("流量卡资费资费", queries)
+        self.assertIn("流量卡办理", queries)
+
+    def test_no_duplicated_prefix(self):
+        self.assertEqual(
+            collect.join_query_parts("大流量", "大流量卡", ""), "大流量卡"
+        )
+        self.assertEqual(
+            collect.join_query_parts("", "流量卡办理", "办理"), "流量卡办理"
+        )
+        self.assertEqual(
+            collect.join_query_parts("移动", "流量卡", "办理"), "移动流量卡办理"
+        )
+
 
 class CollectFlowTests(unittest.TestCase):
     def setUp(self):
@@ -194,6 +215,13 @@ class CollectFlowTests(unittest.TestCase):
         self.assertEqual(report["count"], len(doc["items"]))
         self.assertTrue({"baidu", "bing", "so360", "sogou", "google", "taobao"}
                         <= set(report["counts"]))
+        # 口径统一：meta 按 item.source 全名，report 按平台短名，语义分离
+        self.assertEqual(doc["meta"]["providers"], sorted(doc["meta"]["counts"].keys()))
+        self.assertEqual(
+            set(doc["meta"]["counts"].keys()),
+            {i["source"] for i in doc["items"] if i.get("source")},
+        )
+        self.assertTrue(all(str(k).endswith("-suggest") for k in doc["meta"]["counts"]))
         for item in doc["items"]:
             self.assertTrue({"term", "source", "query", "collectedAt"} <= set(item))
             self.assertEqual(item["query"], "流量卡办理")

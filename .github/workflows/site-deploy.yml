@@ -52,10 +52,15 @@ jobs:
       - id: deploy
         name: Deploy to Pages (attempt 1)
         uses: actions/deploy-pages@v4
+        # attempt1 失败不直接判 job 失败：outcome 仍为 failure 供 retry 判定，
+        # conclusion 记为 success，避免 retry 成功后 job 仍被首投拖红。
+        continue-on-error: true
       - id: deploy_retry
         name: Deploy to Pages (retry once)
-        if: failure() && steps.deploy.outcome == 'failure'
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
       - name: Fail if both deploy attempts failed
         if: always() && steps.deploy.outcome == 'failure' && steps.deploy_retry.outcome != 'success'
-        run: exit 1
+        run: |
+          echo "both deploy attempts failed; job must be red"
+          exit 1

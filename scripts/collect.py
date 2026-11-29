@@ -14,6 +14,7 @@ import json
 import os
 import sys
 import tempfile
+from collections import Counter
 from datetime import date
 from pathlib import Path
 from typing import Callable, Optional
@@ -66,8 +67,23 @@ def extract_seeds(doc) -> list:
     return out
 
 
+def join_query_parts(prefix, seed, suffix) -> str:
+    """拼接前缀/种子/后缀；种子已含该前后缀时不重复拼接，避免叠词。
+
+    例：seed=流量卡办理 + suffix=办理 -> 流量卡办理（不是 流量卡办理办理）；
+        seed=大流量卡 + prefix=大流量 -> 大流量卡（不是 大流量大流量卡）。
+    """
+    prefix = str(prefix or "").strip()
+    seed = str(seed or "").strip()
+    suffix = str(suffix or "").strip()
+    body = seed if not prefix or seed.startswith(prefix) else f"{prefix}{seed}"
+    if suffix and not body.endswith(suffix):
+        body = f"{body}{suffix}"
+    return body.strip()
+
+
 def build_queries(seeds, config) -> list:
-    """前缀 × 后缀 × 种子，按配置做长度过滤与数量上限。"""
+    """前缀 × 后缀 × 种子，按配置做长度过滤与数量上限；自动消除叠词。"""
     prefixes = config.get("prefixes") or [""]
     suffixes = config.get("suffixes") or [""]
     max_queries = int(config.get("maxQueries", 36) or 36)
@@ -77,7 +93,7 @@ def build_queries(seeds, config) -> list:
     for suffix in suffixes:
         for prefix in prefixes:
             for seed in seeds:
-                query = f"{prefix}{seed}{suffix}".strip()
+                query = join_query_parts(prefix, seed, suffix)
                 length = len(query)
                 if length < min_len or length > max_len or query in seen:
                     continue
@@ -213,18 +229,24 @@ def collect(
         item["term"] = term
         unique.append(item)
 
+    # 口径统一：meta.counts/providers 一律按 item.source 全名（如 baidu-suggest），
+    # 与 tree/stats.compute_stats 的 sources 门禁同源；report.counts 另保留平台短名
+    # （baidu/bing/...）作为运行报告，两者语义分离，不再混用。
+    source_counts = dict(Counter(
+        str(item.get("source") or "").strip()
+        for item in unique
+        if str(item.get("source") or "").strip()
+    ))
     doc = {
         "schema": "signals/v1",
         "items": unique,
         "meta": {
-            "providers": [],
+            "providers": sorted(source_counts.keys()),
             "degraded": degraded,
             "skipped": skipped,
-            "counts": counts,
+            "counts": source_counts,
         },
     }
-    # providers 记录实际尝试的平台，而非注册表全集
-    doc["meta"]["providers"] = sorted(counts.keys())
 
     report = {
         "stage": "collect",

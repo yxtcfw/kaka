@@ -1846,10 +1846,10 @@
   ],
   "meta": {
     "providers": [
-      "baidu",
-      "bing",
-      "so360",
-      "taobao"
+      "baidu-suggest",
+      "bing-suggest",
+      "so360-suggest",
+      "taobao-suggest"
     ],
     "degraded": [
       {
