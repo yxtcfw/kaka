@@ -28,7 +28,7 @@ if str(SCRIPTS) not in sys.path:
 TOKEN_ENV = ("GH_TOKEN", "GITHUB_TOKEN", "DISPATCH_TOKEN")
 DEFAULT_API = "https://api.github.com"
 STAGE = "dispatch"
-DEFAULT_TARGETS = ("tree-daily.yml", "tree-weekly.yml", "metrics-weekly.yml", "pipeline-weekly.yml")
+DEFAULT_TARGETS = ("pipeline-weekly.yml",)
 
 
 def fingerprint(token: str | None) -> str:
@@ -171,7 +171,7 @@ def main(argv=None) -> int:
     parser.add_argument("--repo", default="kaka", help="仓库名")
     parser.add_argument("--workflow", default=None, help="单条工作流文件名（如 pipeline-weekly.yml）")
     parser.add_argument("--targets", default=None,
-                        help="批量工作流文件名，逗号/空白分隔；留空=4 条默认工作流")
+                        help="工作流文件名，逗号/空白分隔；留空=固定流水线")
     parser.add_argument("--input", action="append", default=[], metavar="K=V", help="dispatch 输入，可重复")
     parser.add_argument("--send", action="store_true", help="真实发送（默认 dry-run 零网络）")
     parser.add_argument("--api-base", default=None, help="API 基址（默认 api.github.com）")

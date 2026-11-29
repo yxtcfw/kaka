@@ -1,44 +1,84 @@
-name: pipeline-weekly
+name: content-pipeline
 
-# 全链编排模板：默认 --apply 写 data/reports，--network 仅在显式启用时经 guard 请求。
-# bot 回写必须带 [skip ci]，不触发 site-deploy；所有密钥从 secrets 注入为环境变量。
+# 固定自动化流水线：采集联想词 → 回流曝光 → 修改内容树 → AI 创作 → 页面构建 → 回写。
+# 单一 job 顺序执行，前一步不结束不进下一步；联网步骤显式 --network。
+# bot 回写不带 [skip ci]：数据落地后由 site-deploy 自动构建并发布。
 on:
   schedule:
-    - cron: "17 1 * * 1"
+    - cron: "17 1 * * *"   # 每日 UTC 01:17（北京时间 09:17）
   workflow_dispatch:
+    inputs:
+      force:
+        description: '建树阈值不足时绕过门禁（仅首次建树/阈值调整后）'
+        type: boolean
+        default: false
 
 concurrency:
-  group: data-writeback-${{ github.ref }}
+  group: content-pipeline-${{ github.ref }}
   cancel-in-progress: false
-  # 批量 dispatch 时保留多个 pending，避免后来的同组 run 取消排队中的旧 run
   queue: max
 
 permissions:
   contents: write
 
 jobs:
-  run:
+  content-pipeline:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Run full pipeline
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: latest
+          extended: false
+
+      - name: 单元测试门禁
+        run: |
+          if [ -d tests ]; then
+            python3 -m unittest discover -s tests -p 'test_*.py'
+          else
+            echo "tests: 实例仓未含单测目录，跳过"
+          fi
+
+      - name: 1/5 采集联想词（联网）
+        run: python3 scripts/collect.py --network
+
+      - name: 2/5 回流曝光数据（联网）
+        run: python3 scripts/tree/cli.py metrics+prune --network
+        env:
+          BING_API_KEY: ${{ secrets.BING_API_KEY }}
+          GSC_SERVICE_ACCOUNT: ${{ secrets.GSC_SERVICE_ACCOUNT }}
+
+      - name: 3/5 修改内容树
+        run: |
+          FLAGS=""
+          if [ "${{ github.event.inputs.force }}" = "true" ]; then FLAGS="$FLAGS --force"; fi
+          python3 scripts/tree/cli.py grow --apply $FLAGS
+        env:
+          OPENROUTER_API_KEYS: ${{ secrets.OPENROUTER_API_KEYS }}
+
+      - name: 4/5 AI 模型创作
+        run: python3 scripts/articles/cli.py write --provider openrouter
         env:
           OPENROUTER_API_KEYS: ${{ secrets.OPENROUTER_API_KEYS }}
           DEEPSEEK_API_KEYS: ${{ secrets.DEEPSEEK_API_KEYS }}
-          BING_API_KEY: ${{ secrets.BING_API_KEY }}
-          GSC_SERVICE_ACCOUNT: ${{ secrets.GSC_SERVICE_ACCOUNT }}
-        run: python3 scripts/orchestrate.py --root . --apply --network --provider openrouter
-      - name: Commit data writeback
+
+      - name: 5/5 页面构建
+        run: python3 scripts/build_site.py --root . --out public
+
+      - name: 回写数据（触发自动部署）
         run: |
           git config user.name "autoskill-bot"
           git config user.email "autoskill-bot@users.noreply.github.com"
-          # collect 会写根目录 signals.json（被跟踪）；只 add data 会留下未暂存改动，
-          # 使 pull --rebase 报「有未暂存的变更」并退出 128。统一按全量暂存判定写回。
           git add -A
           if git diff --cached --quiet; then
             echo "no writeback"
           else
-            git commit -m "[skip ci] pipeline writeback $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git commit -m "chore: content pipeline writeback $(date -u +%Y-%m-%dT%H:%M:%SZ)"
             git pull --rebase origin main
             git push
           fi

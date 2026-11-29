@@ -5,7 +5,7 @@
 - 仅 Python3 标准库；模块本身不发起网络请求，fetch_fn 由调用方注入。
 - 条件不满足（无种子词 / 无 fetch_fn / 无有效查询）直接跳过，标注 reason，不伪造词条。
 - 单平台或单条查询失败留痕继续；全部失败输出空 items 且 degraded 非空。
-- 原子写盘；--dry-run 零写盘。
+- 原子写盘；--dry-run 零写盘；零结果不覆盖已有非空 signals（拒绝写盘并留痕）。
 """
 from __future__ import annotations
 
@@ -256,10 +256,18 @@ def collect(
         "degraded": degraded,
         "skipped": skipped,
         "wrote": False,
+        "skippedWrite": False,
     }
 
     if not dry_run:
         target = Path(out_path) if out_path else root / "signals.json"
+        existing = load_json(target, {})
+        existing_count = len(existing.get("items") or []) if isinstance(existing, dict) else 0
+        if not unique and existing_count > 0:
+            # 联网全败/无种子时会产出空文档；禁止用它覆盖已沉淀的真实信号。
+            report["skippedWrite"] = True
+            report["reason"] = "refuse-empty-overwrite: 采集结果为 0，保留现有 signals.json"
+            return doc, report
         atomic_write_json(target, doc)
         report["wrote"] = True
         report["out"] = str(target)

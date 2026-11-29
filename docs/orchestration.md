@@ -53,6 +53,4 @@ python3 scripts/orchestrate.py --root . --only collect,metrics,tree
 
 ## 云端接线
 
-`.github/workflows/pipeline-weekly.yml` 每周跑一次全链，密钥从 secrets 注入为环境变量；
-bot 回写 `data/` 与 `reports/` 时提交信息必须带 `[skip ci]`，避免触发站点部署。
-手工 push 仍由用户执行；云端 bot 回写是唯一例外。
+`.github/workflows/pipeline-weekly.yml` 每日 UTC 01:17 跑一次固定流水线，顺序为采集联想词 → 回流曝光 → 修改内容树 → AI 创作 → 页面构建 → 回写；采集与回流固定 `--network`，密钥从 secrets 注入为环境变量。bot 回写不带 `[skip ci]`，数据落地后由 `site-deploy` 自动构建部署；人工 push 仍由用户执行。

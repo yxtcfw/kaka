@@ -95,11 +95,13 @@ class DispatchTests(unittest.TestCase):
         self.assertIn("422", json.dumps(report))
 
     def test_parse_targets_default_and_whitelist(self):
-        self.assertEqual(dispatch.parse_targets(None), list(dispatch.DEFAULT_TARGETS))
+        self.assertEqual(dispatch.parse_targets(None), ["pipeline-weekly.yml"])
         self.assertEqual(
-            dispatch.parse_targets("tree-weekly.yml, tree-daily.yml tree-weekly.yml"),
-            ["tree-weekly.yml", "tree-daily.yml"],
+            dispatch.parse_targets("pipeline-weekly.yml, pipeline-weekly.yml"),
+            ["pipeline-weekly.yml"],
         )
+        with self.assertRaises(ValueError):
+            dispatch.parse_targets("tree-weekly.yml")
         with self.assertRaises(ValueError):
             dispatch.parse_targets("../../etc/passwd.yml")
         with self.assertRaises(ValueError):
@@ -107,22 +109,22 @@ class DispatchTests(unittest.TestCase):
 
     def test_batch_send_all_with_injected_http(self):
         rec = Recorder()
-        report = dispatch.dispatch_batch("yxtcfw", "kaka", "tree-daily.yml,tree-weekly.yml",
+        report = dispatch.dispatch_batch("yxtcfw", "kaka", "pipeline-weekly.yml",
                                          send=True, http_fn=rec, token=FAKE_TOKEN)
         self.assertTrue(report["ok"])
         self.assertTrue(report["sent"])
-        self.assertEqual(len(rec.calls), 2)
+        self.assertEqual(len(rec.calls), 1)
         self.assertNotIn(FAKE_TOKEN, json.dumps(report))
         self.assertTrue(all("dispatches" in call["url"] for call in rec.calls))
 
     def test_batch_cli_dry_run_zero_network(self):
         out = io.StringIO()
         with redirect_stdout(out):
-            code = dispatch.main(["--targets", "pipeline-weekly.yml,metrics-weekly.yml"])
+            code = dispatch.main(["--targets", "pipeline-weekly.yml"])
         report = json.loads(out.getvalue())
         self.assertEqual(code, 0)
         self.assertTrue(report["skipped"])
-        self.assertEqual(report["targets"], ["pipeline-weekly.yml", "metrics-weekly.yml"])
+        self.assertEqual(report["targets"], ["pipeline-weekly.yml"])
         self.assertTrue(all(item["skipped"] for item in report["items"]))
 
 

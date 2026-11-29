@@ -129,7 +129,7 @@ def run_cadence(
             else None
         ),
         "manualStep": (
-            "连续两次模型降级：手动 dispatch tree-weekly 并勾选 force；若日 cron 也停摆需先 push 唤醒"
+            "连续两次模型降级：手动 dispatch content-pipeline 并勾选 force；若日 cron 也停摆需先 push 唤醒"
             if consecutive_critical
             else None
         ),

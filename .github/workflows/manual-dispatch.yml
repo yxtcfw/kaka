@@ -1,13 +1,13 @@
 name: manual-dispatch
 
-# 手动触发 4 条定时工作流；用 Actions 内置 GITHUB_TOKEN，不需要个人 PAT。
+# 手动触发固定流水线（content-pipeline）；用 Actions 内置 GITHUB_TOKEN，不需要个人 PAT。
 # dispatch.py 默认零网络 dry-run；这里显式 --send 才真发，token 只走 env。
 # 白名单由 scripts/dispatch.py 的 DEFAULT_TARGETS 决定，site-deploy 不进批量。
 on:
   workflow_dispatch:
     inputs:
       targets:
-        description: '目标工作流（逗号分隔，留空=4 条默认工作流）'
+        description: '目标工作流（逗号分隔，留空=固定流水线）'
         type: string
         required: false
         default: ''

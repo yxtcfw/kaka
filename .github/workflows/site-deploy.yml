@@ -1,7 +1,7 @@
 name: site-build-check-and-deploy
 
-# 建树/回流 bot 回写必须带 [skip ci]，本 workflow 不会因数据回写触发部署。
-# 前端只由主 push 触发；Hugo 只读 data/*.json，Python 构建入口生成临时内容页。
+# 固定流水线回写不带 [skip ci]，数据落地后由本 workflow 自动构建部署。
+# Hugo 只读 data/*.json，Python 构建入口生成临时内容页。
 on:
   push:
     branches: [main]

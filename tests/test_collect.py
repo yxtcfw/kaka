@@ -335,6 +335,30 @@ class CollectFlowTests(unittest.TestCase):
             self.assertTrue({"term", "source", "collectedAt"} <= set(item))
             self.assertEqual(item["collectedAt"], "2026-11-28")
 
+    def test_refuse_empty_overwrite(self):
+        (self.root / "config").mkdir(exist_ok=True)
+        existing = {
+            "schema": "signals/v1",
+            "items": [{"term": "保留词", "source": "baidu-suggest"}],
+        }
+        (self.root / "signals.json").write_text(
+            json.dumps(existing, ensure_ascii=False), encoding="utf-8"
+        )
+        _, report = collect.collect(
+            self.root,
+            seeds_doc={"seeds": []},
+            config=ALL_CONFIG,
+            fetch_fn=sample_fetch,
+            dry_run=False,
+        )
+        self.assertFalse(report["wrote"])
+        self.assertTrue(report["skippedWrite"])
+        self.assertIn("refuse-empty-overwrite", report["reason"])
+        self.assertEqual(
+            json.loads((self.root / "signals.json").read_text(encoding="utf-8")),
+            existing,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
