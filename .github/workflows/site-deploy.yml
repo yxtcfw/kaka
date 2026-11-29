@@ -1,11 +1,12 @@
 name: site-build-check-and-deploy
 
-# 固定流水线回写不带 [skip ci]，数据落地后由本 workflow 自动构建部署。
-# Hugo 只读 data/*.json，Python 构建入口生成临时内容页。
+# 固定流水线回写后显式 dispatch 本 workflow（GITHUB_TOKEN 的 push 不会触发其他 workflow）。
+# 人工 push / PR 也照常触发；Hugo 只读 data/*.json，Python 构建入口生成临时内容页。
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -28,7 +29,7 @@ jobs:
 
   deploy:
     needs: build-check
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

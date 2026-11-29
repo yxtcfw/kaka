@@ -62,6 +62,20 @@ class DispatchTests(unittest.TestCase):
         self.assertEqual(payload["ref"], "main")
         self.assertEqual(payload["inputs"], {"network": "true"})
 
+    def test_single_workflow_can_dispatch_site_deploy(self):
+        """部署由流水线单条显式触发；批量白名单仍排除 site-deploy。"""
+        rec = Recorder(204, "")
+        report = dispatch.dispatch("yxtcfw", "kaka", "site-deploy.yml",
+                                   send=True, http_fn=rec,
+                                   environ={"GH_TOKEN": FAKE_TOKEN})
+        self.assertTrue(report["ok"])
+        self.assertTrue(report["sent"])
+        self.assertEqual(len(rec.calls), 1)
+        self.assertIn("/actions/workflows/site-deploy.yml/dispatches", rec.calls[0]["url"])
+        self.assertNotIn(FAKE_TOKEN, json.dumps(report))
+        with self.assertRaises(ValueError):
+            dispatch.parse_targets("site-deploy.yml")
+
     def test_token_only_from_env(self):
         rec = Recorder()
         report = dispatch.dispatch("yxtcfw", "kaka", "tree-weekly.yml",

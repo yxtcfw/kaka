@@ -13,8 +13,8 @@ Python 构建入口负责把数据转成 `content/generated/` 下的临时内容
    与 `public/`，不触碰人工内容。
 2. **稳定 ID 即分类标识**：树节点 `id`（`n1`、`auto-<sha8>`）是稳定分类键，
    文章 `nodeId` 用它归属；节点 ID 不得在构建期重算。
-3. **构建与回写顺序**：固定流水线在回写前完成页面构建；bot 回写不带 `[skip ci]`，
-   deploy 由回写 push 通过 `site-build-check-and-deploy` workflow 触发。
+3. **构建与回写顺序**：固定流水线在回写前完成页面构建；回写成功后用内置 token 显式
+   dispatch `site-build-check-and-deploy`（GITHUB_TOKEN 的 push 不会触发其他 workflow）。
 4. **失败不伪装成功**：缺 `hugo.toml` / `data/tree.json` / Hugo 可执行文件，或 Hugo 退出码非 0，
    一律 `skipped=true` 或 `ok=false`，不产出假静态页。
 

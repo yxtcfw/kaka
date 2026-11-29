@@ -41,11 +41,11 @@
 - `assets/repo/hugo.toml`、`layouts/`、`static/css/site.css`：Hugo 骨架（首页/分类页/文章页/状态页 + 零客户端 JS 样式）；`baseURL` 等 A 类参数留实例仓人工填写。
 - `assets/repo/scripts/build_site.py`：`python3 scripts/build_site.py [--dry-run] [--out public] [--hugo-bin ...]`；Python 从 `data/*.json` 生成 `content/generated/` 临时页，再调 Hugo 渲染；Hugo 只读、不回写，失败不伪装成功。
 - `assets/repo/docs/hugo-data-interface.md`：Hugo 只读数据接口约定与生成流程。
-- `assets/repo/.github/workflows/site-deploy.yml`：build-check + Pages deploy 模板；固定流水线回写不带 `[skip ci]`，数据落地后自动部署。
+- `assets/repo/.github/workflows/site-deploy.yml`：build-check + Pages deploy 模板；开放 `workflow_dispatch` 且 deploy 任务放行该事件，由固定流水线显式触发。
 
 ## 定时任务
 
-- `assets/repo/.github/workflows/pipeline-weekly.yml`：唯一固定流水线；每日 UTC 01:17 顺序执行采集联想词 → 回流曝光 → 修改内容树 → AI 创作 → 页面构建 → 回写；采集/回流固定 `--network`，密钥由 secrets 注入，回写不带 `[skip ci]` 以触发 deploy。
+- `assets/repo/.github/workflows/pipeline-weekly.yml`：唯一固定流水线；每日 UTC 01:17 顺序执行采集联想词 → 回流曝光 → 修改内容树 → AI 创作 → 页面构建 → 回写；采集/回流固定 `--network`，密钥由 secrets 注入，回写成功后用内置 token 显式 dispatch `site-deploy.yml` 触发部署。
 
 ## 编排
 

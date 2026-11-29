@@ -2,7 +2,7 @@ name: content-pipeline
 
 # 固定自动化流水线：采集联想词 → 回流曝光 → 修改内容树 → AI 创作 → 页面构建 → 回写。
 # 单一 job 顺序执行，前一步不结束不进下一步；联网步骤显式 --network。
-# bot 回写不带 [skip ci]：数据落地后由 site-deploy 自动构建并发布。
+# bot 回写成功后显式 dispatch site-deploy：GITHUB_TOKEN 的 push 不会触发其他 workflow。
 on:
   schedule:
     - cron: "17 1 * * *"   # 每日 UTC 01:17（北京时间 09:17）
@@ -20,6 +20,7 @@ concurrency:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   content-pipeline:
@@ -71,6 +72,10 @@ jobs:
         run: python3 scripts/build_site.py --root . --out public
 
       - name: 回写数据（触发自动部署）
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OWNER: ${{ github.repository_owner }}
+          REPO: ${{ github.event.repository.name }}
         run: |
           git config user.name "autoskill-bot"
           git config user.email "autoskill-bot@users.noreply.github.com"
@@ -81,4 +86,7 @@ jobs:
             git commit -m "chore: content pipeline writeback $(date -u +%Y-%m-%dT%H:%M:%SZ)"
             git pull --rebase origin main
             git push
+            # 显式触发部署；dispatch.py 默认 dry-run，只有 --send 才真发，token 只走 env。
+            python3 scripts/dispatch.py --owner "$OWNER" --repo "$REPO" \
+              --workflow site-deploy.yml --send
           fi

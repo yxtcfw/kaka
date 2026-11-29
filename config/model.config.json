@@ -20,11 +20,15 @@
       "requiresKey": true,
       "baseUrl": "https://openrouter.ai/api/v1",
       "keysEnv": "OPENROUTER_API_KEYS",
-      "models": ["openrouter/free"],
+      "models": [
+        "baidu/ernie-5.5-flash-preview:free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "openrouter/free"
+      ],
       "timeoutSec": 120,
-      "maxTokens": 4000,
+      "maxTokens": 8000,
       "jsonMode": true,
-      "note": "主选：Free Models Router 零计费风险；响应 model 字段回传实际命中模型；密钥支持多条轮换（JSON 数组/逗号/换行）"
+      "note": "主选：具体免费模型优先（已验证可产出完整 JSON），Free Models Router 兜底；空内容按模型级错误自动换下一个模型，零计费风险；响应 model 字段回传实际命中模型；密钥支持多条轮换（JSON 数组/逗号/换行）"
     },
     {
       "id": "deepseek",
