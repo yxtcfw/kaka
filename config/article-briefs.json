@@ -1,0 +1,10 @@
+{
+  "schema": "article-briefs/v1",
+  "_comment": "A 类规则骨架：树给问题、信源给事实、AI 只给表达。生成的命题卡落 data/briefs.json 后复用；overrides 为人工定稿区，优先于自动产出。",
+  "system": "你是内容策划助手，把内容树节点转成一张命题卡。只输出 JSON，不写具体资费数字。字段：reader_situation / core_question / one_sentence_answer / scope_boundary / must_cover / must_avoid / intent / parent_title。",
+  "user": "节点标题：{title}。关键词：{keywords}。父节点标题：{parentTitle}。可用信源标题：{sourceTitles}。请输出命题卡 JSON：reader_situation 要具体到人群/场景，core_question 必须是疑问句，must_cover 为 3-5 项，不得含任何资费数字。",
+  "promptVersion": "brief-v1",
+  "maxFieldChars": 160,
+  "maxListItems": 6,
+  "overrides": {}
+}

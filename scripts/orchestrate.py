@@ -1,0 +1,232 @@
+#!/usr/bin/env python3
+"""全链编排与可观测（N3）：采集 → 回流 → 内容树 → 文章 → Hugo 构建。
+
+默认 dry-run：零写盘、零真实网络、零模型调用；显式 `--apply` 才写 data/reports，
+`--network` 才让采集/回流走 guard 真实请求。任何阶段不符合条件都跳过并留痕，
+状态报告统一写入 `data/status.json` 与 `reports/orchestrate.json`（仅非 dry-run）。
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Callable
+
+SCRIPTS = Path(__file__).resolve().parent
+if str(SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS))
+
+from tree.store import load_json  # noqa: E402
+
+STAGE = "orchestrate"
+DEFAULT_STAGES = ("collect", "metrics", "tree", "articles", "build")
+
+
+def _now() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def _stage_ok(report: dict) -> bool:
+    if not isinstance(report, dict):
+        return False
+    if "ok" in report:
+        return bool(report["ok"])
+    if report.get("skipped"):
+        return True
+    if report.get("failed") or report.get("error"):
+        return False
+    return True
+
+
+def _summary(report: dict) -> str:
+    if not isinstance(report, dict):
+        return "invalid-report"
+    if report.get("error"):
+        return str(report["error"])[:200]
+    if report.get("skipped"):
+        return str(report.get("reason") or "skipped")
+    if "ok" in report and not report["ok"]:
+        return str(report.get("reason") or "failed")
+    for key in ("reason", "summary", "detail"):
+        if report.get(key):
+            return str(report[key])[:200]
+    return "done"
+
+
+def _collect_stage(root: Path, ctx: dict) -> dict:
+    import collect as collector
+    from collectors import create_fetch_guard
+    from collect import urllib_fetch
+
+    fetch_fn = None
+    if ctx["network"]:
+        policy = load_json(root / "config" / "suggest.json", {}).get("rateLimit", {})
+        guard = create_fetch_guard(policy, {"fetch_fn": urllib_fetch})
+
+        def fetch_fn(url, *, headers=None, timeout=None):  # noqa: F811
+            return guard.request(url, {"headers": headers or {}, "timeout": timeout})
+
+    doc, report = collector.collect(
+        root, fetch_fn=fetch_fn, dry_run=ctx["dry_run"],
+        collected_at=ctx["now_fn"](),
+    )
+    report["stage"] = "collect"
+    report["ok"] = _stage_ok(report)
+    return report
+
+
+def _metrics_stage(root: Path, ctx: dict) -> dict:
+    import metrics
+
+    fetch_fn = guard = None
+    if ctx["network"]:
+        from metrics.net import make_network_fetch
+        policy = load_json(root / "config" / "suggest.json", {}).get("rateLimit", {})
+        fetch_fn, guard = make_network_fetch(policy)
+    report = metrics.run_fetch_metrics(
+        root, env=ctx["env"], fetch_fn=fetch_fn, guard=guard,
+        now_fn=ctx["now_fn"], dry_run=ctx["dry_run"],
+    )
+    report["stage"] = "metrics"
+    report["ok"] = _stage_ok(report)
+    ctx["metrics_doc"] = report.get("doc")
+    return report
+
+
+def _tree_stage(root: Path, ctx: dict) -> dict:
+    from tree.cli import run_tree_stage
+    from tree import run_prune
+
+    grow = run_tree_stage(
+        "grow", root, dry_run=ctx["dry_run"], apply=ctx["apply"],
+        provider=ctx["provider"], env=ctx["env"], network=ctx["network"],
+    )
+    prune = run_prune(
+        root, dry_run=ctx["dry_run"], now_fn=ctx["now_fn"],
+        metrics_doc=ctx.get("metrics_doc"),
+    )
+    return {
+        "stage": "tree", "skipped": bool(grow.get("skipped")) and bool(prune.get("skipped")),
+        "ok": _stage_ok(grow) and _stage_ok(prune),
+        "reason": "; ".join(filter(None, [grow.get("reason") or "", prune.get("reason") or ""]))[:240],
+        "grow": grow, "prune": prune,
+    }
+
+
+def _articles_stage(root: Path, ctx: dict) -> dict:
+    from articles import run_write_articles
+
+    # 调研由文章 prompt 声明，模型有能力可自行补充背景、无能力则跳过；
+    # 编排层不联网取数、不注入外部笔记。
+    report = run_write_articles(
+        root, dry_run=ctx["dry_run"], provider=ctx["provider"], env=ctx["env"],
+        fetch_fn=ctx.get("fetch_fn"), now_fn=ctx["now_fn"],
+    )
+    report["stage"] = "articles"
+    report["ok"] = _stage_ok(report)
+    return report
+
+
+def _build_stage(root: Path, ctx: dict) -> dict:
+    from build_site import run_build
+
+    report = run_build(root, dry_run=ctx["dry_run"])
+    report["ok"] = _stage_ok(report)
+    return report
+
+
+DEFAULT_RUNNERS: dict[str, Callable] = {
+    "collect": _collect_stage, "metrics": _metrics_stage, "tree": _tree_stage,
+    "articles": _articles_stage, "build": _build_stage,
+}
+
+
+def run_pipeline(
+    root: Any,
+    *,
+    dry_run: bool = True,
+    network: bool = False,
+    provider: str | None = None,
+    stages=None,
+    env: Any = None,
+    fetch_fn=None,
+    now_fn: Callable[[], str] | None = None,
+    runners: dict[str, Callable] | None = None,
+) -> dict:
+    """按给定顺序跑全链；返回 status/v1 报告。默认 dry-run 零写盘。"""
+    base = Path(root).resolve()
+    now_fn = now_fn or _now
+    stages = list(stages or DEFAULT_STAGES)
+    active = dict(DEFAULT_RUNNERS)
+    if runners:
+        active.update(runners)
+    ctx = {
+        "dry_run": bool(dry_run), "network": bool(network), "apply": not dry_run,
+        "provider": provider, "env": env, "fetch_fn": fetch_fn, "now_fn": now_fn,
+        "metrics_doc": None,
+    }
+    status: dict[str, Any] = {
+        "schema": "status/v1", "stage": STAGE, "generatedAt": now_fn(),
+        "dryRun": bool(dry_run), "network": bool(network), "provider": provider or "default",
+        "ok": True, "stages": [],
+    }
+    for name in stages:
+        runner = active.get(name)
+        if runner is None:
+            sub = {"stage": name, "skipped": True, "ok": True, "reason": "未登记阶段"}
+        else:
+            try:
+                sub = runner(base, ctx)
+            except Exception as exc:  # 单阶段异常不中断全链，但必须显式失败
+                sub = {"stage": name, "ok": False, "error": f"{type(exc).__name__}: {exc}"[:300]}
+        if not isinstance(sub, dict):
+            sub = {"stage": name, "ok": False, "error": "invalid-report"}
+        sub.setdefault("stage", name)
+        sub.setdefault("skipped", False)
+        sub.setdefault("ok", _stage_ok(sub))
+        status["stages"].append({
+            "stage": name, "rawStage": str(sub.get("stage") or name),
+            "skipped": bool(sub["skipped"]),
+            "ok": bool(sub["ok"]), "reason": _summary(sub),
+        })
+        if not sub["ok"] and not sub["skipped"]:
+            status["ok"] = False
+    return status
+
+
+def write_status(root: Any, status: dict, *, dry_run: bool = False) -> dict:
+    """把状态写到 data/status.json 与 reports/orchestrate.json；dry-run 零写盘。"""
+    if dry_run:
+        return {"wrote": False, "paths": []}
+    from tree.store import atomic_write_json
+
+    base = Path(root)
+    paths = ["data/status.json", "reports/orchestrate.json"]
+    atomic_write_json(base / paths[0], status)
+    atomic_write_json(base / paths[1], status)
+    return {"wrote": True, "paths": paths}
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description="全链编排：采集→回流→树→文章→构建")
+    parser.add_argument("--root", default=str(SCRIPTS.parent), help="实例仓根目录")
+    parser.add_argument("--apply", action="store_true", help="实际写盘；默认 dry-run 零写盘")
+    parser.add_argument("--network", action="store_true", help="采集/回流走 guard 真实请求；默认零网络")
+    parser.add_argument("--provider", default=None, help="模型供应商；默认不指定")
+    parser.add_argument("--only", default=None, help="只跑指定阶段，逗号分隔")
+    args = parser.parse_args(argv)
+    stages = [x.strip() for x in args.only.split(",") if x.strip()] if args.only else None
+    dry_run = not args.apply
+    status = run_pipeline(
+        args.root, dry_run=dry_run, network=args.network,
+        provider=args.provider, stages=stages,
+    )
+    status["write"] = write_status(args.root, status, dry_run=dry_run)
+    print(json.dumps(status, ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,31 @@
+{{ define "main" }}
+<section class="hero">
+  <h1>{{ .Site.Title }}</h1>
+  <p>{{ .Site.Params.description }}</p>
+</section>
+
+{{ with .Site.Data.navlinks.items }}
+<section>
+  <h2>已核对入口</h2>
+  <div class="grid">
+    {{ range . }}
+    <article class="card">
+      <h3>{{ .cardDesc | default .title }}</h3>
+      {{ with .category }}<span class="tag">{{ . }}</span>{{ end }}
+    </article>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+
+{{ with .Site.Data.articles.articles }}
+<section>
+  <h2>最新文章</h2>
+  <ul class="posts">
+    {{ range . }}
+    <li><a href="{{ printf "/articles/%s/" .id | relURL }}">{{ .title }}</a></li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}
+{{ end }}

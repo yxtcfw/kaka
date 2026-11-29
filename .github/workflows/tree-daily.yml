@@ -1,0 +1,52 @@
+name: tree-daily
+
+# 每日建树兜底：周任务漏跑/失败时，超期才补跑一次。
+# 未超期 → action=none，不调 grow；同日已成功补跑 → skipped-duplicate；阈值不足 → skipped-threshold。
+# 本 workflow 只产报告、按 [skip ci] 回写，不触发前端 deploy（deploy 只监听主 pipeline）。
+# 未来接入主 pipeline 时，把下面的 cadence 步骤移到链尾即可，门禁语义不变。
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: tree-daily-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  cadence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 建树超期兜底
+        run: python3 scripts/tree/cli.py cadence
+        env:
+          OPENROUTER_API_KEYS: ${{ secrets.OPENROUTER_API_KEYS }}
+
+      - name: 输出兜底结果
+        if: always()
+        run: |
+          if [ -f reports/tree-overdue.json ]; then
+            python3 -c "import json; r=json.load(open('reports/tree-overdue.json',encoding='utf-8')); print('tree-overdue:', r.get('action'), r.get('alert') or 'no-alert', r.get('reason') or '')"
+          else
+            echo "tree-overdue: report not generated"
+          fi
+
+      - name: 提交数据回仓
+        run: |
+          git config user.name "bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "no data changes"
+          else
+            git commit -m "chore: daily tree cadence [skip ci]"
+            git push
+          fi

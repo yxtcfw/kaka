@@ -1,0 +1,59 @@
+{
+  "schema": "collect-config/v1",
+  "maxQueries": 36,
+  "minQueryLength": 3,
+  "maxQueryLength": 20,
+  "prefixes": ["", "移动", "联通", "电信", "低价", "大流量"],
+  "suffixes": ["办理", "资费", "攻略", "怎么选", "价格"],
+  "platforms": {
+    "baidu": {
+      "enabled": true,
+      "endpoint": "https://suggestion.baidu.com/su",
+      "callback": "autoskillcb",
+      "timeoutSec": 10
+    },
+    "bing": {
+      "enabled": true,
+      "endpoint": "https://www.bing.com/AS/Suggestions",
+      "mkt": "zh-CN",
+      "timeoutSec": 10
+    },
+    "so360": {
+      "enabled": true,
+      "endpoint": "https://suggestion.so.com/s",
+      "src": "input",
+      "timeoutSec": 10
+    },
+    "sogou": {
+      "enabled": true,
+      "endpoint": "https://suggest.sogou.com/commgetsuggest",
+      "timeoutSec": 10
+    },
+    "google": {
+      "enabled": false,
+      "endpoint": "https://suggestqueries.google.com/complete/search",
+      "hl": "zh-CN",
+      "timeoutSec": 10,
+      "_comment": "国内不可达，默认关闭；显式启用且网络可达时才采集"
+    }
+  },
+  "rateLimit": {
+    "schema": "rules/collect-policy/v1",
+    "enabled": true,
+    "userAgent": "autoskill-collector/2.0 (+bot; contact: webmaster@example.com)",
+    "userAgentToken": "autoskill-collector",
+    "timeoutMs": 10000,
+    "rpm": 60,
+    "minIntervalMs": 300,
+    "jitterMs": 150,
+    "maxRetries": 1,
+    "backoffBaseMs": 1000,
+    "backoffMaxMs": 10000,
+    "concurrency": 2,
+    "respectRobots": true,
+    "crawlDelayFallbackMs": 300,
+    "retryStatuses": [429, 500, 502, 503, 504],
+    "_comment": "已由 collectors/guard.py 实现；未注入 fetch_fn 时硬拒绝联网，--network 才走真实请求"
+  },
+  "_comment": "骨架配置：平台开关/端点/限速占位，不含任何种子词或采集结果"
+}

@@ -1,0 +1,14 @@
+{{ define "main" }}
+<section>
+  <h1>{{ .Title }}</h1>
+  <div class="grid">
+    {{ range .Site.Data.tree.nodes }}
+    <article class="card" id="{{ .id }}">
+      <h2>{{ .label }}</h2>
+      <p>{{ .topic }}</p>
+      <span class="tag">{{ .id }}</span>
+    </article>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

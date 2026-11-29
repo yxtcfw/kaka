@@ -1,0 +1,12 @@
+# flowcard-site：A 类配置已按用户确认填写。
+baseURL = "https://kaka.yxtcfw.cn/"
+languageCode = "zh-CN"
+title = "流量卡选购指南"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term"]
+
+[markup.goldmark.renderer]
+unsafe = false
+
+[params]
+description = "流量卡选购指南：资费、办理入口与适用限制的整理与核对"

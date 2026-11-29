@@ -1,0 +1,35 @@
+name: pipeline-weekly
+
+# 全链编排模板：默认 --apply 写 data/reports，--network 仅在显式启用时经 guard 请求。
+# bot 回写必须带 [skip ci]，不触发 site-deploy；所有密钥从 secrets 注入为环境变量。
+on:
+  schedule:
+    - cron: "17 1 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run full pipeline
+        env:
+          OPENROUTER_API_KEYS: ${{ secrets.OPENROUTER_API_KEYS }}
+          DEEPSEEK_API_KEYS: ${{ secrets.DEEPSEEK_API_KEYS }}
+          BING_API_KEY: ${{ secrets.BING_API_KEY }}
+          GSC_SERVICE_ACCOUNT: ${{ secrets.GSC_SERVICE_ACCOUNT }}
+        run: python3 scripts/orchestrate.py --root . --apply --network --provider openrouter
+      - name: Commit data writeback
+        run: |
+          git config user.name "autoskill-bot"
+          git config user.email "autoskill-bot@users.noreply.github.com"
+          if git diff --quiet -- data reports; then
+            echo "no writeback"
+          else
+            git add data reports
+            git commit -m "[skip ci] pipeline writeback $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git push
+          fi

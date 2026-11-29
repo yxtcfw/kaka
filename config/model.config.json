@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "model.config/v1",
+  "_comment": "A 类规则骨架：默认 mock（零 key 零网络）。key 不写此文件——云端由 GitHub Actions secrets 注入、本地由环境变量提供，代码统一读 os.environ。模型名用当前有效版本（deepseek-chat/reasoner 已于 2026-07-24 弃用）。API 端点不走网页 guard，配额由 cooldownSec + keypad 控制。",
+  "defaultProvider": "mock",
+  "maxCallsPerRun": 1,
+  "cooldownSec": 900,
+  "temperature": 0.4,
+  "maxTokens": 4000,
+  "providers": [
+    {
+      "id": "mock",
+      "enabled": true,
+      "requiresKey": false,
+      "models": ["mock-deterministic"],
+      "note": "默认：零网络、零 key、确定性可复现；用于跑通门禁→模型→提案全链"
+    },
+    {
+      "id": "openrouter",
+      "enabled": true,
+      "requiresKey": true,
+      "baseUrl": "https://openrouter.ai/api/v1",
+      "keysEnv": "OPENROUTER_API_KEYS",
+      "models": ["openrouter/free"],
+      "timeoutSec": 120,
+      "maxTokens": 4000,
+      "jsonMode": true,
+      "note": "主选：Free Models Router 零计费风险；响应 model 字段回传实际命中模型；密钥支持多条轮换（JSON 数组/逗号/换行）"
+    },
+    {
+      "id": "deepseek",
+      "enabled": true,
+      "requiresKey": true,
+      "baseUrl": "https://api.deepseek.com",
+      "keysEnv": "DEEPSEEK_API_KEYS",
+      "models": ["deepseek-v4-flash"],
+      "timeoutSec": 120,
+      "maxTokens": 4000,
+      "jsonMode": true,
+      "note": "备用直连：当前有效模型 deepseek-v4-flash（旧名 deepseek-chat 已弃用）；需充值，付费谨慎"
+    },
+    {
+      "id": "dashscope",
+      "enabled": false,
+      "requiresKey": true,
+      "baseUrl": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "keysEnv": "DASHSCOPE_API_KEYS",
+      "models": ["qwen-plus"],
+      "timeoutSec": 120,
+      "maxTokens": 4000,
+      "jsonMode": true,
+      "note": "第三供应商骨架，默认关闭；用于验证跨供应商降级链路"
+    }
+  ]
+}

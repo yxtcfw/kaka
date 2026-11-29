@@ -1,0 +1,16 @@
+{
+  "schema": "article-rules/v1",
+  "_comment": "A 类规则骨架：人工稿保护与低质产出排除。protectedOrigins 中的文章永不覆盖；skipNodeIds 留人工填写，骨架不含示例数据。事实层只来自 nav 详情页，无信源域名概念。",
+  "protectedOrigins": ["manual"],
+  "skipNodeIds": [],
+  "forceRegenerateNodeIds": [],
+  "minBodyChars": 0,
+  "bannedTitlePatterns": ["^auto-", "[（(]auto-[a-z0-9_-]+[）)]$"],
+  "bannedBodyPhrases": [
+    "本卡片主题为",
+    "围绕「",
+    "的办理要点、",
+    "的资费口径、",
+    "的适用限制"
+  ]
+}

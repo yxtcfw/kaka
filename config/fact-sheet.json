@@ -1,0 +1,19 @@
+{
+  "schema": "fact-sheet/v1",
+  "_comment": "A 类规则骨架：只定义从 nav 详情页正文抽取哪些字段。不存在 sources 集合、信源分级或 approved 闸；模型自行调研只作表达参考、不进事实层、不落盘。",
+  "fields": {
+    "monthly_fee": { "keys": ["月租费用", "套餐资费", "nowPrice"], "label": "月租" },
+    "general_data": { "keys": ["通用流量", "tyLiuliang"], "label": "通用流量" },
+    "activation_fee": { "keys": ["首充要求", "优惠说明"], "label": "首充要求" },
+    "age_range": { "keys": ["年龄要求", "age"], "label": "年龄要求" },
+    "contract_months": { "keys": ["合约期限"], "label": "合约期限" },
+    "excluded_regions": { "keys": ["禁发地区"], "label": "禁发地区" },
+    "overage_rate": { "keys": ["超出资费", "套外资费"], "label": "套外资费" }
+  },
+  "comparisonCards": 3,
+  "navPagesPerNode": 3,
+  "minFactsPerNode": 0,
+  "maxFactChars": 240,
+  "pitfallKeys": ["首充要求", "优惠说明"],
+  "surprisingKeys": ["超出资费", "套外资费"]
+}

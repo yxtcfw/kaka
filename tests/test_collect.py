@@ -1,0 +1,259 @@
+"""多平台联想词采集单测：全部通过注入 fetch_fn 完成，不发真实网络请求。"""
+from __future__ import annotations
+
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+SCRIPTS = REPO / "scripts"
+if str(SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS))
+
+import collect  # noqa: E402
+from collectors import UnknownPlatformError, get_collector  # noqa: E402
+
+BAIDU_RAW = 'autoskillcb({q:"流量卡",p:false,s:["流量卡办理","流量卡资费"]});'
+BAIDU_BRACKET_RAW = 'cb({s:["流量卡]测评","正常词"]});'
+BING_HTML = (
+    '<ul><li class="b_suggest"><a><span>流量卡怎么选</span></a></li>'
+    '<li class="b_suggest"><a><span>流量卡对比</span></a></li></ul>'
+)
+BING_JSON = '{"suggestions":[{"txt":"流量卡价格"},{"txt":"大流量卡"}]}'
+SO360_RAW = '{"result":["流量卡攻略","流量卡避坑"]}'
+SOGOU_RAW = 'cb({"result":["流量卡测评"]});'
+GOOGLE_RAW = '["流量卡",["流量卡办理","流量卡测评"],["",""]]'
+
+SAMPLES = {
+    "suggestion.baidu.com": BAIDU_RAW,
+    "www.bing.com": BING_HTML,
+    "suggestion.so.com": SO360_RAW,
+    "suggest.sogou.com": SOGOU_RAW,
+    "suggestqueries.google.com": GOOGLE_RAW,
+}
+
+
+def sample_fetch(url, *, headers=None, timeout=None):
+    for host, body in SAMPLES.items():
+        if host in url:
+            return body
+    raise AssertionError(f"未预期的 URL：{url}")
+
+
+ALL_CONFIG = {
+    "schema": "collect-config/v1",
+    "maxQueries": 1,
+    "minQueryLength": 3,
+    "maxQueryLength": 20,
+    "prefixes": [""],
+    "suffixes": ["办理"],
+    "platforms": {
+        "baidu": {"enabled": True},
+        "bing": {"enabled": True},
+        "so360": {"enabled": True},
+        "sogou": {"enabled": True},
+        "google": {"enabled": True},
+    },
+}
+
+
+class CollectorParseTests(unittest.TestCase):
+    def test_baidu_parse_jsonp(self):
+        terms = get_collector("baidu").parse(BAIDU_RAW)
+        self.assertEqual(terms, ["流量卡办理", "流量卡资费"])
+
+    def test_baidu_quote_aware_bracket_in_term(self):
+        terms = get_collector("baidu").parse(BAIDU_BRACKET_RAW)
+        self.assertEqual(terms, ["流量卡]测评", "正常词"])
+
+    def test_bing_parse_html(self):
+        self.assertEqual(
+            get_collector("bing").parse(BING_HTML), ["流量卡怎么选", "流量卡对比"]
+        )
+
+    def test_bing_parse_json(self):
+        self.assertEqual(
+            get_collector("bing").parse(BING_JSON), ["流量卡价格", "大流量卡"]
+        )
+
+    def test_so360_parse(self):
+        self.assertEqual(
+            get_collector("so360").parse(SO360_RAW), ["流量卡攻略", "流量卡避坑"]
+        )
+
+    def test_sogou_parse_jsonp(self):
+        self.assertEqual(get_collector("sogou").parse(SOGOU_RAW), ["流量卡测评"])
+
+    def test_google_parse(self):
+        self.assertEqual(
+            get_collector("google").parse(GOOGLE_RAW), ["流量卡办理", "流量卡测评"]
+        )
+
+    def test_unknown_platform_raises(self):
+        with self.assertRaises(UnknownPlatformError):
+            get_collector("not-a-platform")
+
+    def test_google_disabled_by_default(self):
+        self.assertFalse(get_collector("google").enabled)
+        self.assertTrue(get_collector("google", {"enabled": True}).enabled)
+
+
+class QueryBuildTests(unittest.TestCase):
+    def test_build_queries_limits(self):
+        cfg = {
+            "maxQueries": 5,
+            "minQueryLength": 3,
+            "maxQueryLength": 20,
+            "prefixes": ["", "移动"],
+            "suffixes": ["办理", "资费"],
+        }
+        queries = collect.build_queries(["流量卡", "大流量卡"], cfg)
+        self.assertEqual(len(queries), 5)
+        self.assertEqual(len(set(queries)), 5)
+        self.assertTrue(all(3 <= len(q) <= 20 for q in queries))
+
+    def test_extract_seeds(self):
+        self.assertEqual(
+            collect.extract_seeds({"seeds": ["流量卡", "", "流量卡"]}), ["流量卡"]
+        )
+
+
+class CollectFlowTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_all_platforms_unified_items(self):
+        doc, report = collect.collect(
+            self.root,
+            seeds_doc={"schema": "seeds/v1", "seeds": ["流量卡"]},
+            config=ALL_CONFIG,
+            fetch_fn=sample_fetch,
+            dry_run=True,
+        )
+        self.assertEqual(doc["schema"], "signals/v1")
+        self.assertTrue(doc["items"])
+        self.assertEqual(report["count"], len(doc["items"]))
+        self.assertTrue({"baidu", "bing", "so360", "sogou", "google"}
+                        <= set(report["counts"]))
+        for item in doc["items"]:
+            self.assertTrue({"term", "source", "query", "collectedAt"} <= set(item))
+            self.assertEqual(item["query"], "流量卡办理")
+            self.assertTrue(item["term"])
+
+    def test_single_platform_failure_degrades_but_continues(self):
+        def flaky_bing(url, *, headers=None, timeout=None):
+            if "www.bing.com" in url:
+                raise RuntimeError("bing 超时")
+            return sample_fetch(url, headers=headers, timeout=timeout)
+
+        doc, report = collect.collect(
+            self.root,
+            seeds_doc={"seeds": ["流量卡"]},
+            config=ALL_CONFIG,
+            fetch_fn=flaky_bing,
+            dry_run=True,
+        )
+        self.assertTrue(doc["items"])
+        self.assertIn("bing", {d["platform"] for d in report["degraded"]})
+        self.assertEqual(report["counts"].get("bing"), 0)
+
+    def test_all_fail_no_fabrication(self):
+        def always_fail(url, *, headers=None, timeout=None):
+            raise RuntimeError("网络不可达")
+
+        doc, report = collect.collect(
+            self.root,
+            seeds_doc={"seeds": ["流量卡"]},
+            config=ALL_CONFIG,
+            fetch_fn=always_fail,
+            dry_run=True,
+        )
+        self.assertEqual(doc["items"], [])
+        self.assertTrue(report["degraded"])
+        self.assertEqual(report["count"], 0)
+        # 不伪造 mock 词：meta 中不得出现任何词条来源伪装
+        self.assertNotIn("mock", str(doc).lower())
+
+    def test_dedup_across_platforms(self):
+        doc, _ = collect.collect(
+            self.root,
+            seeds_doc={"seeds": ["流量卡"]},
+            config=ALL_CONFIG,
+            fetch_fn=sample_fetch,
+            dry_run=True,
+        )
+        terms = [i["term"] for i in doc["items"]]
+        self.assertEqual(len(terms), len(set(terms)))
+        # baidu 与 google 都返回「流量卡办理」，只保留首次来源
+        matches = [i for i in doc["items"] if i["term"] == "流量卡办理"]
+        self.assertEqual(len(matches), 1)
+        self.assertEqual(matches[0]["source"], "baidu-suggest")
+
+    def test_no_seeds_skips(self):
+        doc, report = collect.collect(
+            self.root, seeds_doc={"seeds": []}, fetch_fn=sample_fetch, dry_run=True
+        )
+        self.assertEqual(doc["items"], [])
+        self.assertEqual(report["skipped"][0]["reason"], "无种子词（seeds.json 为空或缺失）")
+
+    def test_no_fetch_fn_skips(self):
+        doc, report = collect.collect(
+            self.root,
+            seeds_doc={"seeds": ["流量卡"]},
+            config=ALL_CONFIG,
+            fetch_fn=None,
+            dry_run=True,
+        )
+        self.assertEqual(doc["items"], [])
+        self.assertEqual(report["skipped"][0]["reason"], "未注入 fetch_fn，网络采集未启用")
+
+    def test_disabled_platform_skipped(self):
+        config = json.loads(json.dumps(ALL_CONFIG))
+        config["platforms"] = {"google": {"enabled": False}}
+        _, report = collect.collect(
+            self.root,
+            seeds_doc={"seeds": ["流量卡"]},
+            config=config,
+            fetch_fn=sample_fetch,
+            dry_run=True,
+        )
+        self.assertIn("google", {s["platform"] for s in report["skipped"]})
+
+    def test_dry_run_zero_write(self):
+        (self.root / "config").mkdir(exist_ok=True)
+        collect.collect(
+            self.root,
+            seeds_doc={"seeds": ["流量卡"]},
+            config=ALL_CONFIG,
+            fetch_fn=sample_fetch,
+            dry_run=True,
+        )
+        self.assertFalse((self.root / "signals.json").exists())
+
+    def test_write_signals_schema(self):
+        (self.root / "config").mkdir(exist_ok=True)
+        doc, report = collect.collect(
+            self.root,
+            seeds_doc={"seeds": ["流量卡"]},
+            config=ALL_CONFIG,
+            fetch_fn=sample_fetch,
+            dry_run=False,
+            collected_at="2026-11-28",
+        )
+        self.assertTrue(report["wrote"])
+        written = json.loads((self.root / "signals.json").read_text(encoding="utf-8"))
+        self.assertEqual(written, doc)
+        self.assertEqual(written["schema"], "signals/v1")
+        for item in written["items"]:
+            self.assertTrue({"term", "source", "collectedAt"} <= set(item))
+            self.assertEqual(item["collectedAt"], "2026-11-28")
+
+
+if __name__ == "__main__":
+    unittest.main()

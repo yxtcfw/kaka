@@ -1,0 +1,27 @@
+{
+  "schema": "content-quality/v1",
+  "_comment": "内容质量门禁：字数不设硬下限，信息密度与事实对齐设硬下限。数字只认 nav 详情页事实层，模型自行调研不作数字来源。失败先回灌重写一次，仍不过则跳过并保留旧文，不写兜底模板。",
+  "enabled": true,
+  "maxRewrites": 1,
+  "fuzzyWords": ["通常", "一般", "可能", "部分", "不少", "很多", "往往", "多用于", "大多", "据说", "常见", "多在", "大约", "基本上"],
+  "maxFuzzyHits": 0,
+  "bannedMetaPhrases": ["资料整理约为", "相关内容", "发散提示", "不足以证明", "只围绕", "页面提供"],
+  "minFactValuesInBody": 3,
+  "density": {
+    "windowChars": 300,
+    "minConcretePerWindow": 1,
+    "concretePatterns": ["\\d+(?:\\.\\d+)?\\s*(?:元|G|GB|个月|周岁|分钟|条|%)", "相比|不同于|反例|换成|替代"]
+  },
+  "numberAlignment": {
+    "enabled": true,
+    "pattern": "\\d+(?:\\.\\d+)?\\s*(?:元|G|GB|个月|周岁|分钟|条|%)",
+    "allowedNumbers": [],
+    "maxUnmatched": 0
+  },
+  "requireJudgement": true,
+  "judgementWords": ["适合", "不适合", "不建议", "优先", "别碰", "推荐", "应选", "避开", "不推荐"],
+  "parallelListPatterns": ["第[一二三四五]要", "第[一二三四五]步", "首先.{0,40}其次", "一是.{0,40}二是"],
+  "mustCoverMinRatio": 0.6,
+  "minBodyChars": 0,
+  "excludedNumberWords": ["2G", "3G", "4G", "5G", "6G"]
+}

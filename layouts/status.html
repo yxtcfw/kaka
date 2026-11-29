@@ -1,0 +1,22 @@
+{{ define "main" }}
+<section>
+  <h1>{{ .Title }}</h1>
+  {{ with .Site.Data.status }}
+  <p class="lede">生成时间：{{ .generatedAt }} · 总体：{{ if .ok }}正常{{ else }}有跳过或失败{{ end }}</p>
+  <table>
+    <thead><tr><th>阶段</th><th>状态</th><th>说明</th></tr></thead>
+    <tbody>
+      {{ range .stages }}
+      <tr>
+        <td>{{ .stage }}</td>
+        <td>{{ if .skipped }}跳过{{ else if .ok }}完成{{ else }}失败{{ end }}</td>
+        <td>{{ .reason | default .summary }}</td>
+      </tr>
+      {{ end }}
+    </tbody>
+  </table>
+  {{ else }}
+  <p>尚无运行状态数据。</p>
+  {{ end }}
+</section>
+{{ end }}

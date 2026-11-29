@@ -1,0 +1,53 @@
+name: site-build-check-and-deploy
+
+# 建树/回流 bot 回写必须带 [skip ci]，本 workflow 不会因数据回写触发部署。
+# 前端只由主 push 触发；Hugo 只读 data/*.json，Python 构建入口生成临时内容页。
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: false
+
+jobs:
+  build-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: latest
+          extended: false
+      - name: Build site (no deploy)
+        run: python3 scripts/build_site.py --root . --out public
+
+  deploy:
+    needs: build-check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: latest
+          extended: false
+      - name: Build site for Pages
+        run: python3 scripts/build_site.py --root . --out public
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./public
+      - id: deploy
+        uses: actions/deploy-pages@v4

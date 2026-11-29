@@ -1,0 +1,31 @@
+{
+  "schema": "rules/signals-tree/v1",
+  "_comment": "A 类阈值与映射（人工审阅）。autoNodePatterns 由 284 条真实百度联想词词频统计得出（流量额度282/运营商180/办理152/资费147/选购18），供 grow 自动聚类建树。阈值保持骨架默认、不放宽：当前仅 1 个信源域（baidu），signalsSourcesMin=2 不达标，grow 会如实 skipped 且零写盘；360/搜狗被代理 502 挡掉，属真实降级不伪造。待补齐第二独立信源域后即可放行。",
+  "minTermsPerNode": 8,
+  "maxNodes": 24,
+  "maxDepth": 3,
+  "maxNewNodesPerRun": 3,
+  "maxKeywordsPerNode": 30,
+  "_autoNodePatterns_note": "顺序认领：越具体的 pattern 越靠前，避免宽泛 pattern（如单独的流量）先吞掉全部词。各模式用互斥的精确词组。",
+  "autoNodePatterns": {
+    "选购对比": "怎么选|哪个好|对比|排行|避坑|评测",
+    "运营商": "移动|联通|电信|广电",
+    "办理入口": "办理|开卡|申请|营业厅|渠道|入口",
+    "资费套餐": "月租|资费|多少钱|价格|[0-9]+元",
+    "流量额度": "通用流量|定向流量|不限量|[0-9]+G"
+  },
+  "mapping": {},
+  "stopWords": [],
+  "minTermLength": 2,
+  "maxTermLength": 20,
+  "signals": {
+    "signalsMin": 300,
+    "signalsSourcesMin": 2,
+    "signalsNewRateMax": 0.1
+  },
+  "growThreshold": {
+    "minUncoveredTerms": 50,
+    "minUnmappedTerms": 20,
+    "requireSignalsPassed": true
+  }
+}

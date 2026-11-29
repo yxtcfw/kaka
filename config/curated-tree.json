@@ -1,0 +1,9 @@
+{
+  "schema": "rules/curated-tree/v1",
+  "_comment": "A 类人工规则，骨架为空。nodes 顺序即优先级，先命中先生效；aliasOf 归并同桶；fallback 为空时未命中词不建节点。示例（须人工审阅后填写）：nodes=[{\"id\":\"n1\",\"label\":\"资费套餐\",\"pattern\":\"资费|月租|多少钱\",\"parent\":\"n0\"}]，parents=[{\"id\":\"auto-scene\",\"label\":\"场景卡种\",\"parent\":\"n0\"}]。",
+  "maxKeywordsPerNode": 60,
+  "minTermsPerNode": 8,
+  "fallback": "",
+  "parents": [],
+  "nodes": []
+}

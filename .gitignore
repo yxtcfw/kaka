@@ -1,0 +1,6 @@
+public/
+resources/
+content/generated/
+.local/
+*.tmp
+.hugo_build.lock

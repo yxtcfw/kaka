@@ -1,0 +1,41 @@
+{
+  "schema": "api-nav/v1",
+  "enabled": true,
+  "endpoint": "https://h5api.lot-ml.com/api/ProductEn/Index2",
+  "detailEndpoint": "https://h5api.lot-ml.com/api/H5OrderEn/Index",
+  "detailRateMs": 120,
+  "id": "c8570adcb7030e9b",
+  "query": {
+    "title": "",
+    "Province": "全国",
+    "City": "全国",
+    "PriceTime": "优惠时间",
+    "LiuLiang": "可用流量",
+    "Tonghua": "通话时长",
+    "Operator": "精选"
+  },
+  "page": {
+    "start": 1,
+    "maxPages": 4,
+    "perPage": 20,
+    "rateRps": 0.5,
+    "timeoutMs": 15000
+  },
+  "maxItems": 73,
+  "dedupeBy": "productID",
+  "categoryByIsp": {
+    "广电": "广电套餐",
+    "中国广电": "广电套餐",
+    "联通": "联通套餐",
+    "中国联通": "联通套餐",
+    "移动": "移动套餐",
+    "中国移动": "移动套餐",
+    "电信": "电信套餐",
+    "中国电信": "电信套餐"
+  },
+  "defaultCategory": "资费套餐",
+  "cardDescMax": 60,
+  "rel": "sponsored nofollow noopener",
+  "hasContent": true,
+  "_comment": "flowcard-site：复用旧仓 lot-ml 配置（endpoint/id/query 已实测可达）。hasContent=true 因批次2转录官方详情正文；words/keywords 营销话术永不入卡面。key 非机密，真实请求仅在显式 --network 时发生。"
+}

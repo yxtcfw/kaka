@@ -1,0 +1,12 @@
+{
+  "schema": "tree/v1",
+  "version": 0,
+  "_comment": "【待人工建树】A 类内容树，骨架为空。nodes 顺序即优先级。用 config/curated-tree.json 填规则后跑 tree/cli.py curate 建树；grow 默认只产提案，--apply 才写树。",
+  "root": {
+    "id": "n0",
+    "label": "流量卡选购指南",
+    "topic": "流量卡",
+    "children": []
+  },
+  "nodes": []
+}

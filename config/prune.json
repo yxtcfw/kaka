@@ -1,0 +1,8 @@
+{
+  "schema": "rules/prune/v1",
+  "_comment": "A 类回流修剪阈值，骨架为已验证默认值，可按实例仓实际流量人工调整。prune 只产页面四状态与节点 review 提案，永不写 tree/articles。空回流 rows 时不下任何结论。",
+  "activeMinImpressions": 100,
+  "activeMinClicks": 5,
+  "watchMinImpressions": 20,
+  "minPagesForNodeReview": 1
+}
