@@ -1,5 +1,4 @@
 {
   "schema": "articles/v1",
-  "_comment": "文章数据：初始为空。文章由 articles/cli.py write 产出，人工稿 origin=manual 永不覆盖。事实层闸未达标（nav-details 无正文）时不会产稿。",
   "articles": []
 }
