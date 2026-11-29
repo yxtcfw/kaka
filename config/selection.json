@@ -1,0 +1,8 @@
+{
+  "schema": "selection/v1",
+  "_comment": "A 类规则：选题取材模式。选题模块按当前节点 slug 命中 navlinks.nodeTags，取前 count 篇作为唯一事实层。top3=稳定排序取前 N（可复现、零状态）；sequential=按 navId 顺序轮转游标，每次取接下来 N 篇（覆盖更多 nav，游标写 reports/.selection-state.json，B 类运行时）。",
+  "mode": "top3",
+  "count": 3,
+  "seed": "selection-v1",
+  "statePath": "reports/.selection-state.json"
+}

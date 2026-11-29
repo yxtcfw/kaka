@@ -23,6 +23,10 @@
 - `assets/repo/scripts/tree/`：内容树模块——`schema.py`（tree/v1）、`store.py`（原子写/快照/state）、`curate.py`（规则建树）、`grow.py`（阈值+提案）、`cluster.py`（轻量聚类）、`stats.py`（门禁统计）、`prune.py`（回流修剪）、`cadence.py`（节奏兜底）、`cli.py`（统一入口）。
 - `assets/repo/scripts/tree/cli.py`：`python3 scripts/tree/cli.py <curate|grow|metrics|prune|cadence|metrics+prune> [--dry-run] [--apply] [--force] [--network] [--provider ...] [--root ...]`；`--provider` 仅对 grow 生效（mock/openrouter/deepseek/dashscope），默认零模型。
 
+## 内容树 ↔ nav 关联（A 类，skill 协助）
+
+- `docs/nav-association.md`：关联触发时机（首次建树/本地维护/nav 变更）、初稿-审阅-落盘五步流程、slug 字段约定、与选题模块接口；不进流水线、不调模型、人工确认才写 `nodeTags`。
+
 ## 搜索引擎回流
 
 - `assets/repo/scripts/metrics/`：搜索引擎回流模块——`provider.py`（取数+降级链）、`bing.py`（Bing Webmaster JSON 真回流）、`site_estimate.py`（`site:` 兜底）、`gsc.py`（接口位）、`static.py`（注入数据）、`normalize.py`（契约/归一化/脱敏）、`store.py`（明细+脱敏摘要）、`net.py`（`--network` 真实请求工厂）。key 统一读 `os.environ`。

@@ -25,7 +25,10 @@
       },
       "hasContent": true,
       "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "rel": "sponsored nofollow noopener",
+      "nodeTags": [
+        "topic:operators"
+      ]
     },
     {
       "navId": "api-4779",
@@ -76,7 +79,11 @@
       },
       "hasContent": true,
       "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "rel": "sponsored nofollow noopener",
+      "nodeTags": [
+        "topic:operators",
+        "topic:entry"
+      ]
     },
     {
       "navId": "api-5367",
@@ -204,7 +211,10 @@
       },
       "hasContent": true,
       "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "rel": "sponsored nofollow noopener",
+      "nodeTags": [
+        "topic:entry"
+      ]
     },
     {
       "navId": "api-5191",
@@ -307,7 +317,10 @@
       },
       "hasContent": true,
       "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "rel": "sponsored nofollow noopener",
+      "nodeTags": [
+        "topic:entry"
+      ]
     },
     {
       "navId": "api-5077",
@@ -359,7 +372,10 @@
       },
       "hasContent": true,
       "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "rel": "sponsored nofollow noopener",
+      "nodeTags": [
+        "topic:pricing"
+      ]
     },
     {
       "navId": "api-5061",
@@ -489,7 +505,10 @@
       },
       "hasContent": true,
       "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "rel": "sponsored nofollow noopener",
+      "nodeTags": [
+        "topic:operators"
+      ]
     },
     {
       "navId": "api-4953",
@@ -696,7 +715,11 @@
       },
       "hasContent": true,
       "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "rel": "sponsored nofollow noopener",
+      "nodeTags": [
+        "topic:operators",
+        "topic:entry"
+      ]
     },
     {
       "navId": "api-4419",
@@ -825,7 +848,10 @@
       },
       "hasContent": true,
       "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "rel": "sponsored nofollow noopener",
+      "nodeTags": [
+        "topic:pricing"
+      ]
     },
     {
       "navId": "api-4127",
@@ -1053,7 +1079,10 @@
       },
       "hasContent": true,
       "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "rel": "sponsored nofollow noopener",
+      "nodeTags": [
+        "topic:pricing"
+      ]
     },
     {
       "navId": "api-6061",
@@ -1206,7 +1235,10 @@
       },
       "hasContent": true,
       "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "rel": "sponsored nofollow noopener",
+      "nodeTags": [
+        "topic:pricing"
+      ]
     },
     {
       "navId": "api-5684",

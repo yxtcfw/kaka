@@ -87,10 +87,12 @@ def sample_docs():
     return {
         "tree_doc": {"schema": "tree/v1", "version": 1,
                      "root": {"id": "n0", "label": "根", "topic": "根", "children": ["n1"]},
-                     "nodes": [{"id": "n1", "label": "资费", "topic": "资费", "parent": "n0",
-                                "children": [], "keywords": ["月租", "流量"], "origin": "curated"}]},
+                     "nodes": [{"id": "n1", "label": "资费", "topic": "资费", "slug": "topic:pricing",
+                                "parent": "n0", "children": [], "keywords": ["月租", "流量"],
+                                "origin": "curated"}]},
         "nav_doc": {"items": [{"navId": "nav-1", "title": "入口A", "category": "资费",
-                               "url": "https://a.example", "specs": {}}]},
+                               "url": "https://a.example", "specs": {},
+                               "nodeTags": ["topic:pricing"]}]},
         "details_doc": {"pages": [{"navId": "nav-1", "title": "入口A明细",
                                    "body": "月租费用：29元/月\n通用流量：100GB\n年龄要求：18周岁\n首充要求：无\n超出资费：按页面说明",
                                    "intro": [], "outbound": "https://a.example"}]},
@@ -350,6 +352,58 @@ class RunTests(unittest.TestCase):
             )
             after = {str(p.relative_to(root)): p.read_bytes() for p in root.rglob("*") if p.is_file()}
             self.assertEqual(before, after)
+
+    def test_fact_layer_scoped_to_selected_nav_only(self):
+        """集成：当前节点命中 5 条 nav，事实层只收口到选题选中的前 3 篇。
+
+        5 条均带同一 slug 且含可对齐的事实数字，确保任意 3 条组合都能产稿；
+        收口证据落在文章的 navIds 严格等于 selected、navDetails 子集于 selected，
+        而非全量 5 条。这正是 run.py「facts/citations 共用 selected 集合」的直接结果。
+        """
+        docs = sample_docs()
+        items, pages = [], []
+        body_ok = "月租费用：29元/月\n通用流量：100GB\n年龄要求：18周岁\n首充要求：无\n超出资费：按页面说明"
+        for i in range(1, 6):
+            nid = f"nav-{i}"
+            items.append({"navId": nid, "title": f"入口{i}", "category": "资费",
+                          "url": f"https://{i}.example", "specs": {},
+                          "nodeTags": ["topic:pricing"]})
+            pages.append({"navId": nid, "title": f"入口{i}明细", "body": body_ok,
+                          "intro": [], "outbound": f"https://{i}.example"})
+        docs["nav_doc"] = {"items": items}
+        docs["details_doc"] = {"pages": pages}
+        fetch, _ = fake_fetch()
+        selection_cfg = {"mode": "top3", "count": 3, "seed": "integration-seed"}
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            for d in ("config", "data", "reports"):
+                (root / d).mkdir()
+            report = articles.run_write_articles(
+                root, provider="openrouter", dry_run=False,
+                env={"ARTICLE_TEST_KEY": "sk-test"}, fetch_fn=fetch,
+                model_config=model_config(), quality_cfg=light_cfg(),
+                rules={"protectedOrigins": ["manual"]},
+                brief_cfg={"overrides": {"n1": BRIEF_JSON}},
+                selection_cfg=selection_cfg, **docs,
+            )
+            # 选题：5 条候选只取 3 条
+            sel = report["selection"]["nodes"][0]
+            self.assertEqual(sel["slug"], "topic:pricing")
+            self.assertEqual(sel["candidateCount"], 5)
+            self.assertEqual(len(sel["selected"]), 3)
+            selected = set(sel["selected"])
+            self.assertTrue(selected <= {f"nav-{i}" for i in range(1, 6)})
+
+            # 生成成功且事实引用严格限定在选中集合
+            self.assertFalse(report["skipped"])
+            self.assertEqual(len(report["generated"]), 1)
+            saved = json.loads((root / "data" / "articles.json").read_text(encoding="utf-8"))
+            article = saved["articles"][0]
+            self.assertEqual(set(article["navIds"]), selected)
+            detail_ids = {p.get("navId") for p in article["navDetails"]}
+            self.assertTrue(detail_ids and detail_ids <= selected)
+            # facts 与 navIds 共用 selected 集合过滤，number-alignment 门禁保证
+            # 正文数字只能来自选中 nav 的事实层，文章生成成功即证明收口生效。
 
 
 if __name__ == "__main__":

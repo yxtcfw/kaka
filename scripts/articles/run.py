@@ -20,6 +20,7 @@ from .briefs import compose_brief, load_brief_config
 from .facts import (build_fact_sheet, build_material_pack, fact_sheet_digest,
                     load_fact_config, rank_nav_pages_for_node)
 from .quality import check_content_quality, load_quality_config, quality_failure
+from .select import load_selection_config, select_nav_ids
 from .writer import compose_bundle, load_article_config
 
 STAGE = "write-articles"
@@ -97,6 +98,7 @@ def run_write_articles(
     quality_cfg: dict | None = None,
     brief_cfg: dict | None = None,
     article_cfg: dict | None = None,
+    selection_cfg: dict | None = None,
     model_config: dict | None = None,
     provider: str | None = None,
     env: Any = None,
@@ -115,6 +117,7 @@ def run_write_articles(
     quality_cfg = quality_cfg or load_quality_config(base)
     brief_cfg = brief_cfg or load_brief_config(base)
     article_cfg = article_cfg or load_article_config(base)
+    selection_cfg = selection_cfg if selection_cfg is not None else load_selection_config(base)
     tree_doc = tree_doc if tree_doc is not None else load_json(base / "data" / "tree.json", {})
     nav_doc = nav_doc if nav_doc is not None else load_json(base / "data" / "navlinks.json", {})
     details_doc = details_doc if details_doc is not None else load_json(base / "data" / "nav-details.json", {})
@@ -129,6 +132,8 @@ def run_write_articles(
         "generated": [], "qualityRejects": [],
         "skippedNoMaterial": [], "skippedProtected": [], "skippedNodes": [],
         "modelCalls": 0, "briefGenerated": [], "briefReused": [],
+        "selection": {"mode": str(selection_cfg.get("mode") or "top3"),
+                      "count": int(selection_cfg.get("count") or 3), "nodes": []},
     }
     if not passed:
         report.update({"skipped": True, "reason": reason})
@@ -174,12 +179,28 @@ def run_write_articles(
         label = str(node.get("label") or "")
         topic = str(node.get("topic") or label)
 
+        # 选题取材：按当前节点 slug 命中 nav 的 nodeTags，取前 N 篇作为唯一事实层来源。
+        slug = str(node.get("slug") or "")
+        selected, sel_meta = select_nav_ids(
+            slug, nav_doc, selection_cfg, root=base, dry_run=dry_run,
+        )
+        report["selection"]["nodes"].append({
+            "nodeId": node_id, "slug": slug, **sel_meta, "selected": selected,
+        })
+        if not selected:
+            report["skippedNoMaterial"].append({
+                "nodeId": node_id, "slug": slug,
+                "reason": "no-associated-nav" if slug else "no-slug",
+            })
+            continue
         ranked = rank_nav_pages_for_node(node, nav_doc, details_doc, fact_cfg)
+        # 事实层收口到选题选中的 nav，不再全量命中。
+        ranked = [p for p in ranked if str(p.get("navId") or "") in set(selected)]
         cite = ranked[0] if ranked else None
         if not cite:
-            report["skippedNoMaterial"].append({"nodeId": node_id, "reason": "no-nav-detail"})
+            report["skippedNoMaterial"].append({"nodeId": node_id, "reason": "selected-nav-no-detail"})
             continue
-        nav_ids = {str(p.get("navId") or "") for p in ranked if p.get("navId")}
+        nav_ids = set(selected)
         citations = ranked[:int(fact_cfg.get("navPagesPerNode") or 3)]
         facts = [f for f in (fact_sheet.get("facts") or [])
                  if str(f.get("navId") or "") in nav_ids]

@@ -17,6 +17,7 @@
       "id": "auto-e21dcec4",
       "label": "运营商",
       "topic": "运营商（自动归类）",
+      "slug": "topic:operators",
       "parent": "n0",
       "children": [],
       "keywords": [
@@ -57,6 +58,7 @@
       "id": "auto-6958efd6",
       "label": "办理入口",
       "topic": "办理入口（自动归类）",
+      "slug": "topic:entry",
       "parent": "n0",
       "children": [],
       "keywords": [
@@ -97,6 +99,7 @@
       "id": "auto-ead8fe62",
       "label": "资费套餐",
       "topic": "资费套餐（自动归类）",
+      "slug": "topic:pricing",
       "parent": "n0",
       "children": [],
       "keywords": [
