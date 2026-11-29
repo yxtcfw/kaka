@@ -32,7 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy_retry.outputs.page_url }}
     permissions:
       contents: read
       pages: write
@@ -50,4 +50,12 @@ jobs:
         with:
           path: ./public
       - id: deploy
+        name: Deploy to Pages (attempt 1)
         uses: actions/deploy-pages@v4
+      - id: deploy_retry
+        name: Deploy to Pages (retry once)
+        if: failure() && steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+      - name: Fail if both deploy attempts failed
+        if: always() && steps.deploy.outcome == 'failure' && steps.deploy_retry.outcome != 'success'
+        run: exit 1

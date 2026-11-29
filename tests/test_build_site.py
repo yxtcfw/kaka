@@ -163,8 +163,8 @@ class NavPageTests(unittest.TestCase):
         page = (root / "content" / "generated" / "nav" / "api-1.md").read_text(encoding="utf-8")
         self.assertIn('layout: "nav"', page)
         self.assertIn('url: "/nav/api-1/"', page)
-        self.assertIn("https://a.example/promo1", page)
-        self.assertIn("sponsored nofollow noopener", page)
+        self.assertIn('outbound: "https://a.example/promo1"', page)
+        self.assertIn('rel: "sponsored nofollow noopener"', page)
         self.assertIn("套餐资费：29元/月，100G通用流量。", page)
         self.assertIn("### 套餐包含什么", page)  # intro 结构化段落在 Python 侧渲染
         self.assertFalse((root / "content" / "generated" / "nav" / "api-2.md").exists())

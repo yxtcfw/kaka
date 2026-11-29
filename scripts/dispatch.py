@@ -14,6 +14,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -27,6 +28,7 @@ if str(SCRIPTS) not in sys.path:
 TOKEN_ENV = ("GH_TOKEN", "GITHUB_TOKEN", "DISPATCH_TOKEN")
 DEFAULT_API = "https://api.github.com"
 STAGE = "dispatch"
+DEFAULT_TARGETS = ("tree-daily.yml", "tree-weekly.yml", "metrics-weekly.yml", "pipeline-weekly.yml")
 
 
 def fingerprint(token: str | None) -> str:
@@ -120,11 +122,56 @@ def dispatch(
     return report
 
 
+def parse_targets(raw: str | None) -> list[str]:
+    """解析逗号/空白分隔的工作流名；只允许白名单 .yml，去重保序，非法名直接报错。"""
+    if raw is None or not str(raw).strip():
+        return list(DEFAULT_TARGETS)
+    parts = [p.strip() for p in re.split(r"[,，\s]+", str(raw)) if p.strip()]
+    targets: list[str] = []
+    for name in parts:
+        if name not in DEFAULT_TARGETS:
+            raise ValueError(f"非法工作流名：{redact(name)}；允许：{', '.join(DEFAULT_TARGETS)}")
+        if name not in targets:
+            targets.append(name)
+    return targets or list(DEFAULT_TARGETS)
+
+
+def dispatch_batch(
+    owner: str,
+    repo: str,
+    targets: str | None,
+    *,
+    inputs: dict | None = None,
+    send: bool = False,
+    http_fn: Callable | None = None,
+    token: str | None = None,
+    environ: dict | None = None,
+    api_base: str | None = None,
+) -> dict:
+    """按白名单批量触发；单条失败不伪装成功，全部跳过时 skipped=true。"""
+    names = parse_targets(targets)
+    items = [
+        dispatch(owner, repo, name, inputs=inputs, send=send, http_fn=http_fn,
+                 token=token, environ=environ, api_base=api_base)
+        for name in names
+    ]
+    return {
+        "stage": STAGE,
+        "ok": all(item["ok"] for item in items),
+        "sent": any(item["sent"] for item in items),
+        "skipped": all(item["skipped"] for item in items),
+        "targets": names,
+        "items": items,
+    }
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="触发 GitHub Actions workflow_dispatch（默认 dry-run）")
     parser.add_argument("--owner", default="yxtcfw", help="仓库 Owner")
     parser.add_argument("--repo", default="kaka", help="仓库名")
-    parser.add_argument("--workflow", required=True, help="工作流文件名或 ID（如 pipeline-weekly.yml）")
+    parser.add_argument("--workflow", default=None, help="单条工作流文件名（如 pipeline-weekly.yml）")
+    parser.add_argument("--targets", default=None,
+                        help="批量工作流文件名，逗号/空白分隔；留空=4 条默认工作流")
     parser.add_argument("--input", action="append", default=[], metavar="K=V", help="dispatch 输入，可重复")
     parser.add_argument("--send", action="store_true", help="真实发送（默认 dry-run 零网络）")
     parser.add_argument("--api-base", default=None, help="API 基址（默认 api.github.com）")
@@ -135,8 +182,18 @@ def main(argv=None) -> int:
         if "=" in item:
             key, value = item.split("=", 1)
             inputs[key.strip()] = value.strip()
-    report = dispatch(args.owner, args.repo, args.workflow, inputs=inputs,
-                      send=args.send, api_base=args.api_base)
+
+    if args.workflow:
+        report = dispatch(args.owner, args.repo, args.workflow, inputs=inputs,
+                          send=args.send, api_base=args.api_base)
+    else:
+        try:
+            report = dispatch_batch(args.owner, args.repo, args.targets, inputs=inputs,
+                                    send=args.send, api_base=args.api_base)
+        except ValueError as exc:
+            print(json.dumps({"stage": STAGE, "ok": False, "reason": str(exc)},
+                             ensure_ascii=False, indent=2))
+            return 1
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return 0 if report["ok"] or report["skipped"] else 1
 
