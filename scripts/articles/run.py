@@ -20,7 +20,7 @@ from .briefs import compose_brief, load_brief_config
 from .facts import (build_fact_sheet, build_material_pack, fact_sheet_digest,
                     load_fact_config, rank_nav_pages_for_node)
 from .quality import check_content_quality, load_quality_config, quality_failure
-from .select import load_selection_config, select_nav_ids
+from .nav_selector import load_selection_config, select_nav_ids
 from .writer import compose_bundle, load_article_config
 
 STAGE = "write-articles"

@@ -1,4 +1,4 @@
-"""articles.select —— 选题取材（N 系列）。
+"""articles.nav_selector —— 选题取材（N 系列）。
 
 按当前选题节点的 slug 命中 navlinks.json 的 nodeTags，取前 N 篇 navId，
 作为该节点文章唯一事实层来源。两种模式（config/selection.json）：

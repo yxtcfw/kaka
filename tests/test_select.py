@@ -10,7 +10,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "scripts"))
 
-from articles.select import (DEFAULT_SELECTION, load_selection_config,  # noqa: E402
+from articles.nav_selector import (DEFAULT_SELECTION, load_selection_config,  # noqa: E402
                              select_nav_ids)
 
 
