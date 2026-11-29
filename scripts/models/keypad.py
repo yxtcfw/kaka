@@ -28,6 +28,9 @@ from tree.store import atomic_write_json, load_json
 from .base import ModelError, fingerprint
 
 COOLDOWN_SEC = 900
+# 限流是短时故障，不该让单 key 整轮连坐 15 分钟；鉴权/额度仍按 15 分钟。
+RATE_LIMIT_CODES = {"http_429", "rate_limit", "ratelimit"}
+RATE_LIMIT_COOLDOWN_SEC = 45
 MAX_ATTEMPTS = 100
 TZ8 = timezone(timedelta(hours=8))
 
@@ -184,13 +187,14 @@ class Keypad:
         return [k for k in (keys or []) if k and not self.cooling(fingerprint(k))]
 
     def cool(self, key, provider, code="unknown") -> str:
-        """把 key 指纹写入冷却表（默认 15min），不落明文。"""
+        """把 key 指纹写入冷却表；429 只冷却 45s，其余仍按配置（默认 15min），不落明文。"""
         fp = fingerprint(key)
         if not fp:
             return ""
+        seconds = RATE_LIMIT_COOLDOWN_SEC if str(code) in RATE_LIMIT_CODES else self.cooldown_sec
         entry = dict(self._entry(fp))
         entry["provider"] = provider
-        entry["cooldownUntil"] = (self._now() + timedelta(seconds=self.cooldown_sec)).isoformat(timespec="seconds")
+        entry["cooldownUntil"] = (self._now() + timedelta(seconds=seconds)).isoformat(timespec="seconds")
         entry["lastErrorCode"] = code
         entry["failCount"] = int(entry.get("failCount") or 0) + 1
         self.state.setdefault("keys", {})[fp] = entry
@@ -344,7 +348,8 @@ def generate(
 
 
 __all__ = [
-    "COOLDOWN_SEC", "KEY_STATUS", "MODEL_STATUS", "STATE_REL",
+    "COOLDOWN_SEC", "RATE_LIMIT_CODES", "RATE_LIMIT_COOLDOWN_SEC",
+    "KEY_STATUS", "MODEL_STATUS", "STATE_REL",
     "Keypad", "classify_error", "empty_state", "generate", "load_keys",
     "load_state", "now_iso", "save_state", "state_path_for",
 ]

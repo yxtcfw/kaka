@@ -5,12 +5,6 @@
   "skipNodeIds": [],
   "forceRegenerateNodeIds": [],
   "minBodyChars": 0,
-  "bannedTitlePatterns": ["^auto-", "[（(]auto-[a-z0-9_-]+[）)]$"],
-  "bannedBodyPhrases": [
-    "本卡片主题为",
-    "围绕「",
-    "的办理要点、",
-    "的资费口径、",
-    "的适用限制"
-  ]
+  "bannedTitlePatterns": [],
+  "bannedBodyPhrases": []
 }

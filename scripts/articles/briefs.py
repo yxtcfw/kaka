@@ -15,7 +15,7 @@ from tree.store import load_json
 BRIEF_FIELDS = ("reader_situation", "core_question", "one_sentence_answer",
                 "scope_boundary", "parent_title")
 LIST_FIELDS = ("must_cover", "must_avoid")
-FEE_DIGITS = re.compile(r"\d+\s*(?:元|G|GB|个月|周岁|分钟|条)", re.I)
+FEE_DIGITS = re.compile(r"\d+\s*(?:元|GB|G|个月|周岁|分钟|条)", re.I)
 
 DEFAULT_BRIEF_CONFIG = {
     "schema": "article-briefs/v1",

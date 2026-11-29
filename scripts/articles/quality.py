@@ -23,12 +23,12 @@ DEFAULT_QUALITY_CONFIG = {
     "density": {
         "windowChars": 300,
         "minConcretePerWindow": 1,
-        "concretePatterns": [r"\d+(?:\.\d+)?\s*(?:元|G|GB|个月|周岁|分钟|条|%)",
+        "concretePatterns": [r"\d+(?:\.\d+)?\s*(?:元|GB|G|个月|周岁|分钟|条|%)",
                              r"相比|不同于|反例|换成|替代"],
     },
     "numberAlignment": {
         "enabled": True,
-        "pattern": r"\d+(?:\.\d+)?\s*(?:元|G|GB|个月|周岁|分钟|条|%)",
+        "pattern": r"\d+(?:\.\d+)?\s*(?:元|GB|G|个月|周岁|分钟|条|%)",
         "allowedNumbers": [],
         "maxUnmatched": 0,
     },

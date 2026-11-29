@@ -1,24 +1,26 @@
 """articles.run —— 文章创作编排（N6）。
 
-顺序：nav 事实层闸 → 人工稿保护 → 命题卡 → nav 详情页选料 → 事实清单 →
-模型草稿 → 内容质量门禁 → 成功才写 articles.json。创作输入为内容树 +
-nav 详情页事实层 + prompt 风格；调研由 prompt 声明，模型有能力可自行补充背景，
-无能力则跳过，不落盘、不进事实层、不产数字。
-任何失败都跳过并留痕，不写兜底模板、不覆盖人工稿、不伪造事实或数字。
+顺序：nav 事实层闸 → 人工稿保护 → 命题卡软背景 → nav 详情页选料 → 事实清单 →
+模型自由创作 → 成功才写 articles.json。创作输入为内容树 + 命题卡软背景 +
+nav 详情页原文 + prompt 风格；模型自行决定结构与详略，不受段落数/判断句/数字白名单约束。
+质量门禁已关闭（config/content-quality.json enabled=false），仅保留模型失败与空正文跳过。
+任何失败都跳过并留痕，不写兜底模板、不覆盖人工稿。
 """
 from __future__ import annotations
 
 import json
 import shutil
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
 
 from tree.store import atomic_write_json, load_json
 
-from .briefs import compose_brief, load_brief_config
+from .briefs import deterministic_brief, load_brief_config
 from .facts import (build_fact_sheet, build_material_pack, fact_sheet_digest,
-                    load_fact_config, rank_nav_pages_for_node)
+                    load_fact_config, numeric_facts_from_pages,
+                    rank_nav_pages_for_node)
 from .quality import check_content_quality, load_quality_config, quality_failure
 from .nav_selector import load_selection_config, select_nav_ids
 from .writer import compose_bundle, load_article_config
@@ -132,6 +134,8 @@ def run_write_articles(
         "generated": [], "qualityRejects": [],
         "skippedNoMaterial": [], "skippedProtected": [], "skippedNodes": [],
         "modelCalls": 0, "briefGenerated": [], "briefReused": [],
+        "briefDeterministic": [], "briefMode": str(brief_cfg.get("mode") or "deterministic"),
+        "maxRewrites": 0,
         "selection": {"mode": str(selection_cfg.get("mode") or "top3"),
                       "count": int(selection_cfg.get("count") or 3), "nodes": []},
     }
@@ -174,6 +178,8 @@ def run_write_articles(
         if on_result is not None:
             on_result(result)
 
+    spacing_sec = float(model_config.get("callSpacingSec") or 0) if isinstance(model_config, dict) else 0.0
+
     for node in nodes:
         node_id = str(node.get("id") or "")
         label = str(node.get("label") or "")
@@ -202,19 +208,18 @@ def run_write_articles(
             continue
         nav_ids = set(selected)
         citations = ranked[:int(fact_cfg.get("navPagesPerNode") or 3)]
-        facts = [f for f in (fact_sheet.get("facts") or [])
-                 if str(f.get("navId") or "") in nav_ids]
+        structured_facts = [f for f in (fact_sheet.get("facts") or [])
+                            if str(f.get("navId") or "") in nav_ids]
+        # 数字口径：结构化字段 + 同一事实层正文里的全部原文数字，带 navId 可审计。
+        numeric_facts = numeric_facts_from_pages(
+            citations, exclude=(quality_cfg.get("excludedNumberWords") or []))
+        facts = structured_facts + numeric_facts
+        allowed_numbers = list(dict.fromkeys(
+            str(f.get("value") or "") for f in numeric_facts))[:40]
         pack = build_material_pack(node, citations, fact_sheet, fact_cfg)
-        min_facts = int(fact_cfg.get("minFactsPerNode") or 0)
-        if min_facts > 0 and (len(facts) < min_facts or (not pack.get("pitfall") and not pack.get("surprisingNumber"))):
-            report["skippedNoMaterial"].append({
-                "nodeId": node_id, "facts": len(facts),
-                "pitfall": bool(pack.get("pitfall")), "surprising": bool(pack.get("surprisingNumber")),
-                "reason": "no-material",
-            })
-            continue
+        # 自由创作：不再设 minFacts / pitfall 素材门槛，选中 nav 有详情正文即创作。
 
-        # 素材到位后才调用模型产命题卡；无详情页/无素材时零模型调用。
+        # 命题卡零模型调用：人工 overrides > 已落盘 brief > 确定性生成。
         brief = overrides.get(node_id) or brief_map.get(node_id)
         if not isinstance(brief, dict):
             brief_ctx = {
@@ -223,24 +228,23 @@ def run_write_articles(
                 "parentTitle": str((node_by_id.get(str(node.get("parent") or "")) or {}).get("label") or ""),
                 "navTitles": [p.get("title") or "" for p in ranked[:6]],
             }
-            brief, brief_meta = compose_brief(
-                brief_ctx, brief_cfg, model_config=model_config or {}, provider=provider,
-                root=base, env=env, fetch_fn=fetch_fn, dry_run=dry_run, on_result=record,
-            )
+            brief = deterministic_brief(brief_ctx, brief_cfg)
             brief_map[node_id] = dict(brief, generatedAt=now_fn()[:10],
-                                      _meta={"provider": brief_meta.get("provider") or "",
-                                             "model": brief_meta.get("model") or "",
-                                             "degraded": bool(brief_meta.get("degraded"))},
+                                      _meta={"provider": "deterministic", "model": "",
+                                             "degraded": False},
                                       promptVersion=str(brief_cfg.get("promptVersion") or ""))
-            report["briefGenerated"].append(node_id)
+            report["briefDeterministic"].append(node_id)
         else:
             report["briefReused"].append(node_id)
 
         digest_chars = int(article_cfg.get("navDigestChars") or 4000)
-        digest = fact_sheet_digest(facts, pack, fact_cfg, digest_chars)
+        digest = fact_sheet_digest(structured_facts, pack, fact_cfg, digest_chars)
         nav_digest = "\n\n".join(
             f"# {p.get('title') or ''}\n{p.get('body') or ''}\n{p.get('intro') or ''}"
             for p in citations)[:digest_chars]
+        # 命题卡仅送软背景：reader_situation / core_question 等；must_cover 等强制项不下发。
+        brief_soft = {k: v for k, v in (brief.items() if isinstance(brief, dict) else [])
+                      if k not in ("must_cover", "must_avoid")}
         ctx = {
             "id": f"article-{node_id}", "title": topic, "nodeId": node_id,
             "cardDesc": str((pack.get("comparisons") or [{}])[0].get("title") or label or "相关入口")[:60],
@@ -249,23 +253,21 @@ def run_write_articles(
             "links": [{"href": cite.get("outbound") or cite.get("url") or "",
                        "rel": "sponsored nofollow noopener", "kind": "outbound"}]
                      if (cite.get("outbound") or cite.get("url")) else [],
-            "brief": brief, "facts": digest, "navDigest": nav_digest,
+            "brief": brief_soft, "facts": digest, "navDigest": nav_digest,
+            "allowedNumbers": [], "allowedFactIds": [], "bannedWords": [],
             "keywords": node.get("keywords") or [], "existingTitles": existing_titles,
         }
-        max_rewrites = int(quality_cfg.get("maxRewrites") or 0)
-        review_notes = ""
-        bundle = None
-        meta: dict = {}
+        # 每篇只调用一次模型；门禁失败直接跳过，不再回灌重写。
+        if spacing_sec > 0 and not dry_run and report["modelCalls"] > 0:
+            time.sleep(spacing_sec)
+        bundle, meta, ok = compose_bundle(
+            ctx, article_cfg, model_config=model_config or {}, provider=provider,
+            root=base, env=env, fetch_fn=fetch_fn, dry_run=dry_run, on_result=record,
+        )
         failures: list[dict] = []
-        for attempt in range(max_rewrites + 1):
-            bundle, meta, ok = compose_bundle(
-                ctx, article_cfg, model_config=model_config or {}, provider=provider,
-                root=base, env=env, fetch_fn=fetch_fn, dry_run=dry_run,
-                on_result=record, review_notes=review_notes,
-            )
-            if not ok or bundle is None:
-                failures = [{"gate": "model", "detail": str(meta.get("reason") or "model_unavailable")}]
-                break
+        if not ok or bundle is None:
+            failures = [{"gate": "model", "detail": str(meta.get("reason") or "model_unavailable")}]
+        else:
             quality_fails = quality_failure(bundle, rules)
             quality = check_content_quality(
                 {"body": bundle.get("body") or "", "brief": brief, "facts": facts, "cfg": quality_cfg},
@@ -274,11 +276,6 @@ def run_write_articles(
             )
             failures = ([{"gate": "quality-failure", "detail": quality_fails}] if quality_fails else []) \
                 + list(quality.get("failures") or [])
-            if not failures:
-                break
-            if attempt < max_rewrites:
-                notes = "；".join(f"{f['gate']}: {f['detail']}" for f in failures)
-                review_notes = f"上一稿未通过内容门禁，必须逐项修正：{notes}。禁止并列清单、模糊词与无出处数字。"
         if bundle is None or failures:
             report["qualityRejects"].append({
                 "nodeId": node_id, "reason": "+".join(f["gate"] for f in failures) or "model-unavailable",

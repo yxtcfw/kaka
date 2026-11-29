@@ -1,10 +1,9 @@
-"""articles.writer —— 文章草稿构造与字段收敛（N6）。
+"""articles.writer —— 自由创作文章草稿构造与字段收敛（N6）。
 
-创作输入：内容树上下文 + nav 详情页事实层 + prompt 风格；调研由 prompt 声明——
-模型若自身具备检索能力可自行补充背景/结构参考，不具备则直接基于给定材料创作并跳过，
-不得声称调研、不得编造来源。模型只负责结构与表达；
+创作输入：内容树上下文 + 命题卡软背景 + nav 详情页原文 + prompt 风格。
+不强制段落数、判断句、数字白名单或引用格式；模型只输出 title/body/cardDesc 三个字段。
 id / nodeId / 署名 / URL / 推广字段一律脚本注入，回复只保留白名单字段。
-数字只能来自 nav 详情页事实层，自行调研不产数字。空正文判失败，不写兜底模板。
+空正文判失败，不写兜底模板。
 """
 from __future__ import annotations
 
@@ -20,29 +19,26 @@ ALLOWED_CLAIM = ("text", "navIds")
 
 DEFAULT_ARTICLE_CONFIG = {
     "schema": "article-prompts/v1",
-    "promptVersion": "article-v6",
-    "paragraphs": 4,
+    "promptVersion": "article-v8",
+    "paragraphs": 0,
     "navDigestChars": 4000,
-    "maxIntroChars": 2000,
+    "maxIntroChars": 4000,
+    "fewshot": "",
     "style": "平实、具体、先核对后判断；不用营销话术，不写空泛结论。",
     "system": (
-        "你是资料整理助手。只输出 JSON：{\"titleCandidates\":[\"...\"],"
-        "\"intro\":[{\"title\":\"小标题\",\"text\":\"正文段落\"}],"
-        "\"cardDesc\":\"≤60字\",\"claims\":[{\"text\":\"含数字的表述\","
-        "\"navIds\":[\"nav-1\"]}]}。\n"
-        "写作骨架：具体读者处境 → 核心问题拆解 → 一个反例 → 明确判断。禁止并列清单。\n"
-        "调研由你自己判断：若具备联网/检索能力，可自行补充背景与结构参考；"
-        "若不具备该能力，直接基于给定材料创作并跳过调研，不得声称已调研、不得编造来源或引用。\n"
-        "任何自行调研只作行文背景与表达参考，不进事实层；"
-        "数字只能来自「nav 详情页事实层」，自行调研不得产出新数字或承诺，拿不准就不写数字。\n"
-        "不得输出 id/nodeId/author/byline/origin/url/href/promoUrl，不得描述资料本身。"
+        "你是流量卡选购领域的写作者。只依据给定的内容树上下文与 nav 详情页原文创作一篇文章，"
+        "不要编造材料里没有的事实、数字或来源。用平实具体的中文，像给准备办卡的人讲清楚一件事。\n"
+        "不要模板句、口号式小标题、三段式总结或空泛判断。自己决定文章结构和详略。\n"
+        "只输出一个 JSON 对象，字段：title / body / cardDesc。\n"
+        "不要输出 id / nodeId / author / byline / origin / url / href / promoUrl（由脚本注入）。"
     ),
     "user": (
-        "内容树上下文：{treeContext}\n命题卡：{brief}\n"
-        "nav 详情页事实层：{navDigest}\n"
-        "节点标题：{title}。卡片描述：{cardDesc}。可用溯源 navId：{navIds}。\n"
-        "写作风格：{style}\n上一稿审核意见：{reviewNotes}\n"
-        "请按系统骨架输出 4 段 JSON；正文中的数字必须来自 nav 详情页事实层并在 claims 中挂 navId。"
+        "内容树上下文：\n<<<TREE\n{treeContext}\n>>>\n"
+        "命题卡（树给的问题，仅作参考）：\n<<<BRIEF\n{brief}\n>>>\n"
+        "结构化事实摘要：\n<<<FACTS\n{facts}\n>>>\n"
+        "nav 详情页原文：\n<<<NAV\n{navDigest}\n>>>\n"
+        "节点标题：{title}\n写作风格：{style}\n"
+        "请根据以上材料自由创作，输出 JSON。"
     ),
 }
 
@@ -61,6 +57,11 @@ def build_article_prompt(ctx: dict, cfg: dict, review_notes: str = "") -> list[d
         "treeContext": str(ctx.get("treeContext") or "无"),
         "brief": json.dumps(ctx.get("brief") or {}, ensure_ascii=False),
         "navDigest": str(ctx.get("navDigest") or "无"),
+        "facts": str(ctx.get("facts") or "无"),
+        "allowedNumbers": "、".join(str(x) for x in (ctx.get("allowedNumbers") or [])) or "无",
+        "factIds": "、".join(str(x) for x in (ctx.get("allowedFactIds") or [])) or "无",
+        "bannedWords": "、".join(str(x) for x in (ctx.get("bannedWords") or [])) or "无",
+        "fewshot": str(cfg.get("fewshot") or DEFAULT_ARTICLE_CONFIG["fewshot"]),
         "title": str(ctx.get("title") or ""),
         "cardDesc": str(ctx.get("cardDesc") or "无"),
         "navIds": json.dumps(ctx.get("navIds") or [], ensure_ascii=False),
@@ -70,7 +71,8 @@ def build_article_prompt(ctx: dict, cfg: dict, review_notes: str = "") -> list[d
 
     def fill(text: str) -> str:
         return re.sub(
-            r"\{(treeContext|brief|navDigest|title|cardDesc|navIds|style|reviewNotes)\}",
+            r"\{(treeContext|brief|facts|navDigest|allowedNumbers|factIds|bannedWords|fewshot|"
+            r"title|cardDesc|navIds|style|reviewNotes)\}",
             lambda m: values.get(m.group(1), m.group(0)), str(text),
         )
 
@@ -78,6 +80,22 @@ def build_article_prompt(ctx: dict, cfg: dict, review_notes: str = "") -> list[d
         {"role": "system", "content": fill(cfg.get("system") or DEFAULT_ARTICLE_CONFIG["system"])},
         {"role": "user", "content": fill(cfg.get("user") or DEFAULT_ARTICLE_CONFIG["user"])},
     ]
+
+
+def build_article_schema(ctx: dict, cfg: dict | None = None) -> dict:
+    """一次成型的 strict JSON Schema：只约束输出字段，不约束文章结构。
+
+    段落数、判断句、数字引用等由模型按材料自行决定，schema 一律不强制。
+    """
+    return {
+        "type": "object", "additionalProperties": False,
+        "properties": {
+            "title": {"type": "string", "description": "文章标题"},
+            "body": {"type": "string", "description": "正文全文"},
+            "cardDesc": {"type": "string", "description": "不超过60字的卡片描述"},
+        },
+        "required": ["title", "body", "cardDesc"],
+    }
 
 
 def normalize_bundle(data: Any, base: dict, cfg: dict | None = None) -> dict:
@@ -93,19 +111,23 @@ def normalize_bundle(data: Any, base: dict, cfg: dict | None = None) -> dict:
     if not isinstance(data, dict):
         return bundle
 
-    max_paragraphs = int(cfg.get("paragraphs") or 4)
-    max_chars = int(cfg.get("maxIntroChars") or 2000)
+    max_chars = int(cfg.get("maxIntroChars") or 4000)
+    # article-v8：模型直接输出 body 字符串；旧格式 intro / p1..p4 仍兼容。
+    body = str(data.get("body") or "").strip()
     intro = []
-    for item in (data.get("intro") or []):
-        if not isinstance(item, dict) or not str(item.get("text") or "").strip():
-            continue
-        intro.append({
-            "title": str(item.get("title") or "").strip()[:20],
-            "text": str(item.get("text") or "").strip()[:500],
-        })
-        if len(intro) >= max_paragraphs:
-            break
-    body = "\n\n".join(p["text"] for p in intro)[:max_chars]
+    if not body:
+        intro_source = data.get("intro")
+        if all(isinstance(data.get(key), dict) for key in ("p1", "p2", "p3", "p4")):
+            intro_source = [data[key] for key in ("p1", "p2", "p3", "p4")]
+        for item in (intro_source or []):
+            if not isinstance(item, dict) or not str(item.get("text") or "").strip():
+                continue
+            intro.append({
+                "title": str(item.get("title") or "").strip()[:20],
+                "text": str(item.get("text") or "").strip()[:500],
+            })
+        body = "\n\n".join(p["text"] for p in intro)
+    body = body[:max_chars]
 
     legal_ids = {str(x) for x in (base.get("navIds") or [])}
     claims = []
@@ -119,12 +141,21 @@ def normalize_bundle(data: Any, base: dict, cfg: dict | None = None) -> dict:
 
     candidates = [str(x).strip()[:40] for x in (data.get("titleCandidates") or [])
                   if str(x).strip()][:5]
+    evidence = []
+    for item in (data.get("evidence") or []):
+        if isinstance(item, dict) and str(item.get("factId") or "").strip():
+            evidence.append({"factId": str(item["factId"]).strip(),
+                             "quote": str(item.get("quote") or "").strip()[:240]})
     bundle.update({
-        "intro": intro, "body": body, "claims": claims,
+        "intro": intro, "body": body, "claims": claims, "evidence": evidence,
         "cardDesc": str(data.get("cardDesc") or base.get("cardDesc") or "")[:60],
         "titleCandidates": candidates,
     })
-    if candidates and not str(base.get("title") or ""):
+    # 自由创作：模型起的标题优先于节点占位标题；模型没给标题时才回退 base / candidates。
+    model_title = str(data.get("title") or "").strip()
+    if model_title:
+        bundle["title"] = model_title[:60]
+    elif candidates:
         bundle["title"] = candidates[0]
     return bundle
 
@@ -139,7 +170,8 @@ def compose_bundle(ctx: dict, cfg: dict | None = None, *, model_config: dict,
     cfg = cfg or DEFAULT_ARTICLE_CONFIG
     messages = build_article_prompt(ctx, cfg, review_notes)
     result = generate(
-        messages, model_config, forced_provider=provider, root=root, env=env,
+        messages, model_config, schema=build_article_schema(ctx, cfg),
+        forced_provider=provider, root=root, env=env,
         fetch_fn=fetch_fn, dry_run=dry_run,
     )
     meta = dict(result.get("meta") or {})
@@ -164,7 +196,8 @@ def compose_bundle(ctx: dict, cfg: dict | None = None, *, model_config: dict,
     bundle = normalize_bundle(result.get("data"), base, cfg)
     meta.update({
         "degraded": False, "promptVersion": str(cfg.get("promptVersion") or ""),
-        "paragraphCount": len(bundle.get("intro") or []),
+        "paragraphCount": len([p for p in re.split(r"\n\s*\n", str(bundle.get("body") or ""))
+                               if p.strip()]),
     })
     bundle["_meta"] = meta
     if not str(bundle.get("body") or "").strip():

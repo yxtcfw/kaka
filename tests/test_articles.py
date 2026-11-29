@@ -106,7 +106,7 @@ def light_cfg():
         "density": {"windowChars": 300, "minConcretePerWindow": 1,
                     "concretePatterns": [r"\d"]},
         "numberAlignment": {"enabled": True,
-                            "pattern": r"\d+(?:\.\d+)?\s*(?:元|G|GB|个月|周岁|分钟|条|%)",
+                            "pattern": r"\d+(?:\.\d+)?\s*(?:元|GB|G|个月|周岁|分钟|条|%)",
                             "allowedNumbers": [], "maxUnmatched": 0},
         "excludedNumberWords": ["5G"],
         "requireJudgement": False, "judgementWords": [], "parallelListPatterns": [],
@@ -148,6 +148,18 @@ class FactSheetTests(unittest.TestCase):
         self.assertIsNotNone(pack.get("pitfall"))
         self.assertIsNotNone(pack.get("surprisingNumber"))
 
+    def test_numeric_facts_cover_all_body_numbers(self):
+        docs = sample_docs()
+        ranked = articles.rank_nav_pages_for_node(
+            docs["tree_doc"]["nodes"][0], docs["nav_doc"], docs["details_doc"])
+        numeric = articles.numeric_facts_from_pages(ranked)
+        values = [f["value"] for f in numeric]
+        for token in ("29元", "100GB", "18周岁"):
+            self.assertIn(token, values)
+        for fact in numeric:
+            self.assertEqual(fact["navId"], "nav-1")
+            self.assertEqual(fact["field"], "numeric_quote")
+
     def test_digest_has_nav_id_no_grade(self):
         facts = [{"field": "monthly_fee", "navId": "nav-1", "value": "29元"}]
         text = articles.fact_sheet_digest(facts, {})
@@ -182,6 +194,16 @@ class QualityTests(unittest.TestCase):
         })
         self.assertFalse(result["ok"])
         self.assertIn("number-alignment", [f["gate"] for f in result["failures"]])
+
+    def test_body_number_from_nav_facts_is_accepted(self):
+        """正文数字来自 nav 详情页全文（非 7 类结构化字段）时不应被误判无出处。"""
+        cfg = light_cfg()
+        facts = [{"value": "100GB", "navId": "nav-1", "field": "numeric_quote"}]
+        result = articles.check_content_quality({
+            "body": "通用流量给到100GB，办理条件要求18周岁。",
+            "facts": facts + [{"value": "18周岁", "navId": "nav-1"}], "cfg": cfg,
+        })
+        self.assertTrue(result["ok"], result["failures"])
 
     def test_research_number_is_rejected(self):
         """模型自行调研产出的数字不在 nav 事实层时仍被拦。"""
@@ -246,23 +268,70 @@ class PromptInputTests(unittest.TestCase):
         self.assertNotIn("{researchNotes}", user)
         self.assertNotIn("{treeContext}", user)
 
-    def test_research_declared_in_prompt_with_skip_semantics(self):
-        """调研由 prompt 声明：有能力可自行补充，无能力跳过，不得伪造来源。"""
+    def test_schema_is_minimal_free_form(self):
+        """自由创作：schema 只约束 title/body/cardDesc，不强制段落与 ID。"""
+        schema = articles.build_article_schema(
+            {"navIds": ["nav-1"], "allowedFactIds": ["f-nav-1-monthly_fee"]})
+        self.assertEqual(set(schema["required"]), {"title", "body", "cardDesc"})
+        self.assertFalse(schema["additionalProperties"])
+        for key in ("p1", "p2", "p3", "p4", "claims", "evidence"):
+            self.assertNotIn(key, schema["properties"])
+
+    def test_normalize_bundle_takes_body_string(self):
+        data = {"title": "标题", "cardDesc": "描述",
+                "body": "第一段。\n\n第二段。\n\n第三段。"}
+        out = articles.normalize_bundle(data, {"navIds": ["nav-1"], "title": ""})
+        self.assertEqual(out["body"], "第一段。\n\n第二段。\n\n第三段。")
+        self.assertEqual(out["title"], "标题")
+
+    def test_model_title_overrides_placeholder_title(self):
+        data = {"title": "合肥办卡先看这三关", "body": "正文", "cardDesc": "描述"}
+        base = {"navIds": ["nav-1"], "title": "运营商（自动归类）"}
+        out = articles.normalize_bundle(data, base)
+        self.assertEqual(out["title"], "合肥办卡先看这三关")
+
+    def test_placeholder_title_kept_when_model_omits_title(self):
+        data = {"body": "正文", "cardDesc": "描述"}
+        base = {"navIds": ["nav-1"], "title": "运营商（自动归类）"}
+        out = articles.normalize_bundle(data, base)
+        self.assertEqual(out["title"], "运营商（自动归类）")
+
+    def test_normalize_bundle_still_accepts_legacy_paragraphs(self):
+        data = {
+            "title": "标题", "cardDesc": "描述",
+            "p1": {"title": "一", "text": "处境"},
+            "p2": {"title": "二", "text": "拆解"},
+            "p3": {"title": "三", "text": "反例"},
+            "p4": {"title": "四", "text": "判断"},
+            "evidence": [{"factId": "f-1", "quote": "29元"}],
+        }
+        out = articles.normalize_bundle(data, {"navIds": ["nav-1"], "title": ""})
+        self.assertEqual(out["body"], "处境\n\n拆解\n\n反例\n\n判断")
+        self.assertEqual(out["evidence"], [{"factId": "f-1", "quote": "29元"}])
+
+    def test_prompt_is_free_form_with_material_delimiters(self):
+        """自由创作 prompt：无硬性段落/数字/判断约束，材料用分隔符包裹。"""
         messages = articles.build_article_prompt({}, articles.DEFAULT_ARTICLE_CONFIG)
         system = messages[0]["content"]
-        self.assertIn("调研由你自己判断", system)
-        self.assertIn("若不具备", system)
-        self.assertIn("不得编造来源", system)
-        self.assertIn("不进事实层", system)
+        user = messages[1]["content"]
+        self.assertIn("不要编造材料里没有的事实", system)
+        self.assertIn("自己决定文章结构和详略", system)
+        for banned in ("p1..p4", "允许引用的原文数字", "factId", "并列清单"):
+            self.assertNotIn(banned, system)
+        for token in ("<<<TREE", "<<<BRIEF", "<<<NAV", "<<<FACTS"):
+            self.assertIn(token, user)
         self.assertNotIn("{researchNotes}", json.dumps(messages, ensure_ascii=False))
 
     def test_config_prompt_matches_default(self):
-        """配置文件 prompt 与默认契约同步：无 researchNotes 占位符、版本 article-v6。"""
+        """配置文件 prompt 与默认契约同步：版本 article-v8、自由创作。"""
         cfg = articles.load_article_config(REPO)
         blob = json.dumps(cfg, ensure_ascii=False)
         self.assertNotIn("{researchNotes}", blob)
-        self.assertEqual(cfg.get("promptVersion"), "article-v6")
-        self.assertIn("若不具备", cfg.get("system", ""))
+        self.assertEqual(cfg.get("promptVersion"), "article-v8")
+        self.assertIn("<<<NAV", cfg.get("user", ""))
+        self.assertIn("不要编造材料里没有的事实", cfg.get("system", ""))
+        for banned in ("{allowedNumbers}", "{factIds}", "{bannedWords}", "p1..p4"):
+            self.assertNotIn(banned, blob)
 
 
 class RunTests(unittest.TestCase):
@@ -291,6 +360,22 @@ class RunTests(unittest.TestCase):
         )
         self.assertFalse(report["skipped"])
         self.assertEqual(len(report["generated"]), 1)
+
+    def test_exactly_one_model_call_per_article_and_no_brief_call(self):
+        """一篇只调一次模型：命题卡确定性生成，门禁失败不回灌重写。"""
+        docs = sample_docs()
+        fetch, calls = fake_fetch()
+        report = articles.run_write_articles(
+            ".", provider="openrouter", dry_run=True, on_result=lambda _: None,
+            env={"ARTICLE_TEST_KEY": "sk-test"}, fetch_fn=fetch,
+            model_config=model_config(), quality_cfg=light_cfg(), **docs,
+        )
+        self.assertEqual(report["modelCalls"], 1)
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(report["briefGenerated"], [])
+        self.assertEqual(report["briefDeterministic"], ["n1"])
+        self.assertEqual(report["maxRewrites"], 0)
+        self.assertNotIn("命题卡", calls[0]["messages"][0]["content"])
 
     def test_manual_article_never_overwritten(self):
         docs = sample_docs()

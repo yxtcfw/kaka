@@ -11,20 +11,24 @@ from .briefs import (BRIEF_FIELDS, DEFAULT_BRIEF_CONFIG, build_brief_prompt,
                      compose_brief, deterministic_brief, load_brief_config,
                      normalize_brief)
 from .facts import (build_fact_sheet, build_material_pack, fact_sheet_digest,
-                    load_fact_config, rank_nav_pages_for_node)
+                    load_fact_config, numeric_facts_from_pages,
+                    rank_nav_pages_for_node)
 from .quality import (DEFAULT_QUALITY_CONFIG, check_content_quality,
                       load_quality_config, quality_failure)
 from .run import STAGE, _nav_details_passed, run_write_articles
-from .writer import (DEFAULT_ARTICLE_CONFIG, build_article_prompt, compose_bundle,
-                     load_article_config, normalize_bundle)
+from .writer import (DEFAULT_ARTICLE_CONFIG, build_article_prompt,
+                     build_article_schema, compose_bundle, load_article_config,
+                     normalize_bundle)
 
 __all__ = [
     "STAGE", "BRIEF_FIELDS", "DEFAULT_BRIEF_CONFIG", "DEFAULT_QUALITY_CONFIG",
-    "DEFAULT_ARTICLE_CONFIG", "build_article_prompt", "build_brief_prompt",
+    "DEFAULT_ARTICLE_CONFIG", "build_article_prompt", "build_article_schema",
+    "build_brief_prompt",
     "build_fact_sheet", "build_material_pack", "check_content_quality",
     "compose_brief", "compose_bundle", "deterministic_brief", "fact_sheet_digest",
     "load_article_config", "load_brief_config", "load_fact_config",
     "load_quality_config", "normalize_brief", "normalize_bundle",
-    "quality_failure", "rank_nav_pages_for_node", "run_write_articles",
+    "numeric_facts_from_pages", "quality_failure", "rank_nav_pages_for_node",
+    "run_write_articles",
     "_nav_details_passed",
 ]

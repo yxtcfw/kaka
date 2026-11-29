@@ -33,6 +33,8 @@ class OpenAICompatModel:
         self.max_tokens = int(cfg.get("maxTokens") or max_tokens or 4000)
         self.temperature = float(cfg.get("temperature", temperature if temperature is not None else 0.4))
         self.json_mode = bool(cfg.get("jsonMode", True))
+        self.structured_outputs = bool(cfg.get("structuredOutputs", False))
+        self.schema_name = str(cfg.get("schemaName") or "structured_response")
         self.fetch_fn = fetch_fn or urllib.request.urlopen
 
     # -- HTTP ---------------------------------------------------------------
@@ -56,7 +58,14 @@ class OpenAICompatModel:
             "temperature": self.temperature,
             "max_tokens": int(max_tokens or self.max_tokens),
         }
-        if schema is not None and self.json_mode:
+        if schema is not None and self.structured_outputs:
+            body["response_format"] = {
+                "type": "json_schema",
+                "json_schema": {"name": self.schema_name, "strict": True, "schema": schema},
+            }
+            # 只路由到支持 response_format 的端点，避免 strict schema 被当成提示词。
+            body["provider"] = {"require_parameters": True}
+        elif schema is not None and self.json_mode:
             body["response_format"] = {"type": "json_object"}
         return body
 

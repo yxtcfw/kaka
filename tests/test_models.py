@@ -378,6 +378,15 @@ class TestRotation(unittest.TestCase):
         self.assertEqual(until - t0, timedelta(seconds=COOLDOWN_SEC))
         self.assertNotIn("secret-key", json.dumps(kp.state))
 
+    def test_rate_limit_cooldown_is_short(self):
+        from models.keypad import RATE_LIMIT_COOLDOWN_SEC
+        t0 = datetime(2026, 11, 29, 0, 0, tzinfo=TZ8)
+        kp = Keypad(clock=lambda: t0)
+        fp = kp.cool("secret-key", "p1", "http_429")
+        until = datetime.fromisoformat(kp.state["keys"][fp]["cooldownUntil"])
+        self.assertEqual(until - t0, timedelta(seconds=RATE_LIMIT_COOLDOWN_SEC))
+        self.assertLess(RATE_LIMIT_COOLDOWN_SEC, COOLDOWN_SEC)
+
     def test_expired_cooldown_is_available_again(self):
         t0 = datetime(2026, 11, 29, 0, 0, tzinfo=TZ8)
         kp = Keypad(clock=lambda: t0)
@@ -403,6 +412,18 @@ class TestOpenAICompat(unittest.TestCase):
         self.assertEqual(payload["model"], "openrouter/free")
         self.assertEqual(payload["response_format"], {"type": "json_object"})
         self.assertEqual(payload["max_tokens"], 1234)
+
+    def test_structured_outputs_uses_json_schema(self):
+        m = OpenRouterModel(api_key="k", config={
+            "models": ["openrouter/free"], "structuredOutputs": True,
+            "schemaName": "article_bundle",
+        })
+        payload = m.payload([], schema={"type": "object", "properties": {}})
+        rf = payload["response_format"]
+        self.assertEqual(rf["type"], "json_schema")
+        self.assertEqual(rf["json_schema"]["name"], "article_bundle")
+        self.assertTrue(rf["json_schema"]["strict"])
+        self.assertEqual(payload["provider"], {"require_parameters": True})
 
     def test_success_parses_content(self):
         fake = _FakeResponse({"choices": [{"message": {"content": '{"a": 1}'}}],

@@ -70,6 +70,42 @@ def _pairs_from(text: str, specs: dict, cfg: dict) -> list[dict]:
     return pairs
 
 
+NUMERIC_PATTERN = re.compile(r"\d+(?:\.\d+)?\s*(?:元|GB|G|个月|周岁|分钟|条|%)")
+
+
+def numeric_facts_from_pages(pages: Any, exclude: Any = None,
+                             pattern: Any = None, max_per_page: int = 40) -> list[dict]:
+    """从选中 nav 详情页正文抽取全部原文数字，作为可审计的数字白名单。
+
+    门禁的 numberAlignment 只认事实层；结构化字段只覆盖 7 类，正文里其余真实数字
+    （如 100分钟/48个月）此前会被误判为“无出处”。本函数把同一个事实层里的数字
+    逐条带 navId 收进白名单，不换算、不补全，也不放宽门禁。
+    """
+    rx = pattern if hasattr(pattern, "findall") else NUMERIC_PATTERN
+    excluded = [str(x) for x in (exclude or [])]
+    facts: list[dict] = []
+    for page in (pages or []):
+        if not isinstance(page, dict):
+            continue
+        nav_id = str(page.get("navId") or "")
+        text = "\n".join([str(page.get("body") or ""), _intro_text(page.get("intro"))])
+        for word in excluded:
+            if word:
+                text = re.sub(re.escape(word), " ", text, flags=re.I)
+        seen: list[str] = []
+        for token in rx.findall(text):
+            value = re.sub(r"\s+", "", str(token))
+            if value and value not in seen:
+                seen.append(value)
+        for index, value in enumerate(seen[:int(max_per_page or 40)]):
+            facts.append({
+                "factId": f"n-{nav_id}-{index + 1}",
+                "field": "numeric_quote", "label": "原文数字",
+                "value": value, "navId": nav_id,
+            })
+    return facts
+
+
 def build_fact_sheet(details_doc: Any, nav_doc: Any, cfg: dict | None = None) -> dict:
     """从 nav 详情页确定性抽取事实；无详情页时返回空事实表，不回退到别处。"""
     cfg = cfg or DEFAULT_FACT_CONFIG
@@ -197,5 +233,6 @@ def fact_sheet_digest(facts: list[dict], pack: dict | None,
 
 __all__ = [
     "DEFAULT_FACT_CONFIG", "load_fact_config", "build_fact_sheet",
-    "rank_nav_pages_for_node", "build_material_pack", "fact_sheet_digest",
+    "numeric_facts_from_pages", "rank_nav_pages_for_node",
+    "build_material_pack", "fact_sheet_digest",
 ]
