@@ -1704,6 +1704,144 @@
       "source": "baidu-suggest",
       "query": "低价大流量卡办理",
       "collectedAt": "2026-11-29"
+    },
+    {
+      "term": "流量卡无限量全国通用",
+      "source": "taobao-suggest",
+      "query": "流量卡",
+      "collectedAt": "2026-11-29"
+    },
+    {
+      "term": "流量卡纯上网",
+      "source": "taobao-suggest",
+      "query": "流量卡",
+      "collectedAt": "2026-11-29"
+    },
+    {
+      "term": "流量卡中国移动",
+      "source": "taobao-suggest",
+      "query": "流量卡",
+      "collectedAt": "2026-11-29"
+    },
+    {
+      "term": "流量卡中国电信",
+      "source": "taobao-suggest",
+      "query": "流量卡",
+      "collectedAt": "2026-11-29"
+    },
+    {
+      "term": "流量卡随身wifi",
+      "source": "taobao-suggest",
+      "query": "流量卡",
+      "collectedAt": "2026-11-29"
+    },
+    {
+      "term": "流量卡中国联通",
+      "source": "taobao-suggest",
+      "query": "流量卡",
+      "collectedAt": "2026-11-29"
+    },
+    {
+      "term": "流量卡永久9元套餐",
+      "source": "taobao-suggest",
+      "query": "流量卡",
+      "collectedAt": "2026-11-29"
+    },
+    {
+      "term": "流量卡学生用",
+      "source": "taobao-suggest",
+      "query": "流量卡",
+      "collectedAt": "2026-11-29"
+    },
+    {
+      "term": "流量卡移动",
+      "source": "taobao-suggest",
+      "query": "流量卡",
+      "collectedAt": "2026-11-29"
+    },
+    {
+      "term": "流量卡19元月租长期不变",
+      "source": "taobao-suggest",
+      "query": "流量卡",
+      "collectedAt": "2026-11-29"
+    },
+    {
+      "term": "流量卡靠谱吗",
+      "source": "bing-suggest",
+      "query": "流量卡",
+      "collectedAt": "2026-11-29"
+    },
+    {
+      "term": "流量卡平台",
+      "source": "bing-suggest",
+      "query": "流量卡",
+      "collectedAt": "2026-11-29"
+    },
+    {
+      "term": "流量卡和手机卡有什么区别",
+      "source": "bing-suggest",
+      "query": "流量卡",
+      "collectedAt": "2026-11-29"
+    },
+    {
+      "term": "流量卡下架",
+      "source": "bing-suggest",
+      "query": "流量卡",
+      "collectedAt": "2026-11-29"
+    },
+    {
+      "term": "流量卡网站",
+      "source": "bing-suggest",
+      "query": "流量卡",
+      "collectedAt": "2026-11-29"
+    },
+    {
+      "term": "流量卡9.9元100g全国通用",
+      "source": "so360-suggest",
+      "query": "流量卡",
+      "collectedAt": "2026-11-29"
+    },
+    {
+      "term": "流量卡移动19元200g大王卡",
+      "source": "so360-suggest",
+      "query": "流量卡",
+      "collectedAt": "2026-11-29"
+    },
+    {
+      "term": "流量卡哪个最好用又便宜",
+      "source": "so360-suggest",
+      "query": "流量卡",
+      "collectedAt": "2026-11-29"
+    },
+    {
+      "term": "流量卡和随身wifi哪个好",
+      "source": "so360-suggest",
+      "query": "流量卡",
+      "collectedAt": "2026-11-29"
+    },
+    {
+      "term": "流量卡办理入口",
+      "source": "so360-suggest",
+      "query": "流量卡",
+      "collectedAt": "2026-11-29"
+    },
+    {
+      "term": "流量卡移动全国无限流量19元",
+      "source": "so360-suggest",
+      "query": "流量卡",
+      "collectedAt": "2026-11-29"
+    },
+    {
+      "term": "流量卡是什么",
+      "source": "so360-suggest",
+      "query": "流量卡",
+      "collectedAt": "2026-11-29"
+    },
+    {
+      "term": "流量卡19元一个月",
+      "source": "so360-suggest",
+      "query": "流量卡",
+      "collectedAt": "2026-11-29"
     }
   ],
   "meta": {
@@ -1711,7 +1849,7 @@
       "baidu",
       "bing",
       "so360",
-      "sogou"
+      "taobao"
     ],
     "degraded": [
       {
@@ -1776,10 +1914,14 @@
       }
     ],
     "counts": {
-      "baidu": 360,
-      "bing": 0,
-      "so360": 0,
-      "sogou": 0
+      "baidu-suggest": 284,
+      "taobao-suggest": 10,
+      "bing-suggest": 5,
+      "so360-suggest": 8
+    },
+    "mergedFrom": {
+      "verifySignals": "/tmp/verify-signals.json",
+      "addedTerms": 23
     }
   }
 }
