@@ -12,6 +12,8 @@ on:
 concurrency:
   group: data-writeback-${{ github.ref }}
   cancel-in-progress: false
+  # 批量 dispatch 时保留多个 pending，避免后来的同组 run 取消排队中的旧 run
+  queue: max
 
 permissions:
   contents: write

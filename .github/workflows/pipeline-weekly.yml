@@ -10,6 +10,8 @@ on:
 concurrency:
   group: data-writeback-${{ github.ref }}
   cancel-in-progress: false
+  # 批量 dispatch 时保留多个 pending，避免后来的同组 run 取消排队中的旧 run
+  queue: max
 
 permissions:
   contents: write
@@ -30,10 +32,12 @@ jobs:
         run: |
           git config user.name "autoskill-bot"
           git config user.email "autoskill-bot@users.noreply.github.com"
-          if git diff --quiet -- data; then
+          # collect 会写根目录 signals.json（被跟踪）；只 add data 会留下未暂存改动，
+          # 使 pull --rebase 报「有未暂存的变更」并退出 128。统一按全量暂存判定写回。
+          git add -A
+          if git diff --cached --quiet; then
             echo "no writeback"
           else
-            git add data
             git commit -m "[skip ci] pipeline writeback $(date -u +%Y-%m-%dT%H:%M:%SZ)"
             git pull --rebase origin main
             git push
