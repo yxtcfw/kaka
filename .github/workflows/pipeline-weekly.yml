@@ -7,6 +7,10 @@ on:
     - cron: "17 1 * * 1"
   workflow_dispatch:
 
+concurrency:
+  group: data-writeback-${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -26,10 +30,11 @@ jobs:
         run: |
           git config user.name "autoskill-bot"
           git config user.email "autoskill-bot@users.noreply.github.com"
-          if git diff --quiet -- data reports; then
+          if git diff --quiet -- data; then
             echo "no writeback"
           else
-            git add data reports
+            git add data
             git commit -m "[skip ci] pipeline writeback $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git pull --rebase origin main
             git push
           fi

@@ -14,15 +14,22 @@
     },
     "bing": {
       "enabled": true,
-      "endpoint": "https://www.bing.com/AS/Suggestions",
-      "mkt": "zh-CN",
+      "endpoint": "https://api.bing.com/qsonhs.aspx",
+      "callback": "autoskillcb",
       "timeoutSec": 10
     },
     "so360": {
       "enabled": true,
-      "endpoint": "https://suggestion.so.com/s",
-      "src": "input",
+      "endpoint": "https://sug.so.360.cn/suggest",
+      "callback": "autoskillcb",
       "timeoutSec": 10
+    },
+    "taobao": {
+      "enabled": true,
+      "endpoint": "https://suggest.taobao.com/sug",
+      "callback": "autoskillcb",
+      "timeoutSec": 10,
+      "_comment": "电商长尾词，与流量卡主题高度相关；JSONP result[*][0]"
     },
     "sogou": {
       "enabled": true,

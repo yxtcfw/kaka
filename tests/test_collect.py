@@ -22,14 +22,27 @@ BING_HTML = (
     '<li class="b_suggest"><a><span>流量卡对比</span></a></li></ul>'
 )
 BING_JSON = '{"suggestions":[{"txt":"流量卡价格"},{"txt":"大流量卡"}]}'
+BING_AS_JSONP = (
+    'autoskillcb({"AS":{"Results":[{"Suggests":['
+    '{"Txt":"流量卡推荐"},{"Txt":"流量卡套餐"}]}]}});'
+)
 SO360_RAW = '{"result":["流量卡攻略","流量卡避坑"]}'
+SO360_JSONP = 'autoskillcb({"result":[{"word":"流量卡9.9元100g"},{"word":"办理入口"}]});'
+TAOBAO_JSONP = (
+    'autoskillcb({"result":['
+    '["流量卡无限量全国通用","1000"],["流量卡19元月租长期不变","800"]]});'
+)
+TAOBAO_EMPTY = 'autoskillcb({"result":[]});'
 SOGOU_RAW = 'cb({"result":["流量卡测评"]});'
 GOOGLE_RAW = '["流量卡",["流量卡办理","流量卡测评"],["",""]]'
 
 SAMPLES = {
     "suggestion.baidu.com": BAIDU_RAW,
     "www.bing.com": BING_HTML,
+    "api.bing.com": BING_AS_JSONP,
     "suggestion.so.com": SO360_RAW,
+    "sug.so.360.cn": SO360_JSONP,
+    "suggest.taobao.com": TAOBAO_JSONP,
     "suggest.sogou.com": SOGOU_RAW,
     "suggestqueries.google.com": GOOGLE_RAW,
 }
@@ -55,6 +68,7 @@ ALL_CONFIG = {
         "so360": {"enabled": True},
         "sogou": {"enabled": True},
         "google": {"enabled": True},
+        "taobao": {"enabled": True},
     },
 }
 
@@ -78,10 +92,49 @@ class CollectorParseTests(unittest.TestCase):
             get_collector("bing").parse(BING_JSON), ["流量卡价格", "大流量卡"]
         )
 
+    def test_bing_parse_new_as_jsonp(self):
+        self.assertEqual(
+            get_collector("bing").parse(BING_AS_JSONP), ["流量卡推荐", "流量卡套餐"]
+        )
+
+    def test_bing_build_url_uses_new_endpoint(self):
+        url = get_collector("bing").build_url("流量卡")
+        self.assertIn("api.bing.com/qsonhs.aspx", url)
+        self.assertIn("type=cb", url)
+        self.assertIn("cb=", url)
+
     def test_so360_parse(self):
         self.assertEqual(
             get_collector("so360").parse(SO360_RAW), ["流量卡攻略", "流量卡避坑"]
         )
+
+    def test_so360_parse_new_jsonp(self):
+        self.assertEqual(
+            get_collector("so360").parse(SO360_JSONP), ["流量卡9.9元100g", "办理入口"]
+        )
+
+    def test_so360_build_url_uses_new_endpoint(self):
+        url = get_collector("so360").build_url("流量卡")
+        self.assertIn("sug.so.360.cn/suggest", url)
+        self.assertIn("word=", url)
+        self.assertIn("format=json", url)
+
+    def test_taobao_parse_jsonp(self):
+        self.assertEqual(
+            get_collector("taobao").parse(TAOBAO_JSONP),
+            ["流量卡无限量全国通用", "流量卡19元月租长期不变"],
+        )
+
+    def test_taobao_parse_empty_raises(self):
+        from collectors.base import CollectError
+        with self.assertRaises(CollectError):
+            get_collector("taobao").parse(TAOBAO_EMPTY)
+
+    def test_taobao_build_url(self):
+        url = get_collector("taobao").build_url("流量卡")
+        self.assertIn("suggest.taobao.com/sug", url)
+        self.assertIn("code=utf-8", url)
+        self.assertIn("callback=", url)
 
     def test_sogou_parse_jsonp(self):
         self.assertEqual(get_collector("sogou").parse(SOGOU_RAW), ["流量卡测评"])
@@ -139,7 +192,7 @@ class CollectFlowTests(unittest.TestCase):
         self.assertEqual(doc["schema"], "signals/v1")
         self.assertTrue(doc["items"])
         self.assertEqual(report["count"], len(doc["items"]))
-        self.assertTrue({"baidu", "bing", "so360", "sogou", "google"}
+        self.assertTrue({"baidu", "bing", "so360", "sogou", "google", "taobao"}
                         <= set(report["counts"]))
         for item in doc["items"]:
             self.assertTrue({"term", "source", "query", "collectedAt"} <= set(item))
@@ -148,7 +201,7 @@ class CollectFlowTests(unittest.TestCase):
 
     def test_single_platform_failure_degrades_but_continues(self):
         def flaky_bing(url, *, headers=None, timeout=None):
-            if "www.bing.com" in url:
+            if "api.bing.com" in url:
                 raise RuntimeError("bing 超时")
             return sample_fetch(url, headers=headers, timeout=timeout)
 

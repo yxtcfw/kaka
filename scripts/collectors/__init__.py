@@ -13,10 +13,14 @@ from .guard import (
 )
 from .so360 import So360Collector
 from .sogou import SogouCollector
+from .taobao import TaobaoCollector
 
 REGISTRY = {
     cls.name: cls
-    for cls in (BaiduCollector, BingCollector, So360Collector, SogouCollector, GoogleCollector)
+    for cls in (
+        BaiduCollector, BingCollector, So360Collector,
+        SogouCollector, GoogleCollector, TaobaoCollector,
+    )
 }
 
 

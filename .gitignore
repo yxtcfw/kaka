@@ -5,3 +5,5 @@ content/generated/
 *.tmp
 .hugo_build.lock
 reports/
+__pycache__/
+*.pyc
