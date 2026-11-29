@@ -1,13 +1,13 @@
 {
   "schemaVersion": "model.state/v1",
-  "updatedAt": "2026-11-29T21:40:50+08:00",
+  "updatedAt": "2026-11-29T21:52:59+08:00",
   "keys": {
     "1f448143": {
       "provider": "openrouter",
-      "cooldownUntil": "2026-11-29T21:41:35+08:00",
+      "cooldownUntil": "2026-11-29T21:53:40+08:00",
       "lastErrorCode": "http_429",
       "lastUsedAt": "2026-11-29T21:40:45+08:00",
-      "failCount": 3
+      "failCount": 4
     }
   },
   "attempts": [
@@ -277,6 +277,78 @@
     },
     {
       "at": "2026-11-29T21:40:50+08:00",
+      "provider": "openrouter",
+      "model": "openrouter/free",
+      "keyFingerprint": "1f448143",
+      "outcome": "skipped",
+      "code": "cooling"
+    },
+    {
+      "at": "2026-11-29T21:52:55+08:00",
+      "provider": "openrouter",
+      "model": "baidu/ernie-5.5-flash-preview:free",
+      "keyFingerprint": "1f448143",
+      "outcome": "error",
+      "code": "http_429:key"
+    },
+    {
+      "at": "2026-11-29T21:52:55+08:00",
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "keyFingerprint": "1f448143",
+      "outcome": "skipped",
+      "code": "cooling"
+    },
+    {
+      "at": "2026-11-29T21:52:55+08:00",
+      "provider": "openrouter",
+      "model": "openrouter/free",
+      "keyFingerprint": "1f448143",
+      "outcome": "skipped",
+      "code": "cooling"
+    },
+    {
+      "at": "2026-11-29T21:52:57+08:00",
+      "provider": "openrouter",
+      "model": "baidu/ernie-5.5-flash-preview:free",
+      "keyFingerprint": "1f448143",
+      "outcome": "skipped",
+      "code": "cooling"
+    },
+    {
+      "at": "2026-11-29T21:52:57+08:00",
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "keyFingerprint": "1f448143",
+      "outcome": "skipped",
+      "code": "cooling"
+    },
+    {
+      "at": "2026-11-29T21:52:57+08:00",
+      "provider": "openrouter",
+      "model": "openrouter/free",
+      "keyFingerprint": "1f448143",
+      "outcome": "skipped",
+      "code": "cooling"
+    },
+    {
+      "at": "2026-11-29T21:52:59+08:00",
+      "provider": "openrouter",
+      "model": "baidu/ernie-5.5-flash-preview:free",
+      "keyFingerprint": "1f448143",
+      "outcome": "skipped",
+      "code": "cooling"
+    },
+    {
+      "at": "2026-11-29T21:52:59+08:00",
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "keyFingerprint": "1f448143",
+      "outcome": "skipped",
+      "code": "cooling"
+    },
+    {
+      "at": "2026-11-29T21:52:59+08:00",
       "provider": "openrouter",
       "model": "openrouter/free",
       "keyFingerprint": "1f448143",
