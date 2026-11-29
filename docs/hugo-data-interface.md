@@ -24,7 +24,8 @@ Python 构建入口负责把数据转成 `content/generated/` 下的临时内容
 |---|---|---|---|
 | `data/tree.json` | 是 | `schema=tree/v1`、`root`、`nodes[].id/label/topic/parent` | 分类导航；节点为空时渲染空分类页 |
 | `data/articles.json` | 否 | `articles[].id/title/body/nodeId/cardDesc/links/origin` | 生成文章页 `/articles/<id>/` |
-| `data/navlinks.json` | 否 | `items[].navId/cardDesc/category/title` | 首页入口卡；`description` 仅审核留档不上屏 |
+| `data/navlinks.json` | 否 | `items[].navId/cardDesc/category/title/url/promoUrl/rel/hasContent` | 首页入口卡 + 出站出口；`description` 仅审核留档不上屏，`url/promoUrl` 是推广出口 |
+| `data/nav-details.json` | 否 | `pages[].navId/title/body/intro/productId/source` | nav 详情页事实层；`body` 为官方转录原文，非空才建页 |
 | `data/status.json` | 否 | `generatedAt/ok/stages[].stage/skipped/ok/reason` | 运行状态页 `/status/` |
 
 ## 生成流程（`scripts/build_site.py`）
@@ -36,18 +37,33 @@ python3 scripts/build_site.py --root . [--dry-run] [--out public] [--hugo-bin ..
 1. 检查 `hugo.toml` 与 `data/tree.json`，缺失即跳过。
 2. 检查 Hugo 可执行文件（`--hugo-bin` 或 `PATH`），缺失即跳过；注入 runner 的单测路径除外。
 3. `--dry-run` 只输出计划：不生成内容页、不执行 Hugo、零写盘。
-4. 清空并重建 `content/generated/`：按 `articles.json` 写 `articles/<id>.md`（front matter 注入
-   `title/layout/url/nodeId/cardDesc/outbound/origin`，正文来自数据 `body`）；
-   有 `status.json` 时写 `status/_index.md`。
+4. 清空并重建 `content/generated/`：
+   - 按 `articles.json` 写 `articles/<id>.md`（front matter 注入
+     `title/layout/url/nodeId/cardDesc/outbound/origin`，正文来自数据 `body`）；
+   - 按 `navlinks.json` × `nav-details.json` 写 `nav/<navId>.md`：**仅当 nav-details 中该
+     navId 有非空 `body` 才建页**；front matter 注入 `title/layout=nav/url/navId/outbound/
+     rel/cardDesc/category`，`outbound = promoUrl or url`、`rel` 固定 `sponsored nofollow
+     noopener`；`body` 为官方转录原文不截断、不调模型；`intro` 结构化段落在 Python 侧渲染为
+     正文顶部 `### 小标题` 段（不进 front matter）。报告回显 `generatedNavPages` 与
+     `navPagesSkipped`。
+   - 有 `status.json` 时写 `status/_index.md`。
 5. 执行 `hugo --minify --destination <out>`，报告回显退出码与 stdout/stderr 尾部。
 
 生成页的 front matter 全部由脚本注入；模型不得产出 id / 署名 / URL。
+
+### nav 出口两类分流（首页模板）
+
+首页对每条 nav 交叉查 `nav-details.pages`：有正文 → 卡片标题链到 `/nav/<navId>/` 详情页；
+无正文但有出口 → 直跳 `promoUrl/url`（`rel=sponsored nofollow noopener`）；
+两者皆无 → 纯文本卡。无正文的 nav **不生成空壳详情页**，与旧仓批次 T 定调一致。
 `content/generated/` 与 `public/` 均在 `.gitignore`，不进 git。
 
 ## 前端跳过条件
 
 - 无 `data/tree.json` → 构建跳过，不渲染分类导航。
 - 无 `data/articles.json` → 不生成文章页，首页不列文章，不报错。
+- 无 `data/navlinks.json` 或 `data/nav-details.json` → 不生成 nav 详情页，首页卡片退化为出口直跳或纯文本，不报错。
+- nav 有卡片但无 `body` → 不生成详情页，首页直跳推广链接；有 `body` 但无 `promoUrl/url` → 生成详情页、文末无出站口。
 - 无 `data/status.json` → 不生成状态页，`/status/` 保留骨架提示「尚无运行状态数据」。
 - 文章缺 `nodeId` 或 `nodeId` 不在树中 → 仍生成文章页，但分类标记为原值，不回写树。
 

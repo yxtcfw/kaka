@@ -22,7 +22,7 @@ class Proc:
         self.stderr = stderr
 
 
-def make_root(with_articles=True, with_status=True):
+def make_root(with_articles=True, with_status=True, with_nav=False):
     root = Path(tempfile.mkdtemp())
     (root / "data").mkdir()
     (root / "content").mkdir()
@@ -44,6 +44,23 @@ def make_root(with_articles=True, with_status=True):
             "schema": "status/v1", "generatedAt": "2026-11-29T00:00:00Z", "ok": True,
             "stages": [{"stage": "build-site", "ok": True, "skipped": False, "summary": "ok"}],
         }, ensure_ascii=False), encoding="utf-8")
+    if with_nav:
+        (root / "data" / "navlinks.json").write_text(json.dumps({
+            "schema": "navlinks/v2", "items": [
+                {"navId": "api-1", "title": "套餐一", "cardDesc": "29元100G",
+                 "category": "广电", "hasContent": True,
+                 "url": "https://a.example/p1", "promoUrl": "https://a.example/promo1",
+                 "rel": "sponsored nofollow noopener"},
+                {"navId": "api-2", "title": "套餐二", "cardDesc": "19元50G",
+                 "category": "联通", "hasContent": False,
+                 "url": "https://a.example/p2", "promoUrl": "", "rel": "sponsored nofollow noopener"},
+            ]}, ensure_ascii=False), encoding="utf-8")
+        (root / "data" / "nav-details.json").write_text(json.dumps({
+            "schema": "nav-details/v1", "pages": [
+                {"navId": "api-1", "productId": 1, "title": "套餐一",
+                 "body": "套餐资费：29元/月，100G通用流量。", "source": "official-api-transcript",
+                 "intro": [{"title": "套餐包含什么", "text": "29元100G"}]},
+            ]}, ensure_ascii=False), encoding="utf-8")
     return root
 
 
@@ -134,6 +151,36 @@ class BuildTests(unittest.TestCase):
         build_site.run_build(root, runner=lambda cmd, cwd: Proc())
         self.assertFalse(stale.exists())
         self.assertTrue((root / "content" / "generated" / "articles" / "article-n1.md").exists())
+
+
+class NavPageTests(unittest.TestCase):
+    def test_nav_page_generated_only_when_body_exists(self):
+        root = make_root(with_nav=True)
+        report = build_site.run_build(root, runner=lambda cmd, cwd: Proc())
+        self.assertTrue(report["ok"])
+        self.assertEqual(report["generatedNavPages"], 1)
+        self.assertEqual(report["navPagesSkipped"], ["api-2"])
+        page = (root / "content" / "generated" / "nav" / "api-1.md").read_text(encoding="utf-8")
+        self.assertIn('layout: "nav"', page)
+        self.assertIn('url: "/nav/api-1/"', page)
+        self.assertIn("https://a.example/promo1", page)
+        self.assertIn("sponsored nofollow noopener", page)
+        self.assertIn("套餐资费：29元/月，100G通用流量。", page)
+        self.assertIn("### 套餐包含什么", page)  # intro 结构化段落在 Python 侧渲染
+        self.assertFalse((root / "content" / "generated" / "nav" / "api-2.md").exists())
+
+    def test_nav_generation_does_not_touch_data(self):
+        root = make_root(with_nav=True)
+        data_before = {p.name: p.read_bytes() for p in (root / "data").iterdir()}
+        build_site.run_build(root, runner=lambda cmd, cwd: Proc())
+        data_after = {p.name: p.read_bytes() for p in (root / "data").iterdir()}
+        self.assertEqual(data_before, data_after)
+
+    def test_index_template_has_two_routes(self):
+        tpl = (REPO / "layouts" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('/nav/%s/', tpl)  # 有正文 → 详情页
+        self.assertIn('rel="sponsored nofollow noopener"', tpl)  # 无正文 → 直跳
+        self.assertIn("where .pages", tpl)  # 交叉查询正文
 
 
 if __name__ == "__main__":

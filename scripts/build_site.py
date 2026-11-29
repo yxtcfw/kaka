@@ -70,6 +70,8 @@ def _write_generated(root: Path, report: dict) -> None:
                         encoding="utf-8")
     report["generatedArticles"] = len([a for a in articles if isinstance(a, dict) and a.get("id")])
 
+    _write_nav_pages(root, target, report)
+
     status = load_json(root / "data" / "status.json", None)
     if isinstance(status, dict):
         status_dir = target / "status"
@@ -81,6 +83,65 @@ def _write_generated(root: Path, report: dict) -> None:
         report["generatedStatus"] = True
     else:
         report["generatedStatus"] = False
+
+
+def _write_nav_pages(root: Path, target: Path, report: dict) -> None:
+    """按正文分流生成 nav 详情页：有正文才建页，无正文列表直跳、不建空壳页。
+
+    事实正文只取 data/nav-details.json 的 pages[].body（官方转录），不调模型、不截断、
+    不二次加工；intro 结构化段落在 Python 侧渲染为正文顶部段落，避免数组进 front matter。
+    出站链接取 navlinks 的 promoUrl/url，rel 由脚本固定注入。
+    """
+    navlinks = ((load_json(root / "data" / "navlinks.json", {}) or {}).get("items") or [])
+    details = ((load_json(root / "data" / "nav-details.json", {}) or {}).get("pages") or [])
+    by_nav: dict[str, dict] = {}
+    for page in details:
+        if not isinstance(page, dict) or not page.get("navId"):
+            continue
+        if not str(page.get("body") or "").strip():
+            continue
+        by_nav[str(page["navId"])] = page
+
+    nav_dir = target / "nav"
+    created = 0
+    skipped: list[str] = []
+    for nav in navlinks:
+        if not isinstance(nav, dict) or not nav.get("navId"):
+            continue
+        nav_id = str(nav["navId"])
+        page = by_nav.get(nav_id)
+        if page is None:
+            skipped.append(nav_id)
+            continue
+        # intro 结构化段落 → 正文顶部（避免把数组塞进 front matter）
+        intro_md: list[str] = []
+        for seg in (page.get("intro") or []):
+            if not isinstance(seg, dict):
+                continue
+            seg_title = str(seg.get("title") or "").strip()
+            seg_text = str(seg.get("text") or "").strip()
+            if seg_title and seg_text:
+                intro_md.append(f"### {seg_title}\n\n{seg_text}")
+        body = str(page.get("body") or "").strip()
+        content = "\n\n".join(intro_md + ([body] if body else [])) + "\n"
+
+        outbound = str(nav.get("promoUrl") or nav.get("url") or "")
+        params = {
+            "title": str(nav.get("title") or nav_id),
+            "layout": "nav",
+            "url": f"/nav/{nav_id}/",
+            "navId": nav_id,
+            "outbound": outbound,
+            "rel": str(nav.get("rel") or "sponsored nofollow noopener"),
+            "cardDesc": str(nav.get("cardDesc") or ""),
+            "category": str(nav.get("category") or ""),
+        }
+        nav_dir.mkdir(parents=True, exist_ok=True)
+        (nav_dir / f"{nav_id}.md").write_text(
+            _front_matter(params) + "\n" + content, encoding="utf-8")
+        created += 1
+    report["generatedNavPages"] = created
+    report["navPagesSkipped"] = skipped
 
 
 def _tail(text: str, limit: int = 600) -> str:
@@ -99,7 +160,8 @@ def run_build(
     base = Path(root).resolve()
     report: dict[str, Any] = {
         "stage": STAGE, "ok": False, "skipped": False, "dryRun": dry_run,
-        "reason": "", "generatedArticles": 0, "generatedStatus": False,
+        "reason": "", "generatedArticles": 0, "generatedNavPages": 0,
+        "navPagesSkipped": [], "generatedStatus": False,
     }
     if not (base / "hugo.toml").is_file():
         report.update({"skipped": True, "reason": "缺 hugo.toml"})

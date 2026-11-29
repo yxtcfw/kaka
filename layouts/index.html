@@ -4,13 +4,28 @@
   <p>{{ .Site.Params.description }}</p>
 </section>
 
+{{ $details := index .Site.Data "nav-details" }}
 {{ with .Site.Data.navlinks.items }}
 <section>
   <h2>已核对入口</h2>
   <div class="grid">
     {{ range . }}
+    {{ $navId := .navId }}
+    {{ $outbound := .promoUrl | default .url }}
+    {{ $hasPage := false }}
+    {{ with $details }}
+      {{ range where .pages "navId" $navId }}
+        {{ if .body }}{{ $hasPage = true }}{{ end }}
+      {{ end }}
+    {{ end }}
     <article class="card">
+      {{ if $hasPage }}
+      <h3><a href="{{ printf "/nav/%s/" $navId | relURL }}">{{ .cardDesc | default .title }}</a></h3>
+      {{ else if $outbound }}
+      <h3><a href="{{ $outbound }}" rel="sponsored nofollow noopener" target="_blank">{{ .cardDesc | default .title }} ↗</a></h3>
+      {{ else }}
       <h3>{{ .cardDesc | default .title }}</h3>
+      {{ end }}
       {{ with .category }}<span class="tag">{{ . }}</span>{{ end }}
     </article>
     {{ end }}
