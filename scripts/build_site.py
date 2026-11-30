@@ -28,7 +28,9 @@ GENERATED_REL = "content/generated"
 
 
 def _yaml_string(value: Any) -> str:
-    """用 JSON 双引号字符串做 YAML 标量，避免中文/引号破坏 front matter。"""
+    """用 JSON 做 YAML 标量/流集合，避免中文/引号破坏 front matter。"""
+    if isinstance(value, (list, dict)):
+        return json.dumps(value, ensure_ascii=False)
     return json.dumps(str(value or ""), ensure_ascii=False)
 
 
@@ -38,6 +40,39 @@ def _front_matter(params: dict) -> str:
         lines.append(f"{key}: {_yaml_string(value)}")
     lines.append("---")
     return "\n".join(lines)
+
+
+def _article_nav_links(root: Path, article: dict) -> list[dict]:
+    """文章关联的 nav 只指向有详情页的 /nav/<navId>/，外部出站留在 nav 详情页。"""
+    navlinks = ((load_json(root / "data" / "navlinks.json", {}) or {}).get("items") or [])
+    details = ((load_json(root / "data" / "nav-details.json", {}) or {}).get("pages") or [])
+    by_id: dict[str, dict] = {}
+    for nav in navlinks:
+        if isinstance(nav, dict) and nav.get("navId"):
+            by_id[str(nav["navId"])] = nav
+    with_detail: dict[str, str] = {}
+    for page in details:
+        if not isinstance(page, dict) or not page.get("navId"):
+            continue
+        if not str(page.get("body") or "").strip():
+            continue
+        nav_id = str(page["navId"])
+        with_detail[nav_id] = str(page.get("title") or "")
+
+    links: list[dict] = []
+    seen: set[str] = set()
+    for raw in (article.get("navIds") or []):
+        nav_id = str(raw or "")
+        if not nav_id or nav_id in seen or nav_id not in with_detail:
+            continue
+        seen.add(nav_id)
+        nav = by_id.get(nav_id) or {}
+        links.append({
+            "id": nav_id,
+            "title": str(nav.get("cardDesc") or nav.get("title") or with_detail[nav_id] or nav_id),
+            "url": f"/nav/{nav_id}/",
+        })
+    return links
 
 
 def _write_generated(root: Path, report: dict) -> None:
@@ -51,18 +86,13 @@ def _write_generated(root: Path, report: dict) -> None:
         if not isinstance(article, dict) or not article.get("id"):
             continue
         article_id = str(article["id"])
-        outbound = ""
-        for link in (article.get("links") or []):
-            if isinstance(link, dict) and link.get("href"):
-                outbound = str(link["href"])
-                break
         params = {
             "title": str(article.get("title") or article_id),
             "layout": "single",
             "url": f"/articles/{article_id}/",
             "nodeId": str(article.get("nodeId") or ""),
             "cardDesc": str(article.get("cardDesc") or ""),
-            "outbound": outbound,
+            "navLinks": _article_nav_links(root, article),
             "origin": str(article.get("origin") or ""),
         }
         page = target / "articles" / f"{article_id}.md"

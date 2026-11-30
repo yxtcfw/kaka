@@ -4,8 +4,13 @@
   {{ with .Params.cardDesc }}<p class="lede">{{ . }}</p>{{ end }}
   {{ with .Params.nodeId }}<p class="tag">分类 {{ . }}</p>{{ end }}
   <div class="prose">{{ .Content }}</div>
-  {{ with .Params.outbound }}
-  <p class="outbound"><a href="{{ . }}" rel="sponsored nofollow noopener">查看核对过的入口 ↗</a></p>
+  {{ with .Params.navLinks }}
+  <section class="related-nav">
+    <h2>本文核对过的入口</h2>
+    <ul class="posts">
+      {{ range . }}<li><a href="{{ .url | relURL }}">{{ .title }}</a></li>{{ end }}
+    </ul>
+  </section>
   {{ end }}
   <nav><a href="{{ "/" | relURL }}">返回首页</a></nav>
 </article>

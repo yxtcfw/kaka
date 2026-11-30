@@ -36,6 +36,7 @@ def make_root(with_articles=True, with_status=True, with_nav=False):
             "schema": "articles/v1",
             "articles": [{"id": "article-n1", "title": "测试文章", "nodeId": "n1",
                           "body": "正文 29元。", "cardDesc": "卡片描述",
+                          "navIds": ["api-1", "api-2"],
                           "links": [{"href": "https://a.example", "rel": "sponsored nofollow noopener"}],
                           "origin": "auto"}],
         }, ensure_ascii=False), encoding="utf-8")
@@ -124,9 +125,12 @@ class BuildTests(unittest.TestCase):
         generated = (root / "content" / "generated" / "articles" / "article-n1.md").read_text(encoding="utf-8")
         self.assertIn('title: "测试文章"', generated)
         self.assertIn("正文 29元。", generated)
-        self.assertIn("https://a.example", generated)
+        self.assertIn('navLinks: []', generated)  # 无 nav 数据时零链接，不伪造
+        self.assertNotIn("https://a.example", generated)
         layout = (REPO / "layouts" / "single.html").read_text(encoding="utf-8")
-        self.assertIn("sponsored nofollow noopener", layout)
+        self.assertIn("本文核对过的入口", layout)
+        self.assertIn(".Params.navLinks", layout)
+        self.assertNotIn("sponsored nofollow noopener", layout)
         self.assertTrue((root / "content" / "generated" / "status" / "_index.md").is_file())
 
     def test_no_status_data_skips_status_page(self):
@@ -175,6 +179,16 @@ class NavPageTests(unittest.TestCase):
         build_site.run_build(root, runner=lambda cmd, cwd: Proc())
         data_after = {p.name: p.read_bytes() for p in (root / "data").iterdir()}
         self.assertEqual(data_before, data_after)
+
+    def test_article_links_only_to_nav_detail_pages(self):
+        root = make_root(with_nav=True)
+        build_site.run_build(root, runner=lambda cmd, cwd: Proc())
+        generated = (root / "content" / "generated" / "articles" / "article-n1.md").read_text(encoding="utf-8")
+        self.assertIn('"id": "api-1"', generated)
+        self.assertIn('"/nav/api-1/"', generated)
+        self.assertIn('"title": "29元100G"', generated)
+        self.assertNotIn("api-2", generated)  # 无详情页 → 不建空壳链接
+        self.assertNotIn("https://a.example", generated)  # 外部出站只在 nav 详情页
 
     def test_index_template_has_two_routes(self):
         tpl = (REPO / "layouts" / "index.html").read_text(encoding="utf-8")
