@@ -100,6 +100,21 @@ def _write_generated(root: Path, report: dict) -> None:
                         encoding="utf-8")
     report["generatedArticles"] = len([a for a in articles if isinstance(a, dict) and a.get("id")])
 
+    # 分类页：Hugo 只读 tree.nodes 渲染 list.html；无节点时不建空页。
+    tree_doc = load_json(root / "data" / "tree.json", {}) or {}
+    nodes = [n for n in (tree_doc.get("nodes") or [])
+             if isinstance(n, dict) and n.get("id")]
+    if nodes:
+        cat_dir = target / "categories"
+        cat_dir.mkdir(parents=True, exist_ok=True)
+        (cat_dir / "_index.md").write_text(
+            _front_matter({"title": "分类", "layout": "list", "url": "/categories/"}) + "\n",
+            encoding="utf-8",
+        )
+        report["generatedCategories"] = True
+    else:
+        report["generatedCategories"] = False
+
     _write_nav_pages(root, target, report)
 
     status = load_json(root / "data" / "status.json", None)
@@ -191,7 +206,7 @@ def run_build(
     report: dict[str, Any] = {
         "stage": STAGE, "ok": False, "skipped": False, "dryRun": dry_run,
         "reason": "", "generatedArticles": 0, "generatedNavPages": 0,
-        "navPagesSkipped": [], "generatedStatus": False,
+        "navPagesSkipped": [], "generatedStatus": False, "generatedCategories": False,
     }
     if not (base / "hugo.toml").is_file():
         report.update({"skipped": True, "reason": "缺 hugo.toml"})

@@ -29,8 +29,9 @@ def make_root(with_articles=True, with_status=True, with_nav=False):
     (root / "hugo.toml").write_text('baseURL = "/"\n', encoding="utf-8")
     (root / "data" / "tree.json").write_text(
         json.dumps({"schema": "tree/v1", "version": 1,
-                    "root": {"id": "n0", "label": "根", "topic": "根", "children": []},
-                    "nodes": []}), encoding="utf-8")
+                    "root": {"id": "n0", "label": "根", "topic": "根", "children": ["n1"]},
+                    "nodes": [{"id": "n1", "label": "分类一", "topic": "主题一",
+                               "parent": "n0", "children": []}]}), encoding="utf-8")
     if with_articles:
         (root / "data" / "articles.json").write_text(json.dumps({
             "schema": "articles/v1",
@@ -132,6 +133,13 @@ class BuildTests(unittest.TestCase):
         self.assertIn(".Params.navLinks", layout)
         self.assertNotIn("sponsored nofollow noopener", layout)
         self.assertTrue((root / "content" / "generated" / "status" / "_index.md").is_file())
+        self.assertTrue(report["generatedCategories"])
+        cat_page = (root / "content" / "generated" / "categories" / "_index.md").read_text(encoding="utf-8")
+        self.assertIn('layout: "list"', cat_page)
+        self.assertIn('url: "/categories/"', cat_page)
+        list_tpl = (REPO / "layouts" / "list.html").read_text(encoding="utf-8")
+        self.assertIn(".Site.Data.tree.nodes", list_tpl)
+        self.assertIn('id="{{ .id }}"', list_tpl)  # 顶部导航 #nodeId 锚点落地
 
     def test_no_status_data_skips_status_page(self):
         root = make_root(with_status=False)
