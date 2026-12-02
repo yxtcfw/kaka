@@ -5710,10 +5710,6 @@
         {
           "label": "激活",
           "value": "上门激活"
-        },
-        {
-          "label": "禁发",
-          "value": "1地"
         }
       ],
       "sim": {
@@ -5759,7 +5755,7 @@
             "value": "12个月"
           }
         ],
-        "blockText": "禁发 1 个地区，其余地区可发"
+        "blockText": ""
       },
       "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261121/d174b76a60524616b5a49a262ea7282e.jpg"
     },

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "model.state/v1",
-  "updatedAt": "2026-12-02T17:14:39+08:00",
+  "updatedAt": "2026-12-03T06:49:20+08:00",
   "keys": {
     "1f448143": {
       "provider": "openrouter",
@@ -11,14 +11,6 @@
     }
   },
   "attempts": [
-    {
-      "at": "2026-11-29T17:20:20+08:00",
-      "provider": "openrouter",
-      "model": "openrouter/free",
-      "keyFingerprint": "1f448143",
-      "outcome": "error",
-      "code": "empty_content:model"
-    },
     {
       "at": "2026-11-29T17:52:35+08:00",
       "provider": "openrouter",
@@ -810,6 +802,14 @@
       "keyFingerprint": "1f448143",
       "outcome": "success",
       "code": null
+    },
+    {
+      "at": "2026-12-03T06:49:20+08:00",
+      "provider": "openrouter",
+      "model": "openrouter/free",
+      "keyFingerprint": "1f448143",
+      "outcome": "error",
+      "code": "empty_content:model"
     }
   ]
 }
