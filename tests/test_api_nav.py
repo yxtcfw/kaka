@@ -99,9 +99,22 @@ class TestApiNav(unittest.TestCase):
 
     def test_excluded_region_count_rejects_allowlist_and_vague(self):
         for raw in ("仅限重庆", "仅发成都 南充 宜宾 达州", "仅支持北京", "仅可上海",
+                    "可办理郑州", "发货地区:郑州市区、新郑、中牟、航空港区", "发货范围河南",
+                    "发货区域郑州", "可发地区河南",
                     "以运营商审核为准", "以实际审核为准", "以审核为准",
                     "详询运营商", "以官方为准"):
             self.assertEqual(api_nav.excluded_region_count(raw), 0, raw)
+        self.assertEqual(api_nav.excluded_region_count("广东省,河南省"), 2)
+
+    def test_zhengzhou_city_limited_card_not_counted_as_blocked(self):
+        """真实郑州专属卡：可办范围写在禁发字段里，不得被算成禁发地误入禁区最少榜。"""
+        for raw in ("发货地区:郑州市区、新郑、中牟、航空港区等0371范围以内",
+                    "仅限郑州市区、新郑、中牟、航空港区等0371范围以内"):
+            self.assertEqual(api_nav.excluded_region_count(raw), 0, raw)
+            body = f"套餐名称：仅限郑州\n合约期限：12个月\n禁发地区：{raw}"
+            labels = [f["label"] for f in api_nav.key_facts_from_detail(body)]
+            self.assertNotIn("禁发", labels, raw)
+        # 真禁发仍照常计数，不放宽口径
         self.assertEqual(api_nav.excluded_region_count("广东省,河南省"), 2)
 
     def test_excluded_region_count_splits_fullwidth_commas(self):
@@ -136,6 +149,14 @@ class TestApiNav(unittest.TestCase):
         once = dict(nav)
         api_nav.enrich_nav_items([nav], pages)
         self.assertEqual(nav, once)
+
+    def test_enrich_nav_does_not_tag_city_limited_as_blocked(self):
+        nav = {"navId": "api-5827", "title": "郑州卡", "summary": "电信 19元240G", "tags": ["电信套餐"]}
+        pages = [{"navId": "api-5827",
+                  "body": "合约期限：12个月\n禁发地区:发货地区:郑州市区、新郑、中牟、航空港区等0371范围以内"}]
+        stat = api_nav.enrich_nav_items([nav], pages)
+        self.assertEqual(stat["noCitys"], 0)
+        self.assertFalse(any("禁发" in t for t in nav["tags"]))
 
     def test_map_product_specs_and_rel(self):
         cfg = {"categoryByIsp": {"广电": "广电套餐"}, "rel": "sponsored nofollow noopener"}
