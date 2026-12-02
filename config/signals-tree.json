@@ -1,6 +1,6 @@
 {
   "schema": "rules/signals-tree/v1",
-  "_comment": "A 类阈值与映射（人工审阅）。autoNodePatterns 由 284 条真实百度联想词词频统计得出（流量额度282/运营商180/办理152/资费147/选购18），供 grow 自动聚类建树。阈值保持骨架默认、不放宽：当前仅 1 个信源域（baidu），signalsSourcesMin=2 不达标，grow 会如实 skipped 且零写盘；360/搜狗被代理 502 挡掉，属真实降级不伪造。待补齐第二独立信源域后即可放行。",
+  "_comment": "A 类阈值与映射（人工审阅）。autoNodePatterns 由 284 条真实百度联想词词频统计得出（流量额度282/运营商180/办理152/资费147/选购18），供 grow 自动聚类建树。阈值保持骨架默认、不放宽。联想词采集为按 term 追加去重（不覆盖）：偶发单源/零结果不会冲掉历史多源数据；meta.providers/counts 为历史全量口径，meta.lastRunProviders 为本轮采集口径。当前 signals 为多源（baidu/so360/bing/taobao），满足 signalsSourcesMin=2；360/搜狗偶发代理 502 会记入 degraded、不伪造词条。",
   "minTermsPerNode": 8,
   "maxNodes": 24,
   "maxDepth": 3,

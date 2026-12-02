@@ -15,5 +15,18 @@
   "minFactsPerNode": 0,
   "maxFactChars": 240,
   "pitfallKeys": ["首充要求", "优惠说明"],
-  "surprisingKeys": ["超出资费", "套外资费"]
+  "surprisingKeys": ["超出资费", "套外资费"],
+  "tagPatterns": [
+    { "key": "nowPrice", "pattern": "^(\\d+(?:\\.\\d+)?)元/月$" },
+    { "key": "tyLiuliang", "pattern": "^(\\d+(?:\\.\\d+)?)G通用$" },
+    { "key": "dxLiuliang", "pattern": "^(\\d+(?:\\.\\d+)?)G定向$" },
+    { "key": "tonghua", "pattern": "^(\\d+(?:\\.\\d+)?)分钟$" }
+  ],
+  "manualReferences": {
+    "enabled": true,
+    "origin": "manual",
+    "maxPerNode": 3,
+    "maxChars": 1600,
+    "sourceLabel": "人工稿"
+  }
 }

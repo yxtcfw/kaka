@@ -1,0 +1,24 @@
+{{/* 统一页头：面包屑 + 标题 + 说明。调用方传 dict：
+     page  = 页对象（必填，取 .Title/.Name）
+     note  = 可选说明文字
+     crumb = 是否显示面包屑（由调用方按 showBreadcrumb 开关算好）
+     parent= 可选 dict{url,label}，面包屑中间层级
+     不在此 partial 内访问 .Site（partial 接 dict 后 .Site 为 nil）。 */}}
+{{ $page := .page }}
+{{ if $page }}
+{{ if .crumb }}
+<nav class="crumb" aria-label="面包屑">
+  <a href="{{ "/" | relURL }}">{{ .homeLabel | default "首页" }}</a>
+  {{ with .parent }}
+  <span class="sep" aria-hidden="true">/</span>
+  <a href="{{ .url | relURL }}">{{ .label }}</a>
+  {{ end }}
+  <span class="sep" aria-hidden="true">/</span>
+  <span aria-current="page">{{ $page.Title | default $page.Name }}</span>
+</nav>
+{{ end }}
+<header class="article-header">
+  <h1 class="article-title">{{ $page.Title | default $page.Name }}</h1>
+  {{ with .note }}<p class="section-note">{{ . }}</p>{{ end }}
+</header>
+{{ end }}

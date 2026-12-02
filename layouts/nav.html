@@ -1,12 +1,76 @@
 {{ define "main" }}
-<article class="post">
-  <h1>{{ .Title }}</h1>
-  {{ with .Params.cardDesc }}<p class="lede">{{ . }}</p>{{ end }}
-  {{ with .Params.category }}<p class="tag">{{ . }}</p>{{ end }}
-  <div class="prose">{{ .Content }}</div>
-  {{ with .Params.outbound }}
-  <p class="outbound"><a href="{{ . }}" rel="{{ $.Params.rel | default "sponsored nofollow noopener" }}" target="_blank">查看办理入口 ↗</a></p>
+{{ if .Site.Params.modules.showBreadcrumb | default true }}
+<nav class="crumb" aria-label="面包屑">
+  <a href="{{ "/" | relURL }}">{{ .Site.Params.nav.home | default "首页" }}</a>
+  <span class="sep" aria-hidden="true">/</span>
+  <span aria-current="page">{{ .Title }}</span>
+</nav>
+{{ end }}
+{{/* 顶部 hero：左图右文，关键信息全部来自构建期 sim 派生字段；无图/无 sim 时自然降级。 */}}
+{{ $sim := .Params.sim | default dict }}
+<section class="detail-hero{{ if not .Params.image }} detail-hero--plain{{ end }}" aria-labelledby="detail-hero-title">
+  {{ with .Params.image }}
+  <div class="detail-hero__media">
+    <img class="detail-hero__img" src="{{ . }}" alt="{{ $.Title }}" loading="eager" decoding="async" width="480" height="360">
+  </div>
   {{ end }}
-  <nav><a href="{{ "/" | relURL }}">返回首页</a></nav>
+  <div class="detail-hero__body">
+    <span class="kicker">已核对入口</span>
+    <h1 class="detail-hero__title" id="detail-hero-title">{{ .Title }}</h1>
+    {{ with .Params.category }}<span class="tag">{{ . }}</span>{{ end }}
+    {{ with $sim.headline }}<p class="sim-card__headline detail-hero__headline">{{ . }}</p>{{ end }}
+    {{ if not $sim.headline }}{{ with .Params.cardDesc }}<p class="detail-hero__summary">{{ . }}</p>{{ end }}{{ end }}
+    {{ with $sim.chips }}<div class="sim-card__chips">{{ range . }}<span class="sim-chip sim-chip--{{ .tone }}">{{ .label }} {{ .value }}</span>{{ end }}</div>{{ end }}
+    {{ with $sim.metrics }}<div class="sim-card__metrics">{{ range . }}<div class="sim-metric"><span class="sim-metric__value">{{ .value }}</span><span class="sim-metric__label">{{ .label }}</span></div>{{ end }}</div>{{ end }}
+    {{ with $sim.blockText }}<p class="sim-card__block">{{ . }}</p>{{ end }}
+    {{ with .Params.outbound }}
+    <div class="detail-hero__actions">
+      <a class="sim-btn sim-btn--primary sim-btn--lg" href="{{ . }}" rel="{{ $.Params.rel | default "sponsored nofollow noopener" }}" target="_blank">{{ $.Site.Params.outboundLabel | default "查看办理入口" }}<span aria-hidden="true"> ↗</span></a>
+    </div>
+    {{ end }}
+  </div>
+</section>
+
+<article class="post article-layout nav-detail">
+  <div class="article-body">
+    <div class="prose">{{ .Content }}</div>
+
+    {{ if and (.Site.Params.modules.showRelatedNav | default true) .Params.relatedNav }}
+    <section class="related-nav">
+      <h2>{{ $.Site.Params.relatedNavTitle | default "相关套餐" }}</h2>
+      <ul class="related-nav__grid">
+        {{ range .Params.relatedNav }}<li><a class="related-nav__item" href="{{ .url | relURL }}">
+          <span class="related-nav__title">{{ .title }}</span>
+          {{ with .headline }}<span class="related-nav__headline">{{ . }}</span>{{ end }}
+          {{ with .price }}<span class="related-nav__price">{{ . }}</span>{{ end }}
+        </a></li>{{ end }}
+      </ul>
+    </section>
+    {{ end }}
+
+    {{ if and (.Site.Params.modules.showRelated | default true) .Params.relatedArticles }}
+    <section class="related">
+      <h2>相关内容</h2>
+      <ul class="posts">
+        {{ range .Params.relatedArticles }}<li><a href="{{ .url | relURL }}">{{ .title }}</a></li>{{ end }}
+      </ul>
+    </section>
+    {{ end }}
+
+    {{ with .Params.outbound }}
+    <div class="exit">
+      <p><a href="{{ . }}" rel="{{ $.Params.rel | default "sponsored nofollow noopener" }}" target="_blank">{{ $.Site.Params.outboundLabel | default "查看官方入口" }} ↗</a></p>
+      <p class="exit-note">{{ $.Site.Params.exitNote | default "页首与页尾为同一办理入口；第三方页面内容不由本站维护，办理前请核对实时信息。" }}</p>
+    </div>
+    {{ end }}
+  </div>
+
+  {{ if and (.Site.Params.modules.showToc | default true) .TableOfContents }}
+  <aside class="toc" aria-label="本页目录">
+    <p class="toc-title">本页目录</p>
+    {{ .TableOfContents }}
+  </aside>
+  {{ end }}
 </article>
+<nav class="pager"><a href="{{ "/" | relURL }}">{{ .Site.Params.nav.back | default "返回首页" }}</a></nav>
 {{ end }}

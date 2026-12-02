@@ -1,0 +1,47 @@
+{{ define "main" }}
+{{ if .Site.Params.modules.showBreadcrumb | default true }}
+<nav class="crumb" aria-label="面包屑">
+  <a href="{{ "/" | relURL }}">{{ .Site.Params.nav.home | default "首页" }}</a>
+  <span class="sep" aria-hidden="true">/</span>
+  <span aria-current="page">{{ .Title }}</span>
+</nav>
+{{ end }}
+<section>
+  <header class="article-header">
+    <h1 class="article-title">{{ .Title }}</h1>
+    <p class="section-note">由内容树选题、依据已核对的详情页原文创作</p>
+  </header>
+
+  {{ with index .Site.Data "article-list-runtime" }}
+  {{ $items := sort .items "displayDate" "desc" }}
+  {{ if $items }}
+  <p class="list-summary">共 {{ len $items }} 篇<span class="dot"> · </span>最近更新 {{ (index $items 0).displayDate }}</p>
+  <div class="post-list">
+    {{ range $i, $item := $items }}
+    <article class="post-row{{ if eq $i 0 }} post-row--latest{{ end }}">
+      {{ with .displayDate }}
+      <time class="post-date" datetime="{{ . }}">
+        <span class="post-day">{{ substr . 8 2 }}</span>
+        <span class="post-ym">{{ substr . 0 7 }}</span>
+      </time>
+      {{ end }}
+      <div>
+        <h2 class="post-title"><a href="{{ printf "/articles/%s/" .id | relURL }}">{{ .title }}</a></h2>
+        {{ with .cardDesc }}<p class="post-summary">{{ . }}</p>{{ end }}
+        <p class="post-meta">
+          {{ range .questionLabels }}<span class="tag">问题 {{ .label }}</span>{{ end }}
+          {{ with .navCount }}<span class="post-evidence">依据 {{ . }} 个入口核对</span>{{ end }}
+        </p>
+      </div>
+    </article>
+    {{ end }}
+  </div>
+  {{ else }}
+  <div class="empty">
+    <h2>暂无文章</h2>
+    <p>内容树选题并创作后，文章会按时间倒序出现在这里。</p>
+  </div>
+  {{ end }}
+  {{ end }}
+</section>
+{{ end }}

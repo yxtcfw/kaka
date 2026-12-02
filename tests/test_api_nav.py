@@ -71,14 +71,81 @@ class TestApiNav(unittest.TestCase):
         self.assertNotIn("营销话术", desc)
         self.assertNotIn("话术", desc)
 
+    def test_desc_includes_objective_age_select_and_photo(self):
+        product = _product()
+        product.update({"age1": 18, "age2": 65, "isSelectNum": "支持选号", "isPhotos": "需传照片"})
+        desc = api_nav.desc_from_product(product)
+        self.assertIn("年龄18-65岁", desc)
+        self.assertIn("可选号", desc)
+        self.assertIn("需照片", desc)
+        self.assertNotIn("话术", desc)
+
+    def test_desc_respects_max_chars(self):
+        product = _product()
+        product.update({"age1": 18, "age2": 65, "isSelectNum": "支持选号", "isPhotos": "需传照片"})
+        self.assertLessEqual(len(api_nav.desc_from_product(product, 30)), 30)
+
+    def test_facts_from_detail_body_only_parses_labels(self):
+        body = "合约期限：12个月\n禁发地区：广东省,河南省\n配送方式：菜鸟\n编造：不存在"
+        facts = api_nav.facts_from_detail_body(body)
+        self.assertEqual(facts["contractPeriod"], "12个月")
+        self.assertEqual(facts["noCitys"], "广东省,河南省")
+        self.assertEqual(facts["ages"], "")
+        self.assertNotIn("编造", facts)
+
+    def test_excluded_region_count_exact(self):
+        self.assertEqual(api_nav.excluded_region_count("广东省,河南省,江苏省"), 3)
+        self.assertEqual(api_nav.excluded_region_count(""), 0)
+
+    def test_excluded_region_count_rejects_allowlist_and_vague(self):
+        for raw in ("仅限重庆", "仅发成都 南充 宜宾 达州", "仅支持北京", "仅可上海",
+                    "以运营商审核为准", "以实际审核为准", "以审核为准",
+                    "详询运营商", "以官方为准"):
+            self.assertEqual(api_nav.excluded_region_count(raw), 0, raw)
+        self.assertEqual(api_nav.excluded_region_count("广东省,河南省"), 2)
+
+    def test_excluded_region_count_splits_fullwidth_commas(self):
+        self.assertEqual(api_nav.excluded_region_count("黑龙江，辽宁，北京，新疆，西藏"), 5)
+        self.assertEqual(api_nav.excluded_region_count("广东省,河南省，江苏省"), 3)
+        self.assertEqual(api_nav.excluded_region_count("广东省，，河南省"), 2)
+
+    def test_key_facts_skip_allowlist_and_vague_blocked(self):
+        for raw in ("仅限重庆", "以运营商审核为准"):
+            body = f"合约期限：12个月\n禁发地区：{raw}"
+            labels = [f["label"] for f in api_nav.key_facts_from_detail(body)]
+            self.assertIn("合约", labels)
+            self.assertNotIn("禁发", labels, raw)
+
+    def test_enrich_nav_adds_facts_and_preserves_manual(self):
+        navs = [
+            {"navId": "api-1", "title": "A", "summary": "广电 29元192G", "tags": ["广电套餐"]},
+            {"navId": "manual-1", "title": "人工", "summary": "人工稿", "tags": ["人工"]},
+        ]
+        pages = [{"navId": "api-1", "body": "合约期限：12个月\n禁发地区：广东省,河南省"}]
+        stat = api_nav.enrich_nav_items(navs, pages)
+        self.assertEqual(stat, {"contractPeriod": 1, "noCitys": 1})
+        self.assertIn("12个月合约", navs[0]["tags"])
+        self.assertIn("禁发2地", navs[0]["tags"])
+        self.assertEqual(navs[1]["tags"], ["人工"])
+        self.assertEqual(navs[1]["summary"], "人工稿")
+
+    def test_enrich_nav_idempotent(self):
+        nav = {"navId": "api-1", "title": "A", "summary": "广电 29元192G", "tags": ["广电套餐"]}
+        pages = [{"navId": "api-1", "body": "合约期限：12个月\n禁发地区：广东省"}]
+        api_nav.enrich_nav_items([nav], pages)
+        once = dict(nav)
+        api_nav.enrich_nav_items([nav], pages)
+        self.assertEqual(nav, once)
+
     def test_map_product_specs_and_rel(self):
         cfg = {"categoryByIsp": {"广电": "广电套餐"}, "rel": "sponsored nofollow noopener"}
         mapped = api_nav.map_product(_product(), cfg)
-        self.assertEqual(mapped["category"], "广电套餐")
+        self.assertEqual(set(mapped.keys()),
+                         {"navId", "title", "summary", "url", "tags", "_marketing"})
         self.assertEqual(mapped["navId"], "api-5260")
-        self.assertNotIn("tonghua", mapped["specs"])  # 0 值不上屏
-        self.assertEqual(mapped["specs"]["tyLiuliang"], "192")
-        self.assertEqual(mapped["rel"], "sponsored nofollow noopener")
+        self.assertEqual(mapped["tags"][0], "广电套餐")  # tags[0] 为主分类
+        self.assertIn("192G通用", mapped["tags"])  # 规格转可读标签
+        self.assertNotIn("0分钟", mapped["tags"])  # 0 值不上屏
         self.assertIn("words", mapped["_marketing"])  # 内部字段，落盘前剔除
 
     def test_dedupe_keeps_pro_distinct_and_strips_marketing(self):
@@ -121,6 +188,57 @@ class TestApiNav(unittest.TestCase):
             self.assertEqual(report["added"], 1)
             after = json.loads((root / "data" / "navlinks.json").read_text(encoding="utf-8"))
             self.assertEqual(after["items"], [])
+
+    def test_key_facts_from_detail_official_only(self):
+        body = ("套餐资费：29元/月\n配送方式：菜鸟/京东/邮政随机\n激活方式：快递激活\n"
+                "年龄要求：18-65周岁\n合约期限：12个月\n禁发地区：北京市,广东省,西藏自治区\n")
+        self.assertEqual(api_nav.key_facts_from_detail(body), [
+            {"label": "合约", "value": "12个月"},
+            {"label": "禁发", "value": "3地"},
+            {"label": "年龄", "value": "18-65周岁"},
+            {"label": "配送", "value": "菜鸟/京东/邮政随机"},
+            {"label": "激活", "value": "快递激活"},
+        ])
+
+    def test_key_facts_missing_values_and_truncation(self):
+        self.assertEqual(api_nav.key_facts_from_detail("套餐资费：29元/月"), [])
+        body = "合约期限：长期有效不限期数且随套餐持续自动续约\n禁发地区：\n"
+        facts = api_nav.key_facts_from_detail(body, max_chars=6)
+        self.assertEqual(facts, [{"label": "合约", "value": "长期有效不限…"}])
+        self.assertEqual(api_nav.key_facts_from_detail(body, max_items=0), [])
+
+    def test_term_fact_only_exact_patterns_and_not_same_price(self):
+        self.assertIsNone(api_nav.term_fact_from_detail("次月起叠加10元减免包。", "19"))
+        self.assertIsNone(api_nav.term_fact_from_detail("次月起每月返10元赠金。", "19"))
+        self.assertIsNone(api_nav.term_fact_from_detail("次月起41元200G通用流量。", "41"))
+        self.assertEqual(
+            api_nav.term_fact_from_detail("次月起41元200G通用流量。", "29"),
+            {"label": "期限", "value": "次月起41元"},
+        )
+        self.assertEqual(
+            api_nav.term_fact_from_detail("第7个月起39元200G+300分钟。", "19"),
+            {"label": "期限", "value": "第7个月起39元"},
+        )
+        self.assertIsNone(api_nav.term_fact_from_detail("次月起全额收取，资源全量提供。"))
+
+    def test_term_fact_takes_earliest_changed_price(self):
+        body = "首月优惠19元。次月起19元继续。第7个月起39元恢复原资费。次月起49元另计。"
+        self.assertEqual(
+            api_nav.term_fact_from_detail(body, "19"),
+            {"label": "期限", "value": "第7个月起39元"},
+        )
+
+    def test_key_facts_place_term_after_contract(self):
+        body = ("合约期限：12个月\n次月起41元200G通用流量。\n禁发地区：广东省,河南省\n"
+                "年龄要求：18-65周岁\n配送方式：菜鸟\n激活方式：快递激活\n")
+        facts = api_nav.key_facts_from_detail(body, current_price="29")
+        self.assertEqual([f["label"] for f in facts],
+                         ["合约", "期限", "禁发", "年龄", "配送", "激活"])
+        self.assertEqual(facts[1], {"label": "期限", "value": "次月起41元"})
+
+    def test_current_price_from_tags_exact_only(self):
+        self.assertEqual(api_nav.current_price_from_tags(["联通套餐", "29元/月", "192G通用"]), "29")
+        self.assertIsNone(api_nav.current_price_from_tags(["约29元/月", "29元每月"]))
 
 
 def urllib_parse_qs(url):

@@ -3,7 +3,7 @@
 用途：零网络跑通「门禁 → 模型 → 提案」全链，并为坏样本提供可复现输入。
 
 纪律（复刻生产仓 mock.py 已验证行为）：
-- 只返回模型该产出的字段白名单；脚本注入字段（id/nodeId/author/byline/origin/url）
+- 只返回模型该产出的字段白名单；脚本注入字段（id/questionId/author/byline/origin/url）
   一律丢弃，保证「模型不得自创署名/id/URL」在结构上成立。
 - 骨架只保留脚本不保留数据内容：默认样本由内置确定性对象提供，
   也可通过 data 注入外部样本（测试用）。
@@ -21,7 +21,7 @@ MODEL_FIELDS = (
     "title", "summary", "contentMd", "tags", "citations", "bodyMd", "keyFacts",  # 文章/nav 短文
 )
 # 永不由模型产出：这些是脚本注入或人工决策字段。
-FORBIDDEN_FIELDS = ("id", "nodeId", "author", "byline", "origin", "url", "href")
+FORBIDDEN_FIELDS = ("id", "questionId", "author", "byline", "origin", "url", "href")
 
 
 def default_bundle() -> dict:

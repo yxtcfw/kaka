@@ -1,0 +1,60 @@
+{{ define "main" }}
+{{/* 桶内只存 navId；卡片详情从全站统一 runtime 查表，避免按省复制全量卡。 */}}
+{{ $cardData := index .Site.Data "nav-cards-runtime" | default dict }}
+{{ $cardIndex := newScratch }}
+{{ range ($cardData.items | default (slice)) }}{{ $cardIndex.Set .navId . }}{{ end }}
+{{ if .Site.Params.modules.showBreadcrumb | default true }}
+<nav class="crumb" aria-label="面包屑">
+  <a href="{{ "/" | relURL }}">{{ .Site.Params.nav.home | default "首页" }}</a>
+  <span class="sep" aria-hidden="true">/</span>
+  <span aria-current="page">{{ .Title }}</span>
+</nav>
+{{ end }}
+<section class="region-page">
+  <header class="article-header">
+    <h1 class="article-title">{{ .Params.regionShort | default .Title }}</h1>
+    <p class="section-note">{{ .Site.Params.regionIntro | default "按官方详情中的地区限制整理，仅列出本地区可办理的套餐。" }}</p>
+  </header>
+
+  <p class="nav-ledger region-stats">
+    {{ .Params.regionName }} · 全省可办 <strong>{{ .Params.availableCount }}</strong>
+    <span class="sep">·</span>部分城市 <strong>{{ .Params.cityLimitedCount }}</strong>
+    <span class="sep">·</span>明确不办 <strong>{{ .Params.blockedCount }}</strong>
+  </p>
+
+  <div class="section-head"><h2 class="section-title">全省可办理</h2></div>
+  {{ with .Params.regionAvailable }}
+  <div class="nav-grid">
+    {{ range $navId := . }}{{ with $cardIndex.Get $navId }}
+    {{ $card := . }}
+    {{ $variant := "available" }}{{ if $card.scopeText }}{{ $variant = "city" }}{{ end }}
+    {{ partial "simcard.html" (dict "card" $card "variant" $variant) }}
+    {{ end }}{{ end }}
+  </div>
+  {{ else }}
+  <p class="empty-note">{{ $.Site.Params.regionEmpty | default "本地区暂无全省可办理套餐，可查看下方城市范围或首页全部入口。" }}</p>
+  {{ end }}
+
+  {{ with .Params.regionCityLimited }}
+  <div class="section-head region-city-head"><h2 class="section-title">仅部分城市可办</h2></div>
+  <p class="section-note">{{ $.Site.Params.regionCityNote | default "以下套餐依据官方详情只覆盖部分城市，具体范围见卡片标注。" }}</p>
+  <div class="nav-grid">
+    {{ range $entry := . }}{{ with $cardIndex.Get $entry.navId }}
+    {{ $card := . }}
+    {{ partial "simcard.html" (dict "card" $card "variant" "city" "badgeText" $entry.scopeText "badgeKind" "city" "hideBlock" "yes") }}
+    {{ end }}{{ end }}
+  </div>
+  {{ end }}
+
+  {{ with .Params.regionBlocked }}
+  <div class="section-head region-blocked-head"><h2 class="section-title">明确不办</h2></div>
+  <div class="nav-grid">
+    {{ range $navId := . }}{{ with $cardIndex.Get $navId }}
+    {{ partial "simcard.html" (dict "card" . "variant" "blocked" "badgeText" "本地区不办" "badgeKind" "blocked" "hideBlock" "yes") }}
+    {{ end }}{{ end }}
+  </div>
+  {{ end }}
+
+  <p class="region-disclaimer">{{ .Params.regionNote }}</p>
+</section>
+{{ end }}

@@ -2,7 +2,7 @@
 
 设计纪律：
 - grow 只消费 {grouped, newNodes, note}；adapter 严格收敛这三个字段，
-  丢弃模型可能夹带的 nodeId/id/author/byline/origin/url/href 脚本字段。
+  丢弃模型可能夹带的 questionId/id/author/byline/origin/url/href 脚本字段。
 - 硬约束（parent 合法性/深度/节点数/重复 label/id）仍由 grow.py 校验，
   模型产出只作候选，adapter 不自行美化或补 id。
 - 失败路径（缺 key / 全 provider 失败 / 非法 JSON）不返回 None（grow 会直接 .get()），
@@ -20,7 +20,7 @@ from .prompts import build_grow_prompt
 # adapter 允许的提案字段（与 grow 消费契约一致）
 ALLOWED_TOP = ("grouped", "newNodes", "note")
 ALLOWED_NODE = ("label", "parent", "topic", "keywords")
-FORBIDDEN = ("id", "nodeId", "author", "byline", "origin", "url", "href")
+FORBIDDEN = ("id", "questionId", "author", "byline", "origin", "url", "href")
 
 
 def normalize_suggestion(data: Any, note_prefix: str = "") -> dict:

@@ -1,7 +1,7 @@
 """articles —— 文章创作闭环（N6）。
 
-纪律：nav 详情页全文是唯一事实层；不存在信源集合与分级；站外链接只作出口；
-创作输入为内容树 + nav 详情页 + prompt 风格；调研由 prompt 声明，模型有能力
+纪律：事实层来自 nav 详情页正文，配置开启时可加入已审核人工稿作参考答案（带 sourceId）；
+不存在信源集合与分级；站外链接只作出口；创作输入为内容树 + 事实层 + prompt 风格；模型有能力
 可自行补充背景、无能力则跳过，不落盘、不进事实层、不产数字；模型只写结构与
 表达，id/署名/URL 由脚本注入；质量失败跳过不写兜底模板。
 """
@@ -11,8 +11,8 @@ from .briefs import (BRIEF_FIELDS, DEFAULT_BRIEF_CONFIG, build_brief_prompt,
                      compose_brief, deterministic_brief, load_brief_config,
                      normalize_brief)
 from .facts import (build_fact_sheet, build_material_pack, fact_sheet_digest,
-                    load_fact_config, numeric_facts_from_pages,
-                    rank_nav_pages_for_node)
+                    load_fact_config, manual_reference_for_node,
+                    numeric_facts_from_pages, rank_nav_pages_for_node)
 from .quality import (DEFAULT_QUALITY_CONFIG, check_content_quality,
                       load_quality_config, quality_failure)
 from .run import STAGE, _nav_details_passed, run_write_articles
@@ -27,7 +27,8 @@ __all__ = [
     "build_fact_sheet", "build_material_pack", "check_content_quality",
     "compose_brief", "compose_bundle", "deterministic_brief", "fact_sheet_digest",
     "load_article_config", "load_brief_config", "load_fact_config",
-    "load_quality_config", "normalize_brief", "normalize_bundle",
+    "load_quality_config", "manual_reference_for_node",
+    "normalize_brief", "normalize_bundle",
     "numeric_facts_from_pages", "quality_failure", "rank_nav_pages_for_node",
     "run_write_articles",
     "_nav_details_passed",

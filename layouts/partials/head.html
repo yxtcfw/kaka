@@ -1,5 +1,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
 <title>{{ if .Title }}{{ .Title }} · {{ end }}{{ .Site.Title }}</title>
-<meta name="description" content="{{ .Site.Params.description }}">
+<meta name="description" content="{{ .Description | default .Site.Params.description }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:title" content="{{ .Title | default .Site.Title }}">
+<meta property="og:description" content="{{ .Description | default .Site.Params.description }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:site_name" content="{{ .Site.Title }}">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#1d4ed8">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"{{ .Title | default .Site.Title }}","url":"{{ .Permalink }}","description":"{{ .Description | default .Site.Params.description }}"}
+</script>
+{{ $ldPages := dict }}
+{{ with index .Site.Data "jsonld-runtime" }}{{ $ldPages = .pages | default dict }}{{ end }}
+{{ with index $ldPages .RelPermalink }}
+<script type="application/ld+json">{{ . }}</script>
+{{ end }}
 <link rel="stylesheet" href="{{ "/css/site.css" | relURL }}">

@@ -16,6 +16,7 @@ import re
 from pathlib import Path
 from typing import Any, Callable, Optional
 
+from .compat import tree_nodes as compatible_tree_nodes
 from .store import load_json, write_report
 
 STAGE = "prune"
@@ -23,6 +24,13 @@ DEFAULT_ACTIVE_IMPRESSIONS = 100
 DEFAULT_ACTIVE_CLICKS = 5
 DEFAULT_WATCH_IMPRESSIONS = 20
 DEFAULT_MIN_PAGES = 1
+
+
+def _as_tree_ids(value: Any) -> list[str]:
+    """questionId 归一为字符串数组：新数据为列表，旧单值字符串兼容读入。"""
+    if isinstance(value, str):
+        value = [value]
+    return [str(x) for x in (value or []) if str(x).strip()]
 
 
 def slugify(value: Any) -> str:
@@ -118,9 +126,9 @@ def run_prune(
 
     articles = articles_doc_local.get("articles") or [] if isinstance(articles_doc_local, dict) else []
     nav_items = nav_doc.get("items") or [] if isinstance(nav_doc, dict) else []
-    tree_nodes = tree.get("nodes") or [] if isinstance(tree, dict) else []
+    nodes = compatible_tree_nodes(tree)
     by_id = {
-        node["id"]: node for node in tree_nodes if isinstance(node, dict) and node.get("id")
+        node["id"]: node for node in nodes if isinstance(node, dict) and node.get("id")
     }
 
     decisions: list[dict] = []
@@ -134,7 +142,7 @@ def run_prune(
         decisions.append(
             {
                 "id": article.get("id", ""),
-                "nodeId": article.get("nodeId", ""),
+                "questionId": _as_tree_ids(article.get("questionId")),
                 "page": page,
                 "state": state,
                 "metrics": row if row else None,
@@ -152,9 +160,10 @@ def run_prune(
 
     grouped: dict[str, list[dict]] = {}
     for decision in decisions:
-        node_id = decision.get("nodeId")
-        if node_id:
-            grouped.setdefault(str(node_id), []).append(decision)
+        # 一条内容可能解决多个问题（questionId 数组），每个问题组都计入。
+        for node_id in decision.get("questionId") or []:
+            if str(node_id).strip():
+                grouped.setdefault(str(node_id), []).append(decision)
 
     min_pages = int(rules.get("minPagesForNodeReview", DEFAULT_MIN_PAGES))
     tree_proposals: list[dict] = []
@@ -166,7 +175,7 @@ def run_prune(
         node = by_id.get(node_id) or {}
         tree_proposals.append(
             {
-                "nodeId": node_id,
+                "questionId": node_id,
                 "label": node.get("label", node_id),
                 "action": "review",
                 "reason": "no-traffic-on-all-articles",

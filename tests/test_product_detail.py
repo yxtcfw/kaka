@@ -74,9 +74,8 @@ class TestProductDetail(unittest.TestCase):
             (root / "config" / "api-nav.json").write_text(
                 json.dumps({"detailEndpoint": "https://api.test/detail"}), encoding="utf-8")
             (root / "data" / "navlinks.json").write_text(json.dumps({
-                "items": [{"navId": "api-1", "productId": 1,
-                           "title": "广电飞花卡",
-                           "promoUrl": "https://x.com/p?tk=tk1&pro=pro1"}],
+                "items": [{"navId": "api-1", "title": "广电飞花卡",
+                           "url": "https://x.com/p?tk=tk1&pro=pro1"}],
             }, ensure_ascii=False), encoding="utf-8")
             details = {"schema": "nav-details/v1", "pages": []}
             (root / "data" / "nav-details.json").write_text(
@@ -99,8 +98,8 @@ class TestProductDetail(unittest.TestCase):
             (root / "config" / "api-nav.json").write_text(
                 json.dumps({"detailEndpoint": "https://api.test/detail"}), encoding="utf-8")
             (root / "data" / "navlinks.json").write_text(json.dumps({
-                "items": [{"navId": "api-1", "productId": 1, "title": "广电飞花卡",
-                           "promoUrl": "https://x.com/p?tk=tk1&pro=pro1"}],
+                "items": [{"navId": "api-1", "title": "广电飞花卡",
+                           "url": "https://x.com/p?tk=tk1&pro=pro1"}],
             }, ensure_ascii=False), encoding="utf-8")
             (root / "data" / "nav-details.json").write_text(
                 json.dumps({"schema": "nav-details/v1", "pages": []}, ensure_ascii=False),

@@ -1,0 +1,12 @@
+{
+  "schema": "rules/exposure-questions/v1",
+  "enabled": true,
+  "minImpressions": 1000,
+  "minClicks": 0,
+  "maxTermsPerPage": 3,
+  "maxSignalsPerRun": 30,
+  "sourcePrefix": "exposure",
+  "allowNewTerms": true,
+  "pagePrefixes": ["/nav/", "/articles/", "/topics/"],
+  "_comment": "A 类规则（2026-12-02）：高曝光页先按 navId/questionId/topics 归因加权；无归属页只取真实标题与标签做新候选，阈值 1000 次曝光，不伪造词面。"
+}

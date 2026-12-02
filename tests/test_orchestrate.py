@@ -28,6 +28,109 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(before, after)
         self.assertTrue(status["ok"])
 
+    def test_default_stage_order_matches_target_pipeline(self):
+        self.assertEqual(list(orchestrate.DEFAULT_STAGES), [
+            "collect", "metrics", "questions", "tree", "sync", "images",
+            "articles", "build"])
+        for stage in ("sync", "images", "questions"):
+            self.assertIn(stage, orchestrate.DEFAULT_RUNNERS)
+        seen = {}
+
+        def fake_sync(root, ctx):
+            seen["network"] = ctx["network"]
+            seen["dry_run"] = ctx["dry_run"]
+            return {"stage": "sync", "ok": True, "skipped": True}
+
+        status = orchestrate.run_pipeline(
+            ".", stages=["sync"], runners={"sync": fake_sync},
+            network=False, dry_run=True,
+        )
+        self.assertTrue(status["ok"])
+        self.assertFalse(seen["network"])
+        self.assertTrue(seen["dry_run"])
+
+    def test_sync_stage_failure_with_network_is_not_masked_as_skipped(self):
+        import unittest.mock as mock
+        import orchestrate as orch
+
+        fake = {"stage": "sync-catalog", "ok": False, "skipped": False, "failed": 3}
+        with mock.patch("sync_catalog.run_catalog_sync", return_value=fake):
+            report = orch._sync_stage(Path("."), {"network": True, "dry_run": False})
+        self.assertFalse(report["ok"])
+        self.assertFalse(report["skipped"])
+
+    def test_images_stage_skips_without_network_and_never_writes(self):
+        import unittest.mock as mock
+        import orchestrate as orch
+
+        with mock.patch("sync_images.run_sync_images") as run:
+            report = orch._images_stage(Path("."), {"network": False, "dry_run": False})
+        run.assert_not_called()
+        self.assertTrue(report["skipped"])
+        self.assertTrue(report["ok"])
+
+    def test_images_stage_with_network_respects_dry_run(self):
+        import unittest.mock as mock
+        import orchestrate as orch
+
+        fake = {"stage": "sync-images", "ok": True, "wrote": False, "mapped": 60,
+                "skipped": {"unknownNav": 1, "noImage": 0, "invalid": 0}}
+        with mock.patch("sync_images.run_sync_images", return_value=fake) as run:
+            report = orch._images_stage(Path("."), {"network": True, "dry_run": True})
+        run.assert_called_once_with(Path("."), network=True, dry_run=True)
+        self.assertEqual(report["stage"], "images")
+        self.assertTrue(report["ok"])
+        self.assertFalse(report["skipped"])
+        self.assertEqual(report["skipReasons"]["unknownNav"], 1)
+
+    def test_collect_stage_platform_skips_are_not_stage_skip(self):
+        import unittest.mock as mock
+        import orchestrate as orch
+
+        fake = {"stage": "collect", "count": 10, "wrote": True,
+                "skipped": [{"platform": "google", "reason": "请求超时"},
+                            {"platform": "sogou", "reason": "HTTP 502"}]}
+        with mock.patch("collect.collect", return_value=(None, fake)):
+            report = orch._collect_stage(Path("."), {
+                "network": True, "dry_run": False,
+                "now_fn": lambda: "2026-12-02",
+            })
+        self.assertTrue(report["ok"])
+        self.assertFalse(report["skipped"])
+        self.assertEqual(len(report["skipReasons"]), 2)
+
+    def test_collect_stage_global_skip_still_marks_skipped(self):
+        import unittest.mock as mock
+        import orchestrate as orch
+
+        fake = {"stage": "collect", "count": 0, "wrote": False,
+                "skipped": [{"platform": "*", "reason": "未注入 fetch_fn，网络采集未启用"}]}
+        with mock.patch("collect.collect", return_value=(None, fake)):
+            report = orch._collect_stage(Path("."), {
+                "network": False, "dry_run": True,
+                "now_fn": lambda: "2026-12-02",
+            })
+        self.assertTrue(report["ok"])
+        self.assertTrue(report["skipped"])
+        self.assertIn("未注入", report["reason"])
+
+    def test_questions_stage_passes_metrics_doc_and_apply(self):
+        import unittest.mock as mock
+        import orchestrate as orch
+
+        metrics_doc = {"schema": "metrics/v1", "rows": []}
+        with mock.patch("tree.cli.run_tree_stage", return_value={
+                "stage": "questions", "ok": True}) as run:
+            report = orch._questions_stage(Path("."), {
+                "dry_run": False, "apply": True,
+                "now_fn": lambda: "2026-12-02",
+                "metrics_doc": metrics_doc,
+            })
+        self.assertTrue(report["ok"])
+        kwargs = run.call_args.kwargs
+        self.assertIs(kwargs["metrics_doc"], metrics_doc)
+        self.assertTrue(kwargs["apply"])
+
     def test_failed_stage_marks_status_failed_but_keeps_running(self):
         calls = []
 

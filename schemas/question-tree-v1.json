@@ -1,0 +1,242 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "question-tree/v1",
+  "title": "问题概念树契约",
+  "description": "内容树的每个节点是一类问题（QuestionConcept），不是主题分类桶。树只生产问题，自身不持有任何外部内容引用；内容通过 content-items/v1 的 questionId 数组单向关联本契约节点。本契约不依赖第三方校验库，校验器只需实现 JSON Schema 的受限子集（见 x-supportedKeywords）。",
+  "type": "object",
+  "required": [
+    "schema",
+    "version",
+    "theme",
+    "concepts"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "question-tree/v1"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "theme": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "updatedAt": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "concepts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/QuestionConcept"
+      }
+    }
+  },
+  "definitions": {
+    "Intent": {
+      "type": "string",
+      "enum": [
+        "location",
+        "selection",
+        "comparison",
+        "eligibility",
+        "procedure",
+        "risk",
+        "specification",
+        "troubleshoot",
+        "cost",
+        "validity"
+      ]
+    },
+    "ConceptId": {
+      "type": "string",
+      "pattern": "^q-[a-z0-9][a-z0-9-]{1,63}$"
+    },
+    "QuestionConcept": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "prefLabel",
+        "definition",
+        "intent",
+        "keywords",
+        "slug"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/ConceptId"
+        },
+        "type": {
+          "const": "QuestionConcept"
+        },
+        "prefLabel": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 120
+        },
+        "altLabel": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "uniqueItems": true
+        },
+        "definition": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 500
+        },
+        "scopeNote": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "intent": {
+          "$ref": "#/definitions/Intent"
+        },
+        "broader": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ConceptId"
+          },
+          "uniqueItems": true
+        },
+        "related": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ConceptId"
+          },
+          "uniqueItems": true
+        },
+        "parent": {
+          "$ref": "#/definitions/ConceptId"
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ConceptId"
+          },
+          "uniqueItems": true
+        },
+        "keywords": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "slug": {
+          "type": "string",
+          "pattern": "^topic:[a-z0-9][a-z0-9-]{0,63}$"
+        },
+        "origin": {
+          "type": "string",
+          "enum": [
+            "manual",
+            "auto-reviewed"
+          ]
+        }
+      }
+    }
+  },
+  "x-supportedKeywords": [
+    "$ref",
+    "type",
+    "enum",
+    "const",
+    "pattern",
+    "minLength",
+    "maxLength",
+    "minimum",
+    "maximum",
+    "items",
+    "uniqueItems",
+    "minItems",
+    "required",
+    "properties",
+    "additionalProperties"
+  ],
+  "x-forbiddenFields": [
+    "articles",
+    "articleIds",
+    "navIds",
+    "navlinks",
+    "contentRefs",
+    "contents",
+    "contentIds",
+    "url",
+    "href",
+    "links",
+    "sourceUrl",
+    "backlinks",
+    "body",
+    "evidence",
+    "confidence",
+    "term",
+    "source",
+    "query",
+    "status",
+    "publishedAt",
+    "price",
+    "specs"
+  ],
+  "x-semanticRules": [
+    {
+      "id": "QT001",
+      "severity": "error",
+      "rule": "树节点不得持有任何外部内容引用或内容实体字段；字段白名单由 QuestionConcept.properties 定义，additionalProperties=false 强制，x-forbiddenFields 为显式人读清单。"
+    },
+    {
+      "id": "QT002",
+      "severity": "error",
+      "rule": "id 全局唯一；broader/related/parent/children 若出现，每项必须指向本树内已存在的概念 id，且不得指向自身。"
+    },
+    {
+      "id": "QT003",
+      "severity": "error",
+      "rule": "parent 与 children 必须双向一致；parent/broader 构成的层级指向不得成环。related 是对称关系，允许 A 与 B 互指，不参与环检测。"
+    },
+    {
+      "id": "QT004",
+      "severity": "warning",
+      "rule": "prefLabel 必须是一类可回答的问题陈述，不得是裸主题桶（如仅写“运营商”“资费套餐”“数码产品”）；此项需人工审核，脚本只提示不阻断。"
+    },
+    {
+      "id": "QT005",
+      "severity": "error",
+      "rule": "候选证据不进树：keywords/altLabel 只保存归一后的词，不得携带 source/confidence/evidence/status 等候选层字段。"
+    },
+    {
+      "id": "QT006",
+      "severity": "error",
+      "rule": "intent 必须来自通用枚举，各主题站点不得自造主题专属意图值。"
+    },
+    {
+      "id": "QT007",
+      "severity": "warning",
+      "rule": "同 intent 下 prefLabel 语义不得重复；重复时须人工合并为一类问题，不得靠新增节点扩量。"
+    }
+  ],
+  "x-slotMapping": {
+    "prefLabel": "SKOS.prefLabel / schema.org Question.name",
+    "altLabel": "SKOS.altLabel",
+    "definition": "SKOS.definition / schema.org Question.text（问题类的定义，不是回答）",
+    "scopeNote": "SKOS.scopeNote",
+    "broader": "SKOS.broader",
+    "related": "SKOS.related",
+    "intent": "本契约自定义通用意图枚举，不来自 SKOS",
+    "keywords": "归一后的原始词面，证据留档在 question-candidates/v1",
+    "id": "对应 content-items/v2 顶层 questionId 的元素"
+  }
+}

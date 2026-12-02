@@ -12,7 +12,7 @@ Python 构建入口负责把数据转成 `content/generated/` 下的临时内容
 1. **数据只读**：Hugo 不写 `data/`，不触发建树/创作；构建入口也只写 `content/generated/`
    与 `public/`，不触碰人工内容。
 2. **稳定 ID 即分类标识**：树节点 `id`（`n1`、`auto-<sha8>`）是稳定分类键，
-   文章 `nodeId` 用它归属；节点 ID 不得在构建期重算。
+   文章 `questionId` 用它归属；节点 ID 不得在构建期重算。
 3. **构建与回写顺序**：固定流水线在回写前完成页面构建；回写成功后用内置 token 显式
    dispatch `site-build-check-and-deploy`（GITHUB_TOKEN 的 push 不会触发其他 workflow）。
 4. **失败不伪装成功**：缺 `hugo.toml` / `data/tree.json` / Hugo 可执行文件，或 Hugo 退出码非 0，
@@ -23,7 +23,7 @@ Python 构建入口负责把数据转成 `content/generated/` 下的临时内容
 | 文件 | 必需 | 关键字段 | 用途 |
 |---|---|---|---|
 | `data/tree.json` | 是 | `schema=tree/v1`、`root`、`nodes[].id/label/topic/parent` | 分类导航；节点为空时渲染空分类页 |
-| `data/articles.json` | 否 | `articles[].id/title/body/nodeId/cardDesc/links/origin` | 生成文章页 `/articles/<id>/` |
+| `data/articles.json` | 否 | `articles[].id/title/body/questionId/cardDesc/links/origin` | 生成文章页 `/articles/<id>/` |
 | `data/navlinks.json` | 否 | `items[].navId/cardDesc/category/title/url/promoUrl/rel/hasContent` | 首页入口卡 + 出站出口；`description` 仅审核留档不上屏，`url/promoUrl` 是推广出口 |
 | `data/nav-details.json` | 否 | `pages[].navId/title/body/intro/productId/source` | nav 详情页事实层；`body` 为官方转录原文，非空才建页 |
 | `data/status.json` | 否 | `generatedAt/ok/stages[].stage/skipped/ok/reason` | 运行状态页 `/status/` |
@@ -39,7 +39,7 @@ python3 scripts/build_site.py --root . [--dry-run] [--out public] [--hugo-bin ..
 3. `--dry-run` 只输出计划：不生成内容页、不执行 Hugo、零写盘。
 4. 清空并重建 `content/generated/`：
    - 按 `articles.json` 写 `articles/<id>.md`（front matter 注入
-     `title/layout/url/nodeId/cardDesc/outbound/origin`，正文来自数据 `body`）；
+     `title/layout/url/questionId/cardDesc/outbound/origin`，正文来自数据 `body`）；
    - 按 `navlinks.json` × `nav-details.json` 写 `nav/<navId>.md`：**仅当 nav-details 中该
      navId 有非空 `body` 才建页**；front matter 注入 `title/layout=nav/url/navId/outbound/
      rel/cardDesc/category`，`outbound = promoUrl or url`、`rel` 固定 `sponsored nofollow
@@ -65,7 +65,7 @@ python3 scripts/build_site.py --root . [--dry-run] [--out public] [--hugo-bin ..
 - 无 `data/navlinks.json` 或 `data/nav-details.json` → 不生成 nav 详情页，首页卡片退化为出口直跳或纯文本，不报错。
 - nav 有卡片但无 `body` → 不生成详情页，首页直跳推广链接；有 `body` 但无 `promoUrl/url` → 生成详情页、文末无出站口。
 - 无 `data/status.json` → 不生成状态页，`/status/` 保留骨架提示「尚无运行状态数据」。
-- 文章缺 `nodeId` 或 `nodeId` 不在树中 → 仍生成文章页，但分类标记为原值，不回写树。
+- 文章缺 `questionId` 或 `questionId` 不在树中 → 仍生成文章页，但分类标记为原值，不回写树。
 
 ## 与产线的连接点
 

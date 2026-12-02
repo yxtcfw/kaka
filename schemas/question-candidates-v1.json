@@ -1,0 +1,218 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "question-candidates/v1",
+  "title": "问题候选契约",
+  "description": "联想词到问题类的中间证据层。候选记录保留原始词面与来源留痕，用于人工判定问题类；它不属于内容实体，也不属于内容树，默认只产出、不写树。字段与 question-tree/v1 严格隔离。",
+  "type": "object",
+  "required": [
+    "schema",
+    "version",
+    "theme",
+    "candidates"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "question-candidates/v1"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "theme": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "collectedAt": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "candidates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/QuestionCandidate"
+      }
+    }
+  },
+  "definitions": {
+    "Intent": {
+      "type": "string",
+      "enum": [
+        "location",
+        "selection",
+        "comparison",
+        "eligibility",
+        "procedure",
+        "risk",
+        "specification",
+        "troubleshoot",
+        "cost",
+        "validity"
+      ]
+    },
+    "ConceptId": {
+      "type": "string",
+      "pattern": "^q-[a-z0-9][a-z0-9-]{1,63}$"
+    },
+    "EvidenceField": {
+      "type": "string",
+      "enum": [
+        "term",
+        "source",
+        "query"
+      ]
+    },
+    "QuestionCandidate": {
+      "type": "object",
+      "required": [
+        "term",
+        "source",
+        "query",
+        "candidateQuestion",
+        "intent",
+        "confidence",
+        "evidence",
+        "status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "term": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "candidateQuestion": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 120
+        },
+        "intent": {
+          "$ref": "#/definitions/Intent"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/EvidenceField"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "candidate",
+            "accepted",
+            "rejected"
+          ]
+        },
+        "matchedConceptId": {
+          "$ref": "#/definitions/ConceptId"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      }
+    }
+  },
+  "x-supportedKeywords": [
+    "$ref",
+    "type",
+    "enum",
+    "const",
+    "pattern",
+    "minLength",
+    "maxLength",
+    "minimum",
+    "maximum",
+    "items",
+    "uniqueItems",
+    "minItems",
+    "required",
+    "properties",
+    "additionalProperties"
+  ],
+  "x-forbiddenFields": [
+    "concepts",
+    "tree",
+    "questionId",
+    "body",
+    "url",
+    "href",
+    "image",
+    "articles",
+    "navIds",
+    "contentRefs",
+    "publishedAt",
+    "price",
+    "evidenceText",
+    "evidenceUrl",
+    "rawBody"
+  ],
+  "x-semanticRules": [
+    {
+      "id": "QC001",
+      "severity": "error",
+      "rule": "evidence 只能列字段名（term/source/query），不得内嵌原文全文、链接或正文；原文仍留在 term/source/query 三个字段中。"
+    },
+    {
+      "id": "QC002",
+      "severity": "error",
+      "rule": "候选证据层与树隔离：候选文档不得含 concepts/tree 字段，树文档不得含候选字段；两层只通过人工审核后的 matchedConceptId 建立引用。"
+    },
+    {
+      "id": "QC003",
+      "severity": "error",
+      "rule": "confidence 只是人工排序权重，不得作为自动写树依据；status=candidate 是默认且唯一可由脚本产出的值。"
+    },
+    {
+      "id": "QC004",
+      "severity": "error",
+      "rule": "status=accepted/rejected 必须附带 reason；accepted 还必须有 matchedConceptId，表示人工已判定归入哪一类问题。"
+    },
+    {
+      "id": "QC005",
+      "severity": "error",
+      "rule": "matchedConceptId 若出现，必须能在对应主题的 question-tree/v1 文档中找到同 id 节点；不允许孤儿引用。"
+    },
+    {
+      "id": "QC006",
+      "severity": "warning",
+      "rule": "candidateQuestion 是问题类建议陈述，不得直接包含具体数字、价格或承诺；事实留在内容层与 nav 详情页事实层。"
+    },
+    {
+      "id": "QC007",
+      "severity": "error",
+      "rule": "intent 必须来自与 question-tree/v1 完全相同的通用枚举，跨主题语义一致。"
+    }
+  ],
+  "x-slotMapping": {
+    "term": "signals/v1.term（原样保留，可追溯到采集源）",
+    "source": "signals/v1.source",
+    "query": "signals/v1.query",
+    "candidateQuestion": "归入 QuestionConcept.prefLabel 的候选陈述",
+    "intent": "QuestionConcept.intent",
+    "confidence": "本契约自定义排序权重，不进树",
+    "evidence": "字段名清单，不进树",
+    "status": "人工审核状态，不进树",
+    "matchedConceptId": "QuestionConcept.id（审核后单向引用）"
+  }
+}

@@ -1,0 +1,6040 @@
+{
+  "schema": "nav-cards-runtime/v1",
+  "items": [
+    {
+      "navId": "api-5260",
+      "title": "广电飞花卡3.0【29元192G】",
+      "summary": "广电 29元192G高速流量，通用192G",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=3bc1c6eead648fab",
+      "tags": [
+        "广电套餐",
+        "广电",
+        "topic:operators",
+        "29元/月",
+        "192G通用"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "29元/月"
+        },
+        {
+          "label": "通用",
+          "value": "192G"
+        },
+        {
+          "label": "年龄",
+          "value": "18-65周岁"
+        },
+        {
+          "label": "合约",
+          "value": "12个月"
+        },
+        {
+          "label": "配送",
+          "value": "菜鸟"
+        },
+        {
+          "label": "激活",
+          "value": "快递激活"
+        },
+        {
+          "label": "禁发",
+          "value": "8地"
+        }
+      ],
+      "sim": {
+        "headline": "¥29/月 · 192G",
+        "price": "¥29",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "12个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "192G",
+            "tone": "brand"
+          },
+          {
+            "label": "年龄",
+            "value": "18-65周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥29"
+          },
+          {
+            "label": "通用流量",
+            "value": "192G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "—"
+          },
+          {
+            "label": "合约期",
+            "value": "12个月"
+          }
+        ],
+        "blockText": "禁发 8 个地区，其余地区可发"
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261021/ea5e943c378a409e9cb96e35ede9dd7f.jpg"
+    },
+    {
+      "navId": "api-4779",
+      "title": "广电飞甜卡【29元230G】",
+      "summary": "广电 29元200G参加活动免费领取30G，通用230G",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=1ca5b53f89089b1b",
+      "tags": [
+        "广电套餐",
+        "广电",
+        "29元/月",
+        "230G通用"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "29元/月"
+        },
+        {
+          "label": "期限",
+          "value": "次月起41元"
+        },
+        {
+          "label": "通用",
+          "value": "230G"
+        },
+        {
+          "label": "年龄",
+          "value": "18-65周岁"
+        },
+        {
+          "label": "合约",
+          "value": "半年"
+        },
+        {
+          "label": "配送",
+          "value": "菜鸟/京东/邮政随机"
+        },
+        {
+          "label": "激活",
+          "value": "快递激活"
+        },
+        {
+          "label": "禁发",
+          "value": "24地"
+        }
+      ],
+      "sim": {
+        "headline": "¥29/月 · 230G",
+        "price": "¥29",
+        "chips": [
+          {
+            "label": "期限",
+            "value": "次月起41元",
+            "tone": "price"
+          },
+          {
+            "label": "合约",
+            "value": "半年",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "230G",
+            "tone": "brand"
+          },
+          {
+            "label": "年龄",
+            "value": "18-65周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥29"
+          },
+          {
+            "label": "通用流量",
+            "value": "230G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "—"
+          },
+          {
+            "label": "合约期",
+            "value": "半年"
+          }
+        ],
+        "blockText": "禁发 24 个地区，其余地区可发"
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261021/57dc222105634cac8d20a16e818bc113.jpg"
+    },
+    {
+      "navId": "api-5261",
+      "title": "重庆专享联通卡【19元150G+200分钟】",
+      "summary": "联通 19元150G+200分钟，通用150G·通话200分钟",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=eac010d020e8a500",
+      "tags": [
+        "联通套餐",
+        "联通",
+        "topic:operators",
+        "topic:entry",
+        "19元/月",
+        "150G通用",
+        "200分钟"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "19元/月"
+        },
+        {
+          "label": "通用",
+          "value": "150G"
+        },
+        {
+          "label": "通话",
+          "value": "200分钟"
+        },
+        {
+          "label": "年龄",
+          "value": "18-24周岁"
+        },
+        {
+          "label": "合约",
+          "value": "24个月"
+        },
+        {
+          "label": "配送",
+          "value": "本地上门"
+        },
+        {
+          "label": "激活",
+          "value": "面对面激活"
+        }
+      ],
+      "sim": {
+        "headline": "¥19/月 · 150G",
+        "price": "¥19",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "24个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "150G",
+            "tone": "brand"
+          },
+          {
+            "label": "通话",
+            "value": "200分钟",
+            "tone": "green"
+          },
+          {
+            "label": "年龄",
+            "value": "18-24周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥19"
+          },
+          {
+            "label": "通用流量",
+            "value": "150G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "200分钟"
+          },
+          {
+            "label": "合约期",
+            "value": "24个月"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261110/1134d08159ad4475926b307f2cdf9066.jpg"
+    },
+    {
+      "navId": "api-5367",
+      "title": "联通重庆专属卡【19元200G+300分钟】",
+      "summary": "联通 19元200G+300分钟，通用200G·通话300分钟",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=2e09eae404942f22",
+      "tags": [
+        "联通套餐",
+        "联通",
+        "19元/月",
+        "200G通用",
+        "300分钟"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "19元/月"
+        },
+        {
+          "label": "期限",
+          "value": "第7个月起39元"
+        },
+        {
+          "label": "通用",
+          "value": "200G"
+        },
+        {
+          "label": "通话",
+          "value": "300分钟"
+        },
+        {
+          "label": "年龄",
+          "value": "18-60周岁"
+        },
+        {
+          "label": "合约",
+          "value": "12个月"
+        },
+        {
+          "label": "配送",
+          "value": "本地上门"
+        },
+        {
+          "label": "激活",
+          "value": "工作人员激活"
+        }
+      ],
+      "sim": {
+        "headline": "¥19/月 · 200G",
+        "price": "¥19",
+        "chips": [
+          {
+            "label": "期限",
+            "value": "第7个月起39元",
+            "tone": "price"
+          },
+          {
+            "label": "合约",
+            "value": "12个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "200G",
+            "tone": "brand"
+          },
+          {
+            "label": "通话",
+            "value": "300分钟",
+            "tone": "green"
+          },
+          {
+            "label": "年龄",
+            "value": "18-60周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥19"
+          },
+          {
+            "label": "通用流量",
+            "value": "200G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "300分钟"
+          },
+          {
+            "label": "合约期",
+            "value": "12个月"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261111/c2a7b5471c4749a483fec286c1ed9e57.jpg"
+    },
+    {
+      "navId": "api-5141",
+      "title": "广电福建专属卡【19元130G+200分钟】",
+      "summary": "广电 19元130G通用+200分钟，通用130G·通话200分钟",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=1d1b7539ef2b2eb6",
+      "tags": [
+        "广电套餐",
+        "广电",
+        "19元/月",
+        "130G通用",
+        "200分钟"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "19元/月"
+        },
+        {
+          "label": "通用",
+          "value": "130G"
+        },
+        {
+          "label": "通话",
+          "value": "200分钟"
+        },
+        {
+          "label": "年龄",
+          "value": "18-65周岁"
+        },
+        {
+          "label": "合约",
+          "value": "12个月"
+        },
+        {
+          "label": "配送",
+          "value": "自有团队上门派送"
+        },
+        {
+          "label": "激活",
+          "value": "面对面激活"
+        }
+      ],
+      "sim": {
+        "headline": "¥19/月 · 130G",
+        "price": "¥19",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "12个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "130G",
+            "tone": "brand"
+          },
+          {
+            "label": "通话",
+            "value": "200分钟",
+            "tone": "green"
+          },
+          {
+            "label": "年龄",
+            "value": "18-65周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥19"
+          },
+          {
+            "label": "通用流量",
+            "value": "130G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "200分钟"
+          },
+          {
+            "label": "合约期",
+            "value": "12个月"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261108/8514a88843eb45e09ed4e2de70e0f2c7.jpg"
+    },
+    {
+      "navId": "api-5408",
+      "title": "广电飞橙卡【41元200G】",
+      "summary": "广电 41元200G通用，通用200G",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=6858633b16df9569",
+      "tags": [
+        "广电套餐",
+        "广电",
+        "41元/月",
+        "200G通用"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "41元/月"
+        },
+        {
+          "label": "通用",
+          "value": "200G"
+        },
+        {
+          "label": "年龄",
+          "value": "18-65周岁"
+        },
+        {
+          "label": "合约",
+          "value": "12个月"
+        },
+        {
+          "label": "配送",
+          "value": "菜鸟"
+        },
+        {
+          "label": "激活",
+          "value": "快递激活"
+        }
+      ],
+      "sim": {
+        "headline": "¥41/月 · 200G",
+        "price": "¥41",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "12个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "200G",
+            "tone": "brand"
+          },
+          {
+            "label": "年龄",
+            "value": "18-65周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥41"
+          },
+          {
+            "label": "通用流量",
+            "value": "200G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "—"
+          },
+          {
+            "label": "合约期",
+            "value": "12个月"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261112/424cc8abce0b4af9bc05d097ccf7f7f2.jpg"
+    },
+    {
+      "navId": "api-5370",
+      "title": "广东专属广电卡【41元200G】",
+      "summary": "广电 41元200G通用，通用200G",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=95692ade7c4a9a53",
+      "tags": [
+        "广电套餐",
+        "广电",
+        "41元/月",
+        "200G通用"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "41元/月"
+        },
+        {
+          "label": "通用",
+          "value": "200G"
+        },
+        {
+          "label": "年龄",
+          "value": "18-65周岁"
+        },
+        {
+          "label": "合约",
+          "value": "12个月"
+        },
+        {
+          "label": "配送",
+          "value": "菜鸟"
+        },
+        {
+          "label": "激活",
+          "value": "快递激活"
+        }
+      ],
+      "sim": {
+        "headline": "¥41/月 · 200G",
+        "price": "¥41",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "12个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "200G",
+            "tone": "brand"
+          },
+          {
+            "label": "年龄",
+            "value": "18-65周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥41"
+          },
+          {
+            "label": "通用流量",
+            "value": "200G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "—"
+          },
+          {
+            "label": "合约期",
+            "value": "12个月"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261111/44b132ae91ec4e68a9dbb20701909a6c.jpg"
+    },
+    {
+      "navId": "api-5262",
+      "title": "四川专属联通卡【29元280G+200分钟】仅发成都",
+      "summary": "联通 29元280G通用流量+200分钟通话，通用280G·通话200分钟",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=0d9457fe2db07fbb",
+      "tags": [
+        "联通套餐",
+        "联通",
+        "topic:entry",
+        "29元/月",
+        "280G通用",
+        "200分钟"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "29元/月"
+        },
+        {
+          "label": "通用",
+          "value": "280G"
+        },
+        {
+          "label": "通话",
+          "value": "200分钟"
+        },
+        {
+          "label": "年龄",
+          "value": "18-30周岁"
+        },
+        {
+          "label": "合约",
+          "value": "12个月"
+        },
+        {
+          "label": "配送",
+          "value": "自有团队上门派送"
+        },
+        {
+          "label": "激活",
+          "value": "面对面激活"
+        }
+      ],
+      "sim": {
+        "headline": "¥29/月 · 280G",
+        "price": "¥29",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "12个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "280G",
+            "tone": "brand"
+          },
+          {
+            "label": "通话",
+            "value": "200分钟",
+            "tone": "green"
+          },
+          {
+            "label": "年龄",
+            "value": "18-30周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥29"
+          },
+          {
+            "label": "通用流量",
+            "value": "280G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "200分钟"
+          },
+          {
+            "label": "合约期",
+            "value": "12个月"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261110/4c9c1ca7d9b24604a13f7c7cd36a39a3.jpg"
+    },
+    {
+      "navId": "api-5191",
+      "title": "联通飞特卡【39元200G+300分钟】",
+      "summary": "联通 39元200G通用+300分钟通话，通用200G·通话300分钟",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=63ca5d2dcd015b2b",
+      "tags": [
+        "联通套餐",
+        "联通",
+        "39元/月",
+        "200G通用",
+        "300分钟"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "39元/月"
+        },
+        {
+          "label": "通用",
+          "value": "200G"
+        },
+        {
+          "label": "通话",
+          "value": "300分钟"
+        },
+        {
+          "label": "年龄",
+          "value": "18-60周岁"
+        },
+        {
+          "label": "合约",
+          "value": "12个月"
+        },
+        {
+          "label": "配送",
+          "value": "顺丰"
+        },
+        {
+          "label": "激活",
+          "value": "自主激活 https://m…"
+        },
+        {
+          "label": "禁发",
+          "value": "6地"
+        }
+      ],
+      "sim": {
+        "headline": "¥39/月 · 200G",
+        "price": "¥39",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "12个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "200G",
+            "tone": "brand"
+          },
+          {
+            "label": "通话",
+            "value": "300分钟",
+            "tone": "green"
+          },
+          {
+            "label": "年龄",
+            "value": "18-60周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥39"
+          },
+          {
+            "label": "通用流量",
+            "value": "200G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "300分钟"
+          },
+          {
+            "label": "合约期",
+            "value": "12个月"
+          }
+        ],
+        "blockText": "禁发 6 个地区，其余地区可发"
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261109/83be987f58914de3b5fb4b23f1284629.jpg"
+    },
+    {
+      "navId": "api-5152",
+      "title": "广电福建专属卡【29元180G+250分钟】",
+      "summary": "广电 29元180G通用+250分钟，通用180G·通话250分钟",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=d9e806d4b7bf722f",
+      "tags": [
+        "广电套餐",
+        "广电",
+        "29元/月",
+        "180G通用",
+        "250分钟"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "29元/月"
+        },
+        {
+          "label": "通用",
+          "value": "180G"
+        },
+        {
+          "label": "通话",
+          "value": "250分钟"
+        },
+        {
+          "label": "年龄",
+          "value": "18-65周岁"
+        },
+        {
+          "label": "合约",
+          "value": "12个月"
+        },
+        {
+          "label": "配送",
+          "value": "自有团队上门派送"
+        },
+        {
+          "label": "激活",
+          "value": "面对面激活"
+        }
+      ],
+      "sim": {
+        "headline": "¥29/月 · 180G",
+        "price": "¥29",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "12个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "180G",
+            "tone": "brand"
+          },
+          {
+            "label": "通话",
+            "value": "250分钟",
+            "tone": "green"
+          },
+          {
+            "label": "年龄",
+            "value": "18-65周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥29"
+          },
+          {
+            "label": "通用流量",
+            "value": "180G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "250分钟"
+          },
+          {
+            "label": "合约期",
+            "value": "12个月"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261108/6412867d6fe8495a94ebc9fc4fae2d8d.jpg"
+    },
+    {
+      "navId": "api-5131",
+      "title": "重庆广电专属卡【29元200G】",
+      "summary": "广电 29元200G通用流量，通用200G",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=373bf685ddd43158",
+      "tags": [
+        "广电套餐",
+        "广电",
+        "29元/月",
+        "200G通用"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "29元/月"
+        },
+        {
+          "label": "通用",
+          "value": "200G"
+        },
+        {
+          "label": "年龄",
+          "value": "18-65周岁"
+        },
+        {
+          "label": "合约",
+          "value": "12个月"
+        },
+        {
+          "label": "配送",
+          "value": "菜鸟OAO"
+        },
+        {
+          "label": "激活",
+          "value": "快递激活"
+        }
+      ],
+      "sim": {
+        "headline": "¥29/月 · 200G",
+        "price": "¥29",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "12个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "200G",
+            "tone": "brand"
+          },
+          {
+            "label": "年龄",
+            "value": "18-65周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥29"
+          },
+          {
+            "label": "通用流量",
+            "value": "200G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "—"
+          },
+          {
+            "label": "合约期",
+            "value": "12个月"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261019/f8eaae85860e4897b4c5a04350c4f9fb.jpg"
+    },
+    {
+      "navId": "api-5130",
+      "title": "联通飞岩卡【39元150G+200分钟+4年会员】仅发湖南",
+      "summary": "联通 39元150G+200分钟+4年会员，通用150G·通话200分钟",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=12445b6775a1595e",
+      "tags": [
+        "联通套餐",
+        "联通",
+        "topic:entry",
+        "39元/月",
+        "150G通用",
+        "200分钟"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "39元/月"
+        },
+        {
+          "label": "通用",
+          "value": "150G"
+        },
+        {
+          "label": "通话",
+          "value": "200分钟"
+        },
+        {
+          "label": "年龄",
+          "value": "18岁-28岁"
+        },
+        {
+          "label": "合约",
+          "value": "无，提前注销的客户预存的20…"
+        },
+        {
+          "label": "配送",
+          "value": "京东、顺丰、邮政随机"
+        },
+        {
+          "label": "激活",
+          "value": "收到卡自主激活（有说明书）"
+        }
+      ],
+      "sim": {
+        "headline": "¥39/月 · 150G",
+        "price": "¥39",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "无，提前注销的客户预存的20…",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "150G",
+            "tone": "brand"
+          },
+          {
+            "label": "通话",
+            "value": "200分钟",
+            "tone": "green"
+          },
+          {
+            "label": "年龄",
+            "value": "18岁-28岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥39"
+          },
+          {
+            "label": "通用流量",
+            "value": "150G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "200分钟"
+          },
+          {
+            "label": "合约期",
+            "value": "无，提前注销的客户预存的20…"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261107/0380cf5ceb5c4c3698ceed0c18b39ffd.jpg"
+    },
+    {
+      "navId": "api-5077",
+      "title": "江西广电专享卡【29元200G】",
+      "summary": "广电 29元200G通用流量，通用200G",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=f2cee5ae3377ca60",
+      "tags": [
+        "广电套餐",
+        "广电",
+        "29元/月",
+        "200G通用"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "29元/月"
+        },
+        {
+          "label": "通用",
+          "value": "200G"
+        },
+        {
+          "label": "年龄",
+          "value": "18-65周岁"
+        },
+        {
+          "label": "合约",
+          "value": "12个月"
+        },
+        {
+          "label": "配送",
+          "value": "菜鸟上门"
+        },
+        {
+          "label": "激活",
+          "value": "快递激活"
+        }
+      ],
+      "sim": {
+        "headline": "¥29/月 · 200G",
+        "price": "¥29",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "12个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "200G",
+            "tone": "brand"
+          },
+          {
+            "label": "年龄",
+            "value": "18-65周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥29"
+          },
+          {
+            "label": "通用流量",
+            "value": "200G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "—"
+          },
+          {
+            "label": "合约期",
+            "value": "12个月"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261106/fd9a9499aedc442784a7b745ae7fb178.jpg"
+    },
+    {
+      "navId": "api-5076",
+      "title": "江西广电专享卡【28元350G+200分钟】",
+      "summary": "广电 28元350G+200分钟，通用320G·通话200分钟",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=fb74cf4281b26e7f",
+      "tags": [
+        "广电套餐",
+        "广电",
+        "topic:pricing",
+        "28元/月",
+        "320G通用",
+        "200分钟"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "28元/月"
+        },
+        {
+          "label": "通用",
+          "value": "320G"
+        },
+        {
+          "label": "定向",
+          "value": "30G"
+        },
+        {
+          "label": "通话",
+          "value": "200分钟"
+        },
+        {
+          "label": "年龄",
+          "value": "18-35周岁"
+        },
+        {
+          "label": "合约",
+          "value": "12个月"
+        },
+        {
+          "label": "配送",
+          "value": "菜鸟上门"
+        },
+        {
+          "label": "激活",
+          "value": "快递激活"
+        }
+      ],
+      "sim": {
+        "headline": "¥28/月 · 320G",
+        "price": "¥28",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "12个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "320G",
+            "tone": "brand"
+          },
+          {
+            "label": "定向",
+            "value": "30G",
+            "tone": "cyan"
+          },
+          {
+            "label": "通话",
+            "value": "200分钟",
+            "tone": "green"
+          },
+          {
+            "label": "年龄",
+            "value": "18-35周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥28"
+          },
+          {
+            "label": "通用流量",
+            "value": "320G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "200分钟"
+          },
+          {
+            "label": "合约期",
+            "value": "12个月"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261106/05b168cc15cb4cb8ba58691da2b28842.jpg"
+    },
+    {
+      "navId": "api-5061",
+      "title": "联通飞超卡【39元235G+200分钟】",
+      "summary": "联通 39元235G+200分钟，通用235G·通话200分钟",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=9e97e1395d3cfe48",
+      "tags": [
+        "联通套餐",
+        "联通",
+        "39元/月",
+        "235G通用",
+        "200分钟"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "39元/月"
+        },
+        {
+          "label": "通用",
+          "value": "235G"
+        },
+        {
+          "label": "通话",
+          "value": "200分钟"
+        },
+        {
+          "label": "年龄",
+          "value": "18-60周岁"
+        },
+        {
+          "label": "合约",
+          "value": "12个月"
+        },
+        {
+          "label": "配送",
+          "value": "顺丰"
+        },
+        {
+          "label": "激活",
+          "value": "快递激活"
+        },
+        {
+          "label": "禁发",
+          "value": "6地"
+        }
+      ],
+      "sim": {
+        "headline": "¥39/月 · 235G",
+        "price": "¥39",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "12个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "235G",
+            "tone": "brand"
+          },
+          {
+            "label": "通话",
+            "value": "200分钟",
+            "tone": "green"
+          },
+          {
+            "label": "年龄",
+            "value": "18-60周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥39"
+          },
+          {
+            "label": "通用流量",
+            "value": "235G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "200分钟"
+          },
+          {
+            "label": "合约期",
+            "value": "12个月"
+          }
+        ],
+        "blockText": "禁发 6 个地区，其余地区可发"
+      }
+    },
+    {
+      "navId": "api-5060",
+      "title": "联通飞限卡【39元235G+200分钟】",
+      "summary": "联通 39元235G+200分钟，通用235G·通话200分钟",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=0e1ba53dedcc5ac6",
+      "tags": [
+        "联通套餐",
+        "联通",
+        "39元/月",
+        "235G通用",
+        "200分钟"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "39元/月"
+        },
+        {
+          "label": "通用",
+          "value": "235G"
+        },
+        {
+          "label": "通话",
+          "value": "200分钟"
+        },
+        {
+          "label": "年龄",
+          "value": "18-30周岁"
+        },
+        {
+          "label": "合约",
+          "value": "12个月"
+        },
+        {
+          "label": "配送",
+          "value": "顺丰"
+        },
+        {
+          "label": "激活",
+          "value": "快递激活"
+        },
+        {
+          "label": "禁发",
+          "value": "6地"
+        }
+      ],
+      "sim": {
+        "headline": "¥39/月 · 235G",
+        "price": "¥39",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "12个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "235G",
+            "tone": "brand"
+          },
+          {
+            "label": "通话",
+            "value": "200分钟",
+            "tone": "green"
+          },
+          {
+            "label": "年龄",
+            "value": "18-30周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥39"
+          },
+          {
+            "label": "通用流量",
+            "value": "235G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "200分钟"
+          },
+          {
+            "label": "合约期",
+            "value": "12个月"
+          }
+        ],
+        "blockText": "禁发 6 个地区，其余地区可发"
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261113/0912a8843ad348be9eb18a33013b17c0.jpg"
+    },
+    {
+      "navId": "api-5040",
+      "title": "电信安徽专属卡【39元160G+100分钟】",
+      "summary": "电信 39元160G+100分钟，通用160G·通话100分钟",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=992c8dc27e660346",
+      "tags": [
+        "电信套餐",
+        "电信",
+        "39元/月",
+        "160G通用",
+        "100分钟"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "39元/月"
+        },
+        {
+          "label": "通用",
+          "value": "160G"
+        },
+        {
+          "label": "通话",
+          "value": "100分钟"
+        },
+        {
+          "label": "年龄",
+          "value": "18-28周岁"
+        },
+        {
+          "label": "合约",
+          "value": "一年（违约金每月20元）"
+        },
+        {
+          "label": "配送",
+          "value": "京东，合肥是上门激活"
+        },
+        {
+          "label": "激活",
+          "value": "收到卡自主激活（有说明书）"
+        }
+      ],
+      "sim": {
+        "headline": "¥39/月 · 160G",
+        "price": "¥39",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "一年（违约金每月20元）",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "160G",
+            "tone": "brand"
+          },
+          {
+            "label": "通话",
+            "value": "100分钟",
+            "tone": "green"
+          },
+          {
+            "label": "年龄",
+            "value": "18-28周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥39"
+          },
+          {
+            "label": "通用流量",
+            "value": "160G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "100分钟"
+          },
+          {
+            "label": "合约期",
+            "value": "一年（违约金每月20元）"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20260924/4e530acfba624782a0ec8a88fd7ef8f4.jpg"
+    },
+    {
+      "navId": "api-4996",
+      "title": "联通重庆专属卡【49元200G+300分钟】",
+      "summary": "联通 49元200G+300分钟，通用200G·通话300分钟",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=b35403f5b7f44db6",
+      "tags": [
+        "联通套餐",
+        "联通",
+        "49元/月",
+        "200G通用",
+        "300分钟"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "49元/月"
+        },
+        {
+          "label": "通用",
+          "value": "200G"
+        },
+        {
+          "label": "通话",
+          "value": "300分钟"
+        },
+        {
+          "label": "年龄",
+          "value": "18-60周岁"
+        },
+        {
+          "label": "合约",
+          "value": "12个月"
+        },
+        {
+          "label": "配送",
+          "value": "本地上门"
+        },
+        {
+          "label": "激活",
+          "value": "工作人员激活"
+        }
+      ],
+      "sim": {
+        "headline": "¥49/月 · 200G",
+        "price": "¥49",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "12个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "200G",
+            "tone": "brand"
+          },
+          {
+            "label": "通话",
+            "value": "300分钟",
+            "tone": "green"
+          },
+          {
+            "label": "年龄",
+            "value": "18-60周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥49"
+          },
+          {
+            "label": "通用流量",
+            "value": "200G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "300分钟"
+          },
+          {
+            "label": "合约期",
+            "value": "12个月"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261102/9464caddf2b64cbda71f1e36d9e64be4.jpg"
+    },
+    {
+      "navId": "api-4954",
+      "title": "电信飞享卡【39.5元310G+200分钟】",
+      "summary": "电信 39.5元10G通用流量+180G省内通用流量+120G本地流量+200分钟通话，通用310G·通话200分钟",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=41a866bb7ea8c314",
+      "tags": [
+        "电信套餐",
+        "电信",
+        "topic:operators",
+        "40元/月",
+        "310G通用",
+        "200分钟"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "40元/月"
+        },
+        {
+          "label": "通用",
+          "value": "310G"
+        },
+        {
+          "label": "通话",
+          "value": "200分钟"
+        },
+        {
+          "label": "年龄",
+          "value": "18-60周岁"
+        },
+        {
+          "label": "合约",
+          "value": "半年,合约期内无法注销"
+        },
+        {
+          "label": "配送",
+          "value": "自有团队上门派送"
+        },
+        {
+          "label": "激活",
+          "value": "面对面激活"
+        }
+      ],
+      "sim": {
+        "headline": "¥40/月 · 310G",
+        "price": "¥40",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "半年,合约期内无法注销",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "310G",
+            "tone": "brand"
+          },
+          {
+            "label": "通话",
+            "value": "200分钟",
+            "tone": "green"
+          },
+          {
+            "label": "年龄",
+            "value": "18-60周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥40"
+          },
+          {
+            "label": "通用流量",
+            "value": "310G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "200分钟"
+          },
+          {
+            "label": "合约期",
+            "value": "半年,合约期内无法注销"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261102/29dc576f8a254faa99fd0b72df241af5.jpg"
+    },
+    {
+      "navId": "api-4953",
+      "title": "电信飞秋卡【39.5元190G+200分钟】",
+      "summary": "电信 39.5元包10G通用流量+180G省内通用流量+200分钟通话，通用190G·通话200分钟",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=0bee637a5201f11c",
+      "tags": [
+        "电信套餐",
+        "电信",
+        "40元/月",
+        "190G通用",
+        "200分钟"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "40元/月"
+        },
+        {
+          "label": "通用",
+          "value": "190G"
+        },
+        {
+          "label": "通话",
+          "value": "200分钟"
+        },
+        {
+          "label": "年龄",
+          "value": "18-28周岁"
+        },
+        {
+          "label": "合约",
+          "value": "半年,合约期内无法注销"
+        },
+        {
+          "label": "配送",
+          "value": "自有团队上门派送"
+        },
+        {
+          "label": "激活",
+          "value": "面对面激活"
+        }
+      ],
+      "sim": {
+        "headline": "¥40/月 · 190G",
+        "price": "¥40",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "半年,合约期内无法注销",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "190G",
+            "tone": "brand"
+          },
+          {
+            "label": "通话",
+            "value": "200分钟",
+            "tone": "green"
+          },
+          {
+            "label": "年龄",
+            "value": "18-28周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥40"
+          },
+          {
+            "label": "通用流量",
+            "value": "190G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "200分钟"
+          },
+          {
+            "label": "合约期",
+            "value": "半年,合约期内无法注销"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261102/f699831dc2b84aada9c65c3f31afb63d.jpg"
+    },
+    {
+      "navId": "api-4935",
+      "title": "江苏电信专享卡【39元110G+100分钟】",
+      "summary": "电信 39元110G+100分钟，通用110G·通话100分钟",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=e2f01402af4299fc",
+      "tags": [
+        "电信套餐",
+        "电信",
+        "39元/月",
+        "110G通用",
+        "100分钟"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "39元/月"
+        },
+        {
+          "label": "通用",
+          "value": "110G"
+        },
+        {
+          "label": "通话",
+          "value": "100分钟"
+        },
+        {
+          "label": "年龄",
+          "value": "18-60周岁"
+        },
+        {
+          "label": "合约",
+          "value": "半年,合约期内无法注销"
+        },
+        {
+          "label": "配送",
+          "value": "本地上门"
+        },
+        {
+          "label": "激活",
+          "value": "工作人员激活"
+        }
+      ],
+      "sim": {
+        "headline": "¥39/月 · 110G",
+        "price": "¥39",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "半年,合约期内无法注销",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "110G",
+            "tone": "brand"
+          },
+          {
+            "label": "通话",
+            "value": "100分钟",
+            "tone": "green"
+          },
+          {
+            "label": "年龄",
+            "value": "18-60周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥39"
+          },
+          {
+            "label": "通用流量",
+            "value": "110G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "100分钟"
+          },
+          {
+            "label": "合约期",
+            "value": "半年,合约期内无法注销"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261101/69b1fb51a0974573a83b22c3db7331dd.jpg"
+    },
+    {
+      "navId": "api-4933",
+      "title": "电信飞跃卡【39元200G+200分钟】【仅发石家庄】",
+      "summary": "电信 39元200G通用+200分钟，通用200G·通话200分钟",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=f72574cdff6d6753",
+      "tags": [
+        "电信套餐",
+        "电信",
+        "39元/月",
+        "200G通用",
+        "200分钟"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "39元/月"
+        },
+        {
+          "label": "通用",
+          "value": "200G"
+        },
+        {
+          "label": "通话",
+          "value": "200分钟"
+        },
+        {
+          "label": "年龄",
+          "value": "18-30周岁"
+        },
+        {
+          "label": "合约",
+          "value": "12个月"
+        },
+        {
+          "label": "配送",
+          "value": "本地上门"
+        },
+        {
+          "label": "激活",
+          "value": "工作人员激活"
+        }
+      ],
+      "sim": {
+        "headline": "¥39/月 · 200G",
+        "price": "¥39",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "12个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "200G",
+            "tone": "brand"
+          },
+          {
+            "label": "通话",
+            "value": "200分钟",
+            "tone": "green"
+          },
+          {
+            "label": "年龄",
+            "value": "18-30周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥39"
+          },
+          {
+            "label": "通用流量",
+            "value": "200G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "200分钟"
+          },
+          {
+            "label": "合约期",
+            "value": "12个月"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261128/a3a476da8af64fa8b34944806249080a.jpg"
+    },
+    {
+      "navId": "api-4821",
+      "title": "湖北省内联通专享卡 【39元180G+200分钟】",
+      "summary": "联通 39元180G+200分钟，通用180G·通话200分钟",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=84d107ba55979a08",
+      "tags": [
+        "联通套餐",
+        "联通",
+        "39元/月",
+        "180G通用",
+        "200分钟"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "39元/月"
+        },
+        {
+          "label": "通用",
+          "value": "180G"
+        },
+        {
+          "label": "通话",
+          "value": "200分钟"
+        },
+        {
+          "label": "年龄",
+          "value": "18-65周岁"
+        },
+        {
+          "label": "合约",
+          "value": "24个月"
+        },
+        {
+          "label": "配送",
+          "value": "本地上门"
+        },
+        {
+          "label": "激活",
+          "value": "工作人员激活"
+        }
+      ],
+      "sim": {
+        "headline": "¥39/月 · 180G",
+        "price": "¥39",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "24个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "180G",
+            "tone": "brand"
+          },
+          {
+            "label": "通话",
+            "value": "200分钟",
+            "tone": "green"
+          },
+          {
+            "label": "年龄",
+            "value": "18-65周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥39"
+          },
+          {
+            "label": "通用流量",
+            "value": "180G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "200分钟"
+          },
+          {
+            "label": "合约期",
+            "value": "24个月"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261024/d07c4fbbf9ad4c8d868c86a12359a789.jpg"
+    },
+    {
+      "navId": "api-4822",
+      "title": "湖北省内联通专享卡 【29元180G+200分钟】",
+      "summary": "联通 29元180G+200分钟，通用180G·通话200分钟",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=eb6d043385cbd90b",
+      "tags": [
+        "联通套餐",
+        "联通",
+        "29元/月",
+        "180G通用",
+        "200分钟"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "29元/月"
+        },
+        {
+          "label": "通用",
+          "value": "180G"
+        },
+        {
+          "label": "通话",
+          "value": "200分钟"
+        },
+        {
+          "label": "年龄",
+          "value": "18-65周岁"
+        },
+        {
+          "label": "合约",
+          "value": "24个月"
+        },
+        {
+          "label": "配送",
+          "value": "本地上门"
+        },
+        {
+          "label": "激活",
+          "value": "工作人员激活"
+        }
+      ],
+      "sim": {
+        "headline": "¥29/月 · 180G",
+        "price": "¥29",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "24个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "180G",
+            "tone": "brand"
+          },
+          {
+            "label": "通话",
+            "value": "200分钟",
+            "tone": "green"
+          },
+          {
+            "label": "年龄",
+            "value": "18-65周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥29"
+          },
+          {
+            "label": "通用流量",
+            "value": "180G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "200分钟"
+          },
+          {
+            "label": "合约期",
+            "value": "24个月"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261024/f8017f2be0f54a04ba0cb50da98d5a90.jpg"
+    },
+    {
+      "navId": "api-4814",
+      "title": "联通重庆专属卡【39元200G+300分钟】",
+      "summary": "联通 39元200G+300分钟，通用200G·通话300分钟",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=308c2019a2c4fbc3",
+      "tags": [
+        "联通套餐",
+        "联通",
+        "39元/月",
+        "200G通用",
+        "300分钟"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "39元/月"
+        },
+        {
+          "label": "通用",
+          "value": "200G"
+        },
+        {
+          "label": "通话",
+          "value": "300分钟"
+        },
+        {
+          "label": "年龄",
+          "value": "18-60周岁"
+        },
+        {
+          "label": "合约",
+          "value": "12个月"
+        },
+        {
+          "label": "配送",
+          "value": "本地上门"
+        },
+        {
+          "label": "激活",
+          "value": "工作人员激活"
+        }
+      ],
+      "sim": {
+        "headline": "¥39/月 · 200G",
+        "price": "¥39",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "12个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "200G",
+            "tone": "brand"
+          },
+          {
+            "label": "通话",
+            "value": "300分钟",
+            "tone": "green"
+          },
+          {
+            "label": "年龄",
+            "value": "18-60周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥39"
+          },
+          {
+            "label": "通用流量",
+            "value": "200G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "300分钟"
+          },
+          {
+            "label": "合约期",
+            "value": "12个月"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261023/a5d97f1c4a0f4ab1983156cb803a4a4b.jpg"
+    },
+    {
+      "navId": "api-4633",
+      "title": "广电飞桂卡【29元200G】",
+      "summary": "广电 29元200G，通用200G",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=d7226dc2f8b658a9",
+      "tags": [
+        "广电套餐",
+        "广电",
+        "29元/月",
+        "200G通用"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "29元/月"
+        },
+        {
+          "label": "通用",
+          "value": "200G"
+        },
+        {
+          "label": "年龄",
+          "value": "18-65周岁"
+        },
+        {
+          "label": "合约",
+          "value": "12个月"
+        },
+        {
+          "label": "配送",
+          "value": "菜鸟OAO 深圳市为网格员配…"
+        },
+        {
+          "label": "激活",
+          "value": "工作人员激活 复充参与方式:…"
+        },
+        {
+          "label": "禁发",
+          "value": "19地"
+        }
+      ],
+      "sim": {
+        "headline": "¥29/月 · 200G",
+        "price": "¥29",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "12个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "200G",
+            "tone": "brand"
+          },
+          {
+            "label": "年龄",
+            "value": "18-65周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥29"
+          },
+          {
+            "label": "通用流量",
+            "value": "200G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "—"
+          },
+          {
+            "label": "合约期",
+            "value": "12个月"
+          }
+        ],
+        "blockText": "禁发 19 个地区，其余地区可发"
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261016/3fe8ad5b413c45a48e48d0b9cfa5ee20.jpg"
+    },
+    {
+      "navId": "api-4494",
+      "title": "移动飞坤卡【39元155G+100分钟】仅发合肥",
+      "summary": "移动 39元/月=155G+100分钟，通用155G·通话100分钟",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=af745b83c05eb218",
+      "tags": [
+        "移动套餐",
+        "移动",
+        "topic:operators",
+        "topic:entry",
+        "39元/月",
+        "155G通用",
+        "100分钟"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "39元/月"
+        },
+        {
+          "label": "通用",
+          "value": "155G"
+        },
+        {
+          "label": "通话",
+          "value": "100分钟"
+        },
+        {
+          "label": "年龄",
+          "value": "18-27周岁"
+        },
+        {
+          "label": "合约",
+          "value": "12个月"
+        },
+        {
+          "label": "配送",
+          "value": "本地上门"
+        },
+        {
+          "label": "激活",
+          "value": "工作人员激活"
+        }
+      ],
+      "sim": {
+        "headline": "¥39/月 · 155G",
+        "price": "¥39",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "12个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "155G",
+            "tone": "brand"
+          },
+          {
+            "label": "通话",
+            "value": "100分钟",
+            "tone": "green"
+          },
+          {
+            "label": "年龄",
+            "value": "18-27周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥39"
+          },
+          {
+            "label": "通用流量",
+            "value": "155G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "100分钟"
+          },
+          {
+            "label": "合约期",
+            "value": "12个月"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261011/85514b409b9247b0a6a8c2250d1ac804.jpg"
+    },
+    {
+      "navId": "api-4419",
+      "title": "湖北移动省内专属卡【39元139G】【仅发十堰 宜昌】",
+      "summary": "移动 39元139G，通用109G",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=a65a453efbc06e88",
+      "tags": [
+        "移动套餐",
+        "移动",
+        "39元/月",
+        "109G通用"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "39元/月"
+        },
+        {
+          "label": "通用",
+          "value": "109G"
+        },
+        {
+          "label": "定向",
+          "value": "30G"
+        },
+        {
+          "label": "年龄",
+          "value": "18-60周岁"
+        },
+        {
+          "label": "合约",
+          "value": "36个月"
+        },
+        {
+          "label": "配送",
+          "value": "本地上门"
+        },
+        {
+          "label": "激活",
+          "value": "派送员激活"
+        }
+      ],
+      "sim": {
+        "headline": "¥39/月 · 109G",
+        "price": "¥39",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "36个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "109G",
+            "tone": "brand"
+          },
+          {
+            "label": "定向",
+            "value": "30G",
+            "tone": "cyan"
+          },
+          {
+            "label": "年龄",
+            "value": "18-60周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥39"
+          },
+          {
+            "label": "通用流量",
+            "value": "109G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "—"
+          },
+          {
+            "label": "合约期",
+            "value": "36个月"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261009/4649431cbad14070bd706354fcf1317a.jpg"
+    },
+    {
+      "navId": "api-4292",
+      "title": "联通四川省内专属卡2.0【39元240G+50分钟】",
+      "summary": "联通 39元240G+50分钟，通用240G·通话50分钟",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=3b77524dbe22acd0",
+      "tags": [
+        "联通套餐",
+        "联通",
+        "39元/月",
+        "240G通用",
+        "50分钟"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "39元/月"
+        },
+        {
+          "label": "通用",
+          "value": "240G"
+        },
+        {
+          "label": "通话",
+          "value": "50分钟"
+        },
+        {
+          "label": "年龄",
+          "value": "18-65周岁"
+        },
+        {
+          "label": "合约",
+          "value": "半年,合约期内无法注销"
+        },
+        {
+          "label": "配送",
+          "value": "京东上门"
+        },
+        {
+          "label": "激活",
+          "value": "快递激活"
+        }
+      ],
+      "sim": {
+        "headline": "¥39/月 · 240G",
+        "price": "¥39",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "半年,合约期内无法注销",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "240G",
+            "tone": "brand"
+          },
+          {
+            "label": "通话",
+            "value": "50分钟",
+            "tone": "green"
+          },
+          {
+            "label": "年龄",
+            "value": "18-65周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥39"
+          },
+          {
+            "label": "通用流量",
+            "value": "240G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "50分钟"
+          },
+          {
+            "label": "合约期",
+            "value": "半年,合约期内无法注销"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261024/abedbff16f284259974df22eea4a50c5.jpg"
+    },
+    {
+      "navId": "api-4278",
+      "title": "移动梦秋卡【30元180G】",
+      "summary": "移动 30元50全国通用+130G省内通用，通用180G",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=5bfe2cc392cd2d83",
+      "tags": [
+        "移动套餐",
+        "移动",
+        "30元/月",
+        "180G通用"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "30元/月"
+        },
+        {
+          "label": "通用",
+          "value": "180G"
+        },
+        {
+          "label": "年龄",
+          "value": "18-66周岁"
+        },
+        {
+          "label": "合约",
+          "value": "12个月"
+        },
+        {
+          "label": "配送",
+          "value": "自有团队上门派送"
+        },
+        {
+          "label": "激活",
+          "value": "面对面激活"
+        }
+      ],
+      "sim": {
+        "headline": "¥30/月 · 180G",
+        "price": "¥30",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "12个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "180G",
+            "tone": "brand"
+          },
+          {
+            "label": "年龄",
+            "value": "18-66周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥30"
+          },
+          {
+            "label": "通用流量",
+            "value": "180G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "—"
+          },
+          {
+            "label": "合约期",
+            "value": "12个月"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261118/42b71d67273749f4a437080f838bc75a.jpg"
+    },
+    {
+      "navId": "api-4281",
+      "title": "电信梦泰卡【38元190G+300分钟】【仅发山东】",
+      "summary": "电信 38元包10G通用流量+180G省内通用流量+300分钟通话，通用190G·通话300分钟",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=ac3b03c8f5d2c879",
+      "tags": [
+        "电信套餐",
+        "电信",
+        "38元/月",
+        "190G通用",
+        "300分钟"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "38元/月"
+        },
+        {
+          "label": "通用",
+          "value": "190G"
+        },
+        {
+          "label": "通话",
+          "value": "300分钟"
+        },
+        {
+          "label": "年龄",
+          "value": "18-28周岁"
+        },
+        {
+          "label": "合约",
+          "value": "半年,合约期内无法注销"
+        },
+        {
+          "label": "配送",
+          "value": "自有团队上门派送"
+        },
+        {
+          "label": "激活",
+          "value": "面对面激活"
+        }
+      ],
+      "sim": {
+        "headline": "¥38/月 · 190G",
+        "price": "¥38",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "半年,合约期内无法注销",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "190G",
+            "tone": "brand"
+          },
+          {
+            "label": "通话",
+            "value": "300分钟",
+            "tone": "green"
+          },
+          {
+            "label": "年龄",
+            "value": "18-28周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥38"
+          },
+          {
+            "label": "通用流量",
+            "value": "190G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "300分钟"
+          },
+          {
+            "label": "合约期",
+            "value": "半年,合约期内无法注销"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20260926/e577b88b67124e909b9d30d977c39b6e.jpg"
+    },
+    {
+      "navId": "api-4135",
+      "title": "联通360元包年卡【每月300G+300分钟】【仅发山东】",
+      "summary": "联通 月均30元260G省内通用+40G全国通用+300分钟，通用300G·通话300分钟",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=110b93aecda2b1a6",
+      "tags": [
+        "联通套餐",
+        "联通",
+        "topic:pricing",
+        "360元/月",
+        "300G通用",
+        "300分钟"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "360元/月"
+        },
+        {
+          "label": "通用",
+          "value": "300G"
+        },
+        {
+          "label": "通话",
+          "value": "300分钟"
+        },
+        {
+          "label": "年龄",
+          "value": "18-28周岁"
+        },
+        {
+          "label": "合约",
+          "value": "激活充值的360元注销不退费…"
+        },
+        {
+          "label": "配送",
+          "value": "中通，顺丰，EMS 三种随机"
+        },
+        {
+          "label": "激活",
+          "value": "自主激活"
+        }
+      ],
+      "sim": {
+        "headline": "¥360/月 · 300G",
+        "price": "¥360",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "激活充值的360元注销不退费…",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "300G",
+            "tone": "brand"
+          },
+          {
+            "label": "通话",
+            "value": "300分钟",
+            "tone": "green"
+          },
+          {
+            "label": "年龄",
+            "value": "18-28周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥360"
+          },
+          {
+            "label": "通用流量",
+            "value": "300G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "300分钟"
+          },
+          {
+            "label": "合约期",
+            "value": "激活充值的360元注销不退费…"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261004/6c1e6ddd9f184d06884dbdb917821ff8.jpg"
+    },
+    {
+      "navId": "api-4127",
+      "title": "移动专属卡【30元180G】",
+      "summary": "移动 30元50全国通用+130G省内通用，通用180G",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=79cfcc1632bbc1f6",
+      "tags": [
+        "移动套餐",
+        "移动",
+        "30元/月",
+        "180G通用"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "30元/月"
+        },
+        {
+          "label": "通用",
+          "value": "180G"
+        },
+        {
+          "label": "年龄",
+          "value": "18-66周岁"
+        },
+        {
+          "label": "合约",
+          "value": "12个月"
+        },
+        {
+          "label": "配送",
+          "value": "自有团队上门派送"
+        },
+        {
+          "label": "激活",
+          "value": "面对面激活"
+        }
+      ],
+      "sim": {
+        "headline": "¥30/月 · 180G",
+        "price": "¥30",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "12个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "180G",
+            "tone": "brand"
+          },
+          {
+            "label": "年龄",
+            "value": "18-66周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥30"
+          },
+          {
+            "label": "通用流量",
+            "value": "180G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "—"
+          },
+          {
+            "label": "合约期",
+            "value": "12个月"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261118/296142d88e12441295a76c7792cf0e05.jpg"
+    },
+    {
+      "navId": "api-4125",
+      "title": "电信飞泰卡2.0【38元190G+300分钟】【仅发山东】",
+      "summary": "电信 38元包10G通用流量+180G省内通用流量+300分钟通话，通用190G·通话300分钟",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=c0927a01f27bbd43",
+      "tags": [
+        "电信套餐",
+        "电信",
+        "38元/月",
+        "190G通用",
+        "300分钟"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "38元/月"
+        },
+        {
+          "label": "通用",
+          "value": "190G"
+        },
+        {
+          "label": "通话",
+          "value": "300分钟"
+        },
+        {
+          "label": "年龄",
+          "value": "18-28周岁"
+        },
+        {
+          "label": "合约",
+          "value": "半年,合约期内无法注销"
+        },
+        {
+          "label": "配送",
+          "value": "自有团队上门派送"
+        },
+        {
+          "label": "激活",
+          "value": "面对面激活"
+        }
+      ],
+      "sim": {
+        "headline": "¥38/月 · 190G",
+        "price": "¥38",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "半年,合约期内无法注销",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "190G",
+            "tone": "brand"
+          },
+          {
+            "label": "通话",
+            "value": "300分钟",
+            "tone": "green"
+          },
+          {
+            "label": "年龄",
+            "value": "18-28周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥38"
+          },
+          {
+            "label": "通用流量",
+            "value": "190G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "300分钟"
+          },
+          {
+            "label": "合约期",
+            "value": "半年,合约期内无法注销"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20260916/997e225c6dc4413c92fc30f235f463ca.jpg"
+    },
+    {
+      "navId": "api-4092",
+      "title": "电信飞泰卡【38元190G+300分钟】【仅发山东】",
+      "summary": "电信 38元包10G通用流量+180G省内通用流量+300分钟通话，通用190G·通话300分钟",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=da8c4761d6b6f5a2",
+      "tags": [
+        "电信套餐",
+        "电信",
+        "38元/月",
+        "190G通用",
+        "300分钟"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "38元/月"
+        },
+        {
+          "label": "通用",
+          "value": "190G"
+        },
+        {
+          "label": "通话",
+          "value": "300分钟"
+        },
+        {
+          "label": "年龄",
+          "value": "18-28周岁"
+        },
+        {
+          "label": "合约",
+          "value": "半年,合约期内无法注销"
+        },
+        {
+          "label": "配送",
+          "value": "自有团队上门派送"
+        },
+        {
+          "label": "激活",
+          "value": "面对面激活"
+        }
+      ],
+      "sim": {
+        "headline": "¥38/月 · 190G",
+        "price": "¥38",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "半年,合约期内无法注销",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "190G",
+            "tone": "brand"
+          },
+          {
+            "label": "通话",
+            "value": "300分钟",
+            "tone": "green"
+          },
+          {
+            "label": "年龄",
+            "value": "18-28周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥38"
+          },
+          {
+            "label": "通用流量",
+            "value": "190G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "300分钟"
+          },
+          {
+            "label": "合约期",
+            "value": "半年,合约期内无法注销"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20260916/997e225c6dc4413c92fc30f235f463ca.jpg"
+    },
+    {
+      "navId": "api-4011",
+      "title": "广西专享广电卡【29元192G】",
+      "summary": "广电 29元192G通用流量，通用192G",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=41c91d5bd74e9c7d",
+      "tags": [
+        "广电套餐",
+        "广电",
+        "29元/月",
+        "192G通用"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "29元/月"
+        },
+        {
+          "label": "通用",
+          "value": "192G"
+        },
+        {
+          "label": "年龄",
+          "value": "18-60周岁"
+        },
+        {
+          "label": "合约",
+          "value": "半年,合约期内无法注销"
+        },
+        {
+          "label": "配送",
+          "value": "京东、顺丰、邮政随机"
+        },
+        {
+          "label": "激活",
+          "value": "快递激活"
+        }
+      ],
+      "sim": {
+        "headline": "¥29/月 · 192G",
+        "price": "¥29",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "半年,合约期内无法注销",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "192G",
+            "tone": "brand"
+          },
+          {
+            "label": "年龄",
+            "value": "18-60周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥29"
+          },
+          {
+            "label": "通用流量",
+            "value": "192G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "—"
+          },
+          {
+            "label": "合约期",
+            "value": "半年,合约期内无法注销"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20260707/20b48480a39f43cda50ef1a9281def19.jpg"
+    },
+    {
+      "navId": "api-3941",
+      "title": "广电飞桔卡【29元200G】",
+      "summary": "广电 29元200G，通用200G",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=05bd80c0078ff526",
+      "tags": [
+        "广电套餐",
+        "广电",
+        "29元/月",
+        "200G通用"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "29元/月"
+        },
+        {
+          "label": "通用",
+          "value": "200G"
+        },
+        {
+          "label": "年龄",
+          "value": "18-60周岁"
+        },
+        {
+          "label": "合约",
+          "value": "12个月"
+        },
+        {
+          "label": "配送",
+          "value": "京东、顺丰、邮政随机"
+        },
+        {
+          "label": "激活",
+          "value": "快递激活"
+        },
+        {
+          "label": "禁发",
+          "value": "21地"
+        }
+      ],
+      "sim": {
+        "headline": "¥29/月 · 200G",
+        "price": "¥29",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "12个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "200G",
+            "tone": "brand"
+          },
+          {
+            "label": "年龄",
+            "value": "18-60周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥29"
+          },
+          {
+            "label": "通用流量",
+            "value": "200G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "—"
+          },
+          {
+            "label": "合约期",
+            "value": "12个月"
+          }
+        ],
+        "blockText": "禁发 21 个地区，其余地区可发"
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20260902/1988fcef7608465793a4fbd23760bcdf.jpg"
+    },
+    {
+      "navId": "api-3867",
+      "title": "山东移动120元视频会员年卡",
+      "summary": "移动 山东移动120元视频会员年卡，通用0G",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=fbbd68db49586808",
+      "tags": [
+        "移动套餐",
+        "移动",
+        "120元/月"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "120元/月"
+        },
+        {
+          "label": "年龄",
+          "value": "18-65周岁"
+        },
+        {
+          "label": "合约",
+          "value": "12个月"
+        },
+        {
+          "label": "配送",
+          "value": "无"
+        },
+        {
+          "label": "激活",
+          "value": "移动APP--右下方爱购--…"
+        }
+      ],
+      "sim": {
+        "headline": "¥120/月",
+        "price": "¥120",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "12个月",
+            "tone": "amber"
+          },
+          {
+            "label": "年龄",
+            "value": "18-65周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥120"
+          },
+          {
+            "label": "通用流量",
+            "value": "—"
+          },
+          {
+            "label": "通话分钟",
+            "value": "—"
+          },
+          {
+            "label": "合约期",
+            "value": "12个月"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20260827/2a6eef290be544ffa77ab3ceab6a1d21.jpg"
+    },
+    {
+      "navId": "api-3691",
+      "title": "联通四川省内专属卡【39元240G+50分钟】",
+      "summary": "联通 39元240G+50分钟，通用240G·通话50分钟",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=8fa033ae511423df",
+      "tags": [
+        "联通套餐",
+        "联通",
+        "39元/月",
+        "240G通用",
+        "50分钟"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "39元/月"
+        },
+        {
+          "label": "通用",
+          "value": "240G"
+        },
+        {
+          "label": "通话",
+          "value": "50分钟"
+        },
+        {
+          "label": "年龄",
+          "value": "18-65周岁"
+        },
+        {
+          "label": "合约",
+          "value": "半年,合约期内无法注销"
+        },
+        {
+          "label": "配送",
+          "value": "京东上门"
+        },
+        {
+          "label": "激活",
+          "value": "快递激活"
+        }
+      ],
+      "sim": {
+        "headline": "¥39/月 · 240G",
+        "price": "¥39",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "半年,合约期内无法注销",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "240G",
+            "tone": "brand"
+          },
+          {
+            "label": "通话",
+            "value": "50分钟",
+            "tone": "green"
+          },
+          {
+            "label": "年龄",
+            "value": "18-65周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥39"
+          },
+          {
+            "label": "通用流量",
+            "value": "240G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "50分钟"
+          },
+          {
+            "label": "合约期",
+            "value": "半年,合约期内无法注销"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261024/fffce5becf7046dcb41005ade4ee0e21.jpg"
+    },
+    {
+      "navId": "api-3763",
+      "title": "联通湖北专属卡【39元200G+200分钟+会员】",
+      "summary": "联通 39元200G+200分钟+会员，通用200G·通话200分钟",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=680eaeab913f8b11",
+      "tags": [
+        "联通套餐",
+        "联通",
+        "39元/月",
+        "200G通用",
+        "200分钟"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "39元/月"
+        },
+        {
+          "label": "通用",
+          "value": "200G"
+        },
+        {
+          "label": "通话",
+          "value": "200分钟"
+        },
+        {
+          "label": "年龄",
+          "value": "18-60周岁"
+        },
+        {
+          "label": "合约",
+          "value": "24个月"
+        },
+        {
+          "label": "配送",
+          "value": "本地上门"
+        },
+        {
+          "label": "激活",
+          "value": "面对面激活"
+        }
+      ],
+      "sim": {
+        "headline": "¥39/月 · 200G",
+        "price": "¥39",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "24个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "200G",
+            "tone": "brand"
+          },
+          {
+            "label": "通话",
+            "value": "200分钟",
+            "tone": "green"
+          },
+          {
+            "label": "年龄",
+            "value": "18-60周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥39"
+          },
+          {
+            "label": "通用流量",
+            "value": "200G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "200分钟"
+          },
+          {
+            "label": "合约期",
+            "value": "24个月"
+          }
+        ],
+        "blockText": ""
+      }
+    },
+    {
+      "navId": "api-3684",
+      "title": "广电飞润卡【39元60G】",
+      "summary": "广电 39元60G，通用60G",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=206a38ee472178d5",
+      "tags": [
+        "广电套餐",
+        "广电",
+        "topic:pricing",
+        "39元/月",
+        "60G通用"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "39元/月"
+        },
+        {
+          "label": "通用",
+          "value": "60G"
+        },
+        {
+          "label": "年龄",
+          "value": "18-60周岁"
+        },
+        {
+          "label": "合约",
+          "value": "半年,合约期内无法注销"
+        },
+        {
+          "label": "配送",
+          "value": "菜鸟/京东/邮政随机"
+        },
+        {
+          "label": "激活",
+          "value": "快递激活"
+        },
+        {
+          "label": "禁发",
+          "value": "40地"
+        }
+      ],
+      "sim": {
+        "headline": "¥39/月 · 60G",
+        "price": "¥39",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "半年,合约期内无法注销",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "60G",
+            "tone": "brand"
+          },
+          {
+            "label": "年龄",
+            "value": "18-60周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥39"
+          },
+          {
+            "label": "通用流量",
+            "value": "60G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "—"
+          },
+          {
+            "label": "合约期",
+            "value": "半年,合约期内无法注销"
+          }
+        ],
+        "blockText": "禁发 40 个地区，其余地区可发"
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20260819/4644552814c84a0f9f7b3f113bb0cd11.jpg"
+    },
+    {
+      "navId": "api-6061",
+      "title": "福建联通专属卡【46元200G+450分钟】仅发福州/厦门",
+      "summary": "联通 46元200G+450分钟，通用200G·通话450分钟",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=3ac4a7f3129b2721",
+      "tags": [
+        "联通套餐",
+        "联通",
+        "46元/月",
+        "200G通用",
+        "450分钟"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "46元/月"
+        },
+        {
+          "label": "通用",
+          "value": "200G"
+        },
+        {
+          "label": "通话",
+          "value": "450分钟"
+        },
+        {
+          "label": "年龄",
+          "value": "18-27周岁"
+        },
+        {
+          "label": "合约",
+          "value": "24个月"
+        },
+        {
+          "label": "配送",
+          "value": "本地上门"
+        },
+        {
+          "label": "激活",
+          "value": "面对面激活"
+        }
+      ],
+      "sim": {
+        "headline": "¥46/月 · 200G",
+        "price": "¥46",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "24个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "200G",
+            "tone": "brand"
+          },
+          {
+            "label": "通话",
+            "value": "450分钟",
+            "tone": "green"
+          },
+          {
+            "label": "年龄",
+            "value": "18-27周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥46"
+          },
+          {
+            "label": "通用流量",
+            "value": "200G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "450分钟"
+          },
+          {
+            "label": "合约期",
+            "value": "24个月"
+          }
+        ],
+        "blockText": ""
+      }
+    },
+    {
+      "navId": "api-5819",
+      "title": "四川省内移动专享卡【39.9元255G+200分钟】仅发成都",
+      "summary": "移动 39.9元255G+200分钟，通用255G·通话200分钟",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=0a84244e2d650f53",
+      "tags": [
+        "移动套餐",
+        "移动",
+        "40元/月",
+        "255G通用",
+        "200分钟"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "40元/月"
+        },
+        {
+          "label": "期限",
+          "value": "次月起 39.9元"
+        },
+        {
+          "label": "通用",
+          "value": "255G"
+        },
+        {
+          "label": "通话",
+          "value": "200分钟"
+        },
+        {
+          "label": "年龄",
+          "value": "18-60周岁"
+        },
+        {
+          "label": "合约",
+          "value": "12个月"
+        },
+        {
+          "label": "配送",
+          "value": "本地上门"
+        },
+        {
+          "label": "激活",
+          "value": "面对面激活"
+        }
+      ],
+      "sim": {
+        "headline": "¥40/月 · 255G",
+        "price": "¥40",
+        "chips": [
+          {
+            "label": "期限",
+            "value": "次月起 39.9元",
+            "tone": "price"
+          },
+          {
+            "label": "合约",
+            "value": "12个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "255G",
+            "tone": "brand"
+          },
+          {
+            "label": "通话",
+            "value": "200分钟",
+            "tone": "green"
+          },
+          {
+            "label": "年龄",
+            "value": "18-60周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥40"
+          },
+          {
+            "label": "通用流量",
+            "value": "255G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "200分钟"
+          },
+          {
+            "label": "合约期",
+            "value": "12个月"
+          }
+        ],
+        "blockText": ""
+      }
+    },
+    {
+      "navId": "api-5818",
+      "title": "四川省内联通专属卡【29元280G+200分钟】",
+      "summary": "联通 29元280G通用+200分钟，通用280G·通话200分钟",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=3b5d98408c21da1c",
+      "tags": [
+        "联通套餐",
+        "联通",
+        "29元/月",
+        "280G通用",
+        "200分钟"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "29元/月"
+        },
+        {
+          "label": "通用",
+          "value": "280G"
+        },
+        {
+          "label": "通话",
+          "value": "200分钟"
+        },
+        {
+          "label": "年龄",
+          "value": "18-30周岁"
+        },
+        {
+          "label": "合约",
+          "value": "48个月"
+        },
+        {
+          "label": "配送",
+          "value": "京东 成都 南充 宜宾 达州…"
+        },
+        {
+          "label": "激活",
+          "value": "快递激活"
+        }
+      ],
+      "sim": {
+        "headline": "¥29/月 · 280G",
+        "price": "¥29",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "48个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "280G",
+            "tone": "brand"
+          },
+          {
+            "label": "通话",
+            "value": "200分钟",
+            "tone": "green"
+          },
+          {
+            "label": "年龄",
+            "value": "18-30周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥29"
+          },
+          {
+            "label": "通用流量",
+            "value": "280G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "200分钟"
+          },
+          {
+            "label": "合约期",
+            "value": "48个月"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261120/9af940d4693440e387c8fafb0dfde1b8.jpg"
+    },
+    {
+      "navId": "api-5687",
+      "title": "山东移动夜间通勤流量加包【20元100G/月】",
+      "summary": "移动 20元100G/月，通用100G",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=006bb79ca9f044ab",
+      "tags": [
+        "移动套餐",
+        "移动",
+        "20元/月",
+        "100G通用"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "20元/月"
+        },
+        {
+          "label": "通用",
+          "value": "100G"
+        },
+        {
+          "label": "年龄",
+          "value": "18-65周岁"
+        },
+        {
+          "label": "合约",
+          "value": "1个月"
+        },
+        {
+          "label": "配送",
+          "value": "注意接通电话"
+        },
+        {
+          "label": "激活",
+          "value": "接通电话提供验证码方可办理成…"
+        }
+      ],
+      "sim": {
+        "headline": "¥20/月 · 100G",
+        "price": "¥20",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "1个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "100G",
+            "tone": "brand"
+          },
+          {
+            "label": "年龄",
+            "value": "18-65周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥20"
+          },
+          {
+            "label": "通用流量",
+            "value": "100G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "—"
+          },
+          {
+            "label": "合约期",
+            "value": "1个月"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261118/1dba130a60834828ac4715933e93e613.jpg"
+    },
+    {
+      "navId": "api-5686",
+      "title": "山东移动周末流量加包【30元100G/月】",
+      "summary": "移动 30元100G/月，通用100G",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=1b7823dc1f7a538e",
+      "tags": [
+        "移动套餐",
+        "移动",
+        "30元/月",
+        "100G通用"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "30元/月"
+        },
+        {
+          "label": "通用",
+          "value": "100G"
+        },
+        {
+          "label": "年龄",
+          "value": "18-65周岁"
+        },
+        {
+          "label": "合约",
+          "value": "1个月"
+        },
+        {
+          "label": "配送",
+          "value": "注意接通电话"
+        },
+        {
+          "label": "激活",
+          "value": "接通电话提供验证码方可办理成…"
+        }
+      ],
+      "sim": {
+        "headline": "¥30/月 · 100G",
+        "price": "¥30",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "1个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "100G",
+            "tone": "brand"
+          },
+          {
+            "label": "年龄",
+            "value": "18-65周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥30"
+          },
+          {
+            "label": "通用流量",
+            "value": "100G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "—"
+          },
+          {
+            "label": "合约期",
+            "value": "1个月"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261118/4a6a92a4696a4fce9537cc22b0fcfd3f.jpg"
+    },
+    {
+      "navId": "api-5685",
+      "title": "山东移动流量加包【5元5G/月】",
+      "summary": "移动 5元5G/月，通用5G",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=007702e72a554a13",
+      "tags": [
+        "移动套餐",
+        "移动",
+        "topic:pricing",
+        "5元/月",
+        "5G通用"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "5元/月"
+        },
+        {
+          "label": "通用",
+          "value": "5G"
+        },
+        {
+          "label": "年龄",
+          "value": "18-65周岁"
+        },
+        {
+          "label": "合约",
+          "value": "12个月"
+        },
+        {
+          "label": "配送",
+          "value": "注意接通电话"
+        },
+        {
+          "label": "激活",
+          "value": "接通电话提供验证码方可办理成…"
+        }
+      ],
+      "sim": {
+        "headline": "¥5/月 · 5G",
+        "price": "¥5",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "12个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "5G",
+            "tone": "brand"
+          },
+          {
+            "label": "年龄",
+            "value": "18-65周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥5"
+          },
+          {
+            "label": "通用流量",
+            "value": "5G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "—"
+          },
+          {
+            "label": "合约期",
+            "value": "12个月"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261118/3ef56d756d8540e9a5e13a3179e6bfba.jpg"
+    },
+    {
+      "navId": "api-5684",
+      "title": "山东移动流量加包【10元7G/月】",
+      "summary": "移动 10元7G/月，通用7G",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=5f510a3f8ed2c7c8",
+      "tags": [
+        "移动套餐",
+        "移动",
+        "10元/月",
+        "7G通用"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "10元/月"
+        },
+        {
+          "label": "通用",
+          "value": "7G"
+        },
+        {
+          "label": "年龄",
+          "value": "18-65周岁"
+        },
+        {
+          "label": "合约",
+          "value": "12个月"
+        },
+        {
+          "label": "配送",
+          "value": "注意接通电话"
+        },
+        {
+          "label": "激活",
+          "value": "接通电话提供验证码方可办理成…"
+        }
+      ],
+      "sim": {
+        "headline": "¥10/月 · 7G",
+        "price": "¥10",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "12个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "7G",
+            "tone": "brand"
+          },
+          {
+            "label": "年龄",
+            "value": "18-65周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥10"
+          },
+          {
+            "label": "通用流量",
+            "value": "7G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "—"
+          },
+          {
+            "label": "合约期",
+            "value": "12个月"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261118/62d5f067becf4ab7aa75190e22486fe2.jpg"
+    },
+    {
+      "navId": "api-5655",
+      "title": "云南联通专享卡【43元173G+200分钟】 仅限昆明",
+      "summary": "联通 43元88G通用+20G头条+50G闲时+15G腾讯+200分钟，通用88G·通话200分钟",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=5599fb8cd195bc64",
+      "tags": [
+        "联通套餐",
+        "联通",
+        "43元/月",
+        "88G通用",
+        "200分钟"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "43元/月"
+        },
+        {
+          "label": "通用",
+          "value": "88G"
+        },
+        {
+          "label": "定向",
+          "value": "85G"
+        },
+        {
+          "label": "通话",
+          "value": "200分钟"
+        },
+        {
+          "label": "年龄",
+          "value": "18-60周岁"
+        },
+        {
+          "label": "合约",
+          "value": "12个月"
+        },
+        {
+          "label": "配送",
+          "value": "自有团队上门派送"
+        },
+        {
+          "label": "激活",
+          "value": "面对面激活"
+        }
+      ],
+      "sim": {
+        "headline": "¥43/月 · 88G",
+        "price": "¥43",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "12个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "88G",
+            "tone": "brand"
+          },
+          {
+            "label": "定向",
+            "value": "85G",
+            "tone": "cyan"
+          },
+          {
+            "label": "通话",
+            "value": "200分钟",
+            "tone": "green"
+          },
+          {
+            "label": "年龄",
+            "value": "18-60周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥43"
+          },
+          {
+            "label": "通用流量",
+            "value": "88G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "200分钟"
+          },
+          {
+            "label": "合约期",
+            "value": "12个月"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261117/9d514feede284a99ae1d1de67f89f560.jpg"
+    },
+    {
+      "navId": "api-5634",
+      "title": "山东移动流量加包【15元15G/月】",
+      "summary": "移动 15元15G/月，通用15G",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=a88cba2ff34b4a4e",
+      "tags": [
+        "移动套餐",
+        "移动",
+        "15元/月",
+        "15G通用"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "15元/月"
+        },
+        {
+          "label": "通用",
+          "value": "15G"
+        },
+        {
+          "label": "年龄",
+          "value": "18-65周岁"
+        },
+        {
+          "label": "合约",
+          "value": "12个月"
+        },
+        {
+          "label": "配送",
+          "value": "注意接通电话"
+        },
+        {
+          "label": "激活",
+          "value": "接通电话提供验证码方可办理成…"
+        }
+      ],
+      "sim": {
+        "headline": "¥15/月 · 15G",
+        "price": "¥15",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "12个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "15G",
+            "tone": "brand"
+          },
+          {
+            "label": "年龄",
+            "value": "18-65周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥15"
+          },
+          {
+            "label": "通用流量",
+            "value": "15G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "—"
+          },
+          {
+            "label": "合约期",
+            "value": "12个月"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261117/75fc6ae5fd5240a69b4065da064aaddf.jpg"
+    },
+    {
+      "navId": "api-5552",
+      "title": "联通飞板卡【39元235G+200分钟】",
+      "summary": "联通 39元235G+200分钟，通用235G·通话200分钟",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=bf8acd7cd6e1feb1",
+      "tags": [
+        "联通套餐",
+        "联通",
+        "39元/月",
+        "235G通用",
+        "200分钟"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "39元/月"
+        },
+        {
+          "label": "通用",
+          "value": "235G"
+        },
+        {
+          "label": "通话",
+          "value": "200分钟"
+        },
+        {
+          "label": "年龄",
+          "value": "18-30周岁"
+        },
+        {
+          "label": "合约",
+          "value": "12个月"
+        },
+        {
+          "label": "配送",
+          "value": "顺丰"
+        },
+        {
+          "label": "激活",
+          "value": "自主激活https://md…"
+        },
+        {
+          "label": "禁发",
+          "value": "6地"
+        }
+      ],
+      "sim": {
+        "headline": "¥39/月 · 235G",
+        "price": "¥39",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "12个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "235G",
+            "tone": "brand"
+          },
+          {
+            "label": "通话",
+            "value": "200分钟",
+            "tone": "green"
+          },
+          {
+            "label": "年龄",
+            "value": "18-30周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥39"
+          },
+          {
+            "label": "通用流量",
+            "value": "235G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "200分钟"
+          },
+          {
+            "label": "合约期",
+            "value": "12个月"
+          }
+        ],
+        "blockText": "禁发 6 个地区，其余地区可发"
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261116/b09f8a3c81634cc0809e324e7bf6df3a.jpg"
+    },
+    {
+      "navId": "api-5551",
+      "title": "联通飞超卡3.0【39元235G+200分钟】",
+      "summary": "联通 39元235G+200分钟，通用235G·通话200分钟",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=d22ce5ddf25ef44e",
+      "tags": [
+        "联通套餐",
+        "联通",
+        "39元/月",
+        "235G通用",
+        "200分钟"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "39元/月"
+        },
+        {
+          "label": "通用",
+          "value": "235G"
+        },
+        {
+          "label": "通话",
+          "value": "200分钟"
+        },
+        {
+          "label": "年龄",
+          "value": "18-60周岁"
+        },
+        {
+          "label": "合约",
+          "value": "12个月"
+        },
+        {
+          "label": "配送",
+          "value": "顺丰"
+        },
+        {
+          "label": "激活",
+          "value": "自主激活https://md…"
+        },
+        {
+          "label": "禁发",
+          "value": "6地"
+        }
+      ],
+      "sim": {
+        "headline": "¥39/月 · 235G",
+        "price": "¥39",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "12个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "235G",
+            "tone": "brand"
+          },
+          {
+            "label": "通话",
+            "value": "200分钟",
+            "tone": "green"
+          },
+          {
+            "label": "年龄",
+            "value": "18-60周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥39"
+          },
+          {
+            "label": "通用流量",
+            "value": "235G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "200分钟"
+          },
+          {
+            "label": "合约期",
+            "value": "12个月"
+          }
+        ],
+        "blockText": "禁发 6 个地区，其余地区可发"
+      }
+    },
+    {
+      "navId": "api-5472",
+      "title": "四川联通省内专属卡2.0【29元280G+200分钟+会员】",
+      "summary": "联通 29元280G+200分钟+会员，通用280G·通话200分钟",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=371799f189da12f3",
+      "tags": [
+        "联通套餐",
+        "联通",
+        "29元/月",
+        "280G通用",
+        "200分钟"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "29元/月"
+        },
+        {
+          "label": "通用",
+          "value": "280G"
+        },
+        {
+          "label": "通话",
+          "value": "200分钟"
+        },
+        {
+          "label": "年龄",
+          "value": "18-30周岁"
+        },
+        {
+          "label": "合约",
+          "value": "48个月"
+        },
+        {
+          "label": "配送",
+          "value": "京东，成都地区（自有交付或京…"
+        },
+        {
+          "label": "激活",
+          "value": "快递激活"
+        }
+      ],
+      "sim": {
+        "headline": "¥29/月 · 280G",
+        "price": "¥29",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "48个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "280G",
+            "tone": "brand"
+          },
+          {
+            "label": "通话",
+            "value": "200分钟",
+            "tone": "green"
+          },
+          {
+            "label": "年龄",
+            "value": "18-30周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥29"
+          },
+          {
+            "label": "通用流量",
+            "value": "280G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "200分钟"
+          },
+          {
+            "label": "合约期",
+            "value": "48个月"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261112/9abe11060d3f4cac91ac99d04429c76e.jpg"
+    },
+    {
+      "navId": "api-5471",
+      "title": "广电飞橙卡2.0【41元200G】",
+      "summary": "广电 41元200G通用，通用200G",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=eaaaee3d9cca4df7",
+      "tags": [
+        "广电套餐",
+        "广电",
+        "41元/月",
+        "200G通用"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "41元/月"
+        },
+        {
+          "label": "通用",
+          "value": "200G"
+        },
+        {
+          "label": "年龄",
+          "value": "18-65周岁"
+        },
+        {
+          "label": "合约",
+          "value": "12个月"
+        },
+        {
+          "label": "配送",
+          "value": "菜鸟"
+        },
+        {
+          "label": "激活",
+          "value": "快递员协助激活"
+        }
+      ],
+      "sim": {
+        "headline": "¥41/月 · 200G",
+        "price": "¥41",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "12个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "200G",
+            "tone": "brand"
+          },
+          {
+            "label": "年龄",
+            "value": "18-65周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥41"
+          },
+          {
+            "label": "通用流量",
+            "value": "200G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "—"
+          },
+          {
+            "label": "合约期",
+            "value": "12个月"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261112/424cc8abce0b4af9bc05d097ccf7f7f2.jpg"
+    },
+    {
+      "navId": "api-5470",
+      "title": "联通飞攸卡2.0【29元150G+300分钟】",
+      "summary": "联通 29元150G+300分钟，通用150G·通话300分钟",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=3c1a7ce552e02c95",
+      "tags": [
+        "联通套餐",
+        "联通",
+        "29元/月",
+        "150G通用",
+        "300分钟"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "29元/月"
+        },
+        {
+          "label": "通用",
+          "value": "150G"
+        },
+        {
+          "label": "通话",
+          "value": "300分钟"
+        },
+        {
+          "label": "年龄",
+          "value": "18-30周岁"
+        },
+        {
+          "label": "合约",
+          "value": "12个月"
+        },
+        {
+          "label": "配送",
+          "value": "顺丰"
+        },
+        {
+          "label": "激活",
+          "value": "快递激活"
+        },
+        {
+          "label": "禁发",
+          "value": "5地"
+        }
+      ],
+      "sim": {
+        "headline": "¥29/月 · 150G",
+        "price": "¥29",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "12个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "150G",
+            "tone": "brand"
+          },
+          {
+            "label": "通话",
+            "value": "300分钟",
+            "tone": "green"
+          },
+          {
+            "label": "年龄",
+            "value": "18-30周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥29"
+          },
+          {
+            "label": "通用流量",
+            "value": "150G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "300分钟"
+          },
+          {
+            "label": "合约期",
+            "value": "12个月"
+          }
+        ],
+        "blockText": "禁发 5 个地区，其余地区可发"
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261111/ff246fbdf20543c18ec72df653e99053.jpg"
+    },
+    {
+      "navId": "api-5469",
+      "title": "联通飞超卡2.0【39元235G+200分钟】",
+      "summary": "联通 39元235G+200分钟，通用235G·通话200分钟",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=1c5564f3422011ce",
+      "tags": [
+        "联通套餐",
+        "联通",
+        "39元/月",
+        "235G通用",
+        "200分钟"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "39元/月"
+        },
+        {
+          "label": "通用",
+          "value": "235G"
+        },
+        {
+          "label": "通话",
+          "value": "200分钟"
+        },
+        {
+          "label": "年龄",
+          "value": "18-60周岁"
+        },
+        {
+          "label": "合约",
+          "value": "12个月"
+        },
+        {
+          "label": "配送",
+          "value": "顺丰"
+        },
+        {
+          "label": "激活",
+          "value": "快递激活"
+        },
+        {
+          "label": "禁发",
+          "value": "6地"
+        }
+      ],
+      "sim": {
+        "headline": "¥39/月 · 235G",
+        "price": "¥39",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "12个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "235G",
+            "tone": "brand"
+          },
+          {
+            "label": "通话",
+            "value": "200分钟",
+            "tone": "green"
+          },
+          {
+            "label": "年龄",
+            "value": "18-60周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥39"
+          },
+          {
+            "label": "通用流量",
+            "value": "235G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "200分钟"
+          },
+          {
+            "label": "合约期",
+            "value": "12个月"
+          }
+        ],
+        "blockText": "禁发 6 个地区，其余地区可发"
+      }
+    },
+    {
+      "navId": "api-5450",
+      "title": "广电飞羽卡【28元350G+200分钟】",
+      "summary": "广电 28元350G+200分钟，通用320G·通话200分钟",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=030ee0170f9b38c1",
+      "tags": [
+        "广电套餐",
+        "广电",
+        "28元/月",
+        "320G通用",
+        "200分钟"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "28元/月"
+        },
+        {
+          "label": "通用",
+          "value": "320G"
+        },
+        {
+          "label": "定向",
+          "value": "30G"
+        },
+        {
+          "label": "通话",
+          "value": "200分钟"
+        },
+        {
+          "label": "年龄",
+          "value": "18-35周岁"
+        },
+        {
+          "label": "合约",
+          "value": "12个月"
+        },
+        {
+          "label": "配送",
+          "value": "京东/菜鸟"
+        },
+        {
+          "label": "激活",
+          "value": "快递激活"
+        }
+      ],
+      "sim": {
+        "headline": "¥28/月 · 320G",
+        "price": "¥28",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "12个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "320G",
+            "tone": "brand"
+          },
+          {
+            "label": "定向",
+            "value": "30G",
+            "tone": "cyan"
+          },
+          {
+            "label": "通话",
+            "value": "200分钟",
+            "tone": "green"
+          },
+          {
+            "label": "年龄",
+            "value": "18-35周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥28"
+          },
+          {
+            "label": "通用流量",
+            "value": "320G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "200分钟"
+          },
+          {
+            "label": "合约期",
+            "value": "12个月"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261113/4076fc6225ab47988e8b094e2b577d28.jpg"
+    },
+    {
+      "navId": "api-5421",
+      "title": "四川联通省内专属卡【29元280G+200分钟+会员】",
+      "summary": "联通 29元280G+200分钟+会员，通用280G·通话200分钟",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=92685363e44683f3",
+      "tags": [
+        "联通套餐",
+        "联通",
+        "29元/月",
+        "280G通用",
+        "200分钟"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "29元/月"
+        },
+        {
+          "label": "通用",
+          "value": "280G"
+        },
+        {
+          "label": "通话",
+          "value": "200分钟"
+        },
+        {
+          "label": "年龄",
+          "value": "18-30周岁"
+        },
+        {
+          "label": "合约",
+          "value": "48个月"
+        },
+        {
+          "label": "配送",
+          "value": "京东，成都地区（自有交付或京…"
+        },
+        {
+          "label": "激活",
+          "value": "快递激活"
+        }
+      ],
+      "sim": {
+        "headline": "¥29/月 · 280G",
+        "price": "¥29",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "48个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "280G",
+            "tone": "brand"
+          },
+          {
+            "label": "通话",
+            "value": "200分钟",
+            "tone": "green"
+          },
+          {
+            "label": "年龄",
+            "value": "18-30周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥29"
+          },
+          {
+            "label": "通用流量",
+            "value": "280G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "200分钟"
+          },
+          {
+            "label": "合约期",
+            "value": "48个月"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261112/9abe11060d3f4cac91ac99d04429c76e.jpg"
+    },
+    {
+      "navId": "api-5413",
+      "title": "广电陕西专属卡【28元150G+200分钟】",
+      "summary": "广电 28元150G+200分钟，通用120G·通话200分钟",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=3fdd647138058ff5",
+      "tags": [
+        "广电套餐",
+        "广电",
+        "28元/月",
+        "120G通用",
+        "200分钟"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "28元/月"
+        },
+        {
+          "label": "通用",
+          "value": "120G"
+        },
+        {
+          "label": "定向",
+          "value": "30G"
+        },
+        {
+          "label": "通话",
+          "value": "200分钟"
+        },
+        {
+          "label": "年龄",
+          "value": "18-35周岁"
+        },
+        {
+          "label": "合约",
+          "value": "12个月"
+        },
+        {
+          "label": "配送",
+          "value": "菜鸟OAO"
+        },
+        {
+          "label": "激活",
+          "value": "快递激活"
+        }
+      ],
+      "sim": {
+        "headline": "¥28/月 · 120G",
+        "price": "¥28",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "12个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "120G",
+            "tone": "brand"
+          },
+          {
+            "label": "定向",
+            "value": "30G",
+            "tone": "cyan"
+          },
+          {
+            "label": "通话",
+            "value": "200分钟",
+            "tone": "green"
+          },
+          {
+            "label": "年龄",
+            "value": "18-35周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥28"
+          },
+          {
+            "label": "通用流量",
+            "value": "120G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "200分钟"
+          },
+          {
+            "label": "合约期",
+            "value": "12个月"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261115/b80ac44bd7ae40c3b79ec9766faaaadb.jpg"
+    },
+    {
+      "navId": "api-5411",
+      "title": "广电陕西专属卡【29元100G+100分钟】",
+      "summary": "广电 29元100G+100分钟，通用100G·通话100分钟",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=86b1d163be32c42f",
+      "tags": [
+        "广电套餐",
+        "广电",
+        "29元/月",
+        "100G通用",
+        "100分钟"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "29元/月"
+        },
+        {
+          "label": "通用",
+          "value": "100G"
+        },
+        {
+          "label": "通话",
+          "value": "100分钟"
+        },
+        {
+          "label": "年龄",
+          "value": "18-65周岁"
+        },
+        {
+          "label": "合约",
+          "value": "12个月"
+        },
+        {
+          "label": "配送",
+          "value": "菜鸟OAO"
+        },
+        {
+          "label": "激活",
+          "value": "快递激活"
+        }
+      ],
+      "sim": {
+        "headline": "¥29/月 · 100G",
+        "price": "¥29",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "12个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "100G",
+            "tone": "brand"
+          },
+          {
+            "label": "通话",
+            "value": "100分钟",
+            "tone": "green"
+          },
+          {
+            "label": "年龄",
+            "value": "18-65周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥29"
+          },
+          {
+            "label": "通用流量",
+            "value": "100G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "100分钟"
+          },
+          {
+            "label": "合约期",
+            "value": "12个月"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20260511/fa4ebe6673c3487dbf6c2972654ab767.jpg"
+    },
+    {
+      "navId": "api-5410",
+      "title": "广电陕西专属卡【29元200G】",
+      "summary": "广电 29元200G通用流量，通用60G",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=da93312a9a874d44",
+      "tags": [
+        "广电套餐",
+        "广电",
+        "29元/月",
+        "60G通用"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "29元/月"
+        },
+        {
+          "label": "通用",
+          "value": "60G"
+        },
+        {
+          "label": "年龄",
+          "value": "18-65周岁"
+        },
+        {
+          "label": "合约",
+          "value": "12个月"
+        },
+        {
+          "label": "配送",
+          "value": "菜鸟OAO"
+        },
+        {
+          "label": "激活",
+          "value": "快递激活"
+        }
+      ],
+      "sim": {
+        "headline": "¥29/月 · 60G",
+        "price": "¥29",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "12个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "60G",
+            "tone": "brand"
+          },
+          {
+            "label": "年龄",
+            "value": "18-65周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥29"
+          },
+          {
+            "label": "通用流量",
+            "value": "60G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "—"
+          },
+          {
+            "label": "合约期",
+            "value": "12个月"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261019/6c13343acbff4c5387a0af2f22fc515b.jpg"
+    },
+    {
+      "navId": "api-6095",
+      "title": "联通飞寿卡【39元200G+300分钟】",
+      "summary": "联通 39元200G通用+300分钟，通用200G·通话300分钟·年龄18-30岁",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=c34c62f593a55644",
+      "tags": [
+        "联通套餐",
+        "联通",
+        "39元/月",
+        "200G通用",
+        "300分钟"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "39元/月"
+        },
+        {
+          "label": "通用",
+          "value": "200G"
+        },
+        {
+          "label": "通话",
+          "value": "300分钟"
+        },
+        {
+          "label": "年龄",
+          "value": "18-60周岁"
+        },
+        {
+          "label": "合约",
+          "value": "12个月"
+        },
+        {
+          "label": "配送",
+          "value": "京东"
+        },
+        {
+          "label": "激活",
+          "value": "快递激活"
+        },
+        {
+          "label": "禁发",
+          "value": "5地"
+        }
+      ],
+      "sim": {
+        "headline": "¥39/月 · 200G",
+        "price": "¥39",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "12个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "200G",
+            "tone": "brand"
+          },
+          {
+            "label": "通话",
+            "value": "300分钟",
+            "tone": "green"
+          },
+          {
+            "label": "年龄",
+            "value": "18-60周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥39"
+          },
+          {
+            "label": "通用流量",
+            "value": "200G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "300分钟"
+          },
+          {
+            "label": "合约期",
+            "value": "12个月"
+          }
+        ],
+        "blockText": "禁发 5 个地区，其余地区可发"
+      }
+    },
+    {
+      "navId": "api-5829",
+      "title": "重庆联通专享卡【19元100G+200分钟】",
+      "summary": "联通 19元100G+200分钟，通用100G·通话200分钟·年龄18-29岁",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=6dc1dcb5dbe1621e",
+      "tags": [
+        "联通套餐",
+        "联通",
+        "19元/月",
+        "100G通用",
+        "200分钟"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "19元/月"
+        },
+        {
+          "label": "通用",
+          "value": "100G"
+        },
+        {
+          "label": "通话",
+          "value": "200分钟"
+        },
+        {
+          "label": "年龄",
+          "value": "18-29周岁"
+        },
+        {
+          "label": "合约",
+          "value": "12个月"
+        },
+        {
+          "label": "配送",
+          "value": "自有团队上门派送"
+        },
+        {
+          "label": "激活",
+          "value": "面对面激活"
+        }
+      ],
+      "sim": {
+        "headline": "¥19/月 · 100G",
+        "price": "¥19",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "12个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "100G",
+            "tone": "brand"
+          },
+          {
+            "label": "通话",
+            "value": "200分钟",
+            "tone": "green"
+          },
+          {
+            "label": "年龄",
+            "value": "18-29周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥19"
+          },
+          {
+            "label": "通用流量",
+            "value": "100G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "200分钟"
+          },
+          {
+            "label": "合约期",
+            "value": "12个月"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261121/c1a63728bc374084a53d8884c12edd60.jpg"
+    },
+    {
+      "navId": "api-5828",
+      "title": "湖北省内移动专属卡2.0【39元145G】",
+      "summary": "移动 39元115G通用流量+30G定向流量，通用115G·年龄18-60岁",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=7356b9093ec7a712",
+      "tags": [
+        "移动套餐",
+        "移动",
+        "39元/月",
+        "115G通用"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "39元/月"
+        },
+        {
+          "label": "通用",
+          "value": "115G"
+        },
+        {
+          "label": "定向",
+          "value": "30G"
+        },
+        {
+          "label": "年龄",
+          "value": "18-60周岁"
+        },
+        {
+          "label": "合约",
+          "value": "36个月"
+        },
+        {
+          "label": "配送",
+          "value": "自有团队上门派送"
+        },
+        {
+          "label": "激活",
+          "value": "面对面激活"
+        }
+      ],
+      "sim": {
+        "headline": "¥39/月 · 115G",
+        "price": "¥39",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "36个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "115G",
+            "tone": "brand"
+          },
+          {
+            "label": "定向",
+            "value": "30G",
+            "tone": "cyan"
+          },
+          {
+            "label": "年龄",
+            "value": "18-60周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥39"
+          },
+          {
+            "label": "通用流量",
+            "value": "115G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "—"
+          },
+          {
+            "label": "合约期",
+            "value": "36个月"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261120/8ab9c1fda4ee44a18e79f8cd763d4ae0.jpg"
+    },
+    {
+      "navId": "api-5827",
+      "title": "电信飞关卡【19元240G+400分钟】仅限郑州",
+      "summary": "电信 19元40G全国通用+200G河南省内+400分钟，通用240G·通话400分钟·年龄18-30岁",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=f0b567107eea30b9",
+      "tags": [
+        "电信套餐",
+        "电信",
+        "19元/月",
+        "240G通用",
+        "400分钟"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "19元/月"
+        },
+        {
+          "label": "通用",
+          "value": "240G"
+        },
+        {
+          "label": "通话",
+          "value": "400分钟"
+        },
+        {
+          "label": "年龄",
+          "value": "18-30岁"
+        },
+        {
+          "label": "合约",
+          "value": "12个月"
+        },
+        {
+          "label": "配送",
+          "value": "郑州区域内卡员上门开卡"
+        },
+        {
+          "label": "激活",
+          "value": "上门激活"
+        },
+        {
+          "label": "禁发",
+          "value": "1地"
+        }
+      ],
+      "sim": {
+        "headline": "¥19/月 · 240G",
+        "price": "¥19",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "12个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "240G",
+            "tone": "brand"
+          },
+          {
+            "label": "通话",
+            "value": "400分钟",
+            "tone": "green"
+          },
+          {
+            "label": "年龄",
+            "value": "18-30岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥19"
+          },
+          {
+            "label": "通用流量",
+            "value": "240G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "400分钟"
+          },
+          {
+            "label": "合约期",
+            "value": "12个月"
+          }
+        ],
+        "blockText": "禁发 1 个地区，其余地区可发"
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261121/d174b76a60524616b5a49a262ea7282e.jpg"
+    },
+    {
+      "navId": "api-5826",
+      "title": "电信飞耳卡【29元240G+400分钟】仅限郑州",
+      "summary": "电信 29元40G全国通用+200G河南省内+400分钟，通用240G·通话400分钟·年龄18-30岁",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=ef27c4813535ba22",
+      "tags": [
+        "电信套餐",
+        "电信",
+        "29元/月",
+        "240G通用",
+        "400分钟"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "29元/月"
+        },
+        {
+          "label": "通用",
+          "value": "240G"
+        },
+        {
+          "label": "通话",
+          "value": "400分钟"
+        },
+        {
+          "label": "年龄",
+          "value": "18-30岁"
+        },
+        {
+          "label": "合约",
+          "value": "12个月"
+        },
+        {
+          "label": "配送",
+          "value": "郑州区域内卡员上门开卡"
+        },
+        {
+          "label": "激活",
+          "value": "上门激活"
+        }
+      ],
+      "sim": {
+        "headline": "¥29/月 · 240G",
+        "price": "¥29",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "12个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "240G",
+            "tone": "brand"
+          },
+          {
+            "label": "通话",
+            "value": "400分钟",
+            "tone": "green"
+          },
+          {
+            "label": "年龄",
+            "value": "18-30岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥29"
+          },
+          {
+            "label": "通用流量",
+            "value": "240G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "400分钟"
+          },
+          {
+            "label": "合约期",
+            "value": "12个月"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261121/4c9f2d02c23246768fb71d26e717d23e.jpg"
+    },
+    {
+      "navId": "api-5825",
+      "title": "湖北省内移动专属卡【39元145G】",
+      "summary": "移动 39元115G通用流量+30G定向流量，通用115G·年龄18-60岁",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=e550c25bcdc4e9be",
+      "tags": [
+        "移动套餐",
+        "移动",
+        "39元/月",
+        "115G通用"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "39元/月"
+        },
+        {
+          "label": "通用",
+          "value": "115G"
+        },
+        {
+          "label": "定向",
+          "value": "30G"
+        },
+        {
+          "label": "年龄",
+          "value": "18-60周岁"
+        },
+        {
+          "label": "合约",
+          "value": "36个月"
+        },
+        {
+          "label": "配送",
+          "value": "自有团队上门派送"
+        },
+        {
+          "label": "激活",
+          "value": "面对面激活"
+        }
+      ],
+      "sim": {
+        "headline": "¥39/月 · 115G",
+        "price": "¥39",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "36个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "115G",
+            "tone": "brand"
+          },
+          {
+            "label": "定向",
+            "value": "30G",
+            "tone": "cyan"
+          },
+          {
+            "label": "年龄",
+            "value": "18-60周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥39"
+          },
+          {
+            "label": "通用流量",
+            "value": "115G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "—"
+          },
+          {
+            "label": "合约期",
+            "value": "36个月"
+          }
+        ],
+        "blockText": ""
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261120/8ab9c1fda4ee44a18e79f8cd763d4ae0.jpg"
+    },
+    {
+      "navId": "api-6099",
+      "title": "电信飞舒卡【39元150G+200分钟+会员】",
+      "summary": "电信 39元150G+200分钟+会员，通用150G·通话200分钟·年龄18-26岁·需照片",
+      "url": "https://web.haokalingqu.com/pdetails?tk=c8570adcb7030e9b&pro=eb67ad719029b11d",
+      "tags": [
+        "电信套餐",
+        "电信",
+        "39元/月",
+        "150G通用",
+        "200分钟"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "39元/月"
+        },
+        {
+          "label": "通用",
+          "value": "150G"
+        },
+        {
+          "label": "通话",
+          "value": "200分钟"
+        },
+        {
+          "label": "年龄",
+          "value": "18-26周岁"
+        },
+        {
+          "label": "合约",
+          "value": "12个月"
+        },
+        {
+          "label": "配送",
+          "value": "京东/顺丰/随机"
+        },
+        {
+          "label": "激活",
+          "value": "湖南省外微信幻影分身改定位湖…"
+        },
+        {
+          "label": "禁发",
+          "value": "4地"
+        }
+      ],
+      "sim": {
+        "headline": "¥39/月 · 150G",
+        "price": "¥39",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "12个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "150G",
+            "tone": "brand"
+          },
+          {
+            "label": "通话",
+            "value": "200分钟",
+            "tone": "green"
+          },
+          {
+            "label": "年龄",
+            "value": "18-26周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥39"
+          },
+          {
+            "label": "通用流量",
+            "value": "150G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "200分钟"
+          },
+          {
+            "label": "合约期",
+            "value": "12个月"
+          }
+        ],
+        "blockText": "禁发 4 个地区，其余地区可发"
+      },
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261201/0b2b4c15d8b446b5bb404b17c634f9e0.jpg"
+    }
+  ]
+}

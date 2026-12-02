@@ -4,6 +4,15 @@
   "_comment": "A 类规则骨架：树给问题、信源给事实、AI 只给表达。生成的命题卡落 data/briefs.json 后复用；overrides 为人工定稿区，优先于自动产出。",
   "system": "你是内容策划助手，把内容树节点转成一张命题卡。只输出 JSON，不写具体资费数字。字段：reader_situation / core_question / one_sentence_answer / scope_boundary / must_cover / must_avoid / intent / parent_title。",
   "user": "节点标题：{title}。关键词：{keywords}。父节点标题：{parentTitle}。可用信源标题：{sourceTitles}。请输出命题卡 JSON：reader_situation 要具体到人群/场景，core_question 必须是疑问句，must_cover 为 3-5 项，不得含任何资费数字。",
+  "deterministicTemplates": {
+    "_comment": "A 类：流量卡主题确定性回退模板；占位符 {label}/{topic}/{key}/{parent}/{coreQuestion} 由代码注入，不写具体数字。",
+    "reader_situation": "想了解「{label}」的人，手上有几个入口却不确定哪一个适合自己",
+    "core_question": "{coreQuestion}",
+    "one_sentence_answer": "先核对{key}中与自己地区、年龄和预算相关的限制，再决定是否办理",
+    "scope_boundary": "只谈{parent}范围内有 nav 详情页支撑的要点，不展开无资料的横向对比",
+    "must_cover": ["办理条件与首充", "流量构成与到期资费", "适用限制", "套外资费与止损办法"],
+    "must_avoid": ["编造办理成功率", "虚构用户评价", "无 nav 详情页支撑的横向对比"]
+  },
   "promptVersion": "brief-v1",
   "maxFieldChars": 160,
   "maxListItems": 6,

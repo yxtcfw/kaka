@@ -1,0 +1,109 @@
+{
+  "schema": "article-list-runtime/v1",
+  "items": [
+    {
+      "id": "article-auto-6958efd6",
+      "title": "流量卡办理入口怎么核对：渠道、激活和售后先看",
+      "cardDesc": "办理流量卡优先选择运营商官方渠道、正规授权平台或线下营业厅；下单前核对实名、年龄、禁发地区、合约、激活、首充、售后和销户",
+      "displayDate": "2026-11-29",
+      "questionLabels": [
+        {
+          "id": "q-entry-location",
+          "label": "办理入口在哪里、怎么判断正规"
+        }
+      ],
+      "navCount": 3
+    },
+    {
+      "id": "article-auto-ead8fe62",
+      "title": "资费套餐（自动归类）",
+      "cardDesc": "对比广电飞润卡、江西广电专享卡、山东移动流量加包时，先核对月租构成、通用与定向流量、首充再充条件、合约期、年龄和地区限制",
+      "displayDate": "2026-11-29",
+      "questionLabels": [
+        {
+          "id": "q-cost-pricing",
+          "label": "月租、资费与办理费用怎么核对"
+        }
+      ],
+      "navCount": 3
+    },
+    {
+      "id": "article-auto-e21dcec4",
+      "title": "移动流量卡怎么办理：先看移动飞坤卡的条件和首充",
+      "cardDesc": "移动飞坤卡：39元/月，155G通用流量+100分钟通话；仅发合肥，18-27周岁，合约12个月，需工作人员处一次性首充",
+      "displayDate": "2026-11-29",
+      "questionLabels": [
+        {
+          "id": "q-plan-selection",
+          "label": "同需求下怎么选运营商、哪款套餐更划算"
+        }
+      ],
+      "navCount": 3
+    },
+    {
+      "id": "article-q-claim-risk",
+      "title": "低价与无限流量宣传怎么判断：套路与办理前核对",
+      "cardDesc": "低价与无限流量宣传的可信度判断框架，以及办理前需要核对的共同要点和风险降低方法。",
+      "displayDate": "2026-12-02",
+      "questionLabels": [
+        {
+          "id": "q-claim-risk",
+          "label": "低价与无限流量宣传是否可信、有哪些套路"
+        }
+      ],
+      "navCount": 0
+    },
+    {
+      "id": "article-q-entry-location",
+      "title": "流量卡办理入口在哪里？如何判断渠道是否正规",
+      "cardDesc": "流量卡正规办理入口包括运营商官网、官方APP、线下营业厅及授权上门服务；办理前需核对年龄、合约期、发货地区，并通过实名要",
+      "displayDate": "2026-12-02",
+      "questionLabels": [
+        {
+          "id": "q-entry-location",
+          "label": "办理入口在哪里、怎么判断正规"
+        }
+      ],
+      "navCount": 3
+    },
+    {
+      "id": "article-q-eligibility",
+      "title": "办卡前先看资格、年龄和材料，几个入口的说法该信哪个",
+      "cardDesc": "办卡前按资格、年龄、实名三类条件逐条核对页面说明，材料照须知准备，具体参数以官方实时页面为准",
+      "displayDate": "2026-12-02",
+      "questionLabels": [
+        {
+          "id": "q-eligibility",
+          "label": "办理条件、年龄与所需材料是什么"
+        }
+      ],
+      "navCount": 0
+    },
+    {
+      "id": "article-q-apply-procedure",
+      "title": "流量卡办理流程、申请步骤与审核怎么看",
+      "cardDesc": "流量卡办理流程、申请步骤与审核的通用指南，帮助读者核对办理条件、走完申请步骤并排查审核问题。",
+      "displayDate": "2026-12-02",
+      "questionLabels": [
+        {
+          "id": "q-apply-procedure",
+          "label": "办理流程、申请步骤与审核怎么办"
+        }
+      ],
+      "navCount": 0
+    },
+    {
+      "id": "article-q-plan-selection",
+      "title": "同需求下怎么选运营商、哪款套餐更划算",
+      "cardDesc": "依据三张流量卡的详情页原文，从地区年龄限制、月租流量与首充条件、合约期与注销方式三个维度，说明如何在移动、电信、联通套餐",
+      "displayDate": "2026-12-02",
+      "questionLabels": [
+        {
+          "id": "q-plan-selection",
+          "label": "同需求下怎么选运营商、哪款套餐更划算"
+        }
+      ],
+      "navCount": 3
+    }
+  ]
+}

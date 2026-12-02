@@ -2,7 +2,7 @@
 
 创作输入：内容树上下文 + 命题卡软背景 + nav 详情页原文 + prompt 风格。
 不强制段落数、判断句、数字白名单或引用格式；模型只输出 title/body/cardDesc 三个字段。
-id / nodeId / 署名 / URL / 推广字段一律脚本注入，回复只保留白名单字段。
+id / questionId / 署名 / URL / 推广字段一律脚本注入，回复只保留白名单字段。
 空正文判失败，不写兜底模板。
 """
 from __future__ import annotations
@@ -14,29 +14,33 @@ from typing import Any
 
 from tree.store import load_json
 
-FORBIDDEN_FIELDS = ("id", "nodeId", "author", "byline", "origin", "url", "href", "promoUrl")
+FORBIDDEN_FIELDS = ("id", "questionId", "author", "byline", "origin", "url", "href", "promoUrl")
 ALLOWED_CLAIM = ("text", "navIds")
 
 DEFAULT_ARTICLE_CONFIG = {
     "schema": "article-prompts/v1",
-    "promptVersion": "article-v8",
+    "promptVersion": "article-v10",
     "paragraphs": 0,
     "navDigestChars": 4000,
     "maxIntroChars": 4000,
     "fewshot": "",
     "style": "平实、具体、先核对后判断；不用营销话术，不写空泛结论。",
+    # 骨架默认 prompt 保持主题中性；领域风格由实例仓 config/article-prompts.json 覆盖。
     "system": (
-        "你是流量卡选购领域的写作者。只依据给定的内容树上下文与 nav 详情页原文创作一篇文章，"
-        "不要编造材料里没有的事实、数字或来源。用平实具体的中文，像给准备办卡的人讲清楚一件事。\n"
-        "不要模板句、口号式小标题、三段式总结或空泛判断。自己决定文章结构和详略。\n"
+        "你是该站点主题领域的写作者。只依据给定的内容树上下文、nav 详情页原文与人工稿参考答案创作一篇文章，"
+        "不要编造材料里没有的事实、数字或来源。人工稿只作参考答案，其中的数字必须有原文出处。用平实具体的中文，像给读者讲清楚一件事。\n"
+        "用 2–4 个描述性小标题把正文分成若干节，小标题用 Markdown 二级标题（## 开头），"
+        "标题要概括本节实际内容，不要用口号式或模板式小标题。\n"
+        "不要模板句、口号式结论、三段式总结或空泛判断。自己决定文章结构和详略。\n"
         "只输出一个 JSON 对象，字段：title / body / cardDesc。\n"
-        "不要输出 id / nodeId / author / byline / origin / url / href / promoUrl（由脚本注入）。"
+        "不要输出 id / questionId / author / byline / origin / url / href / promoUrl（由脚本注入）。"
     ),
     "user": (
         "内容树上下文：\n<<<TREE\n{treeContext}\n>>>\n"
         "命题卡（树给的问题，仅作参考）：\n<<<BRIEF\n{brief}\n>>>\n"
         "结构化事实摘要：\n<<<FACTS\n{facts}\n>>>\n"
         "nav 详情页原文：\n<<<NAV\n{navDigest}\n>>>\n"
+        "人工稿参考答案（可引用其中事实，需能溯源）：\n<<<MANUAL\n{manualDigest}\n>>>\n"
         "节点标题：{title}\n写作风格：{style}\n"
         "请根据以上材料自由创作，输出 JSON。"
     ),
@@ -57,6 +61,8 @@ def build_article_prompt(ctx: dict, cfg: dict, review_notes: str = "") -> list[d
         "treeContext": str(ctx.get("treeContext") or "无"),
         "brief": json.dumps(ctx.get("brief") or {}, ensure_ascii=False),
         "navDigest": str(ctx.get("navDigest") or "无"),
+        "manualDigest": str(ctx.get("manualDigest") or "无"),
+        "manualRefIds": "、".join(str(x) for x in (ctx.get("manualRefIds") or [])) or "无",
         "facts": str(ctx.get("facts") or "无"),
         "allowedNumbers": "、".join(str(x) for x in (ctx.get("allowedNumbers") or [])) or "无",
         "factIds": "、".join(str(x) for x in (ctx.get("allowedFactIds") or [])) or "无",
@@ -67,12 +73,15 @@ def build_article_prompt(ctx: dict, cfg: dict, review_notes: str = "") -> list[d
         "navIds": json.dumps(ctx.get("navIds") or [], ensure_ascii=False),
         "style": str(cfg.get("style") or DEFAULT_ARTICLE_CONFIG["style"]),
         "reviewNotes": str(review_notes or "无"),
+        # 证据口径：nav-backed=有正文事实层；general=无正文通道，禁数字/具体承诺。
+        "evidencePolicy": str(ctx.get("evidencePolicy") or
+                              "只依据给定材料创作，不得编造材料里没有的数字、日期、来源或具体承诺。"),
     }
 
     def fill(text: str) -> str:
         return re.sub(
-            r"\{(treeContext|brief|facts|navDigest|allowedNumbers|factIds|bannedWords|fewshot|"
-            r"title|cardDesc|navIds|style|reviewNotes)\}",
+            r"\{(treeContext|brief|facts|navDigest|manualDigest|manualRefIds|allowedNumbers|"
+            r"factIds|bannedWords|fewshot|title|cardDesc|navIds|style|reviewNotes|evidencePolicy)\}",
             lambda m: values.get(m.group(1), m.group(0)), str(text),
         )
 

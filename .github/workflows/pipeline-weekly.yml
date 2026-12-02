@@ -1,17 +1,13 @@
 name: content-pipeline
 
-# 固定自动化流水线：采集联想词 → 回流曝光 → 修改内容树 → AI 创作 → 页面构建 → 回写。
+# 固定自动化流水线：联想词采集 → 曝光回流 → 问题树生成/修剪 → nav 同步与页面数据 → AI 创作 → 构建 → 回写。
 # 单一 job 顺序执行，前一步不结束不进下一步；联网步骤显式 --network。
+# nav 外部接口偶发降级不阻断创作：同步步骤 continue-on-error，失败留在 reports/ 可审计。
 # bot 回写成功后显式 dispatch site-deploy：GITHUB_TOKEN 的 push 不会触发其他 workflow。
 on:
   schedule:
     - cron: "17 1 * * *"   # 每日 UTC 01:17（北京时间 09:17）
   workflow_dispatch:
-    inputs:
-      force:
-        description: '建树阈值不足时绕过门禁（仅首次建树/阈值调整后）'
-        type: boolean
-        default: false
 
 concurrency:
   group: content-pipeline-${{ github.ref }}
@@ -45,30 +41,36 @@ jobs:
             echo "tests: 实例仓未含单测目录，跳过"
           fi
 
-      - name: 1/5 采集联想词（联网）
+      - name: 1/8 联想词采集（联网、追加去重）
         run: python3 scripts/collect.py --network
 
-      - name: 2/5 回流曝光数据（联网）
-        run: python3 scripts/tree/cli.py metrics+prune --network
+      - name: 2/8 曝光回流（联网）
+        run: python3 scripts/tree/cli.py metrics --network
         env:
           BING_API_KEY: ${{ secrets.BING_API_KEY }}
           GSC_SERVICE_ACCOUNT: ${{ secrets.GSC_SERVICE_ACCOUNT }}
 
-      - name: 3/5 修改内容树
-        run: |
-          FLAGS=""
-          if [ "${{ github.event.inputs.force }}" = "true" ]; then FLAGS="$FLAGS --force"; fi
-          python3 scripts/tree/cli.py grow --apply $FLAGS
-        env:
-          OPENROUTER_API_KEYS: ${{ secrets.OPENROUTER_API_KEYS }}
+      - name: 3/8 曝光归因生成问题并自动写树
+        run: python3 scripts/tree/cli.py questions --apply
 
-      - name: 4/5 AI 模型创作
+      - name: 4/8 修剪问题树（提案留痕，不自动删节点）
+        run: python3 scripts/tree/cli.py prune
+
+      - name: 5/8 nav 目录同步（联网）
+        continue-on-error: true
+        run: python3 scripts/sync_catalog.py --network --apply
+
+      - name: 6/8 主图映射（联网）
+        continue-on-error: true
+        run: python3 scripts/sync_images.py --network --apply
+
+      - name: 7/8 AI 模型创作（问题 + 参考答案）
         run: python3 scripts/articles/cli.py write --provider openrouter
         env:
           OPENROUTER_API_KEYS: ${{ secrets.OPENROUTER_API_KEYS }}
           DEEPSEEK_API_KEYS: ${{ secrets.DEEPSEEK_API_KEYS }}
 
-      - name: 5/5 页面构建
+      - name: 8/8 页面构建
         run: python3 scripts/build_site.py --root . --out public
 
       - name: 回写数据（触发自动部署）

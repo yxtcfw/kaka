@@ -1,7 +1,7 @@
 """models.prompts —— 建树提案的模型输入构造（M2）。
 
 把 grow 传入的 terms/rules/tree/opts 压缩成结构化 prompt，要求模型只输出
-{grouped, newNodes, note} 三个字段；nodeId / id / 署名 / URL / 推广字段一律禁止产出。
+{grouped, newNodes, note} 三个字段；questionId / id / 署名 / URL / 推广字段一律禁止产出。
 硬约束（parent 合法性、深度、节点数、重复 label/id）由 grow.py 校验，模型只给候选。
 
 纯函数、零网络、零写盘；长度截断防止超 token 爆上下文。
@@ -21,7 +21,7 @@ SYSTEM_PROMPT = (
     "- newNodes: 数组，每项只含 label(字符串)、parent(必须来自候选 parentIds)、"
     "topic(≤60字)、keywords(字符串数组)；\n"
     "- note: 简短说明（≤80字）。\n"
-    "严禁输出 id/nodeId/author/byline/origin/url/href 等脚本字段，禁止自创节点 id。"
+    "严禁输出 id/questionId/author/byline/origin/url/href 等脚本字段，禁止自创节点 id。"
     "只依据给出的关键词与节点摘要，不要编造事实或数字。"
 )
 

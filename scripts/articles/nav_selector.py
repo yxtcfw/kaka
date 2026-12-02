@@ -1,12 +1,13 @@
 """articles.nav_selector —— 选题取材（N 系列）。
 
-按当前选题节点的 slug 命中 navlinks.json 的 nodeTags，取前 N 篇 navId，
-作为该节点文章唯一事实层来源。两种模式（config/selection.json）：
+按当前选题节点的 slug 命中 navlinks.json 的 tags 数组（v3 六字段，
+topic:<slug> 机器标签），取前 N 篇 navId，作为该节点文章唯一事实层来源。
+两种模式（config/selection.json）：
 - top3：navId 稳定排序取前 N（默认）。零状态、可复现。
 - sequential：按 navId 顺序轮转游标，每次取接下来 N 篇；游标写 statePath（B 类运行时），
   到达末尾回绕。dry_run 零写盘（只在内存推进，不落游标）。
 
-纪律：只读 nodeTags，不自动关联、不改 nav、不产数字；无命中返回空（由上层跳过留痕）。
+纪律：只读 tags，不自动关联、不改 nav、不产数字；无命中返回空（由上层跳过留痕）。
 """
 from __future__ import annotations
 
@@ -60,7 +61,7 @@ def select_nav_ids(
         for c in ((nav_doc or {}).get("items") or [])
         if isinstance(c, dict)
         and c.get("navId")
-        and slug in (c.get("nodeTags") or [])
+        and slug in (c.get("tags") or [])
     )
     meta = {"mode": mode, "slug": slug, "count": count,
             "candidateCount": len(candidates), "pointer": 0}

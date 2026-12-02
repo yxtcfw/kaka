@@ -335,7 +335,7 @@ class CollectFlowTests(unittest.TestCase):
             self.assertTrue({"term", "source", "collectedAt"} <= set(item))
             self.assertEqual(item["collectedAt"], "2026-11-28")
 
-    def test_refuse_empty_overwrite(self):
+    def test_no_new_terms_keeps_existing(self):
         (self.root / "config").mkdir(exist_ok=True)
         existing = {
             "schema": "signals/v1",
@@ -353,6 +353,113 @@ class CollectFlowTests(unittest.TestCase):
         )
         self.assertFalse(report["wrote"])
         self.assertTrue(report["skippedWrite"])
+        self.assertIn("no-new-terms", report["reason"])
+        self.assertEqual(
+            json.loads((self.root / "signals.json").read_text(encoding="utf-8")),
+            existing,
+        )
+
+    def test_append_dedupe_preserves_history_and_full_meta(self):
+        (self.root / "config").mkdir(exist_ok=True)
+        legacy = {
+            "schema": "signals/v1",
+            "items": [{"term": "历史词", "source": "legacy-suggest",
+                       "collectedAt": "2026-01-01"}],
+        }
+        (self.root / "signals.json").write_text(
+            json.dumps(legacy, ensure_ascii=False), encoding="utf-8"
+        )
+        doc, report = collect.collect(
+            self.root,
+            seeds_doc={"seeds": ["流量卡"]},
+            config=ALL_CONFIG,
+            fetch_fn=sample_fetch,
+            dry_run=False,
+            collected_at="2026-12-02",
+        )
+        self.assertTrue(report["wrote"])
+        self.assertGreater(report["added"], 0)
+        written = json.loads((self.root / "signals.json").read_text(encoding="utf-8"))
+        self.assertEqual(written, doc)
+        rows = {i["term"]: i for i in written["items"]}
+        self.assertEqual(rows["历史词"]["source"], "legacy-suggest")
+        self.assertEqual(rows["历史词"]["collectedAt"], "2026-01-01")
+        self.assertIn("legacy-suggest", written["meta"]["providers"])
+        self.assertNotIn("legacy-suggest", written["meta"]["lastRunProviders"])
+        self.assertEqual(len(written["items"]), 1 + report["added"])
+        self.assertEqual(len(rows), len(written["items"]))
+
+    def test_append_is_idempotent_on_second_run(self):
+        (self.root / "config").mkdir(exist_ok=True)
+        collect.collect(
+            self.root,
+            seeds_doc={"seeds": ["流量卡"]},
+            config=ALL_CONFIG,
+            fetch_fn=sample_fetch,
+            dry_run=False,
+            collected_at="2026-12-02",
+        )
+        first = (self.root / "signals.json").read_bytes()
+        _, report = collect.collect(
+            self.root,
+            seeds_doc={"seeds": ["流量卡"]},
+            config=ALL_CONFIG,
+            fetch_fn=sample_fetch,
+            dry_run=False,
+            collected_at="2026-12-02",
+        )
+        self.assertEqual(report["added"], 0)
+        self.assertFalse(report["wrote"])
+        self.assertTrue(report["skippedWrite"])
+        self.assertEqual((self.root / "signals.json").read_bytes(), first)
+
+    def test_single_source_round_keeps_prior_multi_source(self):
+        (self.root / "config").mkdir(exist_ok=True)
+        prior = {
+            "schema": "signals/v1",
+            "items": [
+                {"term": "360历史词", "source": "so360-suggest"},
+                {"term": "必应历史词", "source": "bing-suggest"},
+            ],
+        }
+        (self.root / "signals.json").write_text(
+            json.dumps(prior, ensure_ascii=False), encoding="utf-8"
+        )
+        _, report = collect.collect(
+            self.root,
+            seeds_doc={"seeds": ["流量卡"]},
+            config=ALL_CONFIG,
+            fetch_fn=sample_fetch,
+            dry_run=False,
+            platforms=["baidu"],
+        )
+        self.assertTrue(report["wrote"])
+        written = json.loads((self.root / "signals.json").read_text(encoding="utf-8"))
+        terms = {i["term"] for i in written["items"]}
+        self.assertIn("360历史词", terms)
+        self.assertIn("必应历史词", terms)
+        self.assertIn("so360-suggest", written["meta"]["providers"])
+        self.assertIn("bing-suggest", written["meta"]["providers"])
+        self.assertEqual(written["meta"]["lastRunProviders"], ["baidu-suggest"])
+
+    def test_replace_keeps_empty_overwrite_guard(self):
+        (self.root / "config").mkdir(exist_ok=True)
+        existing = {
+            "schema": "signals/v1",
+            "items": [{"term": "保留词", "source": "baidu-suggest"}],
+        }
+        (self.root / "signals.json").write_text(
+            json.dumps(existing, ensure_ascii=False), encoding="utf-8"
+        )
+        _, report = collect.collect(
+            self.root,
+            seeds_doc={"seeds": []},
+            config=ALL_CONFIG,
+            fetch_fn=sample_fetch,
+            dry_run=False,
+            replace=True,
+        )
+        self.assertFalse(report["wrote"])
         self.assertIn("refuse-empty-overwrite", report["reason"])
         self.assertEqual(
             json.loads((self.root / "signals.json").read_text(encoding="utf-8")),

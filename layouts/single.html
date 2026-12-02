@@ -1,17 +1,53 @@
 {{ define "main" }}
-<article class="post">
-  <h1>{{ .Title }}</h1>
-  {{ with .Params.cardDesc }}<p class="lede">{{ . }}</p>{{ end }}
-  {{ with .Params.nodeId }}<p class="tag">分类 {{ . }}</p>{{ end }}
-  <div class="prose">{{ .Content }}</div>
-  {{ with .Params.navLinks }}
-  <section class="related-nav">
-    <h2>本文核对过的入口</h2>
-    <ul class="posts">
-      {{ range . }}<li><a href="{{ .url | relURL }}">{{ .title }}</a></li>{{ end }}
-    </ul>
-  </section>
+{{ if .Site.Params.modules.showBreadcrumb | default true }}
+<nav class="crumb" aria-label="面包屑">
+  <a href="{{ "/" | relURL }}">{{ .Site.Params.nav.home | default "首页" }}</a>
+  <span class="sep" aria-hidden="true">/</span>
+  <a href="{{ "/articles/" | relURL }}">全部文章</a>
+  <span class="sep" aria-hidden="true">/</span>
+  <span aria-current="page">{{ .Title }}</span>
+</nav>
+{{ end }}
+<article class="post article-layout">
+  <div class="article-body">
+    <header class="article-header">
+      <span class="kicker">依据已核对原文创作</span>
+      <h1 class="article-title">{{ .Title }}</h1>
+      {{ with .Params.cardDesc }}<p class="article-summary"><strong>要点</strong>{{ . }}</p>{{ end }}
+      <p class="post-meta article-meta">
+        {{ range .Params.questionLabels }}<span class="tag">问题 {{ .label }}</span>{{ end }}
+        {{ with .Params.updatedOn }}<time class="post-date" datetime="{{ . }}">更新于 {{ . }}</time>{{ end }}
+      </p>
+    </header>
+
+    <div class="prose">{{ .Content }}</div>
+
+    {{/* 文末各省办理入口：默认开启，跟随站点配置可关；数据来自派生 runtime，零写死省份名。 */}}
+    {{ if ne (index (.Site.Params.modules | default dict) "showArticleRegionLinks" | default true) false }}
+    {{ partial "region-links.html" . }}
+    {{ end }}
+  </div>
+
+  {{ if and (and (.Site.Params.modules.showToc | default true) .Params.hasHeadings) .TableOfContents }}
+  <aside class="toc" aria-label="本页目录">
+    <p class="toc-title">本页目录</p>
+    {{ .TableOfContents }}
+  </aside>
   {{ end }}
-  <nav><a href="{{ "/" | relURL }}">返回首页</a></nav>
 </article>
+
+{{ $posts := .Site.Data.articles.articles }}
+{{ $currentId := .Params.articleId }}
+{{ if and $posts (gt (len $posts) 1) }}
+{{ $idx := 0 }}
+{{ range $i, $p := $posts }}{{ if eq (.id | string) ($currentId | string) }}{{ $idx = $i }}{{ end }}{{ end }}
+<nav class="pager" aria-label="文章翻页">
+  {{ if gt $idx 0 }}
+  {{ with index $posts (sub $idx 1) }}<a href="{{ printf "/articles/%s/" .id | relURL }}"><span class="dir">← 上一篇</span>{{ .title }}</a>{{ end }}
+  {{ else }}<span></span>{{ end }}
+  {{ if lt $idx (sub (len $posts) 1) }}
+  {{ with index $posts (add $idx 1) }}<a class="next" href="{{ printf "/articles/%s/" .id | relURL }}"><span class="dir">下一篇 →</span>{{ .title }}</a>{{ end }}
+  {{ end }}
+</nav>
+{{ end }}
 {{ end }}

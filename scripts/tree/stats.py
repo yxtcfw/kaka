@@ -11,6 +11,7 @@ from __future__ import annotations
 import re
 from typing import Any, Iterable, Optional
 
+from .compat import tree_nodes
 from .store import compute_stats as _compute_stats
 
 DEFAULT_SIGNALS_MIN = 300
@@ -70,11 +71,10 @@ def keyword_set(tree_doc: Any) -> set[str]:
     if not isinstance(tree_doc, dict):
         return set()
     covered: set[str] = set()
-    for node in tree_doc.get("nodes") or []:
-        if isinstance(node, dict):
-            for keyword in node.get("keywords") or []:
-                if isinstance(keyword, str) and keyword.strip():
-                    covered.add(keyword.strip())
+    for node in tree_nodes(tree_doc):
+        for keyword in node.get("keywords") or []:
+            if isinstance(keyword, str) and keyword.strip():
+                covered.add(keyword.strip())
     return covered
 
 

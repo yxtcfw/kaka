@@ -10,3 +10,62 @@ unsafe = false
 
 [params]
 description = "流量卡选购指南：资费、办理入口与适用限制的整理与核对"
+footer = "数据由 Python 产线写入，Hugo 只读渲染。"
+
+# 主题文案（A 类）：模板默认值为中性占位，实例仓在此按流量卡主题覆盖。
+entriesTitle = "已核对套餐"
+entriesNote = "点击进入客观参数详情，资费以官方实时页面为准"
+ledgerLabel = "套餐数"
+ledgerCategoryLabel = "分类数"
+ledgerNote = "参数转录自官方详情，逐条可核对"
+emptyEntriesTitle = "暂无套餐数据"
+emptyEntriesNote = "录入带客观参数的商品入口后会在这里按分类列出。"
+listNote = "按用户创建的分类浏览已核对的套餐参数。"
+userCatsTitle = "用户分类"
+sourcesTitle = "事实来源"
+sourcesNote = "正文转录自以下来源，资费与限制以官方实时页面为准。"
+outboundLabel = "查看办理入口"
+exitNote = "页首与页尾为同一办理入口；第三方页面内容不由本站维护，办理前请核对实时信息。"
+relatedNavTitle = "相关套餐"
+ranksTitle = "排行榜"
+ranksNote = "按已核对的客观参数排序，缺字段的条目不参与"
+regionsTitle = "按地区办理"
+regionsNote = "选择所在省份，只列出该地区可办理的套餐。"
+regionIntro = "按官方详情中的地区限制整理：全省可办、部分城市可办与明确不办分列，城市范围取自详情原文。"
+regionEmpty = "本地区暂无全省可办理套餐，可查看下方城市范围或首页全部入口。"
+regionCityNote = "以下套餐依据官方详情只覆盖部分城市，具体范围见卡片标注；「除某市外可办」表示其余地区可办。"
+regionEntryLabel = "选择地区"
+regionPickerTitle = "根据 IP 定位，你可能在"
+regionPickerNote = "地区由第三方 IP 服务识别，仅用于推荐跳转，本站不存储你的 IP；实际办理资格以官方审核为准。"
+regionPickerAgree = "查看该地区套餐"
+regionPickerCancel = "暂不查看"
+regionPickerManual = "手动选择地区"
+regionPickerManualNote = "也可在顶部「选择地区」中自行切换。"
+
+[params.topicLabels]
+  "topic:operators" = "运营商"
+  "topic:entry" = "办理入口"
+  "topic:pricing" = "资费套餐"
+
+# 通用前端模块开关（A 类）：关掉某模块只需设 false，模板与 CSS 无需改动。
+[params.modules]
+  showStatus = true
+  showBreadcrumb = true
+  showToc = true
+  showSources = true
+  showRelated = true
+  showRelatedNav = true
+  showHero = true
+  showCategories = true
+  showLatest = true
+  showRanks = true
+  showSearch = false
+  showRegions = true
+  showRegionPicker = false
+
+[params.nav]
+  home = "首页"
+  articles = "文章"
+  rank = "排行"
+  status = "运行状态"
+  back = "返回首页"

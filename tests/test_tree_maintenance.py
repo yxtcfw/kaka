@@ -37,10 +37,10 @@ TREE = {
 }
 
 ARTICLES = [
-    {"id": "a-active", "nodeId": "n1"},
-    {"id": "a-watch", "nodeId": "n1"},
-    {"id": "a-stale", "nodeId": "n2"},
-    {"id": "a-none", "nodeId": "n2"},
+    {"id": "a-active", "questionId": "n1"},
+    {"id": "a-watch", "questionId": "n1"},
+    {"id": "a-stale", "questionId": "n2"},
+    {"id": "a-none", "questionId": "n2"},
 ]
 
 
@@ -131,7 +131,7 @@ class PruneRunTests(unittest.TestCase):
         self.assertEqual(counts["unmatched"], 1)
         # n2 下两篇都 stale/unmatched → review 提案；n1 有 active/watch → 不提案
         proposals = report["treeProposals"]
-        self.assertEqual([item["nodeId"] for item in proposals], ["n2"])
+        self.assertEqual([item["questionId"] for item in proposals], ["n2"])
         self.assertEqual(proposals[0]["action"], "review")
         self.assertIn(f"/nav/{slugify('nav-x')}.html", report["unmatched"])
 

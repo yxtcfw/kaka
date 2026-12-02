@@ -15,7 +15,7 @@ from articles.nav_selector import (DEFAULT_SELECTION, load_selection_config,  # 
 
 
 def nav_doc(tags: dict[str, list[str]]) -> dict:
-    return {"items": [{"navId": nid, "title": nid, "nodeTags": ts}
+    return {"items": [{"navId": nid, "title": nid, "tags": ts}
                       for nid, ts in tags.items()]}
 
 

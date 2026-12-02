@@ -30,8 +30,18 @@ DEFAULT_BRIEF_CONFIG = {
     ),
     "user": (
         "节点标题：{title}。关键词：{keywords}。父节点标题：{parentTitle}。"
-        "可用 nav 详情页标题：{navTitles}。请输出命题卡 JSON，不得含任何资费数字。"
+        "可用 nav 详情页标题：{navTitles}。请输出命题卡 JSON，不得含任何具体数字。"
     ),
+    # 确定性回退模板：骨架只给中性占位；实例仓在 config/article-briefs.json
+    # 的 deterministicTemplates 中按自身主题覆盖，代码不写任何行业词面。
+    "deterministicTemplates": {
+        "reader_situation": "想了解「{label}」的人，手上有几个选项却不确定哪一个适合自己",
+        "core_question": "{coreQuestion}",
+        "one_sentence_answer": "先核对{key}里与自己情况相关的限制，再作决定",
+        "scope_boundary": "只谈{parent}范围内有 nav 详情页支撑的要点，不展开无资料的横向对比",
+        "must_cover": ["适用条件", "费用构成", "限制说明", "异常与补救"],
+        "must_avoid": ["编造事实", "虚构用户评价", "无正文支撑的横向对比"],
+    },
 }
 
 
@@ -44,6 +54,11 @@ def load_brief_config(root: Any) -> dict:
 
 
 def deterministic_brief(ctx: dict | None = None, cfg: dict | None = None) -> dict:
+    """确定性命题卡：模板来自 config 的 deterministicTemplates，代码零行业词。
+
+    占位符集：{label} / {topic} / {key} / {parent} / {coreQuestion}；
+    缺省模板只给中性占位，实例仓按主题覆盖。缺字段时退回中性模板对应项。
+    """
     ctx = ctx or {}
     cfg = cfg or DEFAULT_BRIEF_CONFIG
     node = ctx.get("node") if isinstance(ctx.get("node"), dict) else {}
@@ -51,19 +66,43 @@ def deterministic_brief(ctx: dict | None = None, cfg: dict | None = None) -> dic
     topic = str(ctx.get("topic") or node.get("topic") or label)
     keywords = [str(k) for k in (ctx.get("keywords") or node.get("keywords") or [])]
     parent = str(ctx.get("parentTitle") or "")
+    core_question = str(ctx.get("coreQuestion") or node.get("coreQuestion") or node.get("prefLabel") or "")
     key = "、".join(keywords[:4]) or topic
     max_chars = int(cfg.get("maxFieldChars") or 160)
+    max_items = int(cfg.get("maxListItems") or 6)
+    templates = cfg.get("deterministicTemplates")
+    if not isinstance(templates, dict):
+        templates = {}
+    defaults = DEFAULT_BRIEF_CONFIG["deterministicTemplates"]
+    values = {
+        "label": label or topic, "topic": topic, "key": key,
+        "parent": parent or label or topic,
+        "coreQuestion": core_question or f"「{topic}」要怎么核对后再决定？",
+    }
 
     def cut(value: str) -> str:
         return str(value).strip()[:max_chars]
 
+    def render(field: str) -> str:
+        raw = templates.get(field, defaults.get(field, ""))
+        text = str(raw)
+        for name, value in values.items():
+            text = text.replace("{" + name + "}", str(value))
+        return cut(text)
+
+    def items(field: str) -> list[str]:
+        raw = templates.get(field, defaults.get(field, []))
+        if not isinstance(raw, list):
+            raw = []
+        return [cut(str(x)) for x in raw if str(x).strip()][:max_items]
+
     return {
-        "reader_situation": cut(f"想了解「{label or topic}」的人，手上有几个入口却不确定哪一个适合自己"),
-        "core_question": cut(f"「{topic}」要怎么核对后再决定？"),
-        "one_sentence_answer": cut(f"先核对{key}中与自己地区、年龄和预算相关的限制，再决定是否办理"),
-        "scope_boundary": cut(f"只谈{parent or label or topic}范围内有 nav 详情页支撑的要点，不展开无资料的横向对比"),
-        "must_cover": ["办理条件与首充", "流量构成与到期资费", "适用限制", "套外资费与止损办法"],
-        "must_avoid": ["编造办理成功率", "虚构用户评价", "无 nav 详情页支撑的横向对比"],
+        "reader_situation": render("reader_situation") or cut(values["label"]),
+        "core_question": render("core_question") or cut(values["coreQuestion"]),
+        "one_sentence_answer": render("one_sentence_answer") or cut(values["topic"]),
+        "scope_boundary": render("scope_boundary") or cut(values["parent"]),
+        "must_cover": items("must_cover"),
+        "must_avoid": items("must_avoid"),
         "intent": "problem",
         "parent_title": cut(parent or label or topic),
     }

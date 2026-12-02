@@ -13,6 +13,7 @@ import re
 from pathlib import Path
 from typing import Any, Callable, Optional
 
+from .compat import is_question_tree
 from .schema import empty_tree, normalize_tree, validate_tree
 from .store import (
     atomic_write_json,
@@ -108,6 +109,12 @@ def build_curated_tree(
         tree = empty_tree()
     if not isinstance(tree, dict):
         report.update(skipped=True, reason="现有 tree.json 结构非法，跳过建树")
+        return finish()
+    if is_question_tree(tree):
+        report.update(
+            skipped=True,
+            reason="tree.json 已升级为 question-tree/v1，旧 curate 拒绝写回分类桶；请用 questions --apply",
+        )
         return finish()
     tree = normalize_tree(tree)
     problems = validate_tree(tree)

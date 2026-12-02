@@ -1,0 +1,67 @@
+{
+  "schema": "status/v1",
+  "stage": "orchestrate",
+  "generatedAt": "2026-12-02T09:09:01.089427+00:00",
+  "dryRun": false,
+  "network": true,
+  "provider": "openrouter",
+  "ok": true,
+  "stages": [
+    {
+      "stage": "collect",
+      "rawStage": "collect",
+      "skipped": true,
+      "ok": true,
+      "reason": "skipped"
+    },
+    {
+      "stage": "metrics",
+      "rawStage": "metrics",
+      "skipped": false,
+      "ok": true,
+      "reason": "主 bing 与兜底 site-estimate 均失败：siteUrl/domain 为空，无法构造 siteUrl / domain/siteUrl 为空，无法做 site: 估算"
+    },
+    {
+      "stage": "questions",
+      "rawStage": "questions",
+      "skipped": false,
+      "ok": true,
+      "reason": "done"
+    },
+    {
+      "stage": "tree",
+      "rawStage": "tree",
+      "skipped": true,
+      "ok": true,
+      "reason": "tree.json 已升级为 question-tree/v1，旧 grow 拒绝写回分类桶；请用 questions --apply; 回流为空：不判断页面，也不修剪内容树"
+    },
+    {
+      "stage": "sync",
+      "rawStage": "sync",
+      "skipped": false,
+      "ok": true,
+      "reason": "done"
+    },
+    {
+      "stage": "images",
+      "rawStage": "images",
+      "skipped": false,
+      "ok": true,
+      "reason": "done"
+    },
+    {
+      "stage": "articles",
+      "rawStage": "articles",
+      "skipped": false,
+      "ok": true,
+      "reason": "done"
+    },
+    {
+      "stage": "build",
+      "rawStage": "build-site",
+      "skipped": false,
+      "ok": true,
+      "reason": "done"
+    }
+  ]
+}

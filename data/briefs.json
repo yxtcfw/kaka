@@ -1,7 +1,7 @@
 {
   "schema": "briefs/v1",
   "briefs": {
-    "auto-e21dcec4": {
+    "q-plan-selection": {
       "reader_situation": "普通消费者想办理移动流量卡或查询套餐的用户",
       "core_question": "移动流量卡该如何办理才能最划算？",
       "one_sentence_answer": "通过官方入口选择合适套餐即可快速办理并节省费用。",
@@ -28,7 +28,7 @@
       },
       "promptVersion": "brief-v1"
     },
-    "auto-6958efd6": {
+    "q-entry-location": {
       "reader_situation": "准备办理流量卡，正在比较线上平台、官方渠道和线下营业厅，并担心入口不正规、流程不清楚或售后无保障的用户。",
       "core_question": "流量卡应该通过哪些正规入口办理，办理时需要注意什么？",
       "one_sentence_answer": "优先选择运营商官方渠道、正规授权平台或线下营业厅办理，并提前核对实名要求、套餐说明、激活流程和售后规则。",
@@ -58,7 +58,7 @@
       },
       "promptVersion": "brief-v1"
     },
-    "auto-ead8fe62": {
+    "q-cost-pricing": {
       "reader_situation": "预算敏感型用户（学生、副卡需求者、临时大流量使用者）在面对琳琅满目的流量卡宣传时，难以分辨真实长期资费与短期促销陷阱，需要一套不依赖具体报价的选卡判断框架",
       "core_question": "如何在不看具体报价的情况下，通过结构化对比维度识别流量卡套餐的真实长期性价比并规避常见营销套路？",
       "one_sentence_answer": "建立以月租结构、流量构成、合约约束、运营商属性为核心的四维对比模型，配合隐性成本测算与话术识别清单，实现跨运营商、跨渠道的套餐自主甄别。",

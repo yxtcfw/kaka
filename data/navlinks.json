@@ -1,1607 +1,879 @@
 {
-  "schema": "navlinks/v1",
-  "_comment": "【待替换】nav 卡片骨架：与 nav-details.json 的 navId 对应。正文与卡片均由人工录入；当前无真实正文，卡片条数为 0。",
+  "schema": "navlinks/v3",
+  "version": 3,
+  "_comment": "通用卡片最简结构：navId/title/summary/url/image(可选)/tags[]。tags[0]=主分类，topic: 前缀为树节点机器标签，渲染时转中文。详情正文从 nav-details.json 关联。",
   "items": [
     {
       "navId": "api-5260",
-      "productId": 5260,
-      "isp": "广电",
       "title": "广电飞花卡3.0【29元192G】",
+      "summary": "广电 29元192G高速流量，通用192G",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=3bc1c6eead648fab",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=3bc1c6eead648fab",
-      "category": "广电套餐",
-      "description": "API 同步：广电产品目录客观参数（非营销话术）",
-      "cardDesc": "广电 29元192G高速流量，通用192G",
-      "specs": {
-        "taocan": "29元192G高速流量",
-        "nowPrice": "29",
-        "oldPrice": "29",
-        "tyLiuliang": "192",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-65",
-        "sales": "3822507"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener",
-      "nodeTags": [
-        "topic:operators"
+      "tags": [
+        "广电套餐",
+        "广电",
+        "topic:operators",
+        "29元/月",
+        "192G通用"
       ]
     },
     {
       "navId": "api-4779",
-      "productId": 4779,
-      "isp": "广电",
       "title": "广电飞甜卡【29元230G】",
+      "summary": "广电 29元200G参加活动免费领取30G，通用230G",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=1ca5b53f89089b1b",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=1ca5b53f89089b1b",
-      "category": "广电套餐",
-      "description": "API 同步：广电产品目录客观参数（非营销话术）",
-      "cardDesc": "广电 29元200G参加活动免费领取30G，通用230G",
-      "specs": {
-        "taocan": "29元200G参加活动免费领取30G",
-        "nowPrice": "29",
-        "oldPrice": "39",
-        "tyLiuliang": "230",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-65",
-        "sales": "2430567"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "广电套餐",
+        "广电",
+        "29元/月",
+        "230G通用"
+      ]
     },
     {
       "navId": "api-5261",
-      "productId": 5261,
-      "isp": "联通",
       "title": "重庆专享联通卡【19元150G+200分钟】",
+      "summary": "联通 19元150G+200分钟，通用150G·通话200分钟",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=eac010d020e8a500",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=eac010d020e8a500",
-      "category": "联通套餐",
-      "description": "API 同步：联通产品目录客观参数（非营销话术）",
-      "cardDesc": "联通 19元150G+200分钟，通用150G·通话200分钟",
-      "specs": {
-        "taocan": "19元150G+200分钟",
-        "nowPrice": "19",
-        "oldPrice": "29",
-        "tyLiuliang": "150",
-        "tonghua": "200",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-24",
-        "sales": "54612"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener",
-      "nodeTags": [
+      "tags": [
+        "联通套餐",
+        "联通",
         "topic:operators",
-        "topic:entry"
+        "topic:entry",
+        "19元/月",
+        "150G通用",
+        "200分钟"
       ]
     },
     {
       "navId": "api-5367",
-      "productId": 5367,
-      "isp": "联通",
       "title": "联通重庆专属卡【19元200G+300分钟】",
+      "summary": "联通 19元200G+300分钟，通用200G·通话300分钟",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=2e09eae404942f22",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=2e09eae404942f22",
-      "category": "联通套餐",
-      "description": "API 同步：联通产品目录客观参数（非营销话术）",
-      "cardDesc": "联通 19元200G+300分钟，通用200G·通话300分钟",
-      "specs": {
-        "taocan": "19元200G+300分钟",
-        "nowPrice": "19",
-        "oldPrice": "39",
-        "tyLiuliang": "200",
-        "tonghua": "300",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-60",
-        "sales": "75147"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "联通套餐",
+        "联通",
+        "19元/月",
+        "200G通用",
+        "300分钟"
+      ]
     },
     {
       "navId": "api-5141",
-      "productId": 5141,
-      "isp": "广电",
       "title": "广电福建专属卡【19元130G+200分钟】",
+      "summary": "广电 19元130G通用+200分钟，通用130G·通话200分钟",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=1d1b7539ef2b2eb6",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=1d1b7539ef2b2eb6",
-      "category": "广电套餐",
-      "description": "API 同步：广电产品目录客观参数（非营销话术）",
-      "cardDesc": "广电 19元130G通用+200分钟，通用130G·通话200分钟",
-      "specs": {
-        "taocan": "19元130G通用+200分钟",
-        "nowPrice": "19",
-        "oldPrice": "29",
-        "tyLiuliang": "130",
-        "tonghua": "200",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-65",
-        "sales": "100122"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "广电套餐",
+        "广电",
+        "19元/月",
+        "130G通用",
+        "200分钟"
+      ]
     },
     {
       "navId": "api-5408",
-      "productId": 5408,
-      "isp": "广电",
       "title": "广电飞橙卡【41元200G】",
+      "summary": "广电 41元200G通用，通用200G",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=6858633b16df9569",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=6858633b16df9569",
-      "category": "广电套餐",
-      "description": "API 同步：广电产品目录客观参数（非营销话术）",
-      "cardDesc": "广电 41元200G通用，通用200G",
-      "specs": {
-        "taocan": "41元200G通用",
-        "nowPrice": "41",
-        "oldPrice": "39",
-        "tyLiuliang": "200",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-65",
-        "sales": "103230"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "广电套餐",
+        "广电",
+        "41元/月",
+        "200G通用"
+      ]
     },
     {
       "navId": "api-5370",
-      "productId": 5370,
-      "isp": "广电",
       "title": "广东专属广电卡【41元200G】",
+      "summary": "广电 41元200G通用，通用200G",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=95692ade7c4a9a53",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=95692ade7c4a9a53",
-      "category": "广电套餐",
-      "description": "API 同步：广电产品目录客观参数（非营销话术）",
-      "cardDesc": "广电 41元200G通用，通用200G",
-      "specs": {
-        "taocan": "41元200G通用",
-        "nowPrice": "41",
-        "oldPrice": "39",
-        "tyLiuliang": "200",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-65",
-        "sales": "85692"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "广电套餐",
+        "广电",
+        "41元/月",
+        "200G通用"
+      ]
     },
     {
       "navId": "api-5262",
-      "productId": 5262,
-      "isp": "联通",
       "title": "四川专属联通卡【29元280G+200分钟】仅发成都",
+      "summary": "联通 29元280G通用流量+200分钟通话，通用280G·通话200分钟",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=0d9457fe2db07fbb",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=0d9457fe2db07fbb",
-      "category": "联通套餐",
-      "description": "API 同步：联通产品目录客观参数（非营销话术）",
-      "cardDesc": "联通 29元280G通用流量+200分钟通话，通用280G·通话200分钟",
-      "specs": {
-        "taocan": "29元280G通用流量+200分钟通话",
-        "nowPrice": "29",
-        "oldPrice": "39",
-        "tyLiuliang": "280",
-        "tonghua": "200",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-30",
-        "sales": "41292"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener",
-      "nodeTags": [
-        "topic:entry"
+      "tags": [
+        "联通套餐",
+        "联通",
+        "topic:entry",
+        "29元/月",
+        "280G通用",
+        "200分钟"
       ]
     },
     {
       "navId": "api-5191",
-      "productId": 5191,
-      "isp": "联通",
       "title": "联通飞特卡【39元200G+300分钟】",
+      "summary": "联通 39元200G通用+300分钟通话，通用200G·通话300分钟",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=63ca5d2dcd015b2b",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=63ca5d2dcd015b2b",
-      "category": "联通套餐",
-      "description": "API 同步：联通产品目录客观参数（非营销话术）",
-      "cardDesc": "联通 39元200G通用+300分钟通话，通用200G·通话300分钟",
-      "specs": {
-        "taocan": "39元200G通用+300分钟通话",
-        "nowPrice": "39",
-        "oldPrice": "39",
-        "tyLiuliang": "200",
-        "tonghua": "300",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-60",
-        "sales": "583305"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "联通套餐",
+        "联通",
+        "39元/月",
+        "200G通用",
+        "300分钟"
+      ]
     },
     {
       "navId": "api-5152",
-      "productId": 5152,
-      "isp": "广电",
       "title": "广电福建专属卡【29元180G+250分钟】",
+      "summary": "广电 29元180G通用+250分钟，通用180G·通话250分钟",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=d9e806d4b7bf722f",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=d9e806d4b7bf722f",
-      "category": "广电套餐",
-      "description": "API 同步：广电产品目录客观参数（非营销话术）",
-      "cardDesc": "广电 29元180G通用+250分钟，通用180G·通话250分钟",
-      "specs": {
-        "taocan": "29元180G通用+250分钟",
-        "nowPrice": "29",
-        "oldPrice": "39",
-        "tyLiuliang": "180",
-        "tonghua": "250",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-65",
-        "sales": "95571"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "广电套餐",
+        "广电",
+        "29元/月",
+        "180G通用",
+        "250分钟"
+      ]
     },
     {
       "navId": "api-5131",
-      "productId": 5131,
-      "isp": "广电",
       "title": "重庆广电专属卡【29元200G】",
+      "summary": "广电 29元200G通用流量，通用200G",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=373bf685ddd43158",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=373bf685ddd43158",
-      "category": "广电套餐",
-      "description": "API 同步：广电产品目录客观参数（非营销话术）",
-      "cardDesc": "广电 29元200G通用流量，通用200G",
-      "specs": {
-        "taocan": "29元200G通用流量",
-        "nowPrice": "29",
-        "oldPrice": "39",
-        "tyLiuliang": "200",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-60",
-        "sales": "19536"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "广电套餐",
+        "广电",
+        "29元/月",
+        "200G通用"
+      ]
     },
     {
       "navId": "api-5130",
-      "productId": 5130,
-      "isp": "联通",
       "title": "联通飞岩卡【39元150G+200分钟+4年会员】仅发湖南",
+      "summary": "联通 39元150G+200分钟+4年会员，通用150G·通话200分钟",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=12445b6775a1595e",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=12445b6775a1595e",
-      "category": "联通套餐",
-      "description": "API 同步：联通产品目录客观参数（非营销话术）",
-      "cardDesc": "联通 39元150G+200分钟+4年会员，通用150G·通话200分钟",
-      "specs": {
-        "taocan": "39元150G+200分钟+4年会员",
-        "nowPrice": "39",
-        "oldPrice": "39",
-        "tyLiuliang": "150",
-        "tonghua": "200",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "需传照片",
-        "age": "18-28",
-        "sales": "44067"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener",
-      "nodeTags": [
-        "topic:entry"
+      "tags": [
+        "联通套餐",
+        "联通",
+        "topic:entry",
+        "39元/月",
+        "150G通用",
+        "200分钟"
       ]
     },
     {
       "navId": "api-5077",
-      "productId": 5077,
-      "isp": "广电",
       "title": "江西广电专享卡【29元200G】",
+      "summary": "广电 29元200G通用流量，通用200G",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=f2cee5ae3377ca60",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=f2cee5ae3377ca60",
-      "category": "广电套餐",
-      "description": "API 同步：广电产品目录客观参数（非营销话术）",
-      "cardDesc": "广电 29元200G通用流量，通用200G",
-      "specs": {
-        "taocan": "29元200G通用流量",
-        "nowPrice": "29",
-        "oldPrice": "39",
-        "tyLiuliang": "200",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-65",
-        "sales": "15318"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "广电套餐",
+        "广电",
+        "29元/月",
+        "200G通用"
+      ]
     },
     {
       "navId": "api-5076",
-      "productId": 5076,
-      "isp": "广电",
       "title": "江西广电专享卡【28元350G+200分钟】",
+      "summary": "广电 28元350G+200分钟，通用320G·通话200分钟",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=fb74cf4281b26e7f",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=fb74cf4281b26e7f",
-      "category": "广电套餐",
-      "description": "API 同步：广电产品目录客观参数（非营销话术）",
-      "cardDesc": "广电 28元350G+200分钟，通用320G·通话200分钟",
-      "specs": {
-        "taocan": "28元350G+200分钟",
-        "nowPrice": "28",
-        "oldPrice": "28",
-        "tyLiuliang": "320",
-        "dxLiuliang": "30",
-        "tonghua": "200",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-35",
-        "sales": "241314"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener",
-      "nodeTags": [
-        "topic:pricing"
+      "tags": [
+        "广电套餐",
+        "广电",
+        "topic:pricing",
+        "28元/月",
+        "320G通用",
+        "200分钟"
       ]
     },
     {
       "navId": "api-5061",
-      "productId": 5061,
-      "isp": "联通",
       "title": "联通飞超卡【39元235G+200分钟】",
+      "summary": "联通 39元235G+200分钟，通用235G·通话200分钟",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=9e97e1395d3cfe48",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=9e97e1395d3cfe48",
-      "category": "联通套餐",
-      "description": "API 同步：联通产品目录客观参数（非营销话术）",
-      "cardDesc": "联通 39元235G+200分钟，通用235G·通话200分钟",
-      "specs": {
-        "taocan": "39元235G+200分钟",
-        "nowPrice": "39",
-        "oldPrice": "39",
-        "tyLiuliang": "235",
-        "tonghua": "200",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-60",
-        "sales": "96015"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "联通套餐",
+        "联通",
+        "39元/月",
+        "235G通用",
+        "200分钟"
+      ]
     },
     {
       "navId": "api-5060",
-      "productId": 5060,
-      "isp": "联通",
       "title": "联通飞限卡【39元235G+200分钟】",
+      "summary": "联通 39元235G+200分钟，通用235G·通话200分钟",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=0e1ba53dedcc5ac6",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=0e1ba53dedcc5ac6",
-      "category": "联通套餐",
-      "description": "API 同步：联通产品目录客观参数（非营销话术）",
-      "cardDesc": "联通 39元235G+200分钟，通用235G·通话200分钟",
-      "specs": {
-        "taocan": "39元235G+200分钟",
-        "nowPrice": "39",
-        "oldPrice": "39",
-        "tyLiuliang": "235",
-        "tonghua": "200",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-30",
-        "sales": "536907"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "联通套餐",
+        "联通",
+        "39元/月",
+        "235G通用",
+        "200分钟"
+      ]
     },
     {
       "navId": "api-5040",
-      "productId": 5040,
-      "isp": "电信",
       "title": "电信安徽专属卡【39元160G+100分钟】",
+      "summary": "电信 39元160G+100分钟，通用160G·通话100分钟",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=992c8dc27e660346",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=992c8dc27e660346",
-      "category": "电信套餐",
-      "description": "API 同步：电信产品目录客观参数（非营销话术）",
-      "cardDesc": "电信 39元160G+100分钟，通用160G·通话100分钟",
-      "specs": {
-        "taocan": "39元160G+100分钟",
-        "nowPrice": "39",
-        "oldPrice": "39",
-        "tyLiuliang": "160",
-        "tonghua": "100",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "需传照片",
-        "age": "18-28",
-        "sales": "63714"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "电信套餐",
+        "电信",
+        "39元/月",
+        "160G通用",
+        "100分钟"
+      ]
     },
     {
       "navId": "api-4996",
-      "productId": 4996,
-      "isp": "联通",
       "title": "联通重庆专属卡【49元200G+300分钟】",
+      "summary": "联通 49元200G+300分钟，通用200G·通话300分钟",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=b35403f5b7f44db6",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=b35403f5b7f44db6",
-      "category": "联通套餐",
-      "description": "API 同步：联通产品目录客观参数（非营销话术）",
-      "cardDesc": "联通 49元200G+300分钟，通用200G·通话300分钟",
-      "specs": {
-        "taocan": "49元200G+300分钟",
-        "nowPrice": "49",
-        "oldPrice": "49",
-        "tyLiuliang": "200",
-        "tonghua": "300",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-60",
-        "sales": "6993"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "联通套餐",
+        "联通",
+        "49元/月",
+        "200G通用",
+        "300分钟"
+      ]
     },
     {
       "navId": "api-4954",
-      "productId": 4954,
-      "isp": "电信",
       "title": "电信飞享卡【39.5元310G+200分钟】",
+      "summary": "电信 39.5元10G通用流量+180G省内通用流量+120G本地流量+200分钟通话，通用310G·通话200分钟",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=41a866bb7ea8c314",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=41a866bb7ea8c314",
-      "category": "电信套餐",
-      "description": "API 同步：电信产品目录客观参数（非营销话术）",
-      "cardDesc": "电信 39.5元10G通用流量+180G省内通用流量+120G本地流量+200分钟通话，通用310G·通话200分钟",
-      "specs": {
-        "taocan": "39.5元10G通用流量+180G省内通用流量+120G本地流量+200分钟通话",
-        "nowPrice": "40",
-        "oldPrice": "79",
-        "tyLiuliang": "310",
-        "tonghua": "200",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-60",
-        "sales": "360861"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener",
-      "nodeTags": [
-        "topic:operators"
+      "tags": [
+        "电信套餐",
+        "电信",
+        "topic:operators",
+        "40元/月",
+        "310G通用",
+        "200分钟"
       ]
     },
     {
       "navId": "api-4953",
-      "productId": 4953,
-      "isp": "电信",
       "title": "电信飞秋卡【39.5元190G+200分钟】",
+      "summary": "电信 39.5元包10G通用流量+180G省内通用流量+200分钟通话，通用190G·通话200分钟",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=0bee637a5201f11c",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=0bee637a5201f11c",
-      "category": "电信套餐",
-      "description": "API 同步：电信产品目录客观参数（非营销话术）",
-      "cardDesc": "电信 39.5元包10G通用流量+180G省内通用流量+200分钟通话，通用190G·通话200分钟",
-      "specs": {
-        "taocan": "39.5元包10G通用流量+180G省内通用流量+200分钟通话",
-        "nowPrice": "40",
-        "oldPrice": "79",
-        "tyLiuliang": "190",
-        "tonghua": "200",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-60",
-        "sales": "106560"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "电信套餐",
+        "电信",
+        "40元/月",
+        "190G通用",
+        "200分钟"
+      ]
     },
     {
       "navId": "api-4935",
-      "productId": 4935,
-      "isp": "电信",
       "title": "江苏电信专享卡【39元110G+100分钟】",
+      "summary": "电信 39元110G+100分钟，通用110G·通话100分钟",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=e2f01402af4299fc",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=e2f01402af4299fc",
-      "category": "电信套餐",
-      "description": "API 同步：电信产品目录客观参数（非营销话术）",
-      "cardDesc": "电信 39元110G+100分钟，通用110G·通话100分钟",
-      "specs": {
-        "taocan": "39元110G+100分钟",
-        "nowPrice": "39",
-        "oldPrice": "59",
-        "tyLiuliang": "110",
-        "tonghua": "100",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-60",
-        "sales": "285603"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "电信套餐",
+        "电信",
+        "39元/月",
+        "110G通用",
+        "100分钟"
+      ]
     },
     {
       "navId": "api-4933",
-      "productId": 4933,
-      "isp": "电信",
       "title": "电信飞跃卡【39元200G+200分钟】【仅发石家庄】",
+      "summary": "电信 39元200G通用+200分钟，通用200G·通话200分钟",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=f72574cdff6d6753",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=f72574cdff6d6753",
-      "category": "电信套餐",
-      "description": "API 同步：电信产品目录客观参数（非营销话术）",
-      "cardDesc": "电信 39元200G通用+200分钟，通用200G·通话200分钟",
-      "specs": {
-        "taocan": "39元200G通用+200分钟",
-        "nowPrice": "39",
-        "oldPrice": "39",
-        "tyLiuliang": "200",
-        "tonghua": "200",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-30",
-        "sales": "52836"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "电信套餐",
+        "电信",
+        "39元/月",
+        "200G通用",
+        "200分钟"
+      ]
     },
     {
       "navId": "api-4821",
-      "productId": 4821,
-      "isp": "联通",
       "title": "湖北省内联通专享卡 【39元180G+200分钟】",
+      "summary": "联通 39元180G+200分钟，通用180G·通话200分钟",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=84d107ba55979a08",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=84d107ba55979a08",
-      "category": "联通套餐",
-      "description": "API 同步：联通产品目录客观参数（非营销话术）",
-      "cardDesc": "联通 39元180G+200分钟，通用180G·通话200分钟",
-      "specs": {
-        "taocan": "39元180G+200分钟",
-        "nowPrice": "39",
-        "oldPrice": "49",
-        "tyLiuliang": "180",
-        "tonghua": "200",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-65",
-        "sales": "591408"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "联通套餐",
+        "联通",
+        "39元/月",
+        "180G通用",
+        "200分钟"
+      ]
     },
     {
       "navId": "api-4822",
-      "productId": 4822,
-      "isp": "联通",
       "title": "湖北省内联通专享卡 【29元180G+200分钟】",
+      "summary": "联通 29元180G+200分钟，通用180G·通话200分钟",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=eb6d043385cbd90b",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=eb6d043385cbd90b",
-      "category": "联通套餐",
-      "description": "API 同步：联通产品目录客观参数（非营销话术）",
-      "cardDesc": "联通 29元180G+200分钟，通用180G·通话200分钟",
-      "specs": {
-        "taocan": "29元180G+200分钟",
-        "nowPrice": "29",
-        "oldPrice": "49",
-        "tyLiuliang": "180",
-        "tonghua": "200",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-65",
-        "sales": "1271394"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "联通套餐",
+        "联通",
+        "29元/月",
+        "180G通用",
+        "200分钟"
+      ]
     },
     {
       "navId": "api-4814",
-      "productId": 4814,
-      "isp": "联通",
       "title": "联通重庆专属卡【39元200G+300分钟】",
+      "summary": "联通 39元200G+300分钟，通用200G·通话300分钟",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=308c2019a2c4fbc3",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=308c2019a2c4fbc3",
-      "category": "联通套餐",
-      "description": "API 同步：联通产品目录客观参数（非营销话术）",
-      "cardDesc": "联通 39元200G+300分钟，通用200G·通话300分钟",
-      "specs": {
-        "taocan": "39元200G+300分钟",
-        "nowPrice": "39",
-        "oldPrice": "39",
-        "tyLiuliang": "200",
-        "tonghua": "300",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-60",
-        "sales": "84471"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "联通套餐",
+        "联通",
+        "39元/月",
+        "200G通用",
+        "300分钟"
+      ]
     },
     {
       "navId": "api-4633",
-      "productId": 4633,
-      "isp": "广电",
       "title": "广电飞桂卡【29元200G】",
+      "summary": "广电 29元200G，通用200G",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=d7226dc2f8b658a9",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=d7226dc2f8b658a9",
-      "category": "广电套餐",
-      "description": "API 同步：广电产品目录客观参数（非营销话术）",
-      "cardDesc": "广电 29元200G，通用200G",
-      "specs": {
-        "taocan": "29元200G",
-        "nowPrice": "29",
-        "oldPrice": "39",
-        "tyLiuliang": "200",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-65",
-        "sales": "1225551"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "广电套餐",
+        "广电",
+        "29元/月",
+        "200G通用"
+      ]
     },
     {
       "navId": "api-4494",
-      "productId": 4494,
-      "isp": "移动",
       "title": "移动飞坤卡【39元155G+100分钟】仅发合肥",
+      "summary": "移动 39元/月=155G+100分钟，通用155G·通话100分钟",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=af745b83c05eb218",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=af745b83c05eb218",
-      "category": "移动套餐",
-      "description": "API 同步：移动产品目录客观参数（非营销话术）",
-      "cardDesc": "移动 39元/月=155G+100分钟，通用155G·通话100分钟",
-      "specs": {
-        "taocan": "39元/月=155G+100分钟",
-        "nowPrice": "39",
-        "oldPrice": "39",
-        "tyLiuliang": "155",
-        "tonghua": "100",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-27",
-        "sales": "85692"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener",
-      "nodeTags": [
+      "tags": [
+        "移动套餐",
+        "移动",
         "topic:operators",
-        "topic:entry"
+        "topic:entry",
+        "39元/月",
+        "155G通用",
+        "100分钟"
       ]
     },
     {
       "navId": "api-4419",
-      "productId": 4419,
-      "isp": "移动",
       "title": "湖北移动省内专属卡【39元139G】【仅发十堰 宜昌】",
+      "summary": "移动 39元139G，通用109G",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=a65a453efbc06e88",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=a65a453efbc06e88",
-      "category": "移动套餐",
-      "description": "API 同步：移动产品目录客观参数（非营销话术）",
-      "cardDesc": "移动 39元139G，通用109G",
-      "specs": {
-        "taocan": "39元139G",
-        "nowPrice": "39",
-        "oldPrice": "39",
-        "tyLiuliang": "109",
-        "dxLiuliang": "30",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-60",
-        "sales": "9657"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "移动套餐",
+        "移动",
+        "39元/月",
+        "109G通用"
+      ]
     },
     {
       "navId": "api-4292",
-      "productId": 4292,
-      "isp": "联通",
       "title": "联通四川省内专属卡2.0【39元240G+50分钟】",
+      "summary": "联通 39元240G+50分钟，通用240G·通话50分钟",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=3b77524dbe22acd0",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=3b77524dbe22acd0",
-      "category": "联通套餐",
-      "description": "API 同步：联通产品目录客观参数（非营销话术）",
-      "cardDesc": "联通 39元240G+50分钟，通用240G·通话50分钟",
-      "specs": {
-        "taocan": "39元240G+50分钟",
-        "nowPrice": "39",
-        "oldPrice": "39",
-        "tyLiuliang": "240",
-        "tonghua": "50",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-65",
-        "sales": "328893"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "联通套餐",
+        "联通",
+        "39元/月",
+        "240G通用",
+        "50分钟"
+      ]
     },
     {
       "navId": "api-4278",
-      "productId": 4278,
-      "isp": "移动",
       "title": "移动梦秋卡【30元180G】",
+      "summary": "移动 30元50全国通用+130G省内通用，通用180G",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=5bfe2cc392cd2d83",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=5bfe2cc392cd2d83",
-      "category": "移动套餐",
-      "description": "API 同步：移动产品目录客观参数（非营销话术）",
-      "cardDesc": "移动 30元50全国通用+130G省内通用，通用180G",
-      "specs": {
-        "taocan": "30元50全国通用+130G省内通用",
-        "nowPrice": "30",
-        "oldPrice": "40",
-        "tyLiuliang": "180",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-66",
-        "sales": "253080"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "移动套餐",
+        "移动",
+        "30元/月",
+        "180G通用"
+      ]
     },
     {
       "navId": "api-4281",
-      "productId": 4281,
-      "isp": "电信",
       "title": "电信梦泰卡【38元190G+300分钟】【仅发山东】",
+      "summary": "电信 38元包10G通用流量+180G省内通用流量+300分钟通话，通用190G·通话300分钟",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=ac3b03c8f5d2c879",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=ac3b03c8f5d2c879",
-      "category": "电信套餐",
-      "description": "API 同步：电信产品目录客观参数（非营销话术）",
-      "cardDesc": "电信 38元包10G通用流量+180G省内通用流量+300分钟通话，通用190G·通话300分钟",
-      "specs": {
-        "taocan": "38元包10G通用流量+180G省内通用流量+300分钟通话",
-        "nowPrice": "38",
-        "oldPrice": "38",
-        "tyLiuliang": "190",
-        "tonghua": "300",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-28",
-        "sales": "74370"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "电信套餐",
+        "电信",
+        "38元/月",
+        "190G通用",
+        "300分钟"
+      ]
     },
     {
       "navId": "api-4135",
-      "productId": 4135,
-      "isp": "联通",
       "title": "联通360元包年卡【每月300G+300分钟】【仅发山东】",
+      "summary": "联通 月均30元260G省内通用+40G全国通用+300分钟，通用300G·通话300分钟",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=110b93aecda2b1a6",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=110b93aecda2b1a6",
-      "category": "联通套餐",
-      "description": "API 同步：联通产品目录客观参数（非营销话术）",
-      "cardDesc": "联通 月均30元260G省内通用+40G全国通用+300分钟，通用300G·通话300分钟",
-      "specs": {
-        "taocan": "月均30元260G省内通用+40G全国通用+300分钟",
-        "nowPrice": "360",
-        "oldPrice": "48",
-        "tyLiuliang": "300",
-        "tonghua": "300",
-        "priceUnitStr": "一年费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "需传照片",
-        "age": "18-28",
-        "sales": "270396"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener",
-      "nodeTags": [
-        "topic:pricing"
+      "tags": [
+        "联通套餐",
+        "联通",
+        "topic:pricing",
+        "360元/月",
+        "300G通用",
+        "300分钟"
       ]
     },
     {
       "navId": "api-4127",
-      "productId": 4127,
-      "isp": "移动",
       "title": "移动专属卡【30元180G】",
+      "summary": "移动 30元50全国通用+130G省内通用，通用180G",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=79cfcc1632bbc1f6",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=79cfcc1632bbc1f6",
-      "category": "移动套餐",
-      "description": "API 同步：移动产品目录客观参数（非营销话术）",
-      "cardDesc": "移动 30元50全国通用+130G省内通用，通用180G",
-      "specs": {
-        "taocan": "30元50全国通用+130G省内通用",
-        "nowPrice": "30",
-        "oldPrice": "40",
-        "tyLiuliang": "180",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-66",
-        "sales": "2336550"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "移动套餐",
+        "移动",
+        "30元/月",
+        "180G通用"
+      ]
     },
     {
       "navId": "api-4125",
-      "productId": 4125,
-      "isp": "电信",
       "title": "电信飞泰卡2.0【38元190G+300分钟】【仅发山东】",
+      "summary": "电信 38元包10G通用流量+180G省内通用流量+300分钟通话，通用190G·通话300分钟",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=c0927a01f27bbd43",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=c0927a01f27bbd43",
-      "category": "电信套餐",
-      "description": "API 同步：电信产品目录客观参数（非营销话术）",
-      "cardDesc": "电信 38元包10G通用流量+180G省内通用流量+300分钟通话，通用190G·通话300分钟",
-      "specs": {
-        "taocan": "38元包10G通用流量+180G省内通用流量+300分钟通话",
-        "nowPrice": "38",
-        "oldPrice": "38",
-        "tyLiuliang": "190",
-        "tonghua": "300",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-28",
-        "sales": "1133643"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "电信套餐",
+        "电信",
+        "38元/月",
+        "190G通用",
+        "300分钟"
+      ]
     },
     {
       "navId": "api-4092",
-      "productId": 4092,
-      "isp": "电信",
       "title": "电信飞泰卡【38元190G+300分钟】【仅发山东】",
+      "summary": "电信 38元包10G通用流量+180G省内通用流量+300分钟通话，通用190G·通话300分钟",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=da8c4761d6b6f5a2",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=da8c4761d6b6f5a2",
-      "category": "电信套餐",
-      "description": "API 同步：电信产品目录客观参数（非营销话术）",
-      "cardDesc": "电信 38元包10G通用流量+180G省内通用流量+300分钟通话，通用190G·通话300分钟",
-      "specs": {
-        "taocan": "38元包10G通用流量+180G省内通用流量+300分钟通话",
-        "nowPrice": "38",
-        "oldPrice": "38",
-        "tyLiuliang": "190",
-        "tonghua": "300",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-28",
-        "sales": "23643"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "电信套餐",
+        "电信",
+        "38元/月",
+        "190G通用",
+        "300分钟"
+      ]
     },
     {
       "navId": "api-4011",
-      "productId": 4011,
-      "isp": "广电",
       "title": "广西专享广电卡【29元192G】",
+      "summary": "广电 29元192G通用流量，通用192G",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=41c91d5bd74e9c7d",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=41c91d5bd74e9c7d",
-      "category": "广电套餐",
-      "description": "API 同步：广电产品目录客观参数（非营销话术）",
-      "cardDesc": "广电 29元192G通用流量，通用192G",
-      "specs": {
-        "taocan": "29元192G通用流量",
-        "nowPrice": "29",
-        "oldPrice": "29",
-        "tyLiuliang": "192",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-60",
-        "sales": "165057"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "广电套餐",
+        "广电",
+        "29元/月",
+        "192G通用"
+      ]
     },
     {
       "navId": "api-3941",
-      "productId": 3941,
-      "isp": "广电",
       "title": "广电飞桔卡【29元200G】",
+      "summary": "广电 29元200G，通用200G",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=05bd80c0078ff526",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=05bd80c0078ff526",
-      "category": "广电套餐",
-      "description": "API 同步：广电产品目录客观参数（非营销话术）",
-      "cardDesc": "广电 29元200G，通用200G",
-      "specs": {
-        "taocan": "29元200G",
-        "nowPrice": "29",
-        "oldPrice": "39",
-        "tyLiuliang": "200",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-60",
-        "sales": "4297365"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "广电套餐",
+        "广电",
+        "29元/月",
+        "200G通用"
+      ]
     },
     {
       "navId": "api-3867",
-      "productId": 3867,
-      "isp": "移动",
       "title": "山东移动120元视频会员年卡",
+      "summary": "移动 山东移动120元视频会员年卡，通用0G",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=fbbd68db49586808",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=fbbd68db49586808",
-      "category": "移动套餐",
-      "description": "API 同步：移动产品目录客观参数（非营销话术）",
-      "cardDesc": "移动 山东移动120元视频会员年卡，通用0G",
-      "specs": {
-        "taocan": "山东移动120元视频会员年卡",
-        "nowPrice": "120",
-        "oldPrice": "120",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-65",
-        "sales": "4662"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "移动套餐",
+        "移动",
+        "120元/月"
+      ]
     },
     {
       "navId": "api-3691",
-      "productId": 3691,
-      "isp": "联通",
       "title": "联通四川省内专属卡【39元240G+50分钟】",
+      "summary": "联通 39元240G+50分钟，通用240G·通话50分钟",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=8fa033ae511423df",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=8fa033ae511423df",
-      "category": "联通套餐",
-      "description": "API 同步：联通产品目录客观参数（非营销话术）",
-      "cardDesc": "联通 39元240G+50分钟，通用240G·通话50分钟",
-      "specs": {
-        "taocan": "39元240G+50分钟",
-        "nowPrice": "39",
-        "oldPrice": "39",
-        "tyLiuliang": "240",
-        "tonghua": "50",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-65",
-        "sales": "294483"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "联通套餐",
+        "联通",
+        "39元/月",
+        "240G通用",
+        "50分钟"
+      ]
     },
     {
       "navId": "api-3763",
-      "productId": 3763,
-      "isp": "联通",
       "title": "联通湖北专属卡【39元200G+200分钟+会员】",
+      "summary": "联通 39元200G+200分钟+会员，通用200G·通话200分钟",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=680eaeab913f8b11",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=680eaeab913f8b11",
-      "category": "联通套餐",
-      "description": "API 同步：联通产品目录客观参数（非营销话术）",
-      "cardDesc": "联通 39元200G+200分钟+会员，通用200G·通话200分钟",
-      "specs": {
-        "taocan": "39元200G+200分钟+会员",
-        "nowPrice": "39",
-        "oldPrice": "39",
-        "tyLiuliang": "200",
-        "tonghua": "200",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-60",
-        "sales": "334665"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "联通套餐",
+        "联通",
+        "39元/月",
+        "200G通用",
+        "200分钟"
+      ]
     },
     {
       "navId": "api-3684",
-      "productId": 3684,
-      "isp": "广电",
       "title": "广电飞润卡【39元60G】",
+      "summary": "广电 39元60G，通用60G",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=206a38ee472178d5",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=206a38ee472178d5",
-      "category": "广电套餐",
-      "description": "API 同步：广电产品目录客观参数（非营销话术）",
-      "cardDesc": "广电 39元60G，通用60G",
-      "specs": {
-        "taocan": "39元60G",
-        "nowPrice": "39",
-        "oldPrice": "39",
-        "tyLiuliang": "60",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-60",
-        "sales": "1487178"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener",
-      "nodeTags": [
-        "topic:pricing"
+      "tags": [
+        "广电套餐",
+        "广电",
+        "topic:pricing",
+        "39元/月",
+        "60G通用"
       ]
     },
     {
       "navId": "api-6061",
-      "productId": 6061,
-      "isp": "联通",
       "title": "福建联通专属卡【46元200G+450分钟】仅发福州/厦门",
+      "summary": "联通 46元200G+450分钟，通用200G·通话450分钟",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=3ac4a7f3129b2721",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=3ac4a7f3129b2721",
-      "category": "联通套餐",
-      "description": "API 同步：联通产品目录客观参数（非营销话术）",
-      "cardDesc": "联通 46元200G+450分钟，通用200G·通话450分钟",
-      "specs": {
-        "taocan": "46元200G+450分钟",
-        "nowPrice": "46",
-        "oldPrice": "46",
-        "tyLiuliang": "200",
-        "tonghua": "450",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-27",
-        "sales": "111"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "联通套餐",
+        "联通",
+        "46元/月",
+        "200G通用",
+        "450分钟"
+      ]
     },
     {
       "navId": "api-5819",
-      "productId": 5819,
-      "isp": "移动",
       "title": "四川省内移动专享卡【39.9元255G+200分钟】仅发成都",
+      "summary": "移动 39.9元255G+200分钟，通用255G·通话200分钟",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=0a84244e2d650f53",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=0a84244e2d650f53",
-      "category": "移动套餐",
-      "description": "API 同步：移动产品目录客观参数（非营销话术）",
-      "cardDesc": "移动 39.9元255G+200分钟，通用255G·通话200分钟",
-      "specs": {
-        "taocan": "39.9元255G+200分钟",
-        "nowPrice": "40",
-        "oldPrice": "40",
-        "tyLiuliang": "255",
-        "tonghua": "200",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-60",
-        "sales": "37740"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "移动套餐",
+        "移动",
+        "40元/月",
+        "255G通用",
+        "200分钟"
+      ]
     },
     {
       "navId": "api-5818",
-      "productId": 5818,
-      "isp": "联通",
       "title": "四川省内联通专属卡【29元280G+200分钟】",
+      "summary": "联通 29元280G通用+200分钟，通用280G·通话200分钟",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=3b5d98408c21da1c",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=3b5d98408c21da1c",
-      "category": "联通套餐",
-      "description": "API 同步：联通产品目录客观参数（非营销话术）",
-      "cardDesc": "联通 29元280G通用+200分钟，通用280G·通话200分钟",
-      "specs": {
-        "taocan": "29元280G通用+200分钟",
-        "nowPrice": "29",
-        "oldPrice": "39",
-        "tyLiuliang": "280",
-        "tonghua": "200",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-30",
-        "sales": "50061"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "联通套餐",
+        "联通",
+        "29元/月",
+        "280G通用",
+        "200分钟"
+      ]
     },
     {
       "navId": "api-5687",
-      "productId": 5687,
-      "isp": "移动",
       "title": "山东移动夜间通勤流量加包【20元100G/月】",
+      "summary": "移动 20元100G/月，通用100G",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=006bb79ca9f044ab",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=006bb79ca9f044ab",
-      "category": "移动套餐",
-      "description": "API 同步：移动产品目录客观参数（非营销话术）",
-      "cardDesc": "移动 20元100G/月，通用100G",
-      "specs": {
-        "taocan": "20元100G/月",
-        "nowPrice": "20",
-        "oldPrice": "20",
-        "tyLiuliang": "100",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-65",
-        "sales": "3885"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "移动套餐",
+        "移动",
+        "20元/月",
+        "100G通用"
+      ]
     },
     {
       "navId": "api-5686",
-      "productId": 5686,
-      "isp": "移动",
       "title": "山东移动周末流量加包【30元100G/月】",
+      "summary": "移动 30元100G/月，通用100G",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=1b7823dc1f7a538e",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=1b7823dc1f7a538e",
-      "category": "移动套餐",
-      "description": "API 同步：移动产品目录客观参数（非营销话术）",
-      "cardDesc": "移动 30元100G/月，通用100G",
-      "specs": {
-        "taocan": "30元100G/月",
-        "nowPrice": "30",
-        "oldPrice": "30",
-        "tyLiuliang": "100",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-65",
-        "sales": "5550"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "移动套餐",
+        "移动",
+        "30元/月",
+        "100G通用"
+      ]
     },
     {
       "navId": "api-5685",
-      "productId": 5685,
-      "isp": "移动",
       "title": "山东移动流量加包【5元5G/月】",
+      "summary": "移动 5元5G/月，通用5G",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=007702e72a554a13",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=007702e72a554a13",
-      "category": "移动套餐",
-      "description": "API 同步：移动产品目录客观参数（非营销话术）",
-      "cardDesc": "移动 5元5G/月，通用5G",
-      "specs": {
-        "taocan": "5元5G/月",
-        "nowPrice": "5",
-        "oldPrice": "5",
-        "tyLiuliang": "5",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-65",
-        "sales": "1443"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener",
-      "nodeTags": [
-        "topic:pricing"
+      "tags": [
+        "移动套餐",
+        "移动",
+        "topic:pricing",
+        "5元/月",
+        "5G通用"
       ]
     },
     {
       "navId": "api-5684",
-      "productId": 5684,
-      "isp": "移动",
       "title": "山东移动流量加包【10元7G/月】",
+      "summary": "移动 10元7G/月，通用7G",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=5f510a3f8ed2c7c8",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=5f510a3f8ed2c7c8",
-      "category": "移动套餐",
-      "description": "API 同步：移动产品目录客观参数（非营销话术）",
-      "cardDesc": "移动 10元7G/月，通用7G",
-      "specs": {
-        "taocan": "10元7G/月",
-        "nowPrice": "10",
-        "oldPrice": "10",
-        "tyLiuliang": "7",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-65",
-        "sales": "333"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "移动套餐",
+        "移动",
+        "10元/月",
+        "7G通用"
+      ]
     },
     {
       "navId": "api-5655",
-      "productId": 5655,
-      "isp": "联通",
       "title": "云南联通专享卡【43元173G+200分钟】 仅限昆明",
+      "summary": "联通 43元88G通用+20G头条+50G闲时+15G腾讯+200分钟，通用88G·通话200分钟",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=5599fb8cd195bc64",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=5599fb8cd195bc64",
-      "category": "联通套餐",
-      "description": "API 同步：联通产品目录客观参数（非营销话术）",
-      "cardDesc": "联通 43元88G通用+20G头条+50G闲时+15G腾讯+200分钟，通用88G·通话200分钟",
-      "specs": {
-        "taocan": "43元88G通用+20G头条+50G闲时+15G腾讯+200分钟",
-        "nowPrice": "43",
-        "oldPrice": "59",
-        "tyLiuliang": "88",
-        "dxLiuliang": "85",
-        "tonghua": "200",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-60",
-        "sales": "5439"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "联通套餐",
+        "联通",
+        "43元/月",
+        "88G通用",
+        "200分钟"
+      ]
     },
     {
       "navId": "api-5634",
-      "productId": 5634,
-      "isp": "移动",
       "title": "山东移动流量加包【15元15G/月】",
+      "summary": "移动 15元15G/月，通用15G",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=a88cba2ff34b4a4e",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=a88cba2ff34b4a4e",
-      "category": "移动套餐",
-      "description": "API 同步：移动产品目录客观参数（非营销话术）",
-      "cardDesc": "移动 15元15G/月，通用15G",
-      "specs": {
-        "taocan": "15元15G/月",
-        "nowPrice": "15",
-        "oldPrice": "15",
-        "tyLiuliang": "15",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-65",
-        "sales": "1998"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "移动套餐",
+        "移动",
+        "15元/月",
+        "15G通用"
+      ]
     },
     {
       "navId": "api-5552",
-      "productId": 5552,
-      "isp": "联通",
       "title": "联通飞板卡【39元235G+200分钟】",
+      "summary": "联通 39元235G+200分钟，通用235G·通话200分钟",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=bf8acd7cd6e1feb1",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=bf8acd7cd6e1feb1",
-      "category": "联通套餐",
-      "description": "API 同步：联通产品目录客观参数（非营销话术）",
-      "cardDesc": "联通 39元235G+200分钟，通用235G·通话200分钟",
-      "specs": {
-        "taocan": "39元235G+200分钟",
-        "nowPrice": "39",
-        "oldPrice": "39",
-        "tyLiuliang": "235",
-        "tonghua": "200",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-30",
-        "sales": "284160"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "联通套餐",
+        "联通",
+        "39元/月",
+        "235G通用",
+        "200分钟"
+      ]
     },
     {
       "navId": "api-5551",
-      "productId": 5551,
-      "isp": "联通",
       "title": "联通飞超卡3.0【39元235G+200分钟】",
+      "summary": "联通 39元235G+200分钟，通用235G·通话200分钟",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=d22ce5ddf25ef44e",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=d22ce5ddf25ef44e",
-      "category": "联通套餐",
-      "description": "API 同步：联通产品目录客观参数（非营销话术）",
-      "cardDesc": "联通 39元235G+200分钟，通用235G·通话200分钟",
-      "specs": {
-        "taocan": "39元235G+200分钟",
-        "nowPrice": "39",
-        "oldPrice": "39",
-        "tyLiuliang": "235",
-        "tonghua": "200",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-60",
-        "sales": "244422"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "联通套餐",
+        "联通",
+        "39元/月",
+        "235G通用",
+        "200分钟"
+      ]
     },
     {
       "navId": "api-5472",
-      "productId": 5472,
-      "isp": "联通",
       "title": "四川联通省内专属卡2.0【29元280G+200分钟+会员】",
+      "summary": "联通 29元280G+200分钟+会员，通用280G·通话200分钟",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=371799f189da12f3",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=371799f189da12f3",
-      "category": "联通套餐",
-      "description": "API 同步：联通产品目录客观参数（非营销话术）",
-      "cardDesc": "联通 29元280G+200分钟+会员，通用280G·通话200分钟",
-      "specs": {
-        "taocan": "29元280G+200分钟+会员",
-        "nowPrice": "29",
-        "oldPrice": "39",
-        "tyLiuliang": "280",
-        "tonghua": "200",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-30",
-        "sales": "263514"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "联通套餐",
+        "联通",
+        "29元/月",
+        "280G通用",
+        "200分钟"
+      ]
     },
     {
       "navId": "api-5471",
-      "productId": 5471,
-      "isp": "广电",
       "title": "广电飞橙卡2.0【41元200G】",
+      "summary": "广电 41元200G通用，通用200G",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=eaaaee3d9cca4df7",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=eaaaee3d9cca4df7",
-      "category": "广电套餐",
-      "description": "API 同步：广电产品目录客观参数（非营销话术）",
-      "cardDesc": "广电 41元200G通用，通用200G",
-      "specs": {
-        "taocan": "41元200G通用",
-        "nowPrice": "41",
-        "oldPrice": "39",
-        "tyLiuliang": "200",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-65",
-        "sales": "311355"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "广电套餐",
+        "广电",
+        "41元/月",
+        "200G通用"
+      ]
     },
     {
       "navId": "api-5470",
-      "productId": 5470,
-      "isp": "联通",
       "title": "联通飞攸卡2.0【29元150G+300分钟】",
+      "summary": "联通 29元150G+300分钟，通用150G·通话300分钟",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=3c1a7ce552e02c95",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=3c1a7ce552e02c95",
-      "category": "联通套餐",
-      "description": "API 同步：联通产品目录客观参数（非营销话术）",
-      "cardDesc": "联通 29元150G+300分钟，通用150G·通话300分钟",
-      "specs": {
-        "taocan": "29元150G+300分钟",
-        "nowPrice": "29",
-        "oldPrice": "49",
-        "tyLiuliang": "150",
-        "tonghua": "300",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-30",
-        "sales": "283161"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "联通套餐",
+        "联通",
+        "29元/月",
+        "150G通用",
+        "300分钟"
+      ]
     },
     {
       "navId": "api-5469",
-      "productId": 5469,
-      "isp": "联通",
       "title": "联通飞超卡2.0【39元235G+200分钟】",
+      "summary": "联通 39元235G+200分钟，通用235G·通话200分钟",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=1c5564f3422011ce",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=1c5564f3422011ce",
-      "category": "联通套餐",
-      "description": "API 同步：联通产品目录客观参数（非营销话术）",
-      "cardDesc": "联通 39元235G+200分钟，通用235G·通话200分钟",
-      "specs": {
-        "taocan": "39元235G+200分钟",
-        "nowPrice": "39",
-        "oldPrice": "39",
-        "tyLiuliang": "235",
-        "tonghua": "200",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-60",
-        "sales": "113664"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "联通套餐",
+        "联通",
+        "39元/月",
+        "235G通用",
+        "200分钟"
+      ]
     },
     {
       "navId": "api-5450",
-      "productId": 5450,
-      "isp": "广电",
       "title": "广电飞羽卡【28元350G+200分钟】",
+      "summary": "广电 28元350G+200分钟，通用320G·通话200分钟",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=030ee0170f9b38c1",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=030ee0170f9b38c1",
-      "category": "广电套餐",
-      "description": "API 同步：广电产品目录客观参数（非营销话术）",
-      "cardDesc": "广电 28元350G+200分钟，通用320G·通话200分钟",
-      "specs": {
-        "taocan": "28元350G+200分钟",
-        "nowPrice": "28",
-        "oldPrice": "28",
-        "tyLiuliang": "320",
-        "dxLiuliang": "30",
-        "tonghua": "200",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-35",
-        "sales": "140748"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "广电套餐",
+        "广电",
+        "28元/月",
+        "320G通用",
+        "200分钟"
+      ]
     },
     {
       "navId": "api-5421",
-      "productId": 5421,
-      "isp": "联通",
       "title": "四川联通省内专属卡【29元280G+200分钟+会员】",
+      "summary": "联通 29元280G+200分钟+会员，通用280G·通话200分钟",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=92685363e44683f3",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=92685363e44683f3",
-      "category": "联通套餐",
-      "description": "API 同步：联通产品目录客观参数（非营销话术）",
-      "cardDesc": "联通 29元280G+200分钟+会员，通用280G·通话200分钟",
-      "specs": {
-        "taocan": "29元280G+200分钟+会员",
-        "nowPrice": "29",
-        "oldPrice": "39",
-        "tyLiuliang": "280",
-        "tonghua": "200",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-30",
-        "sales": "92130"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "联通套餐",
+        "联通",
+        "29元/月",
+        "280G通用",
+        "200分钟"
+      ]
     },
     {
       "navId": "api-5413",
-      "productId": 5413,
-      "isp": "广电",
       "title": "广电陕西专属卡【28元150G+200分钟】",
+      "summary": "广电 28元150G+200分钟，通用120G·通话200分钟",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=3fdd647138058ff5",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=3fdd647138058ff5",
-      "category": "广电套餐",
-      "description": "API 同步：广电产品目录客观参数（非营销话术）",
-      "cardDesc": "广电 28元150G+200分钟，通用120G·通话200分钟",
-      "specs": {
-        "taocan": "28元150G+200分钟",
-        "nowPrice": "28",
-        "oldPrice": "28",
-        "tyLiuliang": "120",
-        "dxLiuliang": "30",
-        "tonghua": "200",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-35",
-        "sales": "21201"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "广电套餐",
+        "广电",
+        "28元/月",
+        "120G通用",
+        "200分钟"
+      ]
     },
     {
       "navId": "api-5411",
-      "productId": 5411,
-      "isp": "广电",
       "title": "广电陕西专属卡【29元100G+100分钟】",
+      "summary": "广电 29元100G+100分钟，通用100G·通话100分钟",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=86b1d163be32c42f",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=86b1d163be32c42f",
-      "category": "广电套餐",
-      "description": "API 同步：广电产品目录客观参数（非营销话术）",
-      "cardDesc": "广电 29元100G+100分钟，通用100G·通话100分钟",
-      "specs": {
-        "taocan": "29元100G+100分钟",
-        "nowPrice": "29",
-        "oldPrice": "29",
-        "tyLiuliang": "100",
-        "tonghua": "100",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-65",
-        "sales": "9324"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "广电套餐",
+        "广电",
+        "29元/月",
+        "100G通用",
+        "100分钟"
+      ]
     },
     {
       "navId": "api-5410",
-      "productId": 5410,
-      "isp": "广电",
       "title": "广电陕西专属卡【29元200G】",
+      "summary": "广电 29元200G通用流量，通用60G",
       "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=da93312a9a874d44",
-      "promoUrl": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=da93312a9a874d44",
-      "category": "广电套餐",
-      "description": "API 同步：广电产品目录客观参数（非营销话术）",
-      "cardDesc": "广电 29元200G通用流量，通用60G",
-      "specs": {
-        "taocan": "29元200G通用流量",
-        "nowPrice": "29",
-        "oldPrice": "39",
-        "tyLiuliang": "60",
-        "priceUnitStr": "月租费用",
-        "isSelectNum": "无需选号",
-        "isPhotos": "无需照片",
-        "age": "18-65",
-        "sales": "22977"
-      },
-      "hasContent": true,
-      "sourceIds": [],
-      "rel": "sponsored nofollow noopener"
+      "tags": [
+        "广电套餐",
+        "广电",
+        "29元/月",
+        "60G通用"
+      ]
+    },
+    {
+      "navId": "api-6095",
+      "title": "联通飞寿卡【39元200G+300分钟】",
+      "summary": "联通 39元200G通用+300分钟，通用200G·通话300分钟·年龄18-30岁",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=c34c62f593a55644",
+      "tags": [
+        "联通套餐",
+        "联通",
+        "39元/月",
+        "200G通用",
+        "300分钟"
+      ]
+    },
+    {
+      "navId": "api-5829",
+      "title": "重庆联通专享卡【19元100G+200分钟】",
+      "summary": "联通 19元100G+200分钟，通用100G·通话200分钟·年龄18-29岁",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=6dc1dcb5dbe1621e",
+      "tags": [
+        "联通套餐",
+        "联通",
+        "19元/月",
+        "100G通用",
+        "200分钟"
+      ]
+    },
+    {
+      "navId": "api-5828",
+      "title": "湖北省内移动专属卡2.0【39元145G】",
+      "summary": "移动 39元115G通用流量+30G定向流量，通用115G·年龄18-60岁",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=7356b9093ec7a712",
+      "tags": [
+        "移动套餐",
+        "移动",
+        "39元/月",
+        "115G通用"
+      ]
+    },
+    {
+      "navId": "api-5827",
+      "title": "电信飞关卡【19元240G+400分钟】仅限郑州",
+      "summary": "电信 19元40G全国通用+200G河南省内+400分钟，通用240G·通话400分钟·年龄18-30岁",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=f0b567107eea30b9",
+      "tags": [
+        "电信套餐",
+        "电信",
+        "19元/月",
+        "240G通用",
+        "400分钟"
+      ]
+    },
+    {
+      "navId": "api-5826",
+      "title": "电信飞耳卡【29元240G+400分钟】仅限郑州",
+      "summary": "电信 29元40G全国通用+200G河南省内+400分钟，通用240G·通话400分钟·年龄18-30岁",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=ef27c4813535ba22",
+      "tags": [
+        "电信套餐",
+        "电信",
+        "29元/月",
+        "240G通用",
+        "400分钟"
+      ]
+    },
+    {
+      "navId": "api-5825",
+      "title": "湖北省内移动专属卡【39元145G】",
+      "summary": "移动 39元115G通用流量+30G定向流量，通用115G·年龄18-60岁",
+      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=e550c25bcdc4e9be",
+      "tags": [
+        "移动套餐",
+        "移动",
+        "39元/月",
+        "115G通用"
+      ]
+    },
+    {
+      "navId": "api-6099",
+      "title": "电信飞舒卡【39元150G+200分钟+会员】",
+      "summary": "电信 39元150G+200分钟+会员，通用150G·通话200分钟·年龄18-26岁·需照片",
+      "url": "https://web.haokalingqu.com/pdetails?tk=c8570adcb7030e9b&pro=eb67ad719029b11d",
+      "tags": [
+        "电信套餐",
+        "电信",
+        "39元/月",
+        "150G通用",
+        "200分钟"
+      ]
     }
   ]
 }

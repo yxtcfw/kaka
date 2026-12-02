@@ -1,9 +1,26 @@
 {
   "schema": "article-rules/v1",
-  "_comment": "A 类规则骨架：人工稿保护与低质产出排除。protectedOrigins 中的文章永不覆盖；skipNodeIds 留人工填写，骨架不含示例数据。事实层只来自 nav 详情页，无信源域名概念。",
+  "_comment": "A 类规则：只新增不覆盖（newOnly，forceRegenerateNodeIds 为显式例外）；creationGate 要求有 nav 正文或人工稿参考、正文至少 300 字，不满足则不创作；dailyLimit=1 且 dailyCountMode=per-run 表示每次运行最多新增 1 篇。人工稿始终受保护。事实层只来自 nav 详情页正文（唯一可验证事实来源），无素材不写 general 框架文。",
+  "factPolicy": "reference-with-gate",
+  "noNavPolicy": {
+    "allowGeneral": false,
+    "bannedPatterns": [
+      "\\d+(?:\\.\\d+)?\\s*(?:元|GB|G|个月|周岁|分钟|条|%|G流量)",
+      "\\d{4}年|\\d{1,2}月\\d{1,2}日",
+      "官方认证|官方授权|官方承诺|运营商承诺|保证办理|100%|包过|必下"
+    ],
+    "excludedNumberWords": ["2G", "3G", "4G", "5G", "6G"]
+  },
   "protectedOrigins": ["manual"],
   "skipNodeIds": [],
   "forceRegenerateNodeIds": [],
+  "newOnly": true,
+  "dailyLimit": 1,
+  "dailyCountMode": "per-run",
+  "creationGate": {
+    "requireMaterial": true,
+    "minBodyChars": 300
+  },
   "minBodyChars": 0,
   "bannedTitlePatterns": [],
   "bannedBodyPhrases": []

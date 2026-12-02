@@ -1,0 +1,172 @@
+{
+  "schema": "question-tree-rules/v1",
+  "version": 1,
+  "theme": "flow-card",
+  "intentPatterns": {
+    "location": "哪里|在哪|入口|官网|渠道|平台|网点|营业厅|申请",
+    "selection": "推荐|哪个好|哪家|划算|实惠|怎么选|排行榜",
+    "comparison": "对比|比较",
+    "eligibility": "条件|年龄|身份证|材料|老用户|大学生|能办|可办",
+    "procedure": "流程|怎么办理|如何办理|怎么办|办理需要",
+    "risk": "套路|猫腻|骗局|真的吗|靠谱|可靠|风险|坑人",
+    "specification": "套餐|多少流量|无限流量|全国通用|永久",
+    "troubleshoot": "不够用|注销|使用|装到|不一致",
+    "cost": "月租|资费|多少钱|收费|价格|免费",
+    "validity": "永久|长期|不换号|不换卡|有效期"
+  },
+  "objectLexicon": [
+    "大流量卡",
+    "纯流量卡",
+    "流量卡",
+    "手机卡",
+    "流量套餐",
+    "套餐",
+    "月租",
+    "中国移动",
+    "中国电信",
+    "中国联通",
+    "移动",
+    "联通",
+    "电信",
+    "广电",
+    "办理",
+    "流量"
+  ],
+  "questionClasses": [
+    {
+      "id": "entry-location",
+      "label": "办理入口在哪里、怎么判断正规",
+      "intent": "location",
+      "pattern": "哪里办理|在哪办理|在哪里办理|在哪申请|入口|官网|网站|办理渠道|申请渠道|办理平台|代理平台|办理通道|办理网址|营业厅|网点|办理窗口|网上申请|在线办卡|正规渠道",
+      "definition": "用户需要找到可信办理入口，或判断某个渠道、官网、平台是否正规的问题类。",
+      "scopeNote": "只覆盖入口识别与正规性判断，不展开具体资费数字、套餐参数与使用故障。",
+      "altLabel": [
+        "哪里办理正规",
+        "办理入口在哪",
+        "正规办理渠道"
+      ],
+      "slug": "topic:entry"
+    },
+    {
+      "id": "claim-risk",
+      "label": "低价与无限流量宣传是否可信、有哪些套路",
+      "intent": "risk",
+      "pattern": "套路|猫腻|骗局|骗人|坑人|是真的吗|真的假的|是不是真的|靠谱吗|可靠吗|有风险吗|为什么.*便宜|便宜.*为什么",
+      "definition": "用户对低价、无限流量、长期永久等宣传的真实性产生怀疑，需要识别套路与风险的问题类。",
+      "scopeNote": "只处理可信度判断与风险识别，具体资费数字必须由 nav 详情页事实层提供。",
+      "altLabel": [
+        "是不是真的",
+        "低价卡套路",
+        "靠谱吗"
+      ],
+      "slug": "topic:claim-risk"
+    },
+    {
+      "id": "plan-selection",
+      "label": "同需求下怎么选运营商、哪款套餐更划算",
+      "intent": "selection",
+      "pattern": "推荐|哪家|哪个.*好|划算|实惠|性价比|怎么选|选哪个|排行榜|比较好用|好用又便宜|流量多又便宜|第一名|怎么样|办哪种",
+      "definition": "用户已明确自身需求，需要在运营商、套餐或产品之间做选择的问题类。",
+      "scopeNote": "只做选择框架与比较维度，不替代具体资费事实与办理入口结论。",
+      "altLabel": [
+        "哪个最划算",
+        "怎么选流量卡",
+        "哪家运营商好"
+      ],
+      "slug": "topic:operators"
+    },
+    {
+      "id": "eligibility",
+      "label": "办理条件、年龄与所需材料是什么",
+      "intent": "eligibility",
+      "pattern": "条件|年龄|身份证|16岁|大学生|老用户|能改|可办理|需要什么|要带什么|材料|主副卡|亲情号码|办理要求",
+      "definition": "用户需要确认自己是否满足办理资格、年龄限制或需要准备哪些材料的问题类。",
+      "scopeNote": "只覆盖资格与材料，不展开办理流程和入口位置。",
+      "altLabel": [
+        "办理要求",
+        "需要身份证吗",
+        "年龄限制"
+      ],
+      "slug": "topic:eligibility"
+    },
+    {
+      "id": "usage-troubleshoot",
+      "label": "流量不够用、注销或使用异常怎么处理",
+      "intent": "troubleshoot",
+      "pattern": "不够用|注销|不一致|怎么使用|怎么用在|装到|接入点|无服务",
+      "definition": "用户拿到卡之后遇到流量不足、无法正常使用、注销或账单异常等实际问题的问题类。",
+      "scopeNote": "只覆盖售后与使用异常，不判断渠道正规性与资费高低。",
+      "altLabel": [
+        "流量不够用怎么办",
+        "怎么注销",
+        "通用流量与实际流量不一致"
+      ],
+      "slug": "topic:usage-troubleshoot"
+    },
+    {
+      "id": "apply-procedure",
+      "label": "办理流程、申请步骤与审核怎么办",
+      "intent": "procedure",
+      "pattern": "流程|怎么办理|如何办理|怎么办|办理攻略|办理指南|办理多久|审核不通过|怎么买|在哪里办",
+      "definition": "用户已经决定办理，需要知道具体步骤、审核要求和预计时间的问题类。",
+      "scopeNote": "只覆盖流程与审核，不包含入口推荐与资费核对。",
+      "altLabel": [
+        "怎么办理",
+        "办理流程",
+        "审核不通过怎么办"
+      ],
+      "slug": "topic:apply-procedure"
+    },
+    {
+      "id": "plan-validity",
+      "label": "套餐是否长期有效、能否保留原号码",
+      "intent": "validity",
+      "pattern": "永久|长期|不换号|不换卡|有效期|到期",
+      "definition": "用户关心套餐有效期、是否永久长期、能否不换号不换卡的问题类。",
+      "scopeNote": "只覆盖期限与号码保留，不评估套餐价格或流量额度。",
+      "altLabel": [
+        "永久套餐",
+        "不换号",
+        "长期有效"
+      ],
+      "slug": "topic:plan-validity"
+    },
+    {
+      "id": "cost-pricing",
+      "label": "月租、资费与办理费用怎么核对",
+      "intent": "cost",
+      "pattern": "月租|资费|多少钱|收费|费用|价格|免费申请|免费办理|免费流量卡|低价.*办理|要钱吗",
+      "definition": "用户需要核对月租、资费、收费项目和办理费用如何计算的问题类。",
+      "scopeNote": "只定义核对方法，所有具体价格与数字必须来自 nav 详情页事实层，不在问题层断言。",
+      "altLabel": [
+        "月租多少",
+        "资费一览表",
+        "办理要钱吗"
+      ],
+      "slug": "topic:pricing"
+    },
+    {
+      "id": "spec-params",
+      "label": "流量额度、套餐参数与全国通用范围是什么",
+      "intent": "specification",
+      "pattern": "套餐介绍|套餐详情|套餐一览表|详细|多少流量|多少g|[0-9]+[gG]|全国通用|无限流量|流量额度|不限量",
+      "definition": "用户需要理解流量额度、套餐介绍、全国通用和无限流量等参数含义的问题类。",
+      "scopeNote": "只解释参数口径与阅读方法，不虚构具体克数或覆盖范围。",
+      "altLabel": [
+        "多少流量",
+        "套餐介绍",
+        "全国通用"
+      ],
+      "slug": "topic:spec-params"
+    }
+  ],
+  "filters": {
+    "minTermsPerClass": 8,
+    "minSources": 2,
+    "dropPureEntity": true,
+    "maxCandidatesPerRun": 400,
+    "exposureMinImpressions": 1000
+  },
+  "maxNewClassesPerRun": 9,
+  "_note": "批次 2 人工填写的流量卡主题包。九类问题按入口→风险→选择→资格→使用异常→流程→有效期→资费→参数的优先顺序匹配，先命中的类目优先；minSources=2 要求每类至少跨两个采集来源；上限 400/9 仅用于覆盖 466 条信号的全部已归类词面，不放宽契约门禁。候选与提案默认零写盘，写 tree.json 须人工审阅后另行授权。 批次3补充：entry-location/plan-selection/cost-pricing 的 slug 复用 navlinks 已有 topic:entry/topic:operators/topic:pricing，避免覆盖树后选题取材为空；其余六类待人工补 nav 标签。 批次 B 补充：exposureMinImpressions=1000 允许达标曝光的真实页面词面在单源时独立成类（仅豁免信源数量，不绕过正则/枚举/契约）。"
+}

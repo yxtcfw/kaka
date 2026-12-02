@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 import time
 import urllib.parse
@@ -38,6 +39,16 @@ def url_key(raw: str) -> str:
     host = parts.netloc.lower().removeprefix("www.")
     path = parts.path.rstrip("/") or "/"
     return f"{host}{path}?{urllib.parse.urlencode(sorted(kept))}" if kept else f"{host}{path}"
+
+
+def product_id_from_url(raw: str) -> str | None:
+    """从推广链接的 pro 查询参数恢复商品 id（v3 不再单独存 productId）。"""
+    try:
+        query = dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(str(raw or "")).query,
+                                            keep_blank_values=True))
+    except ValueError:
+        return None
+    return str(query.get("pro") or "").strip() or None
 
 DEFAULT_CONFIG: dict[str, Any] = {
     "schema": "api-nav/v1",
@@ -137,7 +148,11 @@ def _clamp_desc(text: str, max_chars: int) -> str:
 
 
 def desc_from_product(product: dict, max_chars: int = 60) -> str:
-    """客观参数 → cardDesc；words/keywords 营销话术绝不入内。"""
+    """客观参数 → cardDesc；words/keywords 营销话术绝不入内。
+
+    字段优先级：运营商/套餐 → 流量/通话 → 年龄/选号/照片。超出 max_chars
+    时尾部字段先被截掉，核心资费参数必然保留。
+    """
     isp = str(product.get("isp") or "").strip()
     taocan = str(product.get("taocan") or "").strip()
     price = str(product.get("nowPrice") if product.get("nowPrice") is not None
@@ -156,8 +171,189 @@ def desc_from_product(product: dict, max_chars: int = 60) -> str:
         detail.append(f"通用{general}G")
     if talk and talk != "0":
         detail.append(f"通话{talk}分钟")
+    age1, age2 = product.get("age1"), product.get("age2")
+    if age1 is not None or age2 is not None:
+        age = "-".join(str(x) for x in (age1, age2) if x is not None)
+        if age:
+            detail.append(f"年龄{age}岁")
+    if str(product.get("isSelectNum") or "").strip() == "支持选号":
+        detail.append("可选号")
+    if str(product.get("isPhotos") or "").strip() == "需传照片":
+        detail.append("需照片")
     base = " ".join(parts) + ("，" + "·".join(detail) if detail else "")
     return _clamp_desc(base or "运营商产品目录参数页", max_chars)
+
+
+# 详情正文标签 → 结构化值（只在官方转录正文里取，不编造、不截断语义）
+_DETAIL_LABELS = {
+    "合约期限": "contractPeriod",
+    "禁发地区": "noCitys",
+    "年龄要求": "ages",
+    "配送方式": "expressMeth",
+    "激活方式": "actMeth",
+}
+
+
+def facts_from_detail_body(body: str) -> dict:
+    """从 product_detail.py 转录的正文解析客观字段。
+
+    详情正文是官方 API 的逐字转录；这里只做「标签：值」行解析，
+    不生成新数字、不推断缺失值，缺字段返回空字符串。
+    """
+    result = {key: "" for key in _DETAIL_LABELS.values()}
+    for line in str(body or "").splitlines():
+        text = line.strip()
+        if "：" not in text:
+            continue
+        label, value = text.split("：", 1)
+        key = _DETAIL_LABELS.get(label.strip())
+        if key and value.strip() and not result[key]:
+            result[key] = value.strip()
+    return result
+
+
+# 以下口径不是「禁发名单」：白名单语义（仅发某地）与模糊口径（以审核为准）。
+# 把它们按逗号计数会伪造禁发地数，导致地区专属卡误入禁区最少榜。
+_NON_DENYLIST_MARKERS = (
+    "仅发", "仅限", "仅支持", "仅可",
+    "以运营商审核为准", "以实际审核为准", "以审核为准", "详询运营商", "以官方为准",
+)
+
+
+def excluded_region_count(no_citys: str) -> int:
+    """禁发地区字符串（中英文逗号分隔）→ 地区数；空值/白名单/模糊口径返回 0，不估算。"""
+    text = str(no_citys or "").strip()
+    if not text:
+        return 0
+    if any(marker in text for marker in _NON_DENYLIST_MARKERS):
+        return 0
+    return len([x for x in re.split(r"[,，]", text) if x.strip()])
+
+
+# 卡片关键信息顺序：先看办理门槛（合约/期限/禁发），再看办理条件与履约方式。
+_KEY_FACT_ORDER = (
+    ("contractPeriod", "合约", False),
+    ("noCitys", "禁发", True),
+    ("ages", "年龄", False),
+    ("expressMeth", "配送", False),
+    ("actMeth", "激活", False),
+)
+
+# 只认官方正文里两种明确的变价句式；「每月返10元」「叠加10元减免包」不算。
+_TERM_RE = re.compile(r"(?:第\s*(\d+)\s*个月起|次月起)\s*(\d+(?:\.\d+)?)\s*元")
+
+
+def current_price_from_tags(tags: list[str]) -> str | None:
+    """列表 tags 的当前月租（NN元/月）；只认精确格式，缺失返回 None。"""
+    for tag in tags or []:
+        m = re.match(r"^(\d+(?:\.\d+)?)元/月$", str(tag).strip())
+        if m:
+            return m.group(1)
+    return None
+
+
+def term_fact_from_detail(body: str, current_price: str | None = None,
+                          *, max_chars: int = 20) -> dict | None:
+    """官方转录正文 → 期限提示：只取两种句式，不推断数字、不补空标签。
+
+    - 句式仅限「第N个月起M元」「次月起M元」。
+    - 多处匹配按出现顺序，取第一条与当前月租不同的金额；同价不算变价。
+    - 返回值最多 max_chars 字；完整原文仍在详情页。
+    """
+    base = None
+    if current_price not in (None, ""):
+        try:
+            base = float(current_price)
+        except (TypeError, ValueError):
+            base = None
+    for match in _TERM_RE.finditer(str(body or "")):
+        amount = match.group(2)
+        if base is not None:
+            try:
+                if abs(float(amount) - base) < 1e-9:
+                    continue
+            except ValueError:
+                continue
+        raw = match.group(0).strip()
+        value = raw if len(raw) <= max_chars else raw[:max_chars] + "…"
+        return {"label": "期限", "value": value}
+    return None
+
+
+def key_facts_from_detail(body: str, *, max_items: int = 6,
+                          max_chars: int = 14,
+                          current_price: str | None = None) -> list[dict]:
+    """官方转录正文 → 卡片关键信息标签：只取已有值，不推断、不编造。
+
+    禁发地区只显示地区数（完整名单留在详情页）；期限只认两种变价句式且同价不显示；
+    其余字段超长截断并加省略号，原文仍完整保存在详情正文。
+    """
+    if max_items < 1:
+        return []
+    term = term_fact_from_detail(body, current_price)
+    facts = facts_from_detail_body(body)
+    out: list[dict] = []
+    limit = max_items - 1 if term else max_items
+    for key, label, as_count in _KEY_FACT_ORDER:
+        raw = str(facts.get(key) or "").strip()
+        if not raw:
+            continue
+        if as_count:
+            count = excluded_region_count(raw)
+            if not count:
+                continue
+            value = f"{count}地"
+        else:
+            value = raw if len(raw) <= max_chars else raw[:max_chars] + "…"
+        out.append({"label": label, "value": value})
+        if len(out) >= limit:
+            break
+    if term:
+        index = next((i + 1 for i, fact in enumerate(out) if fact["label"] == "合约"), 0)
+        out.insert(index, term)
+    return out
+
+
+def enrich_nav_items(items: list[dict], details_pages: list[dict],
+                     *, card_desc_max: int = 60, append_labels: bool = True) -> dict:
+    """把详情转录的客观字段补进 nav 卡片（追加标签、必要时补写 summary）。
+
+    - 只补详情正文已有的值；不覆盖人工条目、不写营销话术。
+    - append_labels=False 时只统计不改写（卡片已有结构化关键信息行，避免重复）。
+    - 返回新增统计，便于报告留痕。
+    """
+    by_nav = {}
+    for page in details_pages or []:
+        if isinstance(page, dict) and page.get("navId") and str(page.get("body") or "").strip():
+            by_nav[str(page["navId"])] = str(page["body"])
+    enriched = {"contractPeriod": 0, "noCitys": 0}
+    for nav in items or []:
+        if not isinstance(nav, dict) or not str(nav.get("navId") or "").startswith("api-"):
+            continue  # 人工条目永不改写
+        body = by_nav.get(str(nav["navId"]))
+        if not body:
+            continue
+        facts = facts_from_detail_body(body)
+        tags = [str(t) for t in (nav.get("tags") or []) if str(t).strip()]
+        added = []
+        contract = facts.get("contractPeriod") or ""
+        if contract and not any("合约" in t for t in tags):
+            label = contract if "长期" in contract else f"{contract}合约"
+            added.append(label[:20])
+            enriched["contractPeriod"] += 1
+        count = excluded_region_count(facts.get("noCitys") or "")
+        if count and not any("禁发" in t for t in tags):
+            added.append(f"禁发{count}地")
+            enriched["noCitys"] += 1
+        if added and append_labels:
+            nav["tags"] = tags + added
+            summary = str(nav.get("summary") or "")
+            if "以官方" not in summary:
+                extra = "，".join(added)
+                room = int(card_desc_max or 60) - len(summary)
+                if room >= 8:
+                    nav["summary"] = _clamp_desc(summary + "，" + extra, int(card_desc_max or 60))
+    return enriched
 
 
 def map_product(product: dict, cfg: dict | None = None) -> dict | None:
@@ -199,28 +395,34 @@ def map_product(product: dict, cfg: dict | None = None) -> dict | None:
                                 if x is not None)
     if product.get("sales") is not None:
         specs["sales"] = str(product.get("sales"))
+    # v3 六字段：规格从 specs 拼成可读标签，tags[0] 为主分类。
+    tags: list[str] = [category]
+    if isp:
+        tags.append(isp)
+    spec_formats = {"nowPrice": "{v}元/月", "tyLiuliang": "{v}G通用",
+                    "dxLiuliang": "{v}G定向", "tonghua": "{v}分钟"}
+    spec_exclude = {"oldPrice", "priceUnitStr", "isSelectNum", "isPhotos",
+                    "age", "sales", "taocan", "dxLiuliang"}
+    for key, value in specs.items():
+        if key in spec_exclude:
+            continue
+        fmt = spec_formats.get(key)
+        label = fmt.replace("{v}", value) if fmt else f"{key}: {value}"
+        if label not in tags:
+            tags.append(label)
     return {
         "navId": f"api-{pid if pid is not None else len(share_url)}",
-        "productId": pid,
-        "isp": isp or None,
         "title": title,
+        "summary": desc_from_product(product, int(cfg.get("cardDescMax") or 60)),
         "url": share_url,
-        "promoUrl": share_url,
-        "category": category,
-        "description": f"API 同步：{isp or '运营商'}产品目录客观参数（非营销话术）",
-        "cardDesc": desc_from_product(product, int(cfg.get("cardDescMax") or 60)),
-        "specs": specs,
-        "hasContent": cfg.get("hasContent") is True,
-        "sourceIds": [],
-        "rel": cfg.get("rel") or "sponsored nofollow noopener",
+        "tags": tags,
         "_marketing": {"words": product.get("words") or "", "keywords": product.get("keywords") or []},
     }
 
 
 def dedupe_products(raw_items: list[dict], cfg: dict | None = None) -> dict:
-    """按 productID（缺失退化 urlKey）去重，并剔除 _marketing 营销话术。"""
+    """按 url 的 pro 参数（缺失退化 urlKey）去重，并剔除 _marketing 营销话术。"""
     cfg = cfg or {}
-    by = cfg.get("dedupeBy") or "productID"
     seen: set[str] = set()
     items: list[dict] = []
     duplicates = 0
@@ -229,8 +431,8 @@ def dedupe_products(raw_items: list[dict], cfg: dict | None = None) -> dict:
         if not mapped:
             duplicates += 1
             continue
-        key = (f"pid:{mapped['productId']}" if by == "productID" and mapped["productId"] is not None
-               else f"url:{url_key(mapped['url'])}")
+        pid = product_id_from_url(mapped["url"])
+        key = f"pid:{pid}" if pid else f"url:{url_key(mapped['url'])}"
         if key in seen:
             duplicates += 1
             continue
@@ -241,12 +443,13 @@ def dedupe_products(raw_items: list[dict], cfg: dict | None = None) -> dict:
 
 
 def merge_nav(existing: list[dict], fresh: list[dict]) -> dict:
-    """幂等合并：按 productId / url 判重，已存在的不覆盖。"""
+    """幂等合并：按 url 的 pro 参数 / url 判重，已存在的不覆盖。"""
     seen_pid: set[str] = set()
     seen_url: set[str] = set()
     for item in existing:
-        if item.get("productId") is not None:
-            seen_pid.add(str(item["productId"]))
+        pid = product_id_from_url(str(item.get("url") or ""))
+        if pid:
+            seen_pid.add(pid)
         seen_url.add(url_key(str(item.get("url") or "")))
     added: list[dict] = []
     skipped = {"duplicate": 0, "noUrl": 0}
@@ -255,7 +458,7 @@ def merge_nav(existing: list[dict], fresh: list[dict]) -> dict:
         if not url:
             skipped["noUrl"] += 1
             continue
-        pid = str(item["productId"]) if item.get("productId") is not None else None
+        pid = product_id_from_url(url)
         ukey = url_key(url)
         if (pid and pid in seen_pid) or ukey in seen_url:
             skipped["duplicate"] += 1

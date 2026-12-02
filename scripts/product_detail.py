@@ -167,8 +167,12 @@ def run_sync(root: Path | str, *, post_fn: Callable | None = None,
     post = post_fn or make_network_post()
 
     nav_doc = load_json(root / "data" / "navlinks.json", {}) or {}
-    targets = [n for n in (nav_doc.get("items") or [])
-               if n.get("productId") is not None and (n.get("promoUrl") or n.get("url"))]
+    # v3：productId 从 url 的 pro 参数恢复，promoUrl 已并入 url。
+    targets = []
+    for n in (nav_doc.get("items") or []):
+        _, pro = parse_promo_params(str(n.get("url") or ""))
+        if pro:
+            targets.append({**n, "productId": pro})
     if limit > 0:
         targets = targets[:limit]
 
@@ -181,7 +185,7 @@ def run_sync(root: Path | str, *, post_fn: Callable | None = None,
     failures: list[dict] = []
     for nav in targets:
         nav_id = str(nav.get("navId") or "")
-        tk, pro = parse_promo_params(str(nav.get("promoUrl") or nav.get("url") or ""))
+        tk, pro = parse_promo_params(str(nav.get("url") or ""))
         if not tk or not pro:
             failed += 1
             failures.append({"navId": nav_id, "reason": "推广链接缺 tk/pro 参数"})

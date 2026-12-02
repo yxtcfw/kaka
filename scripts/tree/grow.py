@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Any, Callable, Optional
 
 from .cluster import cluster_terms
+from .compat import is_question_tree
 from .schema import make_node_id, normalize_tree, validate_tree
 from .stats import (
     assign_by_mapping,
@@ -173,6 +174,12 @@ def run_grow_tree(
 
     # 覆盖率必须基于真实 tree：tree_doc 未注入时先从磁盘加载，避免把全部词误判为 uncovered。
     tree = tree_doc if tree_doc is not None else load_json(base / "data" / "tree.json", None)
+    if is_question_tree(tree):
+        return {
+            "stage": STAGE, "provider": "assistant-propose", "skipped": True,
+            "reason": "tree.json 已升级为 question-tree/v1，旧 grow 拒绝写回分类桶；请用 questions --apply",
+            "wrote": False,
+        }
     tree_for_coverage = tree if isinstance(tree, dict) else None
 
     current_state = state if state is not None else load_state(base)
@@ -315,15 +322,15 @@ def run_grow_tree(
         ]
         additions = additions[:max(0, max_keywords - len(existing))]
         if additions:
-            keyword_additions.append({"nodeId": node_id, "terms": additions})
+            keyword_additions.append({"questionId": node_id, "terms": additions})
 
     canary: list[dict] = []
     for node_id, words in list(grouped.items())[:1]:
-        canary.append({"nodeId": node_id, "sampleTerms": words[:CANARY_SIZE], "wouldAdd": len(words)})
+        canary.append({"questionId": node_id, "sampleTerms": words[:CANARY_SIZE], "wouldAdd": len(words)})
     for node in proposed[:1]:
         canary.append(
             {
-                "nodeId": "auto(proposed)",
+                "questionId": "auto(proposed)",
                 "label": node["label"],
                 "sampleTerms": node["keywords"][:CANARY_SIZE],
                 "wouldAdd": len(node["keywords"]),
@@ -354,7 +361,7 @@ def run_grow_tree(
                 parent_node["children"].append(node["id"])
             nodes_added += 1
         for addition in keyword_additions:
-            node = by_id.get(addition["nodeId"])
+            node = by_id.get(addition["questionId"])
             if not isinstance(node, dict):
                 continue
             keywords = node.setdefault("keywords", [])

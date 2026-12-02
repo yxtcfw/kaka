@@ -464,5 +464,18 @@ class TestOpenAICompat(unittest.TestCase):
         self.assertNotIn("response_format", m.payload([], schema={"a": 1}))
 
 
+class TestRealModelConfig(unittest.TestCase):
+    def test_openrouter_uses_official_free_router_only(self):
+        cfg = json.loads((REPO / "config" / "model.config.json").read_text(encoding="utf-8"))
+        primary = next(p for p in cfg["providers"] if p.get("id") == "openrouter")
+        self.assertEqual(primary["models"], ["openrouter/free"])
+        self.assertTrue(primary.get("structuredOutputs"))
+        m = OpenRouterModel(config=primary)
+        payload = m.payload([], schema={"type": "object", "properties": {}})
+        self.assertEqual(payload["model"], "openrouter/free")
+        self.assertEqual(payload["response_format"]["type"], "json_schema")
+        self.assertEqual(payload["provider"], {"require_parameters": True})
+
+
 if __name__ == "__main__":
     unittest.main()

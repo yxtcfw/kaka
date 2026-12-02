@@ -1,0 +1,623 @@
+{
+  "schema": "content-items/v2",
+  "version": 2,
+  "title": "全类型站点统一内容契约（v2）",
+  "description": "博客/导航/资源/文档/社区/企业六类站点的所有内容字段均由本契约规范。契约是上游生产者的输出规范，不是下游清洗规则。内容树只生产问题、自身不持有任何外部引用；内容通过 questionId 数组单向关联问题类，代表对同一问题的解决方案。",
+  "principles": [
+    "内容树是问题的唯一生产者：tree.json 节点只有结构字段，不持有 articles/navlinks 等外部引用",
+    "外部数据单向关联树：内容的 questionId 数组指向问题类，代表该内容解决的；树不知道有哪些内容引用了它",
+    "同一问题类（同一问题）下允许多条内容（多个解决方案），questionId 仅供关联，不作为查重/去重依据",
+    "一套核心字段 + 六类专属字段，全部由契约定义名称/类型/格式/必填/约束",
+    "有值才写、无值省略；空字符串、空数组视为无值，必须省略整个键",
+    "契约未定义的字段一律进 meta，不得冒充核心字段或契约专属字段",
+    "原文没有的不编造；meta 中字段也要符合本契约定义的类型与格式",
+    "未知字段进 meta 是允许的开放扩展，但不支持覆盖核心字段语义"
+  ],
+  "enforcement": {
+    "where": [
+      "各上游生产者写入前",
+      "汇聚脚本入口",
+      "CI 构建前"
+    ],
+    "onFailure": "拒绝写入/阻断构建，回报字段路径与规则编号；不静默丢弃、不补造数据",
+    "dryRun": "校验模式默认零写盘",
+    "versioning": "契约变更升 version；生产者必须声明所遵循的 version"
+  },
+  "coreFields": {
+    "id": {
+      "type": "string",
+      "required": true,
+      "unique": true,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{2,63}$",
+      "description": "全局唯一标识，建议带 type 前缀",
+      "example": "nav-api-5260"
+    },
+    "type": {
+      "type": "enum",
+      "required": true,
+      "values": [
+        "blog",
+        "nav",
+        "resource",
+        "doc",
+        "community",
+        "enterprise"
+      ],
+      "description": "内容类型，决定专属字段集，不可自造",
+      "example": "nav"
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "标题或名称，取原文，不编造",
+      "example": "广电飞花卡3.0【29元192G】"
+    },
+    "summary": {
+      "type": "string",
+      "required": false,
+      "maxLength": 200,
+      "recommendedMaxLength": 60,
+      "description": "简介；不写来源、档位标记等审核留档信息",
+      "example": "29元/月，192G通用流量，支持线上办理。"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri-or-root-relative-path",
+      "required": false,
+      "description": "外部链接或站内根相对路径；站内页可由 id 推导时省略",
+      "example": "https://example.com/offer?id=5260"
+    },
+    "image": {
+      "type": "string",
+      "format": "uri-or-root-relative-path",
+      "required": false,
+      "description": "图片地址；无图省略",
+      "example": "https://example.com/cover.jpg"
+    },
+    "tags": {
+      "type": "array",
+      "items": "string",
+      "required": false,
+      "uniqueItems": true,
+      "description": "标签数组；topic: 前缀保留原值，渲染时转中文",
+      "example": [
+        "广电套餐",
+        "topic:operators",
+        "29元/月"
+      ]
+    },
+    "body": {
+      "type": "string",
+      "format": "markdown",
+      "required": false,
+      "description": "Markdown 正文；无正文省略，由 meta.hasBody 标记分流",
+      "example": "# 办理入口说明\n\n正文……"
+    },
+    "meta": {
+      "type": "object",
+      "required": false,
+      "description": "开放对象；契约专属字段按 type 定义，其余未知字段允许写入",
+      "example": {
+        "navId": "api-5260",
+        "hasBody": false
+      }
+    },
+    "questionId": {
+      "type": "array",
+      "items": "string",
+      "required": false,
+      "uniqueItems": true,
+      "description": "该内容所解决的问题类 id 数组；六类通用，单向关联，不作为查重依据",
+      "example": [
+        "q-entry-location"
+      ]
+    }
+  },
+  "types": {
+    "blog": {
+      "label": "博客文章",
+      "coreRequired": [
+        "id",
+        "type",
+        "title",
+        "body"
+      ],
+      "meta": {
+        "pubDate": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "required": false,
+          "description": "发布日期",
+          "example": "2026-11-30"
+        },
+        "author": {
+          "type": "string",
+          "required": false,
+          "description": "作者",
+          "example": "示例作者"
+        },
+        "navIds": {
+          "type": "array",
+          "items": "string",
+          "required": false,
+          "description": "关联的 nav item id，每项须存在对应 nav item",
+          "example": [
+            "nav-api-5260"
+          ]
+        },
+        "cardDesc": {
+          "type": "string",
+          "required": false,
+          "maxLength": 60,
+          "description": "卡片简介",
+          "example": "按流量与通话需求拆解套餐选择思路。"
+        },
+        "byline": {
+          "type": "string",
+          "required": false,
+          "description": "署名行",
+          "example": "自动创作 · 已核对入口"
+        },
+        "claims": {
+          "type": "array",
+          "items": "string",
+          "required": false,
+          "description": "文中可核对的事实点",
+          "example": [
+            "192G通用流量"
+          ]
+        },
+        "generation": {
+          "type": "object",
+          "required": false,
+          "properties": {
+            "model": {
+              "type": "string",
+              "required": false
+            },
+            "mode": {
+              "type": "enum",
+              "values": [
+                "once",
+                "mock"
+              ],
+              "required": false
+            }
+          },
+          "description": "生成留痕",
+          "example": {
+            "model": "mock",
+            "mode": "once"
+          }
+        },
+        "evidenceScope": {
+          "type": "enum",
+          "values": [
+            "nav-backed",
+            "general"
+          ],
+          "required": false,
+          "description": "证据范围：nav-backed=正文事实来自 nav 详情页原文；general=无正文事实层，仅问题拆解/判断框架/通用方法，禁具体数字/日期/资费承诺",
+          "example": "nav-backed"
+        }
+      }
+    },
+    "nav": {
+      "label": "导航入口",
+      "coreRequired": [
+        "id",
+        "type",
+        "title"
+      ],
+      "meta": {
+        "navId": {
+          "type": "string",
+          "required": false,
+          "description": "旧系统入口 id，用于关联 nav-details",
+          "example": "api-5260"
+        },
+        "hasBody": {
+          "type": "boolean",
+          "required": true,
+          "description": "是否有正文：true 必须有 body，false 必须无 body",
+          "example": false
+        },
+        "source": {
+          "type": "string",
+          "format": "uri",
+          "required": false,
+          "description": "核对过的信源地址",
+          "example": "https://example.com/source"
+        },
+        "productId": {
+          "type": "string",
+          "required": false,
+          "description": "商品 id",
+          "example": "5260"
+        },
+        "rel": {
+          "type": "string",
+          "required": false,
+          "enum": [
+            "sponsored nofollow noopener"
+          ],
+          "description": "外链 rel 值",
+          "example": "sponsored nofollow noopener"
+        },
+        "bodyHash": {
+          "type": "string",
+          "required": false,
+          "description": "正文哈希，用于变更检测",
+          "example": "sha256:xxxxxxxx"
+        }
+      }
+    },
+    "resource": {
+      "label": "资源条目",
+      "coreRequired": [
+        "id",
+        "type",
+        "title"
+      ],
+      "meta": {
+        "license": {
+          "type": "string",
+          "required": false,
+          "description": "授权标识，建议 SPDX 形式",
+          "example": "CC BY 4.0"
+        },
+        "publisher": {
+          "type": "string",
+          "required": false,
+          "description": "发布方",
+          "example": "示例机构"
+        },
+        "publishedAt": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "required": false,
+          "description": "发布日期",
+          "example": "2026-11-20"
+        },
+        "format": {
+          "type": "enum",
+          "required": false,
+          "values": [
+            "pdf",
+            "html",
+            "json",
+            "image",
+            "video",
+            "audio",
+            "archive",
+            "other"
+          ],
+          "description": "资源格式",
+          "example": "pdf"
+        },
+        "specs": {
+          "type": "object",
+          "additionalProperties": [
+            "string",
+            "number"
+          ],
+          "required": false,
+          "description": "规格键值",
+          "example": {
+            "pages": 12
+          }
+        },
+        "fileSize": {
+          "type": "integer",
+          "minimum": 0,
+          "required": false,
+          "description": "文件字节数",
+          "example": 1048576
+        }
+      }
+    },
+    "doc": {
+      "label": "文档章节",
+      "coreRequired": [
+        "id",
+        "type",
+        "title",
+        "body"
+      ],
+      "meta": {
+        "order": {
+          "type": "integer",
+          "minimum": 0,
+          "required": false,
+          "description": "同层级排序",
+          "example": 1
+        },
+        "parent": {
+          "type": "string",
+          "required": false,
+          "description": "父章节 id；顶层章节省略该字段",
+          "example": "doc-20261130-000"
+        },
+        "version": {
+          "type": "string",
+          "required": false,
+          "description": "文档版本",
+          "example": "1.0"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-or-datetime",
+          "required": false,
+          "description": "更新日期",
+          "example": "2026-11-30"
+        },
+        "section": {
+          "type": "string",
+          "required": false,
+          "description": "所属手册或栏目",
+          "example": "操作指引"
+        }
+      }
+    },
+    "community": {
+      "label": "社区帖子",
+      "coreRequired": [
+        "id",
+        "type",
+        "title",
+        "body"
+      ],
+      "meta": {
+        "author": {
+          "type": "string",
+          "required": false,
+          "description": "发帖人",
+          "example": "示例用户"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "datetime",
+          "required": false,
+          "description": "ISO 8601 时间",
+          "example": "2026-11-30T10:00:00+08:00"
+        },
+        "replies": {
+          "type": "integer",
+          "minimum": 0,
+          "required": false,
+          "description": "回复数",
+          "example": 24
+        },
+        "channel": {
+          "type": "string",
+          "required": false,
+          "description": "来源频道",
+          "example": "论坛"
+        },
+        "pinned": {
+          "type": "boolean",
+          "required": false,
+          "description": "是否置顶",
+          "example": true
+        }
+      }
+    },
+    "enterprise": {
+      "label": "企业条目",
+      "coreRequired": [
+        "id",
+        "type",
+        "title"
+      ],
+      "meta": {
+        "role": {
+          "type": "enum",
+          "required": false,
+          "values": [
+            "product",
+            "member",
+            "service",
+            "case",
+            "news"
+          ],
+          "description": "条目角色",
+          "example": "product"
+        },
+        "department": {
+          "type": "string",
+          "required": false,
+          "description": "所属部门",
+          "example": "企业业务部"
+        },
+        "price": {
+          "type": "string",
+          "required": false,
+          "description": "价格文本，支持“面议”，不强制数字",
+          "example": "面议"
+        },
+        "brand": {
+          "type": "string",
+          "required": false,
+          "description": "品牌",
+          "example": "示例品牌"
+        },
+        "contact": {
+          "type": "string",
+          "required": false,
+          "description": "联系方式",
+          "example": "service@example.com"
+        }
+      }
+    }
+  },
+  "validation": [
+    {
+      "id": "V001",
+      "severity": "error",
+      "rule": "顶层 schema=='content-items/v1' 且 version==1"
+    },
+    {
+      "id": "V002",
+      "severity": "error",
+      "rule": "item 必填字段满足 coreFields.required 与当前 type 的 coreRequired"
+    },
+    {
+      "id": "V003",
+      "severity": "error",
+      "rule": "type 属于六类枚举，不可自造"
+    },
+    {
+      "id": "V004",
+      "severity": "error",
+      "rule": "id 全局唯一且符合 pattern"
+    },
+    {
+      "id": "V005",
+      "severity": "error",
+      "rule": "tags 为字符串数组，元素不重复"
+    },
+    {
+      "id": "V006",
+      "severity": "error",
+      "rule": "url/image 若出现须为合法 URI 或根相对路径"
+    },
+    {
+      "id": "V007",
+      "severity": "error",
+      "rule": "meta 中契约已定义的字段，类型/格式/枚举必须符合 types[type].meta 定义"
+    },
+    {
+      "id": "V008",
+      "severity": "error",
+      "rule": "nav.meta.hasBody 必填且为 boolean；true 必须有 body，false 必须无 body"
+    },
+    {
+      "id": "V009",
+      "severity": "error",
+      "rule": "blog/doc/community 必须有 body"
+    },
+    {
+      "id": "V010",
+      "severity": "error",
+      "rule": "blog.meta.navIds 每项必须能匹配到存在的 nav item，无孤儿引用"
+    },
+    {
+      "id": "V011",
+      "severity": "error",
+      "rule": "doc.meta.parent 若出现必须匹配到存在的 doc item"
+    },
+    {
+      "id": "V012",
+      "severity": "error",
+      "rule": "空字符串、空数组视为无值，必须省略整个键（示例中的占位空值不得进入正式数据）"
+    },
+    {
+      "id": "V013",
+      "severity": "warning",
+      "rule": "summary 超过 60 字给出提示，不阻断"
+    },
+    {
+      "id": "V014",
+      "severity": "error",
+      "rule": "契约未定义字段允许出现在 meta，但不得出现在核心十字段中"
+    },
+    {
+      "id": "V015",
+      "severity": "error",
+      "rule": "questionId 若出现须为字符串数组、元素不重复，且每项能匹配到存在的 QuestionConcept 节点，无孤儿引用"
+    },
+    {
+      "id": "V016",
+      "severity": "error",
+      "rule": "questionId 仅供关联，不得作为查重/去重依据；同一 questionId 下允许多条内容"
+    },
+    {
+      "id": "V017",
+      "severity": "error",
+      "rule": "blog.meta.evidenceScope 若出现须属于枚举 [nav-backed, general]；general 表示无正文事实层，正文不得含无出处数字/日期/承诺（由产线 general 门禁校验）"
+    }
+  ],
+  "siteAdapter": {
+    "schema": "site-adapter/v1",
+    "version": 1,
+    "description": "外部站点字段不受我们控制，通过数据驱动的规则把抽取结果归一到本契约；换站点只改配置不改代码。",
+    "fields": {
+      "source": {
+        "type": "string",
+        "required": true,
+        "description": "站点标识"
+      },
+      "type": {
+        "type": "enum",
+        "required": true,
+        "values": [
+          "blog",
+          "nav",
+          "resource",
+          "doc",
+          "community",
+          "enterprise"
+        ]
+      },
+      "baseUrl": {
+        "type": "string",
+        "format": "uri",
+        "required": false
+      },
+      "selectors": {
+        "type": "object",
+        "required": true,
+        "description": "核心字段 → 站点选择器/JSON 路径；键须属于 coreFields"
+      },
+      "processors": {
+        "type": "object",
+        "required": false,
+        "description": "字段 → 加工链名称数组；未列出的字段原样取值"
+      },
+      "metaFrom": {
+        "type": "object",
+        "required": false,
+        "description": "站点字段 → meta 字段；优先写入契约已定义字段，其余作为未知字段扩展"
+      },
+      "defaults": {
+        "type": "object",
+        "required": false,
+        "description": "仅在站点确实缺失且语义明确时填写，不得编造"
+      }
+    }
+  },
+  "exclusions": {
+    "signals/v1": "联想词采集是关键词原材料（term/source/query/collectedAt），不是内容实体，不套用本契约",
+    "tree.json": "内容树是结构层，不是内容实体",
+    "categories.json": "分类是维度定义，不是内容实体",
+    "model_state.json": "运行时状态，不是内容实体"
+  },
+  "semanticMapping": {
+    "status": "normative",
+    "note": "本段只做语义对齐说明，不新增或修改核心十字段与 V001–V016；引用方向仍为内容 → 问题类单向。",
+    "questionTree": {
+      "schema": "question-tree/v1",
+      "contract": "outputs/question-contracts-v1-20261130/question-tree-v1.json",
+      "relation": "顶层 questionId 数组的元素即 QuestionConcept.id；一个问题类可对应多条内容，questionId 不作为查重依据"
+    },
+    "questionCandidates": {
+      "schema": "question-candidates/v1",
+      "contract": "outputs/question-contracts-v1-20261130/question-candidates-v1.json",
+      "relation": "候选是证据层，不进内容、不进树；仅经人工 accepted + matchedConceptId 后参与问题类确认"
+    },
+    "vocabulary": {
+      "QuestionConcept": "schema.org Question 语义 + SKOS Concept 词汇",
+      "ContentItem": "schema.org CreativeWork，按 type 细分 Article 等",
+      "Evidence": "question-candidates/v1 的 term/source/query 字段名清单，不是内容实体",
+      "Relation": "顶层 questionId[] 单向引用问题类"
+    },
+    "direction": "内容单向引用问题类；问题类文件永不持有内容引用；构建期消费层索引 content-by-question.json 不回写问题类文件",
+    "reference": "outputs/question-contracts-v1-20261130/semantic-mapping.md"
+  },
+  "supersedes": "content-items/v1",
+  "migrationNote": "v2 将核心字段 treeId 改名为 questionId 并升主版本；v1 文件保留为历史留档，生产链路不再引用。旧数据须一次性迁移，不保留双字段别名。"
+}

@@ -32,7 +32,7 @@ TREE = {
          "children": [], "keywords": [], "origin": "curated"},
     ],
 }
-ARTICLES = [{"id": "a-stale", "nodeId": "n1"}, {"id": "a-none", "nodeId": "n1"}]
+ARTICLES = [{"id": "a-stale", "questionId": "n1"}, {"id": "a-none", "questionId": "n1"}]
 
 
 def page(article_id):

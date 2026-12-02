@@ -94,7 +94,7 @@ class TestPrompt(unittest.TestCase):
 
     def test_forbidden_fields_spelled_out(self):
         msgs = build_grow_prompt([], {}, _tree_doc(), {})
-        for field in ("nodeId", "author", "url", "origin"):
+        for field in ("questionId", "author", "url", "origin"):
             self.assertIn(field, msgs[0]["content"])
 
 
@@ -103,7 +103,7 @@ class TestNormalize(unittest.TestCase):
         out = normalize_suggestion({
             "grouped": {"n1": ["月租"]},
             "newNodes": [{"label": "资费", "parent": "n0", "topic": "t",
-                          "keywords": ["月租"], "id": "evil", "nodeId": "x",
+                          "keywords": ["月租"], "id": "evil", "questionId": "x",
                           "author": "evil", "url": "http://evil"}],
             "note": "ok", "byline": "evil",
         })

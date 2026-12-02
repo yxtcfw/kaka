@@ -1,0 +1,108 @@
+{
+  "schema": "collections/v1",
+  "_comment": "A 类榜单规则：与骨架 collection_rules.py 共用声明式引擎。viewKey 保持既有视图键，确保页面与报告口径不变。",
+  "collections": [
+    {
+      "slug": "low-price",
+      "viewKey": "lowPrice",
+      "shortTitle": "月租最低",
+      "title": "低月租榜单",
+      "note": "按已核对套餐的月租费用升序排列，资费以官方实时页面为准。",
+      "limit": 12,
+      "filter": [],
+      "value": {
+        "source": "tags",
+        "field": "tags",
+        "pattern": "^(\\d+(?:\\.\\d+)?)元/月$",
+        "group": 1,
+        "cast": "float"
+      },
+      "sort": {"direction": "asc", "missing": "last", "tieBreak": "input"}
+    },
+    {
+      "slug": "high-flow",
+      "viewKey": "highFlow",
+      "shortTitle": "流量最多",
+      "title": "大流量榜单",
+      "note": "按已核对套餐的通用流量降序排列，资费以官方实时页面为准。",
+      "limit": 12,
+      "filter": [],
+      "value": {
+        "source": "tags",
+        "field": "tags",
+        "pattern": "^(\\d+(?:\\.\\d+)?)G通用$",
+        "group": 1,
+        "cast": "float"
+      },
+      "sort": {"direction": "desc", "missing": "last", "tieBreak": "input"}
+    },
+    {
+      "slug": "least-blocked",
+      "viewKey": "leastBlocked",
+      "shortTitle": "禁区最少",
+      "title": "禁区最少榜单",
+      "note": "按官方详情的禁发地区数升序排列；仅收录明确标注禁发地区的套餐，范围以官方实时审核为准。",
+      "limit": 12,
+      "filter": [],
+      "value": {
+        "source": "keyFacts",
+        "label": "禁发",
+        "pattern": "^(\\d+)地$",
+        "group": 1,
+        "cast": "int"
+      },
+      "sort": {"direction": "asc", "missing": "skip"}
+    },
+    {
+      "slug": "most-call",
+      "viewKey": "mostCall",
+      "shortTitle": "通话最多",
+      "title": "通话最多榜单",
+      "note": "按已核对套餐的通话分钟降序排列；无通话字段的条目不参与。",
+      "limit": 12,
+      "filter": [],
+      "value": {
+        "source": "keyFacts",
+        "label": "通话",
+        "pattern": "^(\\d+(?:\\.\\d+)?)分钟$",
+        "group": 1,
+        "cast": "float"
+      },
+      "sort": {"direction": "desc", "missing": "skip"}
+    },
+    {
+      "slug": "longest-contract",
+      "viewKey": "longestContract",
+      "shortTitle": "合约最长",
+      "title": "合约最长榜单",
+      "note": "按已核对套餐的合约月数降序排列；长期等模糊表述不参与。",
+      "limit": 12,
+      "filter": [],
+      "value": {
+        "source": "keyFacts",
+        "label": "合约",
+        "pattern": "^(\\d+)个月$",
+        "group": 1,
+        "cast": "int"
+      },
+      "sort": {"direction": "desc", "missing": "skip"}
+    },
+    {
+      "slug": "widest-age",
+      "viewKey": "widestAge",
+      "shortTitle": "年龄最宽",
+      "title": "年龄覆盖最广榜单",
+      "note": "按已核对套餐的年龄区间跨度降序排列；无法解析的条目不参与。",
+      "limit": 12,
+      "filter": [],
+      "value": {
+        "source": "keyFacts",
+        "label": "年龄",
+        "pattern": "^(\\d+)-(\\d+)周?岁$",
+        "group": 1,
+        "cast": "span"
+      },
+      "sort": {"direction": "desc", "missing": "skip"}
+    }
+  ]
+}

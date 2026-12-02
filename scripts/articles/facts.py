@@ -6,7 +6,6 @@
 """
 from __future__ import annotations
 
-import json
 import re
 from pathlib import Path
 from typing import Any
@@ -15,21 +14,17 @@ from tree.store import load_json
 
 DEFAULT_FACT_CONFIG = {
     "schema": "fact-sheet/v1",
-    "fields": {
-        "monthly_fee": {"keys": ["月租费用", "套餐资费", "nowPrice"], "label": "月租"},
-        "general_data": {"keys": ["通用流量", "tyLiuliang"], "label": "通用流量"},
-        "activation_fee": {"keys": ["首充要求", "优惠说明"], "label": "首充要求"},
-        "age_range": {"keys": ["年龄要求", "age"], "label": "年龄要求"},
-        "contract_months": {"keys": ["合约期限"], "label": "合约期限"},
-        "excluded_regions": {"keys": ["禁发地区"], "label": "禁发地区"},
-        "overage_rate": {"keys": ["超出资费", "套外资费"], "label": "套外资费"},
-    },
+    # 骨架默认字段为空：实例仓在 config/fact-sheet.json 按自身主题定义 fields。
+    "fields": {},
     "comparisonCards": 3,
     "navPagesPerNode": 3,
     "minFactsPerNode": 0,
     "maxFactChars": 240,
-    "pitfallKeys": ["首充要求", "优惠说明"],
-    "surprisingKeys": ["超出资费", "套外资费"],
+    "pitfallKeys": [],
+    "surprisingKeys": [],
+    # nav 标签反解结构化规格：骨架默认为空，实例仓按自身主题在 fact-sheet.json
+    # 填 tagPatterns: [{"key": ..., "pattern": "正则"}]，代码不写任何行业字段。
+    "tagPatterns": [],
 }
 
 
@@ -45,6 +40,39 @@ def _intro_text(intro: Any) -> str:
     if isinstance(intro, list):
         return "\n".join(str((x or {}).get("text") or "") for x in intro if isinstance(x, dict)).strip()
     return str(intro or "")
+
+
+def _tag_patterns(cfg: dict) -> tuple[tuple[str, re.Pattern], ...]:
+    """从配置编译标签反解规则；非法正则跳过，不阻断其它规则。"""
+    patterns = []
+    for item in (cfg.get("tagPatterns") or []):
+        if not isinstance(item, dict):
+            continue
+        key = str(item.get("key") or "").strip()
+        raw = str(item.get("pattern") or "").strip()
+        if not key or not raw:
+            continue
+        try:
+            patterns.append((key, re.compile(raw)))
+        except re.error:
+            continue
+    return tuple(patterns)
+
+
+def specs_from_tags(tags: Any, cfg: dict | None = None) -> dict[str, str]:
+    """v3 六字段：按 config 的 tagPatterns 从标签反解规格，代码零行业字段。"""
+    specs: dict[str, str] = {}
+    rules = _tag_patterns(cfg or DEFAULT_FACT_CONFIG)
+    if not rules:
+        return specs
+    for tag in (tags or []):
+        text = str(tag or "").strip()
+        for key, pattern in rules:
+            match = pattern.match(text)
+            if match:
+                specs[key] = match.group(1)
+                break
+    return specs
 
 
 def _pairs_from(text: str, specs: dict, cfg: dict) -> list[dict]:
@@ -71,6 +99,92 @@ def _pairs_from(text: str, specs: dict, cfg: dict) -> list[dict]:
 
 
 NUMERIC_PATTERN = re.compile(r"\d+(?:\.\d+)?\s*(?:元|GB|G|个月|周岁|分钟|条|%)")
+
+DEFAULT_MANUAL_REFERENCE = {
+    "enabled": False,
+    "origin": "manual",
+    "maxPerNode": 3,
+    "maxChars": 1600,
+    "sourceLabel": "人工稿",
+}
+
+
+def load_manual_reference_config(root: Any, cfg: dict | None = None) -> dict:
+    """读取人工稿参考配置；未配置时关闭，不擅自把人工稿当事实。"""
+    ref = dict(DEFAULT_MANUAL_REFERENCE)
+    fact_cfg = cfg if isinstance(cfg, dict) else load_fact_config(root)
+    loaded = fact_cfg.get("manualReferences")
+    if isinstance(loaded, dict):
+        ref.update(loaded)
+    return ref
+
+
+def manual_reference_for_node(
+    root: Any,
+    node_id: str,
+    *,
+    cfg: dict | None = None,
+    articles_doc: Any = None,
+    exclude: Any = None,
+) -> dict:
+    """按 questionId 取人工稿作参考答案：只抽原文，每条带 sourceId 可溯源。
+
+    返回 {enabled, articleIds, facts, digest}；纯函数、零写盘。
+    """
+    ref = load_manual_reference_config(root, cfg)
+    result: dict[str, Any] = {"enabled": bool(ref.get("enabled")),
+                              "articleIds": [], "facts": [], "digest": ""}
+    if not result["enabled"] or not str(node_id or "").strip():
+        return result
+    doc = articles_doc if articles_doc is not None else load_json(
+        Path(root) / "data" / "articles.json", {})
+    rows = (doc.get("articles") or []) if isinstance(doc, dict) else []
+    origins = {str(x) for x in ([ref.get("origin")] if ref.get("origin") else [])}
+    origins.update(str(x) for x in (ref.get("origins") or []))
+    selected = []
+    for row in rows:
+        if not isinstance(row, dict) or str(row.get("origin") or "") not in origins:
+            continue
+        if str(node_id) not in [str(x) for x in (row.get("questionId") or [])]:
+            continue
+        selected.append(row)
+    max_per_node = max(0, int(ref.get("maxPerNode") or 0))
+    selected = selected[:max_per_node]
+    excluded = [str(x) for x in (exclude or [])]
+    max_chars = max(0, int(ref.get("maxChars") or 0))
+    label = str(ref.get("sourceLabel") or "人工稿")
+    facts: list[dict] = []
+    excerpts: list[str] = []
+    for article in selected:
+        article_id = str(article.get("id") or "")
+        body = str(article.get("body") or "")
+        for word in excluded:
+            if word:
+                body = re.sub(re.escape(word), " ", body, flags=re.I)
+        pair_facts = _pairs_from(body, specs_from_tags(
+            article.get("tags") or [], cfg), cfg or DEFAULT_FACT_CONFIG)
+        for fact in pair_facts:
+            item = dict(fact)
+            item["sourceId"] = article_id
+            item["sourceKind"] = "manual-article"
+            facts.append(item)
+        seen: set[str] = set()
+        for token in NUMERIC_PATTERN.findall(body):
+            value = re.sub(r"\s+", "", str(token))
+            if not value or value in seen:
+                continue
+            seen.add(value)
+            facts.append({
+                "factId": f"m-{article_id}-{len(facts) + 1}",
+                "field": "numeric_quote", "label": "原文数字",
+                "value": value, "sourceId": article_id,
+                "sourceKind": "manual-article",
+            })
+        excerpts.append(f"# {article.get('title') or article_id}（{label}：{article_id}）\n"
+                        + body[:max_chars])
+    result.update(articleIds=[str(a.get("id") or "") for a in selected],
+                  facts=facts, digest="\n\n".join(excerpts)[:max_chars * max_per_node])
+    return result
 
 
 def numeric_facts_from_pages(pages: Any, exclude: Any = None,
@@ -117,7 +231,7 @@ def build_fact_sheet(details_doc: Any, nav_doc: Any, cfg: dict | None = None) ->
         nav_id = str(page.get("navId") or "")
         card = card_by_nav.get(nav_id) or {}
         text = "\n".join([str(page.get("body") or ""), _intro_text(page.get("intro"))])
-        for pair in _pairs_from(text, card.get("specs") or {}, cfg):
+        for pair in _pairs_from(text, specs_from_tags(card.get("tags") or [], cfg), cfg):
             facts.append({
                 "factId": f"f-{nav_id}-{pair['field']}",
                 "field": pair["field"], "label": pair["label"], "value": pair["value"],
@@ -136,7 +250,7 @@ def rank_nav_pages_for_node(node: dict, nav_doc: Any, details_doc: Any,
     terms = list(dict.fromkeys([topic] + keywords))
     card_by_nav = {str(c.get("navId") or ""): c for c in ((nav_doc or {}).get("items") or [])
                    if isinstance(c, dict)}
-    weights = {"title": 6, "body": 1, "intro": 2, "category": 3, "specs": 2}
+    weights = {"title": 6, "body": 1, "intro": 2, "category": 3, "tags": 2}
     ranked = []
     for page in ((details_doc or {}).get("pages") or []):
         if not isinstance(page, dict):
@@ -147,25 +261,27 @@ def rank_nav_pages_for_node(node: dict, nav_doc: Any, details_doc: Any,
             continue
         nav_id = str(page.get("navId") or "")
         card = card_by_nav.get(nav_id) or {}
-        spec_text = json.dumps(card.get("specs") or {}, ensure_ascii=False)
+        tags = card.get("tags") or []
+        category = tags[0] if tags else ""
+        tag_text = " ".join(str(t) for t in tags)
         title = str(page.get("title") or card.get("title") or "")
         score = 0
         for term in terms:
             if term and term in title:
                 score += weights["title"]
-            if term and term in str(card.get("category") or ""):
+            if term and term in str(category):
                 score += weights["category"]
             if term and term in body:
                 score += weights["body"]
             if term and term in intro:
                 score += weights["intro"]
-            if term and term in spec_text:
-                score += weights["specs"]
+            if term and term in tag_text:
+                score += weights["tags"]
         ranked.append({
             "navId": nav_id, "title": title,
             "url": str(page.get("url") or card.get("url") or ""),
-            "outbound": str(page.get("outbound") or card.get("promoUrl") or card.get("url") or ""),
-            "body": body, "intro": intro, "specs": card.get("specs") or {}, "score": score,
+            "outbound": str(page.get("outbound") or card.get("url") or ""),
+            "body": body, "intro": intro, "tags": tags, "score": score,
         })
     ranked.sort(key=lambda x: (-x["score"], x["navId"]))
     return ranked
@@ -217,8 +333,8 @@ def fact_sheet_digest(facts: list[dict], pack: dict | None,
     """事实层摘要：每条事实只带 navId 溯源，不带分级与限定语。"""
     lines = []
     for fact in (facts or [])[:60]:
-        nav_id = str(fact.get("navId") or "")
-        lines.append(f"{fact.get('field')}({nav_id}): {fact.get('value')}" if nav_id
+        source = str(fact.get("navId") or fact.get("sourceId") or "")
+        lines.append(f"{fact.get('field')}({source}): {fact.get('value')}" if source
                      else f"{fact.get('field')}: {fact.get('value')}")
     pack = pack or {}
     if pack.get("comparisons"):
@@ -232,7 +348,8 @@ def fact_sheet_digest(facts: list[dict], pack: dict | None,
 
 
 __all__ = [
-    "DEFAULT_FACT_CONFIG", "load_fact_config", "build_fact_sheet",
-    "numeric_facts_from_pages", "rank_nav_pages_for_node",
+    "DEFAULT_FACT_CONFIG", "DEFAULT_MANUAL_REFERENCE", "load_fact_config",
+    "load_manual_reference_config", "manual_reference_for_node",
+    "build_fact_sheet", "numeric_facts_from_pages", "rank_nav_pages_for_node",
     "build_material_pack", "fact_sheet_digest",
 ]

@@ -131,6 +131,37 @@ def atomic_write_json(path, doc) -> None:
             os.unlink(tmp)
 
 
+def merge_signals(existing_doc, new_items):
+    """按 term 合并已有 signals 与本轮词条：已有原样保留，仅追加新词。
+
+    返回 (merged_items, added)。去重键为 term；已有词条的 source/collectedAt
+    保持原值，避免偶发单源采集冲掉历史多源归属。
+    """
+    prior = []
+    if isinstance(existing_doc, dict):
+        for row in (existing_doc.get("items") or []):
+            if not isinstance(row, dict):
+                continue
+            term = str(row.get("term") or "").strip()
+            if term:
+                copied = dict(row)
+                copied["term"] = term
+                prior.append(copied)
+    seen = {str(row.get("term") or "").strip() for row in prior}
+    merged = list(prior)
+    added = 0
+    for item in new_items:
+        term = str(item.get("term") or "").strip()
+        if not term or term in seen:
+            continue
+        seen.add(term)
+        copied = dict(item)
+        copied["term"] = term
+        merged.append(copied)
+        added += 1
+    return merged, added
+
+
 def collect(
     root,
     seeds_doc=None,
@@ -140,12 +171,14 @@ def collect(
     out_path=None,
     collected_at: Optional[str] = None,
     platforms=None,
+    replace: bool = False,
 ):
     """执行采集，返回 (signals_doc, report)。
 
     root: 实例仓根目录（相对路径 seeds.json / config/suggest.json / signals.json 基于它）。
     fetch_fn: 注入的网络函数，签名 fn(url, *, headers=None, timeout=None) -> str。
     platforms: 可选列表，覆盖配置里的平台启停选择。
+    replace: True 时恢复覆盖式写入（仅显式纠错用）；默认按 term 追加去重。
     """
     root = Path(root)
     cfg = config if config is not None else load_json(
@@ -237,14 +270,16 @@ def collect(
         for item in unique
         if str(item.get("source") or "").strip()
     ))
+    run_providers = sorted(source_counts.keys())
     doc = {
         "schema": "signals/v1",
         "items": unique,
         "meta": {
-            "providers": sorted(source_counts.keys()),
+            "providers": run_providers,
             "degraded": degraded,
             "skipped": skipped,
             "counts": source_counts,
+            "lastRunProviders": run_providers,
         },
     }
 
@@ -255,6 +290,7 @@ def collect(
         "counts": counts,
         "degraded": degraded,
         "skipped": skipped,
+        "added": 0,
         "wrote": False,
         "skippedWrite": False,
     }
@@ -262,12 +298,31 @@ def collect(
     if not dry_run:
         target = Path(out_path) if out_path else root / "signals.json"
         existing = load_json(target, {})
-        existing_count = len(existing.get("items") or []) if isinstance(existing, dict) else 0
-        if not unique and existing_count > 0:
-            # 联网全败/无种子时会产出空文档；禁止用它覆盖已沉淀的真实信号。
-            report["skippedWrite"] = True
-            report["reason"] = "refuse-empty-overwrite: 采集结果为 0，保留现有 signals.json"
-            return doc, report
+        if replace:
+            # 显式覆盖：保留原有「零结果不覆盖」保护，供人工纠错使用。
+            existing_count = len(existing.get("items") or []) if isinstance(existing, dict) else 0
+            if not unique and existing_count > 0:
+                report["skippedWrite"] = True
+                report["reason"] = "refuse-empty-overwrite: 采集结果为 0，保留现有 signals.json"
+                return doc, report
+            report["added"] = len(unique)
+        else:
+            # 默认追加去重：历史词条原样保留，偶发单源/零结果不会毁掉多源数据。
+            merged, added = merge_signals(existing, unique)
+            report["added"] = added
+            report["total"] = len(merged)
+            if not added:
+                report["skippedWrite"] = True
+                report["reason"] = "no-new-terms: 无新增词条，保留现有 signals.json"
+                return doc, report
+            doc["items"] = merged
+            merged_counts = dict(Counter(
+                str(item.get("source") or "").strip()
+                for item in merged
+                if str(item.get("source") or "").strip()
+            ))
+            doc["meta"]["counts"] = merged_counts
+            doc["meta"]["providers"] = sorted(merged_counts.keys())
         atomic_write_json(target, doc)
         report["wrote"] = True
         report["out"] = str(target)
@@ -328,6 +383,7 @@ def main(argv=None) -> int:
     parser.add_argument("--platforms", default=None, help="逗号分隔平台列表，覆盖配置启停")
     parser.add_argument("--dry-run", action="store_true", help="只输出报告，不写盘")
     parser.add_argument("--network", action="store_true", help="启用 urllib 真实请求（默认关闭）")
+    parser.add_argument("--replace", action="store_true", help="覆盖式写入（默认追加去重；仅纠错时用）")
     args = parser.parse_args(argv)
 
     root = Path(args.root).resolve()
@@ -350,6 +406,7 @@ def main(argv=None) -> int:
         dry_run=args.dry_run,
         out_path=args.out,
         platforms=platforms,
+        replace=args.replace,
     )
     if guard is not None:
         report["guard"] = guard.get_stats()

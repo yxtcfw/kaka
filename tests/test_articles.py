@@ -16,6 +16,7 @@ if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
 import articles  # noqa: E402
+from articles.facts import DEFAULT_FACT_CONFIG, specs_from_tags  # noqa: E402
 
 
 class Resp:
@@ -46,10 +47,10 @@ BRIEF_JSON = {
 ARTICLE_JSON = {
     "titleCandidates": ["月租29元适合谁？"],
     "intro": [
-        {"title": "处境", "text": "29元/月含100GB，办理条件要求18周岁以上。"},
-        {"title": "差异", "text": "不同于旧方案，套外资费需要单独核对。"},
-        {"title": "判断", "text": "适合预算固定、能接受核对限制的人。"},
-        {"title": "限制", "text": "办理条件与套外资费都应以页面原文为准。"},
+        {"title": "处境", "text": "29元/月含100GB，办理条件与首充、适用条件要求18周岁以上。"},
+        {"title": "差异", "text": "不同于旧方案，流量构成与到期资费、费用构成需要单独核对。"},
+        {"title": "判断", "text": "适合预算固定、能接受适用限制与限制说明的人。"},
+        {"title": "限制", "text": "套外资费与止损办法、异常与补救都应以页面原文为准。"},
     ],
     "cardDesc": "月租与套外资费核对要点。",
     "claims": [{"text": "29元/月", "navIds": ["nav-1"]}],
@@ -90,12 +91,29 @@ def sample_docs():
                      "nodes": [{"id": "n1", "label": "资费", "topic": "资费", "slug": "topic:pricing",
                                 "parent": "n0", "children": [], "keywords": ["月租", "流量"],
                                 "origin": "curated"}]},
-        "nav_doc": {"items": [{"navId": "nav-1", "title": "入口A", "category": "资费",
-                               "url": "https://a.example", "specs": {},
-                               "nodeTags": ["topic:pricing"]}]},
+        "nav_doc": {"items": [{"navId": "nav-1", "title": "入口A",
+                               "url": "https://a.example",
+                               "tags": ["资费", "topic:pricing", "29元/月", "100GB通用"]}]},
         "details_doc": {"pages": [{"navId": "nav-1", "title": "入口A明细",
                                    "body": "月租费用：29元/月\n通用流量：100GB\n年龄要求：18周岁\n首充要求：无\n超出资费：按页面说明",
                                    "intro": [], "outbound": "https://a.example"}]},
+    }
+
+
+def test_fact_cfg():
+    """测试用领域事实配置：字段映射由调用方注入，骨架默认不含行业词。"""
+    return {
+        "schema": "fact-sheet/v1",
+        "fields": {
+            "monthly_fee": {"keys": ["月租费用", "nowPrice"], "label": "月租"},
+            "general_data": {"keys": ["通用流量"], "label": "通用流量"},
+            "activation_fee": {"keys": ["首充要求"], "label": "首充要求"},
+            "age_range": {"keys": ["年龄要求"], "label": "年龄要求"},
+            "overage_rate": {"keys": ["超出资费"], "label": "超出资费"},
+        },
+        "comparisonCards": 3, "navPagesPerNode": 3, "minFactsPerNode": 0,
+        "maxFactChars": 240, "pitfallKeys": ["首充要求"],
+        "surprisingKeys": ["超出资费"], "tagPatterns": [],
     }
 
 
@@ -113,10 +131,21 @@ def light_cfg():
     }
 
 
+def loose_rules():
+    """旧语义测试用：关闭新增的只新增/素材/字数/配额约束。"""
+    return {
+        "newOnly": False,
+        "dailyLimit": 0,
+        "creationGate": {"requireMaterial": False, "minBodyChars": 0},
+        "noNavPolicy": {"allowGeneral": True, "bannedPatterns": [],
+                        "excludedNumberWords": []},
+    }
+
+
 class FactSheetTests(unittest.TestCase):
     def test_fact_sheet_only_from_nav_details_body(self):
         docs = sample_docs()
-        sheet = articles.build_fact_sheet(docs["details_doc"], docs["nav_doc"])
+        sheet = articles.build_fact_sheet(docs["details_doc"], docs["nav_doc"], test_fact_cfg())
         self.assertEqual(sheet["schema"], "fact-sheet/v1")
         self.assertEqual(sheet["factLayer"], "nav-details")
         values = [f["value"] for f in sheet["facts"]]
@@ -139,10 +168,11 @@ class FactSheetTests(unittest.TestCase):
 
     def test_material_pack_has_no_user_quotes(self):
         docs = sample_docs()
-        sheet = articles.build_fact_sheet(docs["details_doc"], docs["nav_doc"])
+        cfg = test_fact_cfg()
+        sheet = articles.build_fact_sheet(docs["details_doc"], docs["nav_doc"], cfg)
         ranked = articles.rank_nav_pages_for_node(
             docs["tree_doc"]["nodes"][0], docs["nav_doc"], docs["details_doc"])
-        pack = articles.build_material_pack(docs["tree_doc"]["nodes"][0], ranked, sheet)
+        pack = articles.build_material_pack(docs["tree_doc"]["nodes"][0], ranked, sheet, cfg)
         self.assertEqual(pack["userQuotes"], [])
         self.assertGreaterEqual(len(pack["comparisons"]), 1)
         self.assertIsNotNone(pack.get("pitfall"))
@@ -169,6 +199,46 @@ class FactSheetTests(unittest.TestCase):
 
 
 class BriefTests(unittest.TestCase):
+    def test_skeleton_defaults_carry_no_topic_words(self):
+        """骨架默认 prompt 与确定性模板不得含流量卡行业词面。"""
+        industry = ("流量卡", "办理入口", "首充", "套外资费", "广电", "电信")
+        for cfg in (articles.DEFAULT_ARTICLE_CONFIG, articles.DEFAULT_BRIEF_CONFIG,
+                    DEFAULT_FACT_CONFIG):
+            blob = json.dumps(cfg, ensure_ascii=False)
+            try:
+                blob = blob + json.dumps(articles.deterministic_brief({}, cfg), ensure_ascii=False)
+            except (TypeError, ValueError):
+                pass
+            for word in industry:
+                self.assertNotIn(word, blob, f"{word} leaked into skeleton default")
+        self.assertEqual(DEFAULT_FACT_CONFIG.get("tagPatterns"), [])
+
+    def test_deterministic_brief_uses_config_templates(self):
+        """确定性模板来自 config；换主题只需换模板，不改代码。"""
+        cfg = dict(articles.DEFAULT_BRIEF_CONFIG)
+        cfg["deterministicTemplates"] = {
+            "reader_situation": "读者想问「{label}」",
+            "core_question": "{coreQuestion}",
+            "one_sentence_answer": "先看{key}",
+            "scope_boundary": "只谈{parent}",
+            "must_cover": ["条件A", "条件B"],
+            "must_avoid": ["臆测"],
+        }
+        brief = articles.deterministic_brief(
+            {"label": "保险怎么选", "topic": "保险", "keywords": ["重疾险"],
+             "coreQuestion": "保险怎么选？"}, cfg)
+        self.assertEqual(brief["reader_situation"], "读者想问「保险怎么选」")
+        self.assertEqual(brief["one_sentence_answer"], "先看重疾险")
+        self.assertEqual(brief["must_cover"], ["条件A", "条件B"])
+        self.assertEqual(brief["must_avoid"], ["臆测"])
+        self.assertNotIn("流量卡", json.dumps(brief, ensure_ascii=False))
+
+    def test_specs_from_tags_uses_config_patterns(self):
+        """标签反解规则来自 config；空规则时零反解，不内置行业字段。"""
+        self.assertEqual(specs_from_tags(["29元/月", "192G通用"]), {})
+        cfg = {"tagPatterns": [{"key": "price", "pattern": r"^(\d+)元$"}]}
+        self.assertEqual(specs_from_tags(["29元"], cfg), {"price": "29"})
+
     def test_deterministic_brief_has_no_fee_digits(self):
         brief = articles.deterministic_brief({"label": "资费", "topic": "资费"})
         blob = json.dumps(brief, ensure_ascii=False)
@@ -323,30 +393,60 @@ class PromptInputTests(unittest.TestCase):
         self.assertNotIn("{researchNotes}", json.dumps(messages, ensure_ascii=False))
 
     def test_config_prompt_matches_default(self):
-        """配置文件 prompt 与默认契约同步：版本 article-v8、自由创作。"""
+        """配置文件 prompt 与默认契约同步：版本 article-v10、小标题分节。"""
         cfg = articles.load_article_config(REPO)
         blob = json.dumps(cfg, ensure_ascii=False)
         self.assertNotIn("{researchNotes}", blob)
-        self.assertEqual(cfg.get("promptVersion"), "article-v8")
+        self.assertEqual(cfg.get("promptVersion"), "article-v10")
         self.assertIn("<<<NAV", cfg.get("user", ""))
         self.assertIn("不要编造材料里没有的事实", cfg.get("system", ""))
+        self.assertIn("## 开头", cfg.get("system", ""))  # v10：2–4 个描述性小标题分节
+        self.assertIn("2–4 个描述性小标题", cfg.get("system", ""))
         for banned in ("{allowedNumbers}", "{factIds}", "{bannedWords}", "p1..p4"):
             self.assertNotIn(banned, blob)
 
 
 class RunTests(unittest.TestCase):
     def test_nav_gate_skips_without_model(self):
+        """严格模式（nav-required）：无正文整段跳过、零模型调用。"""
         docs = sample_docs()
         docs["details_doc"] = {"pages": []}
         calls = []
         report = articles.run_write_articles(
             ".", provider="mock", dry_run=True, on_result=calls.append,
-            env={}, **docs,
+            env={}, rules={"factPolicy": "nav-required"}, **docs,
         )
         self.assertTrue(report["skipped"])
         self.assertIn("nav-details", report["reason"])
         self.assertEqual(report["modelCalls"], 0)
         self.assertEqual(calls, [])
+
+    def test_general_channel_without_nav_body(self):
+        """软参考模式（reference-with-gate）：无正文走 general 通道，不整段跳过。"""
+        docs = sample_docs()
+        docs["details_doc"] = {"pages": []}
+        fetch, calls = fake_fetch()
+        report = articles.run_write_articles(
+            ".", provider="openrouter", dry_run=True,
+            env={"ARTICLE_TEST_KEY": "sk-test"}, fetch_fn=fetch,
+            model_config=model_config(), quality_cfg=light_cfg(),
+            rules=loose_rules(),
+            brief_cfg={"overrides": {"n1": BRIEF_JSON}}, **docs,
+        )
+        self.assertFalse(report["skipped"])
+        self.assertTrue(report["globalGeneral"])
+        self.assertGreaterEqual(report["generalCount"], 1)
+        self.assertEqual(report["modelCalls"], 1)
+
+    def test_general_evidence_rejects_numbers(self):
+        """general 通道兜底：数字/日期被拒，代际词 5G 豁免。"""
+        from articles.quality import check_general_evidence
+        self.assertEqual(check_general_evidence("先看 entry 位置，再按官方实时页核对。"), [])
+        self.assertEqual(check_general_evidence("这是 5G 网络的通用说明。"), [])
+        fails = check_general_evidence("月租 29元/月，2026年办理，保证办理成功")
+        self.assertGreaterEqual(len(fails), 1)
+        self.assertTrue(all(f["gate"] == "general-evidence" for f in fails))
+        self.assertTrue(any("29元" in f["detail"] for f in fails))
 
     def test_no_sources_doc_still_produces(self):
         """N5 核心：没有 sources.json 也能产稿。"""
@@ -356,6 +456,7 @@ class RunTests(unittest.TestCase):
             ".", provider="openrouter", dry_run=True,
             env={"ARTICLE_TEST_KEY": "sk-test"}, fetch_fn=fetch,
             model_config=model_config(), quality_cfg=light_cfg(),
+            rules=loose_rules(),
             brief_cfg={"overrides": {"n1": BRIEF_JSON}}, **docs,
         )
         self.assertFalse(report["skipped"])
@@ -378,17 +479,20 @@ class RunTests(unittest.TestCase):
         self.assertNotIn("命题卡", calls[0]["messages"][0]["content"])
 
     def test_manual_article_never_overwritten(self):
+        # 新语义：newOnly 下同 id（含人工稿 id）直接跳过，不调用模型；人工稿既不覆盖也不重写。
         docs = sample_docs()
-        docs["articles_doc"] = {"articles": [{"id": "article-n1", "nodeId": "n1",
+        docs["articles_doc"] = {"articles": [{"id": "article-n1", "questionId": ["n1"],
                                               "title": "人工稿", "body": "人工正文", "origin": "manual"}]}
         fetch, _ = fake_fetch()
         report = articles.run_write_articles(
             ".", provider="openrouter", dry_run=True, env={"ARTICLE_TEST_KEY": "sk-test"},
             fetch_fn=fetch, model_config=model_config(), **docs,
         )
-        self.assertEqual(report["skippedProtected"], ["n1"])
-        self.assertEqual(report["generated"], [])
-        self.assertEqual(report["articleCount"], 1)
+        self.assertEqual(report["skippedProtected"], ["n1"])  # 仅报告关联节点，不参与过滤
+        self.assertEqual(len(report["generated"]), 0)  # 只新增不覆盖：同 id 直接跳过
+        self.assertEqual(report["modelCalls"], 0)  # 不满足条件不调用模型
+        self.assertEqual(report["skippedExisting"][0]["articleId"], "article-n1")
+        self.assertEqual(report["articleCount"], 1)  # 人工稿原样保留
 
     def test_success_writes_article_with_nav_ids(self):
         docs = sample_docs()
@@ -402,7 +506,7 @@ class RunTests(unittest.TestCase):
                 root, provider="openrouter", dry_run=False,
                 env={"ARTICLE_TEST_KEY": "sk-test"}, fetch_fn=fetch,
                 model_config=model_config(), quality_cfg=light_cfg(),
-                rules={"protectedOrigins": ["manual"]},
+                rules=dict(loose_rules(), protectedOrigins=["manual"]),
                 brief_cfg={"overrides": {"n1": BRIEF_JSON}},
                 **docs,
             )
@@ -450,9 +554,9 @@ class RunTests(unittest.TestCase):
         body_ok = "月租费用：29元/月\n通用流量：100GB\n年龄要求：18周岁\n首充要求：无\n超出资费：按页面说明"
         for i in range(1, 6):
             nid = f"nav-{i}"
-            items.append({"navId": nid, "title": f"入口{i}", "category": "资费",
-                          "url": f"https://{i}.example", "specs": {},
-                          "nodeTags": ["topic:pricing"]})
+            items.append({"navId": nid, "title": f"入口{i}",
+                          "url": f"https://{i}.example",
+                          "tags": ["资费", "topic:pricing", "29元/月", "100GB通用"]})
             pages.append({"navId": nid, "title": f"入口{i}明细", "body": body_ok,
                           "intro": [], "outbound": f"https://{i}.example"})
         docs["nav_doc"] = {"items": items}
@@ -467,7 +571,7 @@ class RunTests(unittest.TestCase):
                 root, provider="openrouter", dry_run=False,
                 env={"ARTICLE_TEST_KEY": "sk-test"}, fetch_fn=fetch,
                 model_config=model_config(), quality_cfg=light_cfg(),
-                rules={"protectedOrigins": ["manual"]},
+                rules=dict(loose_rules(), protectedOrigins=["manual"]),
                 brief_cfg={"overrides": {"n1": BRIEF_JSON}},
                 selection_cfg=selection_cfg, **docs,
             )
@@ -489,6 +593,228 @@ class RunTests(unittest.TestCase):
             self.assertTrue(detail_ids and detail_ids <= selected)
             # facts 与 navIds 共用 selected 集合过滤，number-alignment 门禁保证
             # 正文数字只能来自选中 nav 的事实层，文章生成成功即证明收口生效。
+
+
+class ManualReferenceTests(unittest.TestCase):
+    def test_manual_reference_selects_by_question_id_with_source_id(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            cfg = dict(DEFAULT_FACT_CONFIG)
+            cfg["fields"] = {"monthly_fee": {"keys": ["月租费用"], "label": "月租"}}
+            cfg["manualReferences"] = {"enabled": True, "origin": "manual",
+                                       "maxPerNode": 2, "maxChars": 200,
+                                       "sourceLabel": "人工稿"}
+            doc = {"articles": [
+                {"id": "m1", "title": "人工稿一", "questionId": ["q1"], "origin": "manual",
+                 "body": "月租费用：29元/月，首充100元。"},
+                {"id": "a1", "title": "自动稿", "questionId": ["q1"], "origin": "auto",
+                 "body": "月租费用：19元/月。"},
+                {"id": "m2", "title": "人工稿二", "questionId": ["q2"], "origin": "manual",
+                 "body": "月租费用：39元/月。"},
+            ]}
+            ref = articles.manual_reference_for_node(root, "q1", cfg=cfg, articles_doc=doc)
+            self.assertEqual(ref["articleIds"], ["m1"])
+            values = [str(f.get("value") or "") for f in ref["facts"]]
+            self.assertTrue(any(v.startswith("29元") for v in values), values)
+            self.assertTrue(all(f.get("sourceId") == "m1" for f in ref["facts"]))
+            self.assertIn("人工稿：m1", ref["digest"])
+            off_cfg = dict(cfg)
+            off_cfg["manualReferences"] = {"enabled": False}
+            off = articles.manual_reference_for_node(root, "q1", cfg=off_cfg, articles_doc=doc)
+            self.assertEqual(off["facts"], [])
+
+    def test_prompt_carries_manual_digest(self):
+        ctx = {"manualDigest": "人工稿一：月租费用29元/月", "manualRefIds": ["m1"],
+               "treeContext": "节点", "title": "资费"}
+        user = articles.build_article_prompt(ctx, articles.DEFAULT_ARTICLE_CONFIG)[1]["content"]
+        self.assertIn("人工稿一：月租费用29元/月", user)
+        self.assertNotIn("{manualDigest}", user)
+
+    def test_manual_backed_channel_without_nav_body(self):
+        docs = sample_docs()
+        docs["details_doc"] = {"pages": []}
+        docs["articles_doc"] = {"articles": [{
+            "id": "m1", "title": "人工稿一", "questionId": ["n1"], "origin": "manual",
+            "body": "月租费用：29元/月\n首充要求：无"}]}
+        fact_cfg = test_fact_cfg()
+        fact_cfg["manualReferences"] = {"enabled": True, "origin": "manual",
+                                        "maxPerNode": 2, "maxChars": 200,
+                                        "sourceLabel": "人工稿"}
+
+        def fetch(req, timeout=None):
+            payload = json.loads(req.data.decode("utf-8"))
+            content = {"title": "资费核对", "cardDesc": "先看月租",
+                       "body": "月租是29元/月，先看首充。"}
+            return Resp({"choices": [{"message": {
+                "content": json.dumps(content, ensure_ascii=False)}}],
+                "model": "fake-model", "usage": {}})
+
+        brief = dict(BRIEF_JSON, must_cover=[], must_avoid=[])
+        report = articles.run_write_articles(
+            ".", provider="openrouter", dry_run=True,
+            env={"ARTICLE_TEST_KEY": "sk-test"}, fetch_fn=fetch,
+            model_config=model_config(), quality_cfg=light_cfg(),
+            fact_cfg=fact_cfg, article_cfg=articles.DEFAULT_ARTICLE_CONFIG,
+            brief_cfg={"overrides": {"n1": brief}},
+            rules=dict(loose_rules(), factPolicy="reference-with-gate"), **docs,
+        )
+        self.assertFalse(report["skipped"])
+        self.assertTrue(report.get("manualBackedNodes"))
+        self.assertEqual(len(report["generated"]), 1)
+        self.assertEqual(report["generated"][0]["meta"]["evidenceScope"], "manual-backed")
+
+    def test_manual_sourced_number_passes_quality_gate(self):
+        cfg = dict(articles.DEFAULT_QUALITY_CONFIG)
+        facts = [{"field": "numeric_quote", "value": "29元/月", "sourceId": "m1",
+                  "sourceKind": "manual-article"}]
+        ok = articles.check_content_quality(
+            {"body": "月租是29元/月，先看首充。", "brief": {}, "facts": facts, "cfg": cfg}, {})
+        self.assertTrue(ok["ok"], ok["failures"])
+        bad = articles.check_content_quality(
+            {"body": "月租是29元/月，先看首充。", "brief": {}, "facts": [], "cfg": cfg}, {})
+        self.assertFalse(bad["ok"])
+        self.assertTrue(any(f["gate"] == "number-alignment" for f in bad["failures"]))
+
+    def test_v10_prompt_requests_headings_and_meta_records_them(self):
+        """v10：prompt 要求 2–4 个 ## 小标题；模型产出 h2 时文章 meta.hasHeadings=true。"""
+        cfg = articles.load_article_config(REPO)
+        self.assertEqual(cfg.get("promptVersion"), "article-v10")
+        self.assertIn("## 开头", cfg.get("system", ""))
+
+        neutral_brief = dict(BRIEF_JSON, must_cover=[], must_avoid=[])
+        article_json = {
+            "title": "分节文章", "cardDesc": "按小标题分节的正文。",
+            "body": "办理前先核对年龄、身份材料与地区限制。\n\n"
+                    "## 核对入口\n\n入口要核对实名、配送方式、激活流程与售后路径。\n\n"
+                    "## 核对资费\n\n先看月租构成，再看首充、合约期与到期资费，以页面原文为准。",
+        }
+        prompts = []
+
+        def fetch(req, timeout=None):
+            payload = json.loads(req.data.decode("utf-8"))
+            prompts.append(payload)
+            system = payload["messages"][0]["content"]
+            content = neutral_brief if "命题卡" in system else article_json
+            return Resp({"choices": [{"message": {"content": json.dumps(content, ensure_ascii=False)}}],
+                         "model": "fake-model", "usage": {}})
+
+        docs = sample_docs()
+        docs["details_doc"] = {"pages": []}
+        report = articles.run_write_articles(
+            ".", provider="openrouter", dry_run=True, fetch_fn=fetch,
+            env={"ARTICLE_TEST_KEY": "sk-test"}, model_config=model_config(),
+            quality_cfg={"enabled": False},  # 本例只验证 meta 记录，不触发数字/密度门禁
+            rules=loose_rules(),
+            brief_cfg={"overrides": {"n1": neutral_brief}}, **docs,
+        )
+        self.assertFalse(report["skipped"])
+        self.assertEqual(len(report["generated"]), 1)
+        self.assertTrue(report["generated"][0]["meta"]["hasHeadings"])
+        # system prompt 中确实带着小标题指令
+        self.assertTrue(any("## 开头" in p["messages"][0]["content"] for p in prompts))
+
+    def test_new_only_skips_existing_auto_article_without_model(self):
+        docs = sample_docs()
+        existing = {"articles": [{"id": "article-n1", "questionId": ["n1"],
+                                  "origin": "auto", "title": "旧稿",
+                                  "body": "旧正文", "generatedAt": "2026-11-29"}]}
+        calls = []
+        report = articles.run_write_articles(
+            ".", provider="mock", dry_run=True, on_result=calls.append,
+            tree_doc=docs["tree_doc"], nav_doc=docs["nav_doc"],
+            details_doc=docs["details_doc"], articles_doc=existing,
+        )
+        self.assertEqual(report["generated"], [])
+        self.assertEqual(report["modelCalls"], 0)
+        self.assertEqual(report["skippedExisting"][0]["articleId"], "article-n1")
+        self.assertEqual(calls, [])
+
+    def test_creation_gate_requires_material(self):
+        docs = sample_docs()
+        docs["details_doc"] = {"pages": []}
+        calls = []
+        report = articles.run_write_articles(
+            ".", provider="mock", dry_run=True, on_result=calls.append,
+            env={}, **docs,
+        )
+        self.assertTrue(report["skipped"])
+        self.assertEqual(report["modelCalls"], 0)
+        self.assertEqual(calls, [])
+
+    def test_creation_gate_min_body_chars_rejects(self):
+        docs = sample_docs()
+        fetch, _ = fake_fetch()
+        report = articles.run_write_articles(
+            ".", provider="openrouter", dry_run=True,
+            env={"ARTICLE_TEST_KEY": "sk-test"}, fetch_fn=fetch,
+            model_config=model_config(), quality_cfg={"enabled": False},
+            brief_cfg={"overrides": {"n1": BRIEF_JSON}}, **docs,
+        )
+        self.assertEqual(report["generated"], [])
+        self.assertEqual(len(report["creationGateRejects"]), 1)
+        self.assertEqual(report["creationGateRejects"][0]["required"], 300)
+        self.assertIn("creation-gate", str(report["qualityRejects"][0]["reason"]))
+
+    def _long_body_fetch(self):
+        def fetch(req, timeout=None):
+            content = {"title": "核对要点", "cardDesc": "先看入口",
+                       "body": "办理前先把入口、资费与限制逐项核清。" * 20}
+            return Resp({"choices": [{"message": {
+                "content": json.dumps(content, ensure_ascii=False)}}],
+                "model": "fake-model", "usage": {}})
+        return fetch
+
+    def test_daily_limit_per_run_caps_generated(self):
+        tree = {
+            "schema": "tree/v1", "version": 1,
+            "root": {"id": "n0", "label": "根", "topic": "根",
+                     "children": ["n1", "n2", "n3"]},
+            "nodes": [
+                {"id": fid, "label": f"题{i}", "topic": f"题{i}",
+                 "slug": "topic:pricing", "parent": "n0",
+                 "children": [], "keywords": [], "origin": "curated"}
+                for i, fid in enumerate(("n1", "n2", "n3"), 1)
+            ],
+        }
+        nav = {"items": [
+            {"navId": f"nav-{i}", "title": f"入口{i}",
+             "url": f"https://{i}.example", "tags": ["topic:pricing"]}
+            for i in (1, 2, 3)
+        ]}
+        details = {"pages": [
+            {"navId": f"nav-{i}", "title": f"入口{i}明细",
+             "body": "月租费用：29元/月\n通用流量：100GB",
+             "intro": [], "outbound": f"https://{i}.example"}
+            for i in (1, 2, 3)
+        ]}
+        report = articles.run_write_articles(
+            ".", provider="openrouter", dry_run=True, fetch_fn=self._long_body_fetch(),
+            env={"ARTICLE_TEST_KEY": "sk-test"}, model_config=model_config(),
+            quality_cfg={"enabled": False},
+            tree_doc=tree, nav_doc=nav, details_doc=details,
+        )
+        self.assertEqual(report["dailyLimit"], 1)
+        self.assertEqual(report["dailyCountMode"], "per-run")
+        self.assertEqual(len(report["generated"]), 1)
+        self.assertEqual(report["dailyCount"], 1)
+        self.assertEqual(len(report["skippedDailyLimit"]), 2)
+        self.assertEqual(report["modelCalls"], 1)
+
+    def test_force_regenerate_is_explicit_override(self):
+        docs = sample_docs()
+        existing = {"articles": [{"id": "article-n1", "questionId": ["n1"],
+                                  "origin": "auto", "title": "旧稿",
+                                  "body": "旧正文", "generatedAt": "2026-11-29"}]}
+        report = articles.run_write_articles(
+            ".", provider="openrouter", dry_run=True, fetch_fn=self._long_body_fetch(),
+            env={"ARTICLE_TEST_KEY": "sk-test"}, model_config=model_config(),
+            quality_cfg={"enabled": False},
+            rules={"forceRegenerateNodeIds": ["n1"]},
+            tree_doc=docs["tree_doc"], nav_doc=docs["nav_doc"],
+            details_doc=docs["details_doc"], articles_doc=existing,
+        )
+        self.assertEqual(len(report["generated"]), 1)
+        self.assertEqual(report["skippedExisting"], [])
 
 
 if __name__ == "__main__":

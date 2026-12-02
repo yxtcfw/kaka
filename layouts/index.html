@@ -1,46 +1,134 @@
 {{ define "main" }}
+{{ $site := .Site }}
+{{ $mods := .Site.Params.modules | default dict }}
+{{ if ne (index $mods "showHero" | default true) false }}
 <section class="hero">
-  <h1>{{ .Site.Title }}</h1>
-  <p>{{ .Site.Params.description }}</p>
+  <p class="hero-eyebrow">{{ $.Site.Params.heroEyebrow | default "已核对 · 可追溯" }}</p>
+  <h1 class="hero-title">{{ $.Site.Title }}</h1>
+  <p class="hero-lead">{{ $.Site.Params.description }}</p>
 </section>
+{{ end }}
 
 {{ $details := index .Site.Data "nav-details" }}
-{{ with .Site.Data.navlinks.items }}
-<section>
-  <h2>已核对入口</h2>
-  <div class="grid">
-    {{ range . }}
-    {{ $navId := .navId }}
-    {{ $outbound := .promoUrl | default .url }}
-    {{ $hasPage := false }}
-    {{ with $details }}
-      {{ range where .pages "navId" $navId }}
-        {{ if .body }}{{ $hasPage = true }}{{ end }}
-      {{ end }}
-    {{ end }}
-    <article class="card">
-      {{ if $hasPage }}
-      <h3><a href="{{ printf "/nav/%s/" $navId | relURL }}">{{ .cardDesc | default .title }}</a></h3>
-      {{ else if $outbound }}
-      <h3><a href="{{ $outbound }}" rel="sponsored nofollow noopener" target="_blank">{{ .cardDesc | default .title }} ↗</a></h3>
-      {{ else }}
-      <h3>{{ .cardDesc | default .title }}</h3>
-      {{ end }}
-      {{ with .category }}<span class="tag">{{ . }}</span>{{ end }}
-    </article>
+{{/* 首页卡片读构建期富化视图（含官方详情关键信息），原始 navlinks.json 只读不改写。 */}}
+{{ $cardData := index .Site.Data "nav-cards-runtime" | default dict }}
+{{ $navItems := $cardData.items | default (slice) }}
+{{ $detailsPages := slice }}
+{{ with $details }}{{ $detailsPages = (index . "pages") | default (slice) }}{{ end }}
+{{ $cats := newScratch }}
+{{ $groups := slice }}
+{{ range $navItems }}{{ with index .tags 0 }}{{ $cats.SetInMap "cats" . . }}{{ end }}{{ end }}
+{{ $groups = $cats.GetSortedMapValues "cats" }}
+
+{{ if and (ne (index $mods "showCategories" | default true) false) (.Site.Data.categories.items) }}
+<section class="section" id="categories">
+  <div class="section-head"><h2 class="section-title">按分类浏览</h2></div>
+  <div class="tile-grid">
+    {{ range .Site.Data.categories.items }}
+    {{ $label := .label | default .id }}
+    <a class="tile" href="#group-{{ $label | urlquery }}">
+      <span class="tile-title">{{ $label }}</span>
+      {{ with .summary }}<span class="tile-note">{{ . }}</span>{{ end }}
+    </a>
     {{ end }}
   </div>
 </section>
 {{ end }}
 
-{{ with .Site.Data.articles.articles }}
-<section>
-  <h2>最新文章</h2>
-  <ul class="posts">
+{{ if ne (index $mods "showRanks" | default true) false }}
+<section class="section" id="ranks">
+  <div class="section-head">
+    <h2 class="section-title">{{ $site.Params.ranksTitle | default "排行榜" }}</h2>
+    <p class="section-note">{{ $site.Params.ranksNote | default "按已核对的客观参数排序，缺字段的条目不参与" }}</p>
+  </div>
+  <div class="tile-grid">
+    <a class="tile" href="{{ "/ranks/low-price/" | relURL }}"><span class="tile-title">月租最低</span><span class="tile-note">按月租升序</span></a>
+    <a class="tile" href="{{ "/ranks/high-flow/" | relURL }}"><span class="tile-title">流量最多</span><span class="tile-note">按通用流量降序</span></a>
+    <a class="tile" href="{{ "/ranks/least-blocked/" | relURL }}"><span class="tile-title">禁区最少</span><span class="tile-note">按禁发地区数升序</span></a>
+    <a class="tile" href="{{ "/ranks/most-call/" | relURL }}"><span class="tile-title">通话最多</span><span class="tile-note">按通话分钟降序</span></a>
+    <a class="tile" href="{{ "/ranks/longest-contract/" | relURL }}"><span class="tile-title">合约最长</span><span class="tile-note">按合约月数降序</span></a>
+    <a class="tile" href="{{ "/ranks/widest-age/" | relURL }}"><span class="tile-title">年龄最宽</span><span class="tile-note">按年龄跨度降序</span></a>
+  </div>
+</section>
+{{ end }}
+
+{{ if ne (index $mods "showRegions" | default true) false }}
+{{ $regions := index $site.Data "regions-runtime" | default dict }}
+{{ with $regions.provinces }}
+<section class="section" id="regions">
+  <div class="section-head">
+    <h2 class="section-title">{{ $site.Params.regionsTitle | default "按地区办理" }}</h2>
+    <p class="section-note">{{ $site.Params.regionsNote | default "选择所在省份，只列出该地区可办理的套餐。" }}</p>
+  </div>
+  <div class="region-grid">
     {{ range . }}
-    <li><a href="{{ printf "/articles/%s/" .id | relURL }}">{{ .title }}</a></li>
+    {{ if or .availableCount .blockedCount }}
+    <a class="region-tile" href="{{ printf "/regions/%s/" .slug | relURL }}">
+      <span class="region-tile__name">{{ .short | default .name }}</span>
+      <span class="region-tile__count">{{ add .availableCount .cityLimitedCount }} 个可办</span>
+    </a>
     {{ end }}
-  </ul>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+{{ end }}
+
+{{ with $navItems }}
+<section class="section" id="entries">
+  <div class="section-head">
+    <h2 class="section-title">{{ $.Site.Params.entriesTitle | default "已核对条目" }}</h2>
+    <p class="section-note">共 {{ len . }} 个 · {{ $.Site.Params.entriesNote | default "点击进入客观参数详情，具体信息以官方实时页面为准" }}</p>
+  </div>
+
+  {{ $stats := index $site.Data "ledger-runtime" | default dict }}
+  <p class="nav-ledger">
+    {{ $.Site.Params.ledgerLabel | default "条目数" }} <strong>{{ len $navItems }}</strong>
+    <span class="sep">·</span>{{ $.Site.Params.ledgerCategoryLabel | default "分类数" }} <strong>{{ len $groups }}</strong>
+    {{ with $stats.minPrice }}<span class="sep">·</span>最低月租 <strong>¥{{ . }}</strong>{{ end }}
+    {{ with $stats.operatorCount }}<span class="sep">·</span>运营商覆盖 <strong>{{ . }}</strong>{{ end }}
+    {{ with $stats.detailCount }}<span class="sep">·</span>已核对正文 <strong>{{ . }}</strong>{{ end }}
+    {{ with $stats.lastChecked }}<span class="sep">·</span>最近核查 <strong>{{ . }}</strong>{{ end }}
+    <span class="sep">·</span>{{ $.Site.Params.ledgerNote | default "参数转录自官方详情，逐条可核对" }}
+  </p>
+
+  {{ range $groups }}
+  {{ $cat := . }}
+  {{ $count := 0 }}{{ range $navItems }}{{ if eq (index .tags 0) $cat }}{{ $count = add $count 1 }}{{ end }}{{ end }}
+  <div class="nav-group" id="group-{{ $cat | urlquery }}">
+    <div class="nav-group-head">
+      <h3 class="nav-group-title">{{ $cat }}</h3>
+      <span class="nav-group-count">{{ $count }} 个</span>
+    </div>
+    <div class="nav-grid">
+      {{ range $navItems }}{{ if eq (index .tags 0) $cat }}
+      {{ partial "simcard.html" (dict "card" .) }}
+      {{ end }}{{ end }}
+    </div>
+  </div>
+  {{ end }}
+</section>
+{{ else }}
+<section class="empty">
+  <h2>{{ $.Site.Params.emptyEntriesTitle | default "暂无条目数据" }}</h2>
+  <p>{{ $.Site.Params.emptyEntriesNote | default "录入带客观参数的入口后会在这里按分类列出。" }}</p>
+</section>
+{{ end }}
+
+{{ if and (ne (index $mods "showLatest" | default true) false) (.Site.Data.articles.articles) }}
+<section class="section">
+  <div class="section-head">
+    <h2 class="section-title">最新文章</h2>
+    <a class="section-link" href="{{ "/articles/" | relURL }}">全部文章 →</a>
+  </div>
+  <div class="post-list">
+    {{ range .Site.Data.articles.articles }}
+    <article class="post-card">
+      <h3 class="post-title"><a href="{{ printf "/articles/%s/" .id | relURL }}">{{ .title }}</a></h3>
+      {{ with .cardDesc }}<p class="post-summary">{{ . }}</p>{{ end }}
+    </article>
+    {{ end }}
+  </div>
 </section>
 {{ end }}
 {{ end }}

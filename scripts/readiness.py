@@ -18,6 +18,7 @@ SCRIPTS = Path(__file__).resolve().parent
 if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
+from tree.compat import tree_node_count  # noqa: E402
 from tree.stats import compute_coverage, compute_stats, grow_thresholds, signals_passed  # noqa: E402
 from tree.store import atomic_write_json, load_json, load_state, signals_terms, utc_now  # noqa: E402
 
@@ -109,11 +110,11 @@ def compute_report(
         ),
         _gate(
             "unmapped-terms", coverage["unmappedCount"], grow["minUnmappedTerms"], ">=", True,
-            "human", "补 config/signals-tree.json 的 mapping（关键词→nodeId）",
+            "human", "补 config/signals-tree.json 的 mapping（关键词→questionId）",
         ),
     ]
     blocked_by = [gate["id"] for gate in gates if gate["blocking"] and not gate["passed"]]
-    nodes = len((tree or {}).get("nodes") or []) if isinstance(tree, dict) else 0
+    nodes = tree_node_count(tree)
     articles_doc = load_json(base / "data" / "articles.json", {})
     articles = len((articles_doc or {}).get("articles") or []) if isinstance(articles_doc, dict) else 0
 

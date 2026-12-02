@@ -1,14 +1,43 @@
 {{ define "main" }}
+{{ $details := index .Site.Data "nav-details" }}
+{{ $detailsPages := slice }}
+{{ with $details }}{{ $detailsPages = (index . "pages") | default (slice) }}{{ end }}
+{{ $userCats := (.Site.Data.categories.items | default (slice)) }}
+{{ $cardData := index .Site.Data "nav-cards-runtime" | default dict }}
+{{ $navItems := $cardData.items | default (slice) }}
+{{ $cats := newScratch }}
+{{ range $navItems }}{{ with index .tags 0 }}{{ $cats.SetInMap "cats" . . }}{{ end }}{{ end }}
 <section>
   <h1>{{ .Title }}</h1>
-  <div class="grid">
-    {{ range .Site.Data.tree.nodes }}
-    <article class="card" id="{{ .id }}">
-      <h2>{{ .label }}</h2>
-      <p>{{ .topic }}</p>
-      <span class="tag">{{ .id }}</span>
-    </article>
+  <p class="section-note">{{ .Site.Params.listNote | default "按用户创建的分类浏览已核对的条目参数。" }}</p>
+
+  {{ with $userCats }}
+  <div class="section-head"><h2 class="section-title">{{ $.Site.Params.userCatsTitle | default "用户分类" }}</h2></div>
+  <div class="tile-grid">
+    {{ range . }}
+    {{ $label := .label | default .id }}
+    <a class="tile" href="#group-{{ $label | urlquery }}">
+      <span class="tile-title">{{ $label }}</span>
+      {{ with .summary }}<span class="tile-note">{{ . }}</span>{{ end }}
+    </a>
     {{ end }}
   </div>
+  {{ end }}
+
+  {{ range $cats.GetSortedMapValues "cats" }}
+  {{ $cat := . }}
+  {{ $count := 0 }}{{ range $navItems }}{{ if eq (index .tags 0) $cat }}{{ $count = add $count 1 }}{{ end }}{{ end }}
+  <div class="nav-group" id="group-{{ $cat | urlquery }}">
+    <div class="nav-group-head">
+      <h3 class="nav-group-title">{{ $cat }}</h3>
+      <span class="nav-group-count">{{ $count }} 个</span>
+    </div>
+    <div class="nav-grid">
+      {{ range $navItems }}{{ if eq (index .tags 0) $cat }}
+      {{ partial "simcard.html" (dict "card" .) }}
+      {{ end }}{{ end }}
+    </div>
+  </div>
+  {{ end }}
 </section>
 {{ end }}

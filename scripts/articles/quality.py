@@ -157,6 +157,42 @@ def check_content_quality(payload: dict, ctx: dict | None = None) -> dict:
     return {"ok": not failures, "failures": failures}
 
 
+def check_general_evidence(body: str, no_nav_policy: dict | None = None) -> list[dict]:
+    """general 通道兜底校验（独立于 enabled 总开关）：无 nav 正文的稿子禁止数字与具体承诺。
+
+    仅当 evidenceScope=general 时由产线调用。豁免 excludedNumberWords（如 2G-6G 代际词）。
+    命中即返回 failures，产线跳过该节点、保留旧文，不写兜底模板。
+    """
+    policy = dict(DEFAULT_NO_NAV_POLICY, **(no_nav_policy or {}))
+    if policy.get("allowGeneral") is False:
+        return []
+    text = str(body or "")
+    for word in (policy.get("excludedNumberWords") or []):
+        text = re.sub(re.escape(str(word)), " ", text, flags=re.I)
+    failures: list[dict] = []
+    for pattern in (policy.get("bannedPatterns") or []):
+        rx = _regex(str(pattern))
+        if rx is None:
+            continue
+        hits = rx.findall(text)
+        if hits:
+            failures.append({"gate": "general-evidence",
+                             "detail": "无正文事实层支撑的数字/承诺：" + "、".join(
+                                 str(x) for x in hits[:5])})
+    return failures
+
+
+DEFAULT_NO_NAV_POLICY = {
+    "allowGeneral": True,
+    "bannedPatterns": [
+        r"\d+(?:\.\d+)?\s*(?:元|GB|G|个月|周岁|分钟|条|%)",
+        r"\d{4}年|\d{1,2}月\d{1,2}日",
+        r"官方认证|官方授权|官方承诺|运营商承诺|保证办理|100%|包过|必下",
+    ],
+    "excludedNumberWords": ["2G", "3G", "4G", "5G", "6G"],
+}
+
+
 def quality_failure(bundle: dict, rules: dict | None = None) -> str:
     rules = rules or {}
     min_chars = int(rules.get("minBodyChars") or 0)
@@ -174,5 +210,5 @@ def quality_failure(bundle: dict, rules: dict | None = None) -> str:
     return ""
 
 
-__all__ = ["DEFAULT_QUALITY_CONFIG", "load_quality_config", "check_content_quality",
-           "quality_failure"]
+__all__ = ["DEFAULT_QUALITY_CONFIG", "DEFAULT_NO_NAV_POLICY", "load_quality_config",
+           "check_content_quality", "check_general_evidence", "quality_failure"]

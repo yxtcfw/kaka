@@ -2,7 +2,7 @@
   "schema": "rules/metrics/v1",
   "provider": "bing",
   "fallbackProvider": "site-estimate",
-  "siteUrl": "",
+  "siteUrl": "https://kaka.yxtcfw.cn/",
   "limit": 100,
   "respectRobots": false,
   "_comment": "A 类规则骨架：provider 主通道 + site-estimate 兜底；siteUrl 需人工填已验证站点。key 不写此文件——云端由 GitHub Actions secrets 注入、本地由环境变量提供，代码统一读 os.environ（BING_API_KEY / GSC_SERVICE_ACCOUNT）。API 端点不走 robots，但限速仍生效。"

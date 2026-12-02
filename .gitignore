@@ -8,3 +8,5 @@ reports/
 snapshots/
 __pycache__/
 *.pyc
+
+static/search/

@@ -15,13 +15,15 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
 
+from tree.compat import tree_nodes as compatible_tree_nodes
 from tree.store import atomic_write_json, load_json
 
 from .briefs import deterministic_brief, load_brief_config
 from .facts import (build_fact_sheet, build_material_pack, fact_sheet_digest,
-                    load_fact_config, numeric_facts_from_pages,
-                    rank_nav_pages_for_node)
-from .quality import check_content_quality, load_quality_config, quality_failure
+                    load_fact_config, manual_reference_for_node,
+                    numeric_facts_from_pages, rank_nav_pages_for_node)
+from .quality import (check_content_quality, check_general_evidence,
+                      load_quality_config, quality_failure)
 from .nav_selector import load_selection_config, select_nav_ids
 from .writer import compose_bundle, load_article_config
 
@@ -32,10 +34,39 @@ DEFAULT_RULES = {
     "protectedOrigins": ["manual"],
     "skipNodeIds": [],
     "forceRegenerateNodeIds": [],
+    "newOnly": True,
+    "dailyLimit": 1,
+    "dailyCountMode": "per-run",
+    "creationGate": {"requireMaterial": True, "minBodyChars": 300},
     "minBodyChars": 0,
     "bannedTitlePatterns": [],
     "bannedBodyPhrases": [],
+    "factPolicy": "reference-with-gate",
+    "noNavPolicy": {
+        "allowGeneral": False,
+        "bannedPatterns": [
+            r"\d+(?:\.\d+)?\s*(?:元|GB|G|个月|周岁|分钟|条|%)",
+            r"\d{4}年|\d{1,2}月\d{1,2}日",
+            r"官方认证|官方授权|官方承诺|运营商承诺|保证办理|100%|包过|必下",
+        ],
+        "excludedNumberWords": ["2G", "3G", "4G", "5G", "6G"],
+    },
 }
+
+# general 通道的 prompt 口径：明确无事实层时的写作边界。
+GENERAL_EVIDENCE_POLICY = (
+    "本次没有可验证的 nav 详情页正文。只写问题的拆解、判断框架与通用方法，"
+    "不得写任何具体数字、日期、资费、优惠或运营商承诺；"
+    "不得声称来自官方或任何来源；若需要具体参数，提示读者以官方实时页面为准。"
+)
+NAV_BACKED_EVIDENCE_POLICY = (
+    "有 nav 详情页正文：只依据原文事实创作，数字必须来自给定事实层，"
+    "不得编造材料里没有的数字、日期、来源或承诺。"
+)
+MANUAL_BACKED_EVIDENCE_POLICY = (
+    "本次以已审核的人工稿作参考答案：只依据人工稿原文事实创作，"
+    "数字必须来自给定人工稿并保留溯源，不得编造材料里没有的数字、日期或承诺。"
+)
 
 
 def _now() -> str:
@@ -54,16 +85,30 @@ def _nav_details_passed(details_doc: dict | None) -> tuple[bool, str]:
 
 
 def _tree_context(node: dict, node_by_id: dict, tree_doc: dict | None) -> str:
-    """内容树上下文：当前节点路径 + 兄弟/子节点标题，供模型理解结构。"""
-    label = str(node.get("label") or node.get("topic") or "")
+    """节点上下文：旧树走路径/父子，问题类树走问题定义与范围，供模型理解问题边界。"""
+    pref_label = str(node.get("prefLabel") or "")
+    label = str(pref_label or node.get("label") or node.get("topic") or "")
     topic = str(node.get("topic") or label)
     keywords = ", ".join(str(k) for k in (node.get("keywords") or [])[:8])
+    parts = [f"当前问题类：{label}" if pref_label else f"当前节点：{label}（主题：{topic}）"]
+    intent = str(node.get("intent") or "")
+    if pref_label and intent:
+        parts.append(f"意图：{intent}")
+    definition = str(node.get("definition") or "")
+    if definition:
+        parts.append(f"定义：{definition}")
+    scope = str(node.get("scopeNote") or "")
+    if scope:
+        parts.append(f"范围：{scope}")
+    alt = [str(x) for x in (node.get("altLabel") or [])[:5]]
+    if alt:
+        parts.append("同义问法：" + "、".join(alt))
+    # 旧 tree/v1 仍保留路径视角；新 question-tree/v1 没有 parent/children/root。
     parent_id = str(node.get("parent") or "")
     parent = str((node_by_id.get(parent_id) or {}).get("label") or "")
     root_label = str(((tree_doc or {}).get("root") or {}).get("label") or "")
     children = [str((node_by_id.get(str(c)) or {}).get("label") or c)
                 for c in (node.get("children") or [])[:6]]
-    parts = [f"当前节点：{label}（主题：{topic}）"]
     if root_label:
         parts.append(f"站点根：{root_label}")
     if parent:
@@ -115,6 +160,12 @@ def run_write_articles(
     now_fn = now_fn or _now
     rules = rules if rules is not None else load_json(base / "config" / "article-rules.json", DEFAULT_RULES)
     rules = dict(DEFAULT_RULES, **(rules if isinstance(rules, dict) else {}))
+    new_only = bool(rules.get("newOnly"))
+    daily_limit = max(0, int(rules.get("dailyLimit") or 0))
+    daily_mode = str(rules.get("dailyCountMode") or "per-run")
+    creation_gate = dict(rules.get("creationGate") or {})
+    require_material = bool(creation_gate.get("requireMaterial", False))
+    gate_min_chars = max(0, int(creation_gate.get("minBodyChars") or 0))
     fact_cfg = fact_cfg or load_fact_config(base)
     quality_cfg = quality_cfg or load_quality_config(base)
     brief_cfg = brief_cfg or load_brief_config(base)
@@ -128,40 +179,63 @@ def run_write_articles(
     model_config = model_config if model_config is not None else load_json(base / "config" / "model.config.json", {})
 
     passed, reason = _nav_details_passed(details_doc)
+    no_nav_policy = dict(rules.get("noNavPolicy") or {})
+    fact_policy = str(rules.get("factPolicy") or "nav-required")
+    # 软参考模式：全局无正文时不整段跳过，改走 general 通道（禁数字/具体承诺）。
+    allow_general = (fact_policy == "reference-with-gate"
+                     and no_nav_policy.get("allowGeneral") is not False
+                     and not require_material)
+    global_general = (not passed) and allow_general
+    if not passed and not allow_general:
+        report_only: dict[str, Any] = {
+            "stage": STAGE, "skipped": True, "reason": reason,
+            "factPolicy": fact_policy, "dryRun": dry_run,
+            "generated": [], "qualityRejects": [], "skippedNoMaterial": [],
+            "skippedProtected": [], "skippedNodes": [], "modelCalls": 0,
+            "skippedExisting": [], "creationGateRejects": [], "skippedDailyLimit": [],
+        }
+        return report_only
     report: dict[str, Any] = {
         "stage": STAGE, "skipped": False, "provider": provider or "default",
         "dryRun": dry_run, "researchMode": "prompt-declared",
+        "factPolicy": fact_policy, "globalGeneral": global_general,
+        "generalCount": 0,
         "generated": [], "qualityRejects": [],
         "skippedNoMaterial": [], "skippedProtected": [], "skippedNodes": [],
+        "skippedExisting": [], "creationGateRejects": [], "skippedDailyLimit": [],
         "modelCalls": 0, "briefGenerated": [], "briefReused": [],
         "briefDeterministic": [], "briefMode": str(brief_cfg.get("mode") or "deterministic"),
         "maxRewrites": 0,
         "selection": {"mode": str(selection_cfg.get("mode") or "top3"),
                       "count": int(selection_cfg.get("count") or 3), "nodes": []},
     }
-    if not passed:
-        report.update({"skipped": True, "reason": reason})
-        return report
-
     protected_origins = set(rules.get("protectedOrigins") or ["manual"])
     skip_ids = {str(x) for x in (rules.get("skipNodeIds") or [])}
     force_ids = {f"article-{x}" for x in (rules.get("forceRegenerateNodeIds") or [])}
     articles = [a for a in ((articles_doc or {}).get("articles") or []) if isinstance(a, dict)]
     protected = [a for a in articles if str(a.get("origin") or "") in protected_origins]
     protected_ids = {str(a.get("id") or "") for a in protected}
-    protected_node_ids = {str(a.get("nodeId") or "") for a in protected}
+    # questionId 仅供关联，不作为选题排除依据：同一问题（树节点）下允许多条内容（多个解决方案）。
+    # 人工稿仍通过 protected_ids 保证不被覆盖；不再因某节点已有文章就跳过整个节点。
+    protected_tree_ids: set[str] = set()
+    for a in protected:
+        tids = a.get("questionId") or []
+        if isinstance(tids, str):
+            tids = [tids]
+        for tid in tids:
+            if str(tid).strip():
+                protected_tree_ids.add(str(tid))
     working = [a for a in articles if str(a.get("id") or "") not in protected_ids
                and str(a.get("id") or "") not in force_ids]
     regenerated_ids = sorted({str(a.get("id") or "") for a in articles
                               if str(a.get("id") or "") in force_ids})
 
-    all_nodes = [n for n in ((tree_doc or {}).get("nodes") or []) if isinstance(n, dict)]
+    all_nodes = compatible_tree_nodes(tree_doc)
     node_by_id = {str(n.get("id") or ""): n for n in all_nodes}
     nodes = [n for n in all_nodes
-             if str(n.get("id") or "") not in skip_ids
-             and str(n.get("id") or "") not in protected_node_ids]
+             if str(n.get("id") or "") not in skip_ids]
     report["skippedNodes"] = sorted(skip_ids)
-    report["skippedProtected"] = sorted(protected_node_ids)
+    report["skippedProtected"] = sorted(protected_tree_ids)  # 仅报告人工稿关联节点，不参与过滤
     report["regeneratedIds"] = regenerated_ids
     if limit is None:
         limit = min(len(nodes), 5)
@@ -171,6 +245,19 @@ def run_write_articles(
     brief_map = dict((briefs_doc or {}).get("briefs") or {})
     overrides = brief_cfg.get("overrides") or {}
     existing_titles = [str(a.get("title") or "") for a in articles]
+    existing_ids = {str(a.get("id") or "") for a in articles}
+    today = now_fn()[:10]
+    if daily_limit > 0:
+        used_today = 0
+        if daily_mode == "calendar":
+            used_today = sum(
+                1 for a in articles
+                if str(a.get("generatedAt") or "")[:10] == today
+                and str(a.get("origin") or "") not in protected_origins
+            )
+        daily_cap = max(0, daily_limit - used_today)
+    else:
+        daily_cap = None
 
     def record(result: dict) -> None:
         if result.get("ok") or result.get("provider"):
@@ -180,42 +267,97 @@ def run_write_articles(
 
     spacing_sec = float(model_config.get("callSpacingSec") or 0) if isinstance(model_config, dict) else 0.0
 
-    for node in nodes:
+    for idx, node in enumerate(nodes):
         node_id = str(node.get("id") or "")
+        article_id = f"article-{node_id}"
+        if daily_cap is not None and len(report["generated"]) >= daily_cap:
+            report["skippedDailyLimit"] = [
+                {"questionId": str(n.get("id") or ""), "reason": "daily-limit-reached",
+                 "dailyLimit": daily_limit, "dailyCountMode": daily_mode}
+                for n in nodes[idx:]
+            ]
+            break
+        if (new_only and article_id not in force_ids
+                and (article_id in existing_ids or article_id in protected_ids)):
+            report["skippedExisting"].append({
+                "questionId": node_id, "articleId": article_id, "reason": "new-only",
+            })
+            continue
         label = str(node.get("label") or "")
         topic = str(node.get("topic") or label)
 
-        # 选题取材：按当前节点 slug 命中 nav 的 nodeTags，取前 N 篇作为唯一事实层来源。
+        # 选题取材：按当前节点 slug 命中 nav 的 tags 机器标签，取前 N 篇作为唯一事实层来源。
         slug = str(node.get("slug") or "")
         selected, sel_meta = select_nav_ids(
             slug, nav_doc, selection_cfg, root=base, dry_run=dry_run,
         )
         report["selection"]["nodes"].append({
-            "nodeId": node_id, "slug": slug, **sel_meta, "selected": selected,
+            "questionId": node_id, "slug": slug, **sel_meta, "selected": selected,
         })
-        if not selected:
-            report["skippedNoMaterial"].append({
-                "nodeId": node_id, "slug": slug,
-                "reason": "no-associated-nav" if slug else "no-slug",
-            })
-            continue
-        ranked = rank_nav_pages_for_node(node, nav_doc, details_doc, fact_cfg)
-        # 事实层收口到选题选中的 nav，不再全量命中。
-        ranked = [p for p in ranked if str(p.get("navId") or "") in set(selected)]
-        cite = ranked[0] if ranked else None
-        if not cite:
-            report["skippedNoMaterial"].append({"nodeId": node_id, "reason": "selected-nav-no-detail"})
-            continue
-        nav_ids = set(selected)
-        citations = ranked[:int(fact_cfg.get("navPagesPerNode") or 3)]
-        structured_facts = [f for f in (fact_sheet.get("facts") or [])
-                            if str(f.get("navId") or "") in nav_ids]
-        # 数字口径：结构化字段 + 同一事实层正文里的全部原文数字，带 navId 可审计。
-        numeric_facts = numeric_facts_from_pages(
-            citations, exclude=(quality_cfg.get("excludedNumberWords") or []))
-        facts = structured_facts + numeric_facts
-        allowed_numbers = list(dict.fromkeys(
-            str(f.get("value") or "") for f in numeric_facts))[:40]
+        # 事实层收口：nav 正文优先；无 nav 正文时可用已审核人工稿作参考答案；
+        # 两者都没有才走 general（禁数字通道）。
+        evidence_scope = "nav-backed"
+        nav_ids: set[str] = set()
+        citations: list[dict] = []
+        ranked: list[dict] = []
+        cite: dict | None = None
+        facts: list[dict] = []
+        manual = manual_reference_for_node(
+            base, node_id, cfg=fact_cfg, articles_doc=articles_doc,
+            exclude=(quality_cfg.get("excludedNumberWords") or []),
+        )
+        has_manual = bool(manual.get("facts") or manual.get("digest"))
+
+        if not global_general and selected:
+            ranked = rank_nav_pages_for_node(node, nav_doc, details_doc, fact_cfg)
+            # 事实层收口到选题选中的 nav，不再全量命中。
+            ranked = [p for p in ranked if str(p.get("navId") or "") in set(selected)]
+            cite = ranked[0] if ranked else None
+
+        if (global_general or not selected or not cite) and allow_general and not has_manual:
+            # general 通道：无 nav 正文、也无人工稿参考答案，走禁数字/禁承诺的框架写作。
+            evidence_scope = "general"
+            report["generalCount"] = int(report["generalCount"]) + 1
+            reason_g = ("no-details" if global_general else
+                        ("no-associated-nav" if slug else "no-slug") if not selected
+                        else "selected-nav-no-detail")
+            report["generalNodes"] = report.get("generalNodes", [])
+            report["generalNodes"].append({"questionId": node_id, "slug": slug, "reason": reason_g})
+        else:
+            if not selected and not has_manual:
+                report["skippedNoMaterial"].append({
+                    "questionId": node_id, "slug": slug,
+                    "reason": "no-associated-nav" if slug else "no-slug",
+                })
+                continue
+            if not cite and not has_manual:
+                report["skippedNoMaterial"].append({
+                    "questionId": node_id, "reason": "selected-nav-no-detail"})
+                continue
+            if has_manual and not cite:
+                evidence_scope = "manual-backed"
+                report["manualBackedNodes"] = report.get("manualBackedNodes", [])
+                report["manualBackedNodes"].append({"questionId": node_id,
+                                                     "articleIds": manual["articleIds"]})
+
+        if evidence_scope == "nav-backed":
+            nav_ids = set(selected)
+            citations = ranked[:int(fact_cfg.get("navPagesPerNode") or 3)]
+            structured_facts = [f for f in (fact_sheet.get("facts") or [])
+                                if str(f.get("navId") or "") in nav_ids]
+            # 数字口径：结构化字段 + 同一事实层正文里的全部原文数字，带 navId 可审计。
+            numeric_facts = numeric_facts_from_pages(
+                citations, exclude=(quality_cfg.get("excludedNumberWords") or []))
+            facts = structured_facts + numeric_facts
+            allowed_numbers = list(dict.fromkeys(
+                str(f.get("value") or "") for f in numeric_facts))[:40]
+        else:
+            structured_facts, numeric_facts, allowed_numbers = [], [], []
+        if has_manual:
+            facts = facts + list(manual["facts"])
+            allowed_numbers = list(dict.fromkeys(
+                allowed_numbers + [str(f.get("value") or "")
+                                   for f in manual["facts"]]))[:40]
         pack = build_material_pack(node, citations, fact_sheet, fact_cfg)
         # 自由创作：不再设 minFacts / pitfall 素材门槛，选中 nav 有详情正文即创作。
 
@@ -224,6 +366,9 @@ def run_write_articles(
         if not isinstance(brief, dict):
             brief_ctx = {
                 "node": node, "label": label, "topic": topic,
+                "coreQuestion": str(node.get("coreQuestion") or label),
+                "definition": str(node.get("definition") or ""),
+                "scopeNote": str(node.get("scopeNote") or ""),
                 "keywords": node.get("keywords") or [],
                 "parentTitle": str((node_by_id.get(str(node.get("parent") or "")) or {}).get("label") or ""),
                 "navTitles": [p.get("title") or "" for p in ranked[:6]],
@@ -245,17 +390,28 @@ def run_write_articles(
         # 命题卡仅送软背景：reader_situation / core_question 等；must_cover 等强制项不下发。
         brief_soft = {k: v for k, v in (brief.items() if isinstance(brief, dict) else [])
                       if k not in ("must_cover", "must_avoid")}
+        is_general = evidence_scope == "general"
+        manual_digest = "" if is_general else (manual.get("digest") or "")
         ctx = {
-            "id": f"article-{node_id}", "title": topic, "nodeId": node_id,
+            "id": f"article-{node_id}", "title": topic, "questionId": node_id,
             "cardDesc": str((pack.get("comparisons") or [{}])[0].get("title") or label or "相关入口")[:60],
             "navIds": sorted(nav_ids),
             "treeContext": _tree_context(node, node_by_id, tree_doc),
             "links": [{"href": cite.get("outbound") or cite.get("url") or "",
                        "rel": "sponsored nofollow noopener", "kind": "outbound"}]
-                     if (cite.get("outbound") or cite.get("url")) else [],
-            "brief": brief_soft, "facts": digest, "navDigest": nav_digest,
+                     if (not is_general and cite and (cite.get("outbound") or cite.get("url"))) else [],
+            "brief": brief_soft,
+            "facts": "" if is_general else digest,
+            "navDigest": "" if is_general else nav_digest,
+            "manualDigest": manual_digest,
+            "manualRefIds": manual["articleIds"] if not is_general else [],
             "allowedNumbers": [], "allowedFactIds": [], "bannedWords": [],
             "keywords": node.get("keywords") or [], "existingTitles": existing_titles,
+            "evidenceScope": evidence_scope,
+            "evidencePolicy": (GENERAL_EVIDENCE_POLICY if is_general else
+                                (MANUAL_BACKED_EVIDENCE_POLICY
+                                 if evidence_scope == "manual-backed"
+                                 else NAV_BACKED_EVIDENCE_POLICY)),
         }
         # 每篇只调用一次模型；门禁失败直接跳过，不再回灌重写。
         if spacing_sec > 0 and not dry_run and report["modelCalls"] > 0:
@@ -276,9 +432,20 @@ def run_write_articles(
             )
             failures = ([{"gate": "quality-failure", "detail": quality_fails}] if quality_fails else []) \
                 + list(quality.get("failures") or [])
+            # general 通道：独立于 enabled 总开关的兜底校验——禁数字/具体承诺。
+            if is_general:
+                failures += check_general_evidence(bundle.get("body") or "", no_nav_policy)
+            body_len = len(str(bundle.get("body") or "").strip())
+            if gate_min_chars > 0 and body_len < gate_min_chars:
+                report["creationGateRejects"].append({
+                    "questionId": node_id, "gate": "min-body-chars",
+                    "length": body_len, "required": gate_min_chars,
+                })
+                failures.append({"gate": "creation-gate",
+                                 "detail": f"body-too-short:{body_len}<{gate_min_chars}"})
         if bundle is None or failures:
             report["qualityRejects"].append({
-                "nodeId": node_id, "reason": "+".join(f["gate"] for f in failures) or "model-unavailable",
+                "questionId": node_id, "reason": "+".join(f["gate"] for f in failures) or "model-unavailable",
                 "detail": failures, "action": "skipped-kept-old",
             })
             continue
@@ -286,10 +453,16 @@ def run_write_articles(
         body = str(bundle.get("body") or "").strip()
         article = {
             "id": f"article-{node_id}", "title": str(bundle.get("title") or topic),
-            "nodeId": node_id, "body": body,
+            "questionId": [node_id], "body": body,
             "navIds": sorted(nav_ids), "navDetails": citations,
             "links": bundle.get("links") or [], "byline": "", "origin": "auto",
             "claims": bundle.get("claims") or [], "cardDesc": bundle.get("cardDesc") or "",
+            "meta": {"evidenceScope": evidence_scope,
+                     "manualArticleIds": manual["articleIds"],
+                     # 观察字段：模型是否按要求输出了 ## 小标题（不阻断，供构建期 TOC 判断）。
+                     "hasHeadings": any(
+                         line.lstrip().startswith(("## ", "### "))
+                         for line in body.splitlines())},
             "generation": {
                 "promptVersion": str((bundle.get("_meta") or {}).get("promptVersion") or ""),
                 "modelVersion": str((bundle.get("_meta") or {}).get("model") or ""),
@@ -312,6 +485,10 @@ def run_write_articles(
         "factLayer": fact_sheet.get("factLayer"),
         "articleCount": len(merged),
         "deduped": len(articles) + len(report["generated"]) - len(merged),
+        "newOnly": new_only,
+        "dailyLimit": daily_limit,
+        "dailyCountMode": daily_mode,
+        "dailyCount": len(report["generated"]),
     })
     if not dry_run:
         snapshot = _snapshot_articles(base, now_fn)

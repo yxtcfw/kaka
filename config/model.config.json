@@ -1,6 +1,6 @@
 {
   "schemaVersion": "model.config/v1",
-  "_comment": "A 类规则骨架：默认 mock（零 key 零网络）。key 不写此文件——云端由 GitHub Actions secrets 注入、本地由环境变量提供，代码统一读 os.environ。模型名用当前有效版本（deepseek-chat/reasoner 已于 2026-07-24 弃用）。API 端点不走网页 guard，配额由 cooldownSec + keypad 控制。",
+  "_comment": "A 类规则骨架：默认 mock（零 key 零网络）。key 不写此文件——云端由 GitHub Actions secrets 注入、本地由环境变量提供，代码统一读 os.environ。OpenRouter 只用官方 Free Models Router（openrouter/free），按官方要求单独列出以保持零计费；响应 model 回传实际命中模型。API 端点不走网页 guard，配额由 cooldownSec + keypad 控制。",
   "defaultProvider": "mock",
   "maxCallsPerRun": 1,
   "cooldownSec": 900,
@@ -23,15 +23,11 @@
       "keysEnv": "OPENROUTER_API_KEYS",
       "structuredOutputs": true,
       "schemaName": "article_bundle",
-      "models": [
-        "baidu/ernie-5.5-flash-preview:free",
-        "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "openrouter/free"
-      ],
+      "models": ["openrouter/free"],
       "timeoutSec": 120,
       "maxTokens": 8000,
       "jsonMode": true,
-      "note": "主选：具体免费模型优先（已验证可产出完整 JSON），Free Models Router 兜底；空内容按模型级错误自动换下一个模型，零计费风险；响应 model 字段回传实际命中模型；密钥支持多条轮换（JSON 数组/逗号/换行）"
+      "note": "主选：官方 Free Models Router（openrouter/free），自动从免费池按能力筛选模型并保持零计费；结构化输出走 response_format + provider.require_parameters；响应 model 字段回传实际命中模型；密钥支持多条轮换（JSON 数组/逗号/换行）"
     },
     {
       "id": "deepseek",
