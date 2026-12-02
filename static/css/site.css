@@ -173,10 +173,22 @@ main { max-width: var(--container); margin: 0 auto; padding: 2rem clamp(16px, 4v
 
 /* ---------------- hero / section ---------------- */
 .hero { padding: clamp(8px, 2vw, 24px) 0 clamp(28px, 4vw, 44px); border-bottom: 1px solid var(--border); }
+.hero-inner { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(20px, 4vw, 48px); align-items: center; }
 .hero-eyebrow { margin: 0 0 10px; color: var(--accent); font-size: var(--font-size-sm); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
 .hero-title { font-size: clamp(30px, 5.4vw, 46px); margin-bottom: var(--space-md); max-width: 20ch; }
 .hero-lead, .hero p { color: var(--text-2); font-size: clamp(16px, 1.9vw, 19px); max-width: 46ch; margin-bottom: var(--space-lg); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+/* 首屏右侧快捷入口：配置驱动（params.heroEntries），两列网格，零 JS */
+.hero-entries { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.hero-entry {
+  display: flex; flex-direction: column; gap: 3px; padding: 12px 14px;
+  border: 1px solid var(--border); border-radius: var(--radius-md, 10px);
+  background: var(--bg-subtle, var(--bg)); color: var(--text);
+  text-decoration: none; transition: border-color 0.12s ease, background 0.12s ease;
+}
+.hero-entry:hover { border-color: var(--accent); background: var(--bg); text-decoration: none; }
+.hero-entry__label { font-size: var(--font-size-md); font-weight: 600; line-height: 1.3; }
+.hero-entry__note { color: var(--muted); font-size: var(--font-size-sm); line-height: 1.3; }
 .btn {
   display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px;
   border-radius: var(--radius-full); border: 1px solid var(--border-strong);
@@ -472,6 +484,8 @@ a.nav-card:hover .nav-card__title { color: var(--accent); }
 }
 @media (max-width: 719px) {
   body { font-size: 16px; }
+  .hero-inner { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
+  .hero-entries { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .related-nav__grid { grid-template-columns: 1fr; }
   .nav-detail .prose table th:first-child, .nav-detail .prose table td:first-child { width: 6em; }
   .nav-detail .prose table th, .nav-detail .prose table td { padding: 7px 9px; }

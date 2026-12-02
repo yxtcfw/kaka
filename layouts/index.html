@@ -3,9 +3,27 @@
 {{ $mods := .Site.Params.modules | default dict }}
 {{ if ne (index $mods "showHero" | default true) false }}
 <section class="hero">
-  <p class="hero-eyebrow">{{ $.Site.Params.heroEyebrow | default "已核对 · 可追溯" }}</p>
-  <h1 class="hero-title">{{ $.Site.Title }}</h1>
-  <p class="hero-lead">{{ $.Site.Params.description }}</p>
+  <div class="hero-inner">
+    <div class="hero-main">
+      <p class="hero-eyebrow">{{ $.Site.Params.siteDomain | default ($.Site.Params.heroEyebrow | default "已核对 · 可追溯") }}</p>
+      <h1 class="hero-title">{{ $.Site.Title }}</h1>
+      <p class="hero-lead">{{ $.Site.Params.description }}</p>
+    </div>
+    {{ if ne ($.Site.Params.showHeroEntries | default true) false }}
+    {{ with $.Site.Params.heroEntries }}
+    <nav class="hero-entries" aria-label="快捷入口">
+      {{ range . }}
+      {{ if ne (.enabled | default true) false }}
+      <a class="hero-entry" href="{{ $u := .url | default "#" }}{{ if hasPrefix $u "#" }}{{ $u }}{{ else }}{{ $u | relURL }}{{ end }}">
+        <span class="hero-entry__label">{{ .label | default .url }}</span>
+        {{ with .note }}<span class="hero-entry__note">{{ . }}</span>{{ end }}
+      </a>
+      {{ end }}
+      {{ end }}
+    </nav>
+    {{ end }}
+    {{ end }}
+  </div>
 </section>
 {{ end }}
 

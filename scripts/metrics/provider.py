@@ -173,8 +173,11 @@ def run_fetch_metrics(
     )
     summary["fallbackChain"] = chain
 
+    # 零结果不覆盖历史明细：请求成功但 rows=0 时仍写摘要报告，但不写 latest.json，
+    # 避免一次「站点未验证/未收录」把此前真实明细抹成空。
     written = write_metrics(
-        base, doc, summary, dry_run=dry_run, write_latest=not degraded
+        base, doc, summary, dry_run=dry_run,
+        write_latest=not degraded and len(rows) > 0,
     )
 
     return {

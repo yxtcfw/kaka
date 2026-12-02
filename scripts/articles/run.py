@@ -35,6 +35,7 @@ DEFAULT_RULES = {
     "skipNodeIds": [],
     "forceRegenerateNodeIds": [],
     "newOnly": True,
+    "nodeRotation": True,
     "dailyLimit": 1,
     "dailyCountMode": "per-run",
     "creationGate": {"requireMaterial": True, "minBodyChars": 300},
@@ -52,6 +53,69 @@ DEFAULT_RULES = {
         "excludedNumberWords": ["2G", "3G", "4G", "5G", "6G"],
     },
 }
+
+
+def _next_article_id(node_id: str, existing_ids: set[str], *, new_only: bool) -> str:
+    """一题多稿的新增 ID：首个 article-{nodeId}，之后 -2/-3 递增，永不覆盖旧稿。
+
+    new_only=false 是旧兼容模式，仍写基础 ID（允许覆盖）；新规则下不启用。
+    """
+    base = f"article-{node_id}"
+    if not new_only:
+        return base
+    if base not in existing_ids:
+        return base
+    suffix = 2
+    while f"{base}-{suffix}" in existing_ids:
+        suffix += 1
+    return f"{base}-{suffix}"
+
+
+def _question_ids(article: dict) -> set[str]:
+    """归一化稿件 questionId：字符串或列表都转成节点 id 集合。"""
+    qids = article.get("questionId") or []
+    if isinstance(qids, str):
+        qids = [qids]
+    return {str(q).strip() for q in qids if str(q).strip()}
+
+
+def _rotation_order(nodes: list[dict], articles: list[dict]) -> tuple[list[dict], dict]:
+    """一题多稿轮转：按现有自动稿数升序，并列时从上次节点后一位起（树序环形）。
+
+    - 只统计 origin=auto 的稿；人工稿不参与计数，也不阻断自动创作。
+    - 游标从 articles 里最后一篇 auto 稿的 questionId 反推，不新增状态文件。
+    - 返回 (重排后的节点列表, 审计元数据)；纯函数、可复现。
+    """
+    order = [str(n.get("id") or "") for n in nodes]
+    by_id = {str(n.get("id") or ""): n for n in nodes}
+    counts = {nid: 0 for nid in order}
+    auto_articles = [a for a in articles if str(a.get("origin") or "") == "auto"]
+    for a in auto_articles:
+        for qid in _question_ids(a):
+            if qid in counts:
+                counts[qid] += 1
+    # 游标：最后一篇 auto 稿命中的树节点；若其 questionId 不在当前树则向前找。
+    last_node = None
+    for a in reversed(auto_articles):
+        hit = next((q for q in sorted(_question_ids(a)) if q in by_id), None)
+        if hit:
+            last_node = hit
+            break
+    if last_node in order:
+        start = order.index(last_node) + 1
+        rank = {nid: (i - start) % len(order) for i, nid in enumerate(order)}
+    else:
+        rank = {nid: i for i, nid in enumerate(order)}
+    ordered_ids = sorted(order, key=lambda nid: (counts[nid], rank[nid]))
+    ordered = [by_id[nid] for nid in ordered_ids]
+    meta = {
+        "enabled": True,
+        "order": ordered_ids,
+        "counts": counts,
+        "lastNodeId": last_node,
+    }
+    return ordered, meta
+
 
 # general 通道的 prompt 口径：明确无事实层时的写作边界。
 GENERAL_EVIDENCE_POLICY = (
@@ -192,7 +256,10 @@ def run_write_articles(
             "factPolicy": fact_policy, "dryRun": dry_run,
             "generated": [], "qualityRejects": [], "skippedNoMaterial": [],
             "skippedProtected": [], "skippedNodes": [], "modelCalls": 0,
+            "modelAttempts": 0, "modelSucceeded": 0,
             "skippedExisting": [], "creationGateRejects": [], "skippedDailyLimit": [],
+            "rotation": {"enabled": bool(rules.get("nodeRotation", True)),
+                         "order": [], "counts": {}, "lastNodeId": None},
         }
         return report_only
     report: dict[str, Any] = {
@@ -203,7 +270,8 @@ def run_write_articles(
         "generated": [], "qualityRejects": [],
         "skippedNoMaterial": [], "skippedProtected": [], "skippedNodes": [],
         "skippedExisting": [], "creationGateRejects": [], "skippedDailyLimit": [],
-        "modelCalls": 0, "briefGenerated": [], "briefReused": [],
+        "modelCalls": 0, "modelAttempts": 0, "modelSucceeded": 0,
+        "briefGenerated": [], "briefReused": [],
         "briefDeterministic": [], "briefMode": str(brief_cfg.get("mode") or "deterministic"),
         "maxRewrites": 0,
         "selection": {"mode": str(selection_cfg.get("mode") or "top3"),
@@ -211,12 +279,14 @@ def run_write_articles(
     }
     protected_origins = set(rules.get("protectedOrigins") or ["manual"])
     skip_ids = {str(x) for x in (rules.get("skipNodeIds") or [])}
-    force_ids = {f"article-{x}" for x in (rules.get("forceRegenerateNodeIds") or [])}
+    # 兼容旧字段：newOnly=true 下忽略 force 覆盖语义，只做新增稿；旧模式才允许显式覆盖。
+    force_ids = ({f"article-{x}" for x in (rules.get("forceRegenerateNodeIds") or [])}
+                 if not new_only else set())
     articles = [a for a in ((articles_doc or {}).get("articles") or []) if isinstance(a, dict)]
     protected = [a for a in articles if str(a.get("origin") or "") in protected_origins]
     protected_ids = {str(a.get("id") or "") for a in protected}
-    # questionId 仅供关联，不作为选题排除依据：同一问题（树节点）下允许多条内容（多个解决方案）。
-    # 人工稿仍通过 protected_ids 保证不被覆盖；不再因某节点已有文章就跳过整个节点。
+    # 一题多稿、新增不覆盖：同节点第 2 篇起 id 为 article-{nodeId}-2/-3…，旧稿与人工稿都不覆盖。
+    # questionId 只作双向关联，不作为排除键；protected_ids 只防旧稿被改写，不阻止另起新稿。
     protected_tree_ids: set[str] = set()
     for a in protected:
         tids = a.get("questionId") or []
@@ -237,6 +307,16 @@ def run_write_articles(
     report["skippedNodes"] = sorted(skip_ids)
     report["skippedProtected"] = sorted(protected_tree_ids)  # 仅报告人工稿关联节点，不参与过滤
     report["regeneratedIds"] = regenerated_ids
+    # 轮转：在截取 limit 之前对全部候选节点排序，确保稿少的节点不因截断丢失。
+    # 主序为自动稿数升序，并列时从上次节点后一位起（树序环形），避免总喂同一节点。
+    node_rotation = bool(rules.get("nodeRotation", True))
+    if node_rotation:
+        nodes, rotation_meta = _rotation_order(nodes, articles)
+    else:
+        rotation_meta = {"enabled": False,
+                         "order": [str(n.get("id") or "") for n in nodes],
+                         "counts": {}, "lastNodeId": None}
+    report["rotation"] = rotation_meta
     if limit is None:
         limit = min(len(nodes), 5)
     nodes = nodes[:int(limit)]
@@ -247,8 +327,8 @@ def run_write_articles(
     existing_titles = [str(a.get("title") or "") for a in articles]
     existing_ids = {str(a.get("id") or "") for a in articles}
     today = now_fn()[:10]
+    used_today = 0
     if daily_limit > 0:
-        used_today = 0
         if daily_mode == "calendar":
             used_today = sum(
                 1 for a in articles
@@ -260,6 +340,10 @@ def run_write_articles(
         daily_cap = None
 
     def record(result: dict) -> None:
+        # O2：尝试数 = 每次模型回调；成功数 = ok=true；modelCalls 保留旧口径兼容。
+        report["modelAttempts"] += 1
+        if result.get("ok"):
+            report["modelSucceeded"] += 1
         if result.get("ok") or result.get("provider"):
             report["modelCalls"] += 1
         if on_result is not None:
@@ -269,7 +353,7 @@ def run_write_articles(
 
     for idx, node in enumerate(nodes):
         node_id = str(node.get("id") or "")
-        article_id = f"article-{node_id}"
+        article_id = _next_article_id(node_id, existing_ids, new_only=new_only)
         if daily_cap is not None and len(report["generated"]) >= daily_cap:
             report["skippedDailyLimit"] = [
                 {"questionId": str(n.get("id") or ""), "reason": "daily-limit-reached",
@@ -277,12 +361,7 @@ def run_write_articles(
                 for n in nodes[idx:]
             ]
             break
-        if (new_only and article_id not in force_ids
-                and (article_id in existing_ids or article_id in protected_ids)):
-            report["skippedExisting"].append({
-                "questionId": node_id, "articleId": article_id, "reason": "new-only",
-            })
-            continue
+        # 一题多稿：不再因同节点已有稿件跳过；ID 生成已保证不会覆盖任何旧稿。
         label = str(node.get("label") or "")
         topic = str(node.get("topic") or label)
 
@@ -393,7 +472,7 @@ def run_write_articles(
         is_general = evidence_scope == "general"
         manual_digest = "" if is_general else (manual.get("digest") or "")
         ctx = {
-            "id": f"article-{node_id}", "title": topic, "questionId": node_id,
+            "id": article_id, "title": topic, "questionId": node_id,
             "cardDesc": str((pack.get("comparisons") or [{}])[0].get("title") or label or "相关入口")[:60],
             "navIds": sorted(nav_ids),
             "treeContext": _tree_context(node, node_by_id, tree_doc),
@@ -452,7 +531,7 @@ def run_write_articles(
 
         body = str(bundle.get("body") or "").strip()
         article = {
-            "id": f"article-{node_id}", "title": str(bundle.get("title") or topic),
+            "id": article_id, "title": str(bundle.get("title") or topic),
             "questionId": [node_id], "body": body,
             "navIds": sorted(nav_ids), "navDetails": citations,
             "links": bundle.get("links") or [], "byline": "", "origin": "auto",
@@ -489,6 +568,12 @@ def run_write_articles(
         "dailyLimit": daily_limit,
         "dailyCountMode": daily_mode,
         "dailyCount": len(report["generated"]),
+        # O1：跳过规模在 status 层可见，区分「可创作数」与「本次生成数」。
+        "skippedExistingCount": len(report["skippedExisting"]),
+        "creationGateRejectCount": len(report["creationGateRejects"]),
+        "skippedDailyLimitCount": len(report["skippedDailyLimit"]),
+        "usedToday": used_today,
+        "dailyCap": daily_cap if daily_cap is not None else 0,
     })
     if not dry_run:
         snapshot = _snapshot_articles(base, now_fn)
@@ -504,4 +589,5 @@ def run_write_articles(
     return report
 
 
-__all__ = ["STAGE", "DEFAULT_RULES", "run_write_articles", "_nav_details_passed"]
+__all__ = ["STAGE", "DEFAULT_RULES", "run_write_articles", "_nav_details_passed",
+           "_next_article_id", "_rotation_order", "_question_ids"]

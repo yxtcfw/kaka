@@ -142,6 +142,21 @@ def loose_rules():
     }
 
 
+def multi_node_docs():
+    """轮转测试用：5 个节点 + 各自命中的 nav 详情正文。"""
+    nodes = [{"id": f"n{i}", "label": f"节点{i}", "topic": f"节点{i}",
+              "slug": f"topic:t{i}", "parent": "n0", "children": [], "keywords": []}
+             for i in range(1, 6)]
+    tree = {"schema": "tree/v1", "version": 1, "root": {"id": "n0"}, "nodes": nodes}
+    nav = {"items": [{"navId": f"nav-{i}", "title": f"入口{i}",
+                      "url": f"https://{i}.example", "tags": [f"topic:t{i}"]}
+                     for i in range(1, 6)]}
+    details = {"pages": [{"navId": f"nav-{i}", "title": f"明细{i}",
+                          "body": "月租费用：29元/月\n通用流量：100GB\n年龄要求：18周岁", "intro": []}
+                         for i in range(1, 6)]}
+    return tree, nav, details
+
+
 class FactSheetTests(unittest.TestCase):
     def test_fact_sheet_only_from_nav_details_body(self):
         docs = sample_docs()
@@ -479,20 +494,22 @@ class RunTests(unittest.TestCase):
         self.assertNotIn("命题卡", calls[0]["messages"][0]["content"])
 
     def test_manual_article_never_overwritten(self):
-        # 新语义：newOnly 下同 id（含人工稿 id）直接跳过，不调用模型；人工稿既不覆盖也不重写。
+        # 一题多稿：人工稿原样保留，自动稿另起 article-n1-2，不覆盖旧稿。
         docs = sample_docs()
         docs["articles_doc"] = {"articles": [{"id": "article-n1", "questionId": ["n1"],
                                               "title": "人工稿", "body": "人工正文", "origin": "manual"}]}
         fetch, _ = fake_fetch()
         report = articles.run_write_articles(
             ".", provider="openrouter", dry_run=True, env={"ARTICLE_TEST_KEY": "sk-test"},
-            fetch_fn=fetch, model_config=model_config(), **docs,
+            fetch_fn=fetch, model_config=model_config(),
+            rules=dict(loose_rules(), newOnly=True), **docs,
         )
         self.assertEqual(report["skippedProtected"], ["n1"])  # 仅报告关联节点，不参与过滤
-        self.assertEqual(len(report["generated"]), 0)  # 只新增不覆盖：同 id 直接跳过
-        self.assertEqual(report["modelCalls"], 0)  # 不满足条件不调用模型
-        self.assertEqual(report["skippedExisting"][0]["articleId"], "article-n1")
-        self.assertEqual(report["articleCount"], 1)  # 人工稿原样保留
+        self.assertEqual(report["skippedExisting"], [])
+        self.assertEqual(len(report["generated"]), 1)
+        self.assertEqual(report["generated"][0]["id"], "article-n1-2")
+        self.assertGreaterEqual(report["modelCalls"], 1)
+        self.assertEqual(report["articleCount"], 2)  # 人工稿 + 新稿并存
 
     def test_success_writes_article_with_nav_ids(self):
         docs = sample_docs()
@@ -593,6 +610,151 @@ class RunTests(unittest.TestCase):
             self.assertTrue(detail_ids and detail_ids <= selected)
             # facts 与 navIds 共用 selected 集合过滤，number-alignment 门禁保证
             # 正文数字只能来自选中 nav 的事实层，文章生成成功即证明收口生效。
+
+
+class AuditFixTests(unittest.TestCase):
+    """本地实跑检测优化项：O1 跳过计数、O2 尝试/成功拆分、O3 一题一稿。"""
+
+    def test_o1_skip_counts_visible_in_report(self):
+        docs = sample_docs()
+        existing = {"articles": [{"id": "article-n1", "questionId": ["n1"],
+                                  "origin": "auto", "title": "旧稿",
+                                  "body": "旧正文", "generatedAt": "2026-11-29"}]}
+        fetch, _ = fake_fetch()
+        report = articles.run_write_articles(
+            ".", provider="openrouter", dry_run=True,
+            env={"ARTICLE_TEST_KEY": "sk-test"}, fetch_fn=fetch,
+            model_config=model_config(), quality_cfg=light_cfg(),
+            brief_cfg={"overrides": {"n1": BRIEF_JSON}},
+            articles_doc=existing, rules=dict(loose_rules(), newOnly=True), **docs,
+        )
+        self.assertEqual(report["skippedExistingCount"], 0)
+        self.assertEqual(report["generated"][0]["id"], "article-n1-2")
+        self.assertIn("dailyCap", report)
+        self.assertIn("usedToday", report)
+
+    def test_o2_attempts_succeeded_and_modelcalls_compat(self):
+        docs = sample_docs()
+        fetch, _ = fake_fetch()
+        report = articles.run_write_articles(
+            ".", provider="openrouter", dry_run=True, fetch_fn=fetch,
+            env={"ARTICLE_TEST_KEY": "sk-test"}, model_config=model_config(),
+            quality_cfg=light_cfg(), rules=loose_rules(),
+            brief_cfg={"overrides": {"n1": BRIEF_JSON}}, **docs,
+        )
+        # 至少一次命题卡 + 一次文章调用；成功数 <= 尝试数；旧口径 modelCalls 兼容存在。
+        self.assertGreaterEqual(report["modelAttempts"], 1)
+        self.assertLessEqual(report["modelSucceeded"], report["modelAttempts"])
+        self.assertGreaterEqual(report["modelCalls"], 1)
+        self.assertEqual(report["modelSucceeded"], 1)
+
+    def test_o3_one_question_multiple_drafts(self):
+        """一题多稿：同节点已有稿不再跳过，另起 -2 新稿；旧稿保留。"""
+        docs = sample_docs()
+        existing = {"articles": [{"id": "article-n1", "questionId": ["n1", "n2"],
+                                  "origin": "auto", "title": "旧稿",
+                                  "body": "旧正文", "generatedAt": "2026-11-29"}]}
+        fetch, _ = fake_fetch()
+        calls = []
+        report = articles.run_write_articles(
+            ".", provider="openrouter", dry_run=True, on_result=calls.append,
+            env={"ARTICLE_TEST_KEY": "sk-test"}, fetch_fn=fetch,
+            model_config=model_config(), quality_cfg=light_cfg(),
+            brief_cfg={"overrides": {"n1": BRIEF_JSON}},
+            articles_doc=existing, rules=dict(loose_rules(), newOnly=True), **docs,
+        )
+        self.assertEqual(report["skippedExistingCount"], 0)
+        self.assertEqual(report["generated"][0]["id"], "article-n1-2")
+        self.assertGreaterEqual(report["modelAttempts"], 1)
+        self.assertTrue(calls)
+
+    def test_article_id_increments_without_overwrite(self):
+        self.assertEqual(articles._next_article_id("n1", set(), new_only=True), "article-n1")
+        self.assertEqual(articles._next_article_id("n1", {"article-n1"}, new_only=True),
+                         "article-n1-2")
+        self.assertEqual(
+            articles._next_article_id(
+                "n1", {"article-n1", "article-n1-2", "article-n1-3"}, new_only=True),
+            "article-n1-4",
+        )
+        self.assertEqual(articles._next_article_id("n1", {"article-n1"}, new_only=False),
+                         "article-n1")
+
+
+class RotationTests(unittest.TestCase):
+    """一题多稿轮转：稿少优先、并列从上次后一位起、人工稿不计数、可关闭回退树序。"""
+
+    def test_counts_ascending_fewest_first(self):
+        nodes = [{"id": f"n{i}"} for i in range(1, 6)]
+        arts = [{"origin": "auto", "questionId": ["n3"]} for _ in range(3)]
+        arts += [{"origin": "auto", "questionId": ["n1"]}]
+        ordered, meta = articles._rotation_order(nodes, arts)
+        self.assertEqual(meta["counts"]["n3"], 3)
+        self.assertEqual(ordered[-1]["id"], "n3")  # 稿最多的排最后
+        self.assertEqual(ordered[0]["id"], "n2")   # 0 稿且环形最靠前
+
+    def test_tie_cycles_after_last_node(self):
+        nodes = [{"id": f"n{i}"} for i in range(1, 6)]
+        arts = [{"origin": "auto", "questionId": [f"n{i}"]} for i in range(1, 6)]
+        ordered, meta = articles._rotation_order(nodes, arts)
+        self.assertEqual(meta["lastNodeId"], "n5")  # 最后一篇 auto 稿的 questionId
+        self.assertEqual([n["id"] for n in ordered],
+                         ["n1", "n2", "n3", "n4", "n5"])  # n5 后环形回 n1
+
+    def test_manual_articles_not_counted(self):
+        nodes = [{"id": "n1"}, {"id": "n2"}]
+        arts = [{"origin": "manual", "questionId": ["n1"]} for _ in range(5)]
+        ordered, meta = articles._rotation_order(nodes, arts)
+        self.assertEqual(meta["counts"], {"n1": 0, "n2": 0})
+        self.assertEqual([n["id"] for n in ordered], ["n1", "n2"])
+
+    def test_string_question_id_normalized(self):
+        nodes = [{"id": "n1"}, {"id": "n2"}]
+        arts = [{"origin": "auto", "questionId": "n2"}]
+        ordered, meta = articles._rotation_order(nodes, arts)
+        self.assertEqual(meta["counts"], {"n1": 0, "n2": 1})
+        self.assertEqual(ordered[0]["id"], "n1")
+
+    def test_rotation_switch_off_falls_back_to_tree_order(self):
+        tree, nav, details = multi_node_docs()
+        report = articles.run_write_articles(
+            ".", provider="mock", dry_run=True, env={},
+            tree_doc=tree, nav_doc=nav, details_doc=details,
+            rules=dict(loose_rules(), nodeRotation=False),
+        )
+        self.assertFalse(report["rotation"]["enabled"])
+        self.assertEqual(report["rotation"]["order"], ["n1", "n2", "n3", "n4", "n5"])
+
+    def test_rotation_report_present_when_on(self):
+        tree, nav, details = multi_node_docs()
+        report = articles.run_write_articles(
+            ".", provider="mock", dry_run=True, env={},
+            tree_doc=tree, nav_doc=nav, details_doc=details,
+            rules=dict(loose_rules(), nodeRotation=True),
+        )
+        self.assertTrue(report["rotation"]["enabled"])
+        self.assertIn("counts", report["rotation"])
+        self.assertIn("lastNodeId", report["rotation"])
+
+    def test_two_runs_rotate_to_different_nodes(self):
+        """端到端：连续两轮在完整素材下落到不同节点，旧稿不覆盖。"""
+        tree, nav, details = multi_node_docs()
+        fetch, _ = fake_fetch()
+        rules = dict(loose_rules(), newOnly=True, dailyLimit=1, nodeRotation=True)
+        common = dict(tree_doc=tree, nav_doc=nav, details_doc=details, rules=rules,
+                      provider="openrouter", dry_run=True,
+                      env={"ARTICLE_TEST_KEY": "sk-test"}, fetch_fn=fetch,
+                      model_config=model_config(), quality_cfg=light_cfg(),
+                      brief_cfg={"overrides": {}})
+        r1 = articles.run_write_articles(".", articles_doc={"articles": []}, **common)
+        q1 = r1["generated"][0]["questionId"][0]
+        r2 = articles.run_write_articles(
+            ".", articles_doc={"articles": r1["generated"]}, **common)
+        q2 = r2["generated"][0]["questionId"][0]
+        self.assertEqual(q1, "n1")   # 首轮无稿，环形从 n1 起
+        self.assertEqual(q2, "n2")   # 次轮 n1 已有稿，轮到后一位
+        self.assertNotEqual(q1, q2)
+        self.assertEqual(r2["generated"][0]["id"], "article-n2")  # 新节点基础 id
 
 
 class ManualReferenceTests(unittest.TestCase):
@@ -713,21 +875,26 @@ class ManualReferenceTests(unittest.TestCase):
         # system prompt 中确实带着小标题指令
         self.assertTrue(any("## 开头" in p["messages"][0]["content"] for p in prompts))
 
-    def test_new_only_skips_existing_auto_article_without_model(self):
+    def test_new_only_appends_new_draft_for_existing_auto_article(self):
         docs = sample_docs()
         existing = {"articles": [{"id": "article-n1", "questionId": ["n1"],
                                   "origin": "auto", "title": "旧稿",
                                   "body": "旧正文", "generatedAt": "2026-11-29"}]}
+        fetch, _ = fake_fetch()
         calls = []
         report = articles.run_write_articles(
-            ".", provider="mock", dry_run=True, on_result=calls.append,
+            ".", provider="openrouter", dry_run=True, on_result=calls.append,
+            env={"ARTICLE_TEST_KEY": "sk-test"}, fetch_fn=fetch,
+            model_config=model_config(), quality_cfg=light_cfg(),
+            brief_cfg={"overrides": {"n1": BRIEF_JSON}},
             tree_doc=docs["tree_doc"], nav_doc=docs["nav_doc"],
             details_doc=docs["details_doc"], articles_doc=existing,
+            rules=dict(loose_rules(), newOnly=True),
         )
-        self.assertEqual(report["generated"], [])
-        self.assertEqual(report["modelCalls"], 0)
-        self.assertEqual(report["skippedExisting"][0]["articleId"], "article-n1")
-        self.assertEqual(calls, [])
+        self.assertEqual([a["id"] for a in report["generated"]], ["article-n1-2"])
+        self.assertGreaterEqual(report["modelCalls"], 1)
+        self.assertEqual(report["skippedExisting"], [])
+        self.assertTrue(calls)
 
     def test_creation_gate_requires_material(self):
         docs = sample_docs()
@@ -800,7 +967,7 @@ class ManualReferenceTests(unittest.TestCase):
         self.assertEqual(len(report["skippedDailyLimit"]), 2)
         self.assertEqual(report["modelCalls"], 1)
 
-    def test_force_regenerate_is_explicit_override(self):
+    def test_force_does_not_override_in_new_only_mode(self):
         docs = sample_docs()
         existing = {"articles": [{"id": "article-n1", "questionId": ["n1"],
                                   "origin": "auto", "title": "旧稿",
@@ -814,7 +981,9 @@ class ManualReferenceTests(unittest.TestCase):
             details_doc=docs["details_doc"], articles_doc=existing,
         )
         self.assertEqual(len(report["generated"]), 1)
+        self.assertEqual(report["generated"][0]["id"], "article-n1-2")
         self.assertEqual(report["skippedExisting"], [])
+        self.assertEqual(report["regeneratedIds"], [])
 
 
 if __name__ == "__main__":

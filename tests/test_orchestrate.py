@@ -199,5 +199,60 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(seen["doc"], {"rows": [{"page": "/a"}]})
 
 
+class AuditFixTests(unittest.TestCase):
+    """本地实跑检测修复项：R3 reason 文本化、R4 预写 status、S1 counts、S2 合并判定、O4 去 rawStage。"""
+
+    def test_r3_dict_reason_is_valid_json(self):
+        summary = orchestrate._summary({
+            "ok": True, "reason": "", "summary": {"rows": 0, "degraded": False},
+        })
+        parsed = json.loads(summary)
+        self.assertEqual(parsed["rows"], 0)
+        self.assertFalse(parsed["degraded"])
+
+    def test_s2_stage_state_single_source(self):
+        ok, reason = orchestrate._stage_state({"skipped": True, "reason": "no-data"})
+        self.assertTrue(ok)
+        self.assertEqual(reason, "no-data")
+        ok, reason = orchestrate._stage_state({"ok": False, "reason": "provider-error"})
+        self.assertFalse(ok)
+        self.assertEqual(reason, "provider-error")
+        self.assertEqual(orchestrate._stage_ok({"ok": False, "error": "x"}), False)
+
+    def test_s1_counts_embedded_no_rawstage(self):
+        with tempfile.TemporaryDirectory() as td:
+            status = orchestrate.run_pipeline(
+                td, dry_run=True,
+                runners={"collect": lambda root, ctx: {
+                    "stage": "collect", "ok": True, "signals": 12, "added": 3,
+                }},
+                stages=["collect"],
+            )
+            entry = status["stages"][0]
+            self.assertEqual(entry["counts"], {"signals": 12, "added": 3})
+            self.assertNotIn("rawStage", entry)
+
+    def test_r4_status_written_before_build_stage(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            seen = {}
+
+            def fake_build(base, ctx):
+                # build 阶段读到的磁盘 status 应是本轮已预写（含前序阶段）
+                disk = json.loads((root / "data" / "status.json").read_text(encoding="utf-8"))
+                seen["stages"] = [s["stage"] for s in disk["stages"]]
+                return {"stage": "build", "ok": True}
+
+            orchestrate.run_pipeline(
+                root, dry_run=False,
+                runners={
+                    "collect": lambda base, ctx: {"stage": "collect", "ok": True, "signals": 5},
+                    "build": fake_build,
+                },
+                stages=["collect", "build"],
+            )
+            self.assertEqual(seen["stages"], ["collect"])
+
+
 if __name__ == "__main__":
     unittest.main()

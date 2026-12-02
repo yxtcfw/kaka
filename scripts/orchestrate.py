@@ -29,31 +29,67 @@ def _now() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
-def _stage_ok(report: dict) -> bool:
+def _as_text(value: Any, limit: int = 200) -> str:
+    """阶段说明统一转文本：dict/list 走 json.dumps，避免被 str() 成花括号串。"""
+    if isinstance(value, (dict, list)):
+        return json.dumps(value, ensure_ascii=False)[:limit]
+    return str(value)[:limit]
+
+
+# status 内嵌计数字段白名单：只挑标量计数，不把报告里的 dict/list 塞进状态页。
+_COUNT_KEYS = (
+    "rows", "signals", "added", "deduped", "articles", "articleCount", "generated",
+    "generatedArticles", "generatedNavPages", "navPagesSkipped", "generatedRegionPages",
+    "generatedRankPages", "generatedTopicPages", "jsonldPageCount", "modelCalls",
+    "modelAttempts", "modelSucceeded", "skippedExistingCount", "dailyCount",
+    "dailyCap", "usedToday", "images", "pages", "items", "proposals",
+)
+
+
+def _stage_counts(report: dict) -> dict:
+    """从阶段报告抽标量计数，供 status 内嵌摘要（不新增 reports 文件）。"""
     if not isinstance(report, dict):
-        return False
+        return {}
+    return {k: report[k] for k in _COUNT_KEYS
+            if k in report and isinstance(report[k], (int, float))
+            and not isinstance(report[k], bool)}
+
+
+def _stage_state(report: Any) -> tuple[bool, str]:
+    """统一解析阶段状态：返回 (ok, reason)。两条判定链合于此，保持各自原优先级。"""
+    if not isinstance(report, dict):
+        return False, "invalid-report"
+    # ok 判定：显式 ok > skipped > failed/error > 默认成功。
     if "ok" in report:
-        return bool(report["ok"])
-    if report.get("skipped"):
-        return True
-    if report.get("failed") or report.get("error"):
-        return False
-    return True
+        ok = bool(report["ok"])
+    elif report.get("skipped"):
+        ok = True
+    elif report.get("failed") or report.get("error"):
+        ok = False
+    else:
+        ok = True
+    # reason 判定：error > skipped > ok=false > 文本字段 > done。
+    if report.get("error"):
+        reason = _as_text(report["error"])
+    elif report.get("skipped"):
+        reason = _as_text(report.get("reason") or "skipped")
+    elif "ok" in report and not report["ok"]:
+        reason = _as_text(report.get("reason") or "failed")
+    else:
+        reason = "done"
+        for key in ("reason", "summary", "detail"):
+            if report.get(key):
+                reason = _as_text(report[key])
+                break
+    return ok, reason
+
+
+def _stage_ok(report: Any) -> bool:
+    return _stage_state(report)[0]
 
 
 def _summary(report: dict) -> str:
-    if not isinstance(report, dict):
-        return "invalid-report"
-    if report.get("error"):
-        return str(report["error"])[:200]
-    if report.get("skipped"):
-        return str(report.get("reason") or "skipped")
-    if "ok" in report and not report["ok"]:
-        return str(report.get("reason") or "failed")
-    for key in ("reason", "summary", "detail"):
-        if report.get(key):
-            return str(report[key])[:200]
-    return "done"
+    return _stage_state(report)[1]
 
 
 def _sync_stage(root: Path, ctx: dict) -> dict:
@@ -236,7 +272,7 @@ def run_pipeline(
     ctx = {
         "dry_run": bool(dry_run), "network": bool(network), "apply": not dry_run,
         "provider": provider, "env": env, "fetch_fn": fetch_fn, "now_fn": now_fn,
-        "metrics_doc": None,
+        "metrics_doc": None, "write_status": write_status,
     }
     status: dict[str, Any] = {
         "schema": "status/v1", "stage": STAGE, "generatedAt": now_fn(),
@@ -244,6 +280,10 @@ def run_pipeline(
         "ok": True, "stages": [],
     }
     for name in stages:
+        # R4：build 阶段读磁盘 data/status.json 生成 /status/ 页；先把本轮截至当前的
+        # 状态落盘，避免状态页滞后一周期。build 自身结果在最终 write_status 覆盖。
+        if name == "build" and not dry_run:
+            ctx["write_status"](base, status, dry_run=False)
         runner = active.get(name)
         if runner is None:
             sub = {"stage": name, "skipped": True, "ok": True, "reason": "未登记阶段"}
@@ -257,11 +297,15 @@ def run_pipeline(
         sub.setdefault("stage", name)
         sub.setdefault("skipped", False)
         sub.setdefault("ok", _stage_ok(sub))
-        status["stages"].append({
-            "stage": name, "rawStage": str(sub.get("stage") or name),
+        entry = {
+            "stage": name,
             "skipped": bool(sub["skipped"]),
             "ok": bool(sub["ok"]), "reason": _summary(sub),
-        })
+        }
+        counts = _stage_counts(sub)
+        if counts:
+            entry["counts"] = counts
+        status["stages"].append(entry)
         if not sub["ok"] and not sub["skipped"]:
             status["ok"] = False
     return status

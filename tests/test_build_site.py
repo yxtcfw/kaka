@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import sys
 import tempfile
+import tomllib
 import unittest
 from pathlib import Path
 
@@ -370,6 +371,70 @@ class NavPageTests(unittest.TestCase):
         self.assertIn(".nav-detail .prose table tbody tr:nth-child(even) td {", css)
         self.assertNotIn(".nav-detail .prose table th { width: 8em;", css)
         self.assertIn(".related-nav__grid { grid-template-columns: 1fr; }", css)
+
+
+class HeroTests(unittest.TestCase):
+    """首屏 hero：eyebrow 域名化、两栏结构、入口配置驱动、排行区块开关。"""
+
+    def test_hero_eyebrow_uses_site_domain(self):
+        index = (REPO / "layouts" / "index.html").read_text(encoding="utf-8")
+        eyebrow_line = next(x for x in index.splitlines() if "hero-eyebrow" in x and "Params" in x)
+        # siteDomain 必须优先于 heroEyebrow 默认值
+        self.assertLess(eyebrow_line.index("siteDomain"), eyebrow_line.index("heroEyebrow"))
+        config = (REPO / "hugo.toml").read_text(encoding="utf-8")
+        self.assertIn('siteDomain = "kaka.yxtcfw.cn"', config)
+
+    def test_hero_two_column_structure(self):
+        index = (REPO / "layouts" / "index.html").read_text(encoding="utf-8")
+        for token in ('class="hero-inner"', 'class="hero-main"', 'class="hero-entries"', 'with $.Site.Params.heroEntries'):
+            self.assertIn(token, index)
+        css = (REPO / "static" / "css" / "site.css").read_text(encoding="utf-8")
+        self.assertIn(".hero-inner { display: grid;", css)
+        self.assertIn(".hero-entries { display: grid;", css)
+        self.assertIn(".hero-inner { grid-template-columns: minmax(0, 1fr);", css)  # 移动端堆叠
+
+    def test_hero_entries_are_config_driven(self):
+        index = (REPO / "layouts" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("showHeroEntries", index)
+        self.assertIn(".enabled | default true", index)
+        self.assertIn("hero-entry__label", index)
+        self.assertIn("with .note", index)
+        self.assertIn('hasPrefix $u "#"', index)  # 页内锚点不被 relURL 加前缀
+        config = (REPO / "hugo.toml").read_text(encoding="utf-8")
+        self.assertIn("showHeroEntries = true", config)
+        self.assertIn("[[params.heroEntries]]", config)
+        # 三个入口：按地区办理 / 所有流量卡 / 排行
+        self.assertEqual(config.count("[[params.heroEntries]]"), 3)
+        self.assertIn('label = "按地区办理"', config)
+        self.assertIn('label = "所有流量卡"', config)
+        self.assertIn('label = "排行"', config)
+        self.assertIn('url = "#regions"', config)
+        self.assertIn('url = "#entries"', config)
+        self.assertIn('url = "/ranks/low-price/"', config)
+        # 旧入口已移除
+        for gone in ('label = "文章"', 'url = "#categories"', 'url = "/status/"'):
+            self.assertNotIn(gone, config)
+        # 已核对条目区块标题（与 hero 入口文案区分）
+        self.assertIn('entriesTitle = "全部套餐"', config)
+
+    def test_params_scalars_not_swallowed_by_array_table(self):
+        # TOML 数组表之后的普通键会被吞进最后一个数组元素（曾引入过该 bug）。
+        params = tomllib.loads((REPO / "hugo.toml").read_text(encoding="utf-8"))["params"]
+        self.assertEqual(params["entriesTitle"], "全部套餐")
+        self.assertNotIn("entriesTitle", params["heroEntries"][-1])
+        for key in ("entriesNote", "ledgerLabel", "regionsTitle", "exitNote",
+                    "relatedNavTitle", "regionPickerManualNote"):
+            self.assertIn(key, params)
+            self.assertNotIn(key, params["heroEntries"][-1])
+        self.assertEqual(set(params["heroEntries"][-1]), {"label", "url", "note"})
+
+    def test_home_ranks_block_disabled_but_rank_links_kept(self):
+        config = (REPO / "hugo.toml").read_text(encoding="utf-8")
+        self.assertIn("showRanks = false", config)
+        base = (REPO / "layouts" / "baseof.html").read_text(encoding="utf-8")
+        self.assertIn('"/ranks/low-price/"', base)  # 顶部导航排行链接保留
+        index = (REPO / "layouts" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('showRanks', index)  # 首页区块仍受开关控制，可回退
 
 
 class FrontendTests(unittest.TestCase):

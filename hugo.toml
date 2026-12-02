@@ -11,9 +11,13 @@ unsafe = false
 [params]
 description = "流量卡选购指南：资费、办理入口与适用限制的整理与核对"
 footer = "数据由 Python 产线写入，Hugo 只读渲染。"
+# 首屏 eyebrow 显示的站点域名（A 类）；留空则回退到 heroEyebrow 默认值。
+siteDomain = "kaka.yxtcfw.cn"
+# 首屏右侧快捷入口总开关（A 类）；具体入口见下方 heroEntries 数组表。
+showHeroEntries = true
 
 # 主题文案（A 类）：模板默认值为中性占位，实例仓在此按流量卡主题覆盖。
-entriesTitle = "已核对套餐"
+entriesTitle = "全部套餐"
 entriesNote = "点击进入客观参数详情，资费以官方实时页面为准"
 ledgerLabel = "套餐数"
 ledgerCategoryLabel = "分类数"
@@ -42,6 +46,22 @@ regionPickerCancel = "暂不查看"
 regionPickerManual = "手动选择地区"
 regionPickerManualNote = "也可在顶部「选择地区」中自行切换。"
 
+# 首屏右侧快捷入口（A 类，可配置）：增删改/顺序/文案全由这里驱动。
+# label=显示文字，url=跳转地址，note=可选小字说明，enabled=false 可单项隐藏。
+# 注意：数组表必须写在所有普通 params 键之后，否则后续普通键会被吞进最后一个数组元素。
+[[params.heroEntries]]
+  label = "按地区办理"
+  url = "#regions"
+  note = "选择省份"
+[[params.heroEntries]]
+  label = "所有流量卡"
+  url = "#entries"
+  note = "查看全部套餐"
+[[params.heroEntries]]
+  label = "排行"
+  url = "/ranks/low-price/"
+  note = "月租最低榜"
+
 [params.topicLabels]
   "topic:operators" = "运营商"
   "topic:entry" = "办理入口"
@@ -58,7 +78,7 @@ regionPickerManualNote = "也可在顶部「选择地区」中自行切换。"
   showHero = true
   showCategories = true
   showLatest = true
-  showRanks = true
+  showRanks = false
   showSearch = false
   showRegions = true
   showRegionPicker = false

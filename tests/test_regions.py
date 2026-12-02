@@ -321,5 +321,37 @@ class FullPrefectureDictTests(unittest.TestCase):
             self.assertIn(str(code), valid, f"{alias} 指向非法省码 {code}")
 
 
+class ShipmentScopeTests(unittest.TestCase):
+    """官方把发货范围写进『禁发地区』字段时须按白名单处理。"""
+
+    RAW = "发货地区:郑州市区、新郑、中牟、航空港区等0371范围以内"
+
+    def test_shipment_scope_is_allowlist(self):
+        item = regions.classify_nav({"navId": "api-5827"}, self.RAW, real_cfg())
+        self.assertEqual(item["kind"], "allowlist")
+        self.assertEqual(item["allowCodes"], ["410000"])
+        self.assertEqual(item["unmatched"], [])
+        self.assertTrue(item["cityOnly"])
+
+    def test_zhengzhou_only_card_not_available_in_other_provinces(self):
+        cfg = real_cfg()
+        nav_docs = json.loads((REPO / "data" / "navlinks.json").read_text(encoding="utf-8"))
+        detail_docs = json.loads((REPO / "data" / "nav-details.json").read_text(encoding="utf-8"))
+        cards = [{"navId": str(n["navId"]), "title": str(n.get("title") or ""),
+                  "summary": str(n.get("summary") or ""), "url": str(n.get("url") or ""),
+                  "tags": [str(t) for t in (n.get("tags") or [])], "hasPage": True}
+                 for n in (nav_docs.get("items") or []) if isinstance(n, dict) and n.get("navId")]
+        view = regions.build_region_views(cards, detail_docs.get("pages") or [], cfg)
+        xizang = next(p for p in view["provinces"] if p["code"] == "540000")
+        self.assertNotIn("api-5827", xizang["available"])
+        self.assertNotIn("api-5827", xizang["cityLimited"])
+        self.assertIn("api-5827", xizang["blocked"])
+        henan = next(p for p in view["provinces"] if p["code"] == "410000")
+        scoped = [x for x in henan["cityLimited"] if x["navId"] == "api-5827"]
+        self.assertEqual(len(scoped), 1)
+        self.assertEqual(scoped[0]["scopeKind"], "cityAllow")
+        self.assertIn("郑州市区", scoped[0]["scopeText"])
+
+
 if __name__ == "__main__":
     unittest.main()

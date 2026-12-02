@@ -67,8 +67,11 @@ def parse_region_statement(text: str, cfg: dict | None = None) -> dict:
         if kw in raw:
             return {"kind": "unknown", "raw": raw, "tokens": [], "reason": kw}
 
+    # 「发货地区:郑州」这类把发货范围写在禁发字段里的官方转录按白名单处理；
+    # 骨架 config 的 allowKeywords 为空，靠这组内置默认值保持同一解析能力。
     allow_kw = [str(x) for x in (rules.get("allowKeywords") or
-                                 ["仅发", "仅限", "仅支持", "仅可", "可办理"])
+                                 ["仅发", "仅限", "仅支持", "仅可", "可办理",
+                                  "发货地区", "发货范围", "发货区域", "可发地区"])
                 if str(x).strip()]
     matched = [kw for kw in allow_kw if kw in raw]
     kind = "allowlist" if matched else "denylist"
@@ -82,7 +85,8 @@ def parse_region_statement(text: str, cfg: dict | None = None) -> dict:
         body = body.replace(suffix, "")
     seps = [str(x) for x in (rules.get("separators") or []) if str(x).strip()]
     if not seps:
-        seps = [",", "，", "、", ";", "；", " ", "\t"]
+        # 冒号用于切「发货地区:郑州市区」这类字段名嵌套写法。
+        seps = [",", "，", "、", ";", "；", ":", "：", " ", "\t"]
     # 先按显式分隔符切分，再兜底按空白切分（如「仅发河南 广东」）。
     for sep in seps:
         body = body.replace(sep, "|")

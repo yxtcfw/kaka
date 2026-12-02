@@ -46,7 +46,7 @@ python3 scripts/orchestrate.py --root . --only collect,metrics,tree
   "provider": "openrouter",
   "ok": true,
   "stages": [
-    {"stage": "collect", "rawStage": "collect", "skipped": false, "ok": true, "reason": "done"}
+    {"stage": "collect", "skipped": false, "ok": true, "reason": "done", "counts": {"signals": 18, "added": 18}}
   ]
 }
 ```

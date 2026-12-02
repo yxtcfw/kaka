@@ -242,5 +242,49 @@ class TestRunFetchMetrics(unittest.TestCase):
             self.assertTrue(str(path).startswith(str(self.root)))
 
 
+class AuditFixTests(unittest.TestCase):
+    """本地实跑检测修复项：R1 零行不覆盖 latest、R2 零行留 reason。"""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        (self.root / "config").mkdir(parents=True, exist_ok=True)
+        (self.root / "data" / "metrics").mkdir(parents=True, exist_ok=True)
+        self.config = {
+            "schema": "rules/metrics/v1", "provider": "bing",
+            "fallbackProvider": "site-estimate", "siteUrl": "https://example.com/", "limit": 100,
+        }
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_r2_bing_zero_rows_sets_reason_not_degraded(self):
+        result = bing.fetch_bing(
+            self.config, env={provider.ENV_BING_KEY: KEY},
+            fetch_fn=lambda url, opts: FakeResponse({"d": []}), guard=None,
+            domain="example.com", today="2026-12-02", limit=10,
+        )
+        self.assertEqual(result["rows"], [])
+        self.assertFalse(result["degraded"])
+        self.assertIn("0 行", result["reason"])
+
+    def test_r1_zero_rows_does_not_overwrite_existing_latest(self):
+        latest = self.root / "data" / "metrics" / "latest.json"
+        latest.write_text(json.dumps({"schema": "metrics-doc/v1", "provider": "bing",
+                                      "rows": [{"page": "/old", "impressions": 9}]}),
+                          encoding="utf-8")
+        before = latest.read_text(encoding="utf-8")
+        report = metrics.run_fetch_metrics(
+            self.root, config_doc=self.config, manifest_doc={},
+            env={provider.ENV_BING_KEY: KEY},
+            fetch_fn=lambda url, opts: FakeResponse({"d": []}),
+            now_fn=lambda: "2026-12-02T00:00:00Z",
+        )
+        self.assertEqual(report["rows"], 0)
+        self.assertEqual(latest.read_text(encoding="utf-8"), before)
+        # 摘要报告仍落盘
+        self.assertTrue((self.root / "reports" / "metrics.json").exists())
+
+
 if __name__ == "__main__":
     unittest.main()

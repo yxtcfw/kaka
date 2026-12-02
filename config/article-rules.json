@@ -1,6 +1,6 @@
 {
   "schema": "article-rules/v1",
-  "_comment": "A 类规则：只新增不覆盖（newOnly，forceRegenerateNodeIds 为显式例外）；creationGate 要求有 nav 正文或人工稿参考、正文至少 300 字，不满足则不创作；dailyLimit=1 且 dailyCountMode=per-run 表示每次运行最多新增 1 篇。人工稿始终受保护。事实层只来自 nav 详情页正文（唯一可验证事实来源），无素材不写 general 框架文。",
+  "_comment": "A 类规则：一题多稿、新增不覆盖（newOnly=true 时稿件 id 首个为 article-{nodeId}，之后 -2/-3 递增；forceRegenerateNodeIds 仅对 newOnly=false 的旧兼容模式生效）；nodeRotation=true 时按节点现有自动稿数升序轮转，并列从上次节点后一位起（树序环形），避免总喂同一节点，设为 false 回退树序；creationGate 要求有 nav 正文或人工稿参考、正文至少 300 字，不满足则不创作；dailyLimit=1 且 dailyCountMode=per-run 表示每次运行最多新增 1 篇。人工稿始终不被覆盖，但可另起新稿。事实层只来自 nav 详情页正文（唯一可验证事实来源），无素材不写 general 框架文。",
   "factPolicy": "reference-with-gate",
   "noNavPolicy": {
     "allowGeneral": false,
@@ -15,6 +15,7 @@
   "skipNodeIds": [],
   "forceRegenerateNodeIds": [],
   "newOnly": true,
+  "nodeRotation": true,
   "dailyLimit": 1,
   "dailyCountMode": "per-run",
   "creationGate": {

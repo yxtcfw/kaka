@@ -114,6 +114,10 @@ def fetch_bing(
         raw = payload.get("d") if isinstance(payload, dict) else None
         rows = parse_rows(raw, domain=domain, today=day, limit=limit)
         base["rows"] = rows
+        if not rows:
+            # 请求成功但零行：不算协议降级，但必须留痕，否则状态报告看不出
+            # 「站点未验证/未收录」。是否置 degraded 由 provider 层按策略决定。
+            base["reason"] = "Bing 返回 0 行：站点可能未验证/未收录"
         if guard is not None and hasattr(guard, "get_stats"):
             base["guard"] = guard.get_stats()
         else:
