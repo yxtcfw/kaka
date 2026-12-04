@@ -3833,7 +3833,7 @@
         },
         {
           "label": "年龄",
-          "value": "18-30周岁"
+          "value": "18-29周岁"
         },
         {
           "label": "合约",
@@ -3869,7 +3869,7 @@
           },
           {
             "label": "年龄",
-            "value": "18-30周岁",
+            "value": "18-29周岁",
             "tone": "muted"
           }
         ],
@@ -4610,7 +4610,7 @@
         },
         {
           "label": "年龄",
-          "value": "18-30周岁"
+          "value": "18-29周岁"
         },
         {
           "label": "合约",
@@ -4646,7 +4646,7 @@
           },
           {
             "label": "年龄",
-            "value": "18-30周岁",
+            "value": "18-29周岁",
             "tone": "muted"
           }
         ],
@@ -5066,7 +5066,7 @@
         },
         {
           "label": "年龄",
-          "value": "18-30周岁"
+          "value": "18-29周岁"
         },
         {
           "label": "合约",
@@ -5102,7 +5102,7 @@
           },
           {
             "label": "年龄",
-            "value": "18-30周岁",
+            "value": "18-29周岁",
             "tone": "muted"
           }
         ],
@@ -6029,8 +6029,101 @@
           }
         ],
         "blockText": "禁发 4 个地区，其余地区可发"
+      }
+    },
+    {
+      "navId": "api-6240",
+      "title": "联通飞塞卡【39元270G+200分钟】",
+      "summary": "联通 39元270G通用+200分钟通话，通用270G·通话200分钟·年龄18-60岁",
+      "url": "https://web.haokalingqu.com/pdetails?tk=c8570adcb7030e9b&pro=235acbd2e48a2553",
+      "tags": [
+        "联通套餐",
+        "联通",
+        "39元/月",
+        "270G通用",
+        "200分钟"
+      ],
+      "hasPage": true,
+      "keyFacts": [
+        {
+          "label": "月租",
+          "value": "39元/月"
+        },
+        {
+          "label": "通用",
+          "value": "270G"
+        },
+        {
+          "label": "通话",
+          "value": "200分钟"
+        },
+        {
+          "label": "年龄",
+          "value": "18-60周岁"
+        },
+        {
+          "label": "合约",
+          "value": "12个月"
+        },
+        {
+          "label": "配送",
+          "value": "顺丰"
+        },
+        {
+          "label": "激活",
+          "value": "自主激活"
+        },
+        {
+          "label": "禁发",
+          "value": "6地"
+        }
+      ],
+      "sim": {
+        "headline": "¥39/月 · 270G",
+        "price": "¥39",
+        "chips": [
+          {
+            "label": "合约",
+            "value": "12个月",
+            "tone": "amber"
+          },
+          {
+            "label": "通用",
+            "value": "270G",
+            "tone": "brand"
+          },
+          {
+            "label": "通话",
+            "value": "200分钟",
+            "tone": "green"
+          },
+          {
+            "label": "年龄",
+            "value": "18-60周岁",
+            "tone": "muted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "月租费用",
+            "value": "¥39"
+          },
+          {
+            "label": "通用流量",
+            "value": "270G"
+          },
+          {
+            "label": "通话分钟",
+            "value": "200分钟"
+          },
+          {
+            "label": "合约期",
+            "value": "12个月"
+          }
+        ],
+        "blockText": "禁发 6 个地区，其余地区可发"
       },
-      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261201/0b2b4c15d8b446b5bb404b17c634f9e0.jpg"
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261203/3c334174647841d6a2a890dccfd0dace.jpg"
     }
   ]
 }

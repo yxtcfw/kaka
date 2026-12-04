@@ -2,10 +2,10 @@
   "schema": "regions-runtime/v2",
   "summary": {
     "provinceCount": 34,
-    "itemCount": 68,
+    "itemCount": 69,
     "classified": {
       "allowlist": 52,
-      "denylist": 14,
+      "denylist": 15,
       "unknown": 2
     },
     "unclassified": [
@@ -89,12 +89,13 @@
         "api-5827",
         "api-5826",
         "api-5825",
-        "api-6099"
+        "api-6099",
+        "api-6240"
       ],
       "partial": [],
       "availableCount": 1,
       "cityLimitedCount": 0,
-      "blockedCount": 65
+      "blockedCount": 66
     },
     {
       "code": "120000",
@@ -113,7 +114,8 @@
         "api-5470",
         "api-5469",
         "api-6095",
-        "api-6099"
+        "api-6099",
+        "api-6240"
       ],
       "cityLimited": [],
       "blocked": [
@@ -173,7 +175,7 @@
         "api-5825"
       ],
       "partial": [],
-      "availableCount": 12,
+      "availableCount": 13,
       "cityLimitedCount": 0,
       "blockedCount": 54
     },
@@ -192,7 +194,8 @@
         "api-5470",
         "api-5469",
         "api-6095",
-        "api-6099"
+        "api-6099",
+        "api-6240"
       ],
       "cityLimited": [
         {
@@ -271,7 +274,7 @@
         "api-4933",
         "api-3684"
       ],
-      "availableCount": 10,
+      "availableCount": 11,
       "cityLimitedCount": 3,
       "blockedCount": 53
     },
@@ -292,7 +295,8 @@
         "api-5470",
         "api-5469",
         "api-6095",
-        "api-6099"
+        "api-6099",
+        "api-6240"
       ],
       "cityLimited": [],
       "blocked": [
@@ -352,7 +356,7 @@
         "api-5825"
       ],
       "partial": [],
-      "availableCount": 12,
+      "availableCount": 13,
       "cityLimitedCount": 0,
       "blockedCount": 54
     },
@@ -370,7 +374,8 @@
         "api-5470",
         "api-5469",
         "api-6095",
-        "api-6099"
+        "api-6099",
+        "api-6240"
       ],
       "cityLimited": [],
       "blocked": [
@@ -433,7 +438,7 @@
         "api-5825"
       ],
       "partial": [],
-      "availableCount": 9,
+      "availableCount": 10,
       "cityLimitedCount": 0,
       "blockedCount": 57
     },
@@ -446,7 +451,8 @@
         "api-5260",
         "api-4779",
         "api-3684",
-        "api-6099"
+        "api-6099",
+        "api-6240"
       ],
       "cityLimited": [],
       "blocked": [
@@ -514,7 +520,7 @@
         "api-5825"
       ],
       "partial": [],
-      "availableCount": 4,
+      "availableCount": 5,
       "cityLimitedCount": 0,
       "blockedCount": 62
     },
@@ -530,7 +536,8 @@
         "api-3684",
         "api-5470",
         "api-6095",
-        "api-6099"
+        "api-6099",
+        "api-6240"
       ],
       "cityLimited": [],
       "blocked": [
@@ -595,7 +602,7 @@
         "api-5825"
       ],
       "partial": [],
-      "availableCount": 7,
+      "availableCount": 8,
       "cityLimitedCount": 0,
       "blockedCount": 59
     },
@@ -605,7 +612,8 @@
       "short": "黑龙江",
       "slug": "heilongjiang",
       "available": [
-        "api-6099"
+        "api-6099",
+        "api-6240"
       ],
       "cityLimited": [
         {
@@ -683,7 +691,7 @@
       "partial": [
         "api-3684"
       ],
-      "availableCount": 1,
+      "availableCount": 2,
       "cityLimitedCount": 1,
       "blockedCount": 64
     },
@@ -703,173 +711,12 @@
         "api-5470",
         "api-5469",
         "api-6095",
-        "api-6099"
+        "api-6099",
+        "api-6240"
       ],
       "cityLimited": [],
       "blocked": [
         "api-4779",
-        "api-5261",
-        "api-5367",
-        "api-5141",
-        "api-5408",
-        "api-5370",
-        "api-5262",
-        "api-5152",
-        "api-5131",
-        "api-5130",
-        "api-5077",
-        "api-5076",
-        "api-5040",
-        "api-4996",
-        "api-4954",
-        "api-4953",
-        "api-4935",
-        "api-4933",
-        "api-4821",
-        "api-4822",
-        "api-4814",
-        "api-4633",
-        "api-4494",
-        "api-4419",
-        "api-4292",
-        "api-4281",
-        "api-4135",
-        "api-4125",
-        "api-4092",
-        "api-4011",
-        "api-3941",
-        "api-3867",
-        "api-3691",
-        "api-3763",
-        "api-6061",
-        "api-5819",
-        "api-5818",
-        "api-5687",
-        "api-5686",
-        "api-5685",
-        "api-5684",
-        "api-5655",
-        "api-5634",
-        "api-5472",
-        "api-5471",
-        "api-5450",
-        "api-5421",
-        "api-5413",
-        "api-5411",
-        "api-5410",
-        "api-5829",
-        "api-5828",
-        "api-5827",
-        "api-5826",
-        "api-5825"
-      ],
-      "partial": [],
-      "availableCount": 11,
-      "cityLimitedCount": 0,
-      "blockedCount": 55
-    },
-    {
-      "code": "320000",
-      "name": "江苏省",
-      "short": "江苏",
-      "slug": "jiangsu",
-      "available": [
-        "api-5191",
-        "api-5061",
-        "api-5060",
-        "api-4935",
-        "api-5552",
-        "api-5551",
-        "api-5470",
-        "api-5469",
-        "api-6095",
-        "api-6099"
-      ],
-      "cityLimited": [],
-      "blocked": [
-        "api-5260",
-        "api-4779",
-        "api-5261",
-        "api-5367",
-        "api-5141",
-        "api-5408",
-        "api-5370",
-        "api-5262",
-        "api-5152",
-        "api-5131",
-        "api-5130",
-        "api-5077",
-        "api-5076",
-        "api-5040",
-        "api-4996",
-        "api-4954",
-        "api-4953",
-        "api-4933",
-        "api-4821",
-        "api-4822",
-        "api-4814",
-        "api-4633",
-        "api-4494",
-        "api-4419",
-        "api-4292",
-        "api-4281",
-        "api-4135",
-        "api-4125",
-        "api-4092",
-        "api-4011",
-        "api-3941",
-        "api-3867",
-        "api-3691",
-        "api-3763",
-        "api-3684",
-        "api-6061",
-        "api-5819",
-        "api-5818",
-        "api-5687",
-        "api-5686",
-        "api-5685",
-        "api-5684",
-        "api-5655",
-        "api-5634",
-        "api-5472",
-        "api-5471",
-        "api-5450",
-        "api-5421",
-        "api-5413",
-        "api-5411",
-        "api-5410",
-        "api-5829",
-        "api-5828",
-        "api-5827",
-        "api-5826",
-        "api-5825"
-      ],
-      "partial": [],
-      "availableCount": 10,
-      "cityLimitedCount": 0,
-      "blockedCount": 56
-    },
-    {
-      "code": "330000",
-      "name": "浙江省",
-      "short": "浙江",
-      "slug": "zhejiang",
-      "available": [
-        "api-5260",
-        "api-4779",
-        "api-5191",
-        "api-5061",
-        "api-5060",
-        "api-3684",
-        "api-5552",
-        "api-5551",
-        "api-5470",
-        "api-5469",
-        "api-6095",
-        "api-6099"
-      ],
-      "cityLimited": [],
-      "blocked": [
         "api-5261",
         "api-5367",
         "api-5141",
@@ -928,6 +775,170 @@
       "partial": [],
       "availableCount": 12,
       "cityLimitedCount": 0,
+      "blockedCount": 55
+    },
+    {
+      "code": "320000",
+      "name": "江苏省",
+      "short": "江苏",
+      "slug": "jiangsu",
+      "available": [
+        "api-5191",
+        "api-5061",
+        "api-5060",
+        "api-4935",
+        "api-5552",
+        "api-5551",
+        "api-5470",
+        "api-5469",
+        "api-6095",
+        "api-6099",
+        "api-6240"
+      ],
+      "cityLimited": [],
+      "blocked": [
+        "api-5260",
+        "api-4779",
+        "api-5261",
+        "api-5367",
+        "api-5141",
+        "api-5408",
+        "api-5370",
+        "api-5262",
+        "api-5152",
+        "api-5131",
+        "api-5130",
+        "api-5077",
+        "api-5076",
+        "api-5040",
+        "api-4996",
+        "api-4954",
+        "api-4953",
+        "api-4933",
+        "api-4821",
+        "api-4822",
+        "api-4814",
+        "api-4633",
+        "api-4494",
+        "api-4419",
+        "api-4292",
+        "api-4281",
+        "api-4135",
+        "api-4125",
+        "api-4092",
+        "api-4011",
+        "api-3941",
+        "api-3867",
+        "api-3691",
+        "api-3763",
+        "api-3684",
+        "api-6061",
+        "api-5819",
+        "api-5818",
+        "api-5687",
+        "api-5686",
+        "api-5685",
+        "api-5684",
+        "api-5655",
+        "api-5634",
+        "api-5472",
+        "api-5471",
+        "api-5450",
+        "api-5421",
+        "api-5413",
+        "api-5411",
+        "api-5410",
+        "api-5829",
+        "api-5828",
+        "api-5827",
+        "api-5826",
+        "api-5825"
+      ],
+      "partial": [],
+      "availableCount": 11,
+      "cityLimitedCount": 0,
+      "blockedCount": 56
+    },
+    {
+      "code": "330000",
+      "name": "浙江省",
+      "short": "浙江",
+      "slug": "zhejiang",
+      "available": [
+        "api-5260",
+        "api-4779",
+        "api-5191",
+        "api-5061",
+        "api-5060",
+        "api-3684",
+        "api-5552",
+        "api-5551",
+        "api-5470",
+        "api-5469",
+        "api-6095",
+        "api-6099",
+        "api-6240"
+      ],
+      "cityLimited": [],
+      "blocked": [
+        "api-5261",
+        "api-5367",
+        "api-5141",
+        "api-5408",
+        "api-5370",
+        "api-5262",
+        "api-5152",
+        "api-5131",
+        "api-5130",
+        "api-5077",
+        "api-5076",
+        "api-5040",
+        "api-4996",
+        "api-4954",
+        "api-4953",
+        "api-4935",
+        "api-4933",
+        "api-4821",
+        "api-4822",
+        "api-4814",
+        "api-4633",
+        "api-4494",
+        "api-4419",
+        "api-4292",
+        "api-4281",
+        "api-4135",
+        "api-4125",
+        "api-4092",
+        "api-4011",
+        "api-3941",
+        "api-3867",
+        "api-3691",
+        "api-3763",
+        "api-6061",
+        "api-5819",
+        "api-5818",
+        "api-5687",
+        "api-5686",
+        "api-5685",
+        "api-5684",
+        "api-5655",
+        "api-5634",
+        "api-5472",
+        "api-5471",
+        "api-5450",
+        "api-5421",
+        "api-5413",
+        "api-5411",
+        "api-5410",
+        "api-5829",
+        "api-5828",
+        "api-5827",
+        "api-5826",
+        "api-5825"
+      ],
+      "partial": [],
+      "availableCount": 13,
+      "cityLimitedCount": 0,
       "blockedCount": 54
     },
     {
@@ -950,7 +961,8 @@
         "api-5470",
         "api-5469",
         "api-6095",
-        "api-6099"
+        "api-6099",
+        "api-6240"
       ],
       "cityLimited": [
         {
@@ -1014,7 +1026,7 @@
       "partial": [
         "api-4494"
       ],
-      "availableCount": 15,
+      "availableCount": 16,
       "cityLimitedCount": 1,
       "blockedCount": 50
     },
@@ -1033,7 +1045,8 @@
         "api-5470",
         "api-5469",
         "api-6095",
-        "api-6099"
+        "api-6099",
+        "api-6240"
       ],
       "cityLimited": [
         {
@@ -1117,7 +1130,7 @@
         "api-3684",
         "api-6061"
       ],
-      "availableCount": 10,
+      "availableCount": 11,
       "cityLimitedCount": 4,
       "blockedCount": 52
     },
@@ -1200,14 +1213,15 @@
         "api-5828",
         "api-5827",
         "api-5826",
-        "api-5825"
+        "api-5825",
+        "api-6240"
       ],
       "partial": [
         "api-5260"
       ],
       "availableCount": 15,
       "cityLimitedCount": 1,
-      "blockedCount": 50
+      "blockedCount": 51
     },
     {
       "code": "370000",
@@ -1235,7 +1249,8 @@
         "api-5470",
         "api-5469",
         "api-6095",
-        "api-6099"
+        "api-6099",
+        "api-6240"
       ],
       "cityLimited": [
         {
@@ -1313,7 +1328,7 @@
         "api-3867",
         "api-3684"
       ],
-      "availableCount": 21,
+      "availableCount": 22,
       "cityLimitedCount": 5,
       "blockedCount": 40
     },
@@ -1400,7 +1415,8 @@
         "api-5410",
         "api-5829",
         "api-5828",
-        "api-5825"
+        "api-5825",
+        "api-6240"
       ],
       "partial": [
         "api-5827",
@@ -1408,7 +1424,7 @@
       ],
       "availableCount": 11,
       "cityLimitedCount": 2,
-      "blockedCount": 53
+      "blockedCount": 54
     },
     {
       "code": "420000",
@@ -1429,7 +1445,8 @@
         "api-5469",
         "api-5450",
         "api-6095",
-        "api-6099"
+        "api-6099",
+        "api-6240"
       ],
       "cityLimited": [
         {
@@ -1509,7 +1526,7 @@
         "api-5828",
         "api-5825"
       ],
-      "availableCount": 14,
+      "availableCount": 15,
       "cityLimitedCount": 4,
       "blockedCount": 48
     },
@@ -1533,7 +1550,8 @@
         "api-5470",
         "api-5469",
         "api-6095",
-        "api-6099"
+        "api-6099",
+        "api-6240"
       ],
       "cityLimited": [],
       "blocked": [
@@ -1590,7 +1608,7 @@
         "api-5825"
       ],
       "partial": [],
-      "availableCount": 15,
+      "availableCount": 16,
       "cityLimitedCount": 0,
       "blockedCount": 51
     },
@@ -1611,7 +1629,8 @@
         "api-5470",
         "api-5469",
         "api-6095",
-        "api-6099"
+        "api-6099",
+        "api-6240"
       ],
       "cityLimited": [],
       "blocked": [
@@ -1671,7 +1690,7 @@
         "api-5825"
       ],
       "partial": [],
-      "availableCount": 12,
+      "availableCount": 13,
       "cityLimitedCount": 0,
       "blockedCount": 54
     },
@@ -1695,7 +1714,8 @@
         "api-5470",
         "api-5469",
         "api-6095",
-        "api-6099"
+        "api-6099",
+        "api-6240"
       ],
       "cityLimited": [],
       "blocked": [
@@ -1752,7 +1772,7 @@
         "api-5825"
       ],
       "partial": [],
-      "availableCount": 15,
+      "availableCount": 16,
       "cityLimitedCount": 0,
       "blockedCount": 51
     },
@@ -1773,7 +1793,8 @@
         "api-5470",
         "api-5469",
         "api-6095",
-        "api-6099"
+        "api-6099",
+        "api-6240"
       ],
       "cityLimited": [],
       "blocked": [
@@ -1833,7 +1854,7 @@
         "api-5825"
       ],
       "partial": [],
-      "availableCount": 12,
+      "availableCount": 13,
       "cityLimitedCount": 0,
       "blockedCount": 54
     },
@@ -1859,7 +1880,8 @@
         "api-5469",
         "api-6095",
         "api-5829",
-        "api-6099"
+        "api-6099",
+        "api-6240"
       ],
       "cityLimited": [],
       "blocked": [
@@ -1914,7 +1936,7 @@
         "api-5825"
       ],
       "partial": [],
-      "availableCount": 17,
+      "availableCount": 18,
       "cityLimitedCount": 0,
       "blockedCount": 49
     },
@@ -1938,7 +1960,8 @@
         "api-5470",
         "api-5469",
         "api-6095",
-        "api-6099"
+        "api-6099",
+        "api-6240"
       ],
       "cityLimited": [
         {
@@ -2027,7 +2050,7 @@
         "api-5472",
         "api-5421"
       ],
-      "availableCount": 15,
+      "availableCount": 16,
       "cityLimitedCount": 6,
       "blockedCount": 45
     },
@@ -2050,7 +2073,8 @@
         "api-5470",
         "api-5469",
         "api-6095",
-        "api-6099"
+        "api-6099",
+        "api-6240"
       ],
       "cityLimited": [],
       "blocked": [
@@ -2108,7 +2132,7 @@
         "api-5825"
       ],
       "partial": [],
-      "availableCount": 14,
+      "availableCount": 15,
       "cityLimitedCount": 0,
       "blockedCount": 52
     },
@@ -2199,7 +2223,8 @@
         "api-5827",
         "api-5826",
         "api-5825",
-        "api-6099"
+        "api-6099",
+        "api-6240"
       ],
       "partial": [
         "api-4779",
@@ -2208,7 +2233,7 @@
       ],
       "availableCount": 11,
       "cityLimitedCount": 3,
-      "blockedCount": 52
+      "blockedCount": 53
     },
     {
       "code": "540000",
@@ -2283,12 +2308,13 @@
         "api-5827",
         "api-5826",
         "api-5825",
-        "api-6099"
+        "api-6099",
+        "api-6240"
       ],
       "partial": [],
       "availableCount": 0,
       "cityLimitedCount": 0,
-      "blockedCount": 66
+      "blockedCount": 67
     },
     {
       "code": "610000",
@@ -2312,7 +2338,8 @@
         "api-5411",
         "api-5410",
         "api-6095",
-        "api-6099"
+        "api-6099",
+        "api-6240"
       ],
       "cityLimited": [],
       "blocked": [
@@ -2367,7 +2394,7 @@
         "api-5825"
       ],
       "partial": [],
-      "availableCount": 17,
+      "availableCount": 18,
       "cityLimitedCount": 0,
       "blockedCount": 49
     },
@@ -2390,7 +2417,8 @@
         "api-5470",
         "api-5469",
         "api-6095",
-        "api-6099"
+        "api-6099",
+        "api-6240"
       ],
       "cityLimited": [],
       "blocked": [
@@ -2448,7 +2476,7 @@
         "api-5825"
       ],
       "partial": [],
-      "availableCount": 14,
+      "availableCount": 15,
       "cityLimitedCount": 0,
       "blockedCount": 52
     },
@@ -2469,7 +2497,8 @@
         "api-5470",
         "api-5469",
         "api-6095",
-        "api-6099"
+        "api-6099",
+        "api-6240"
       ],
       "cityLimited": [],
       "blocked": [
@@ -2529,7 +2558,7 @@
         "api-5825"
       ],
       "partial": [],
-      "availableCount": 12,
+      "availableCount": 13,
       "cityLimitedCount": 0,
       "blockedCount": 54
     },
@@ -2550,7 +2579,8 @@
         "api-5470",
         "api-5469",
         "api-6095",
-        "api-6099"
+        "api-6099",
+        "api-6240"
       ],
       "cityLimited": [],
       "blocked": [
@@ -2610,7 +2640,7 @@
         "api-5825"
       ],
       "partial": [],
-      "availableCount": 12,
+      "availableCount": 13,
       "cityLimitedCount": 0,
       "blockedCount": 54
     },
@@ -2693,14 +2723,15 @@
         "api-5827",
         "api-5826",
         "api-5825",
-        "api-6099"
+        "api-6099",
+        "api-6240"
       ],
       "partial": [
         "api-3684"
       ],
       "availableCount": 1,
       "cityLimitedCount": 1,
-      "blockedCount": 64
+      "blockedCount": 65
     },
     {
       "code": "710000",
@@ -2721,7 +2752,8 @@
         "api-5470",
         "api-5469",
         "api-6095",
-        "api-6099"
+        "api-6099",
+        "api-6240"
       ],
       "cityLimited": [],
       "blocked": [
@@ -2779,7 +2811,7 @@
         "api-5825"
       ],
       "partial": [],
-      "availableCount": 14,
+      "availableCount": 15,
       "cityLimitedCount": 0,
       "blockedCount": 52
     },
@@ -2802,7 +2834,8 @@
         "api-5470",
         "api-5469",
         "api-6095",
-        "api-6099"
+        "api-6099",
+        "api-6240"
       ],
       "cityLimited": [],
       "blocked": [
@@ -2860,7 +2893,7 @@
         "api-5825"
       ],
       "partial": [],
-      "availableCount": 14,
+      "availableCount": 15,
       "cityLimitedCount": 0,
       "blockedCount": 52
     },
@@ -2883,7 +2916,8 @@
         "api-5470",
         "api-5469",
         "api-6095",
-        "api-6099"
+        "api-6099",
+        "api-6240"
       ],
       "cityLimited": [],
       "blocked": [
@@ -2941,7 +2975,7 @@
         "api-5825"
       ],
       "partial": [],
-      "availableCount": 14,
+      "availableCount": 15,
       "cityLimitedCount": 0,
       "blockedCount": 52
     }
