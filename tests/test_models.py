@@ -323,6 +323,60 @@ class TestRotation(unittest.TestCase):
             self.assertTrue(out["ok"])
             self.assertEqual([m for m, _ in calls], ["m1", "m2"])
 
+    def test_empty_content_falls_back_to_next_model(self):
+        """empty_content 是 model 级错误：首个模型返回空正文时自动换下一个模型。
+
+        这是云端自动创作的关键防线——单模型配置下 empty_content 会直接
+        model_unavailable，导致当天零创作。
+        """
+        calls = []
+
+        def _empty_first_factory(_calls):
+            class Scripted:
+                def __init__(self, api_key=None, model=None, config=None, **_kw):
+                    self.api_key, self.model = api_key, model
+
+                def complete(self, messages, schema=None, max_tokens=None):
+                    _calls.append(self.model)
+                    if self.model == "m-empty":
+                        raise ModelError("empty model content", code="empty_content", kind="model")
+                    return {"title": "ok"}, {"provider": "scripted", "model": self.model}
+
+            return Scripted
+
+        with _TmpRoot() as root:
+            out = generate([], _cfg(_provider("p1", models=("m-empty", "m-good"),
+                                              env="TEST_API_KEYS")),
+                           env={"TEST_API_KEYS": "key1"}, root=root,
+                           extra_models={"p1": _empty_first_factory(calls)})
+            self.assertTrue(out["ok"], out)
+            self.assertEqual(calls, ["m-empty", "m-good"])
+            self.assertEqual(out["meta"]["model"], "m-good")
+            self.assertIn("empty_content", json.dumps(out["meta"]["attempts"]))
+
+    def test_empty_content_single_model_yields_unavailable(self):
+        """回归防线：单模型配置下 empty_content 确实失败，证明双模型配置是必要的。"""
+        calls = []
+
+        def _always_empty(_calls):
+            class Scripted:
+                def __init__(self, api_key=None, model=None, config=None, **_kw):
+                    self.model = model
+
+                def complete(self, messages, schema=None, max_tokens=None):
+                    _calls.append(self.model)
+                    raise ModelError("empty model content", code="empty_content", kind="model")
+
+            return Scripted
+
+        with _TmpRoot() as root:
+            out = generate([], _cfg(_provider("p1", models=("m-only",), env="TEST_API_KEYS")),
+                           env={"TEST_API_KEYS": "key1"}, root=root,
+                           extra_models={"p1": _always_empty(calls)})
+            self.assertFalse(out["ok"])
+            self.assertEqual(out["error"], "model_unavailable")
+            self.assertEqual(calls, ["m-only"])
+
     def test_missing_keys_skips_provider(self):
         calls = []
         with _TmpRoot() as root:
@@ -465,14 +519,18 @@ class TestOpenAICompat(unittest.TestCase):
 
 
 class TestRealModelConfig(unittest.TestCase):
-    def test_openrouter_uses_official_free_router_only(self):
+    def test_openrouter_keeps_primary_and_fallback_models(self):
+        """empty_content 会换下一个模型：配置必须至少两个模型，主模型实测稳定优先。"""
         cfg = json.loads((REPO / "config" / "model.config.json").read_text(encoding="utf-8"))
         primary = next(p for p in cfg["providers"] if p.get("id") == "openrouter")
-        self.assertEqual(primary["models"], ["openrouter/free"])
+        self.assertEqual(primary["models"],
+                         ["baidu/ernie-5.5-flash-preview:free", "openrouter/free"])
+        self.assertGreaterEqual(len(primary["models"]), 2,
+                                "单模型配置会让 empty_content 直接导致当天零创作")
         self.assertTrue(primary.get("structuredOutputs"))
         m = OpenRouterModel(config=primary)
         payload = m.payload([], schema={"type": "object", "properties": {}})
-        self.assertEqual(payload["model"], "openrouter/free")
+        self.assertEqual(payload["model"], "baidu/ernie-5.5-flash-preview:free")
         self.assertEqual(payload["response_format"]["type"], "json_schema")
         self.assertEqual(payload["provider"], {"require_parameters": True})
 

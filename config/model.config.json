@@ -1,6 +1,6 @@
 {
   "schemaVersion": "model.config/v1",
-  "_comment": "A 类规则骨架：默认 mock（零 key 零网络）。key 不写此文件——云端由 GitHub Actions secrets 注入、本地由环境变量提供，代码统一读 os.environ。OpenRouter 只用官方 Free Models Router（openrouter/free），按官方要求单独列出以保持零计费；响应 model 回传实际命中模型。API 端点不走网页 guard，配额由 cooldownSec + keypad 控制。",
+  "_comment": "A 类规则骨架：默认 mock（零 key 零网络）。key 不写此文件——云端由 GitHub Actions secrets 注入、本地由环境变量提供，代码统一读 os.environ。OpenRouter 按 [主模型, 兜底] 顺序配置：ernie free 优先，官方 Free Models Router（openrouter/free）兜底，均零计费。empty_content 属 model 级错误，keypad 自动换下一个模型，故必须保留至少两个模型避免单次空内容导致当天零创作；响应 model 回传实际命中模型。API 端点不走网页 guard，配额由 cooldownSec + keypad 控制。",
   "defaultProvider": "mock",
   "maxCallsPerRun": 1,
   "cooldownSec": 900,
@@ -23,11 +23,11 @@
       "keysEnv": "OPENROUTER_API_KEYS",
       "structuredOutputs": true,
       "schemaName": "article_bundle",
-      "models": ["openrouter/free"],
+      "models": ["baidu/ernie-5.5-flash-preview:free", "openrouter/free"],
       "timeoutSec": 120,
       "maxTokens": 8000,
       "jsonMode": true,
-      "note": "主选：官方 Free Models Router（openrouter/free），自动从免费池按能力筛选模型并保持零计费；结构化输出走 response_format + provider.require_parameters；响应 model 字段回传实际命中模型；密钥支持多条轮换（JSON 数组/逗号/换行）"
+      "note": "主选 baidu/ernie-5.5-flash-preview:free（12-02 实测稳定），兜底官方 Free Models Router（openrouter/free）；两者均零计费。empty_content 为 model 级错误，keypad 自动换下一模型，故至少保留两个模型。结构化输出走 response_format + provider.require_parameters；响应 model 字段回传实际命中模型；密钥支持多条轮换（JSON 数组/逗号/换行）"
     },
     {
       "id": "deepseek",

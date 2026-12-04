@@ -228,11 +228,14 @@ def write_pages(root: Any, target: Path, report: dict, views: dict,
         items = views.get(key) or []
         if not items:
             continue
+        rank_note = str(spec.get("note") or "")
+        rank_title = str(spec.get("title") or slug)
         params = {
-            "title": str(spec.get("title") or slug),
+            "title": rank_title,
             "layout": str(spec.get("layout") or "rank"),
             "url": f"{url_prefix}{slug}/",
-            "rankNote": str(spec.get("note") or ""),
+            "description": rank_note or f"{rank_title}：按已核对套餐的客观参数排序。",
+            "rankNote": rank_note,
             "items": items,
             "rankNav": rank_nav,
             "rankSlug": slug,

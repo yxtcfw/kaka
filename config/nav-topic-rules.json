@@ -1,0 +1,24 @@
+{
+  "schema": "rules/nav-topic-link/v1",
+  "_comment": "A 类规则（人工可审阅）：nav 卡片↔问题树自动关联。featureTerms 为高精度特征词，按 tree concept 的 altLabel/keywords 语义提炼；必须命中至少一项才允许写入 topic: 标签，防止‘通用流量/销户方式’这类每页都有的转录字段造成全量误关联。scoreWeights 决定每主题 topN 排序：标题/summary/tags 命中权重高于正文，价格与流量数字同 concept keywords 对齐时加分。claim-risk 在高精度词上零命中，脚本只报告、不关联、不伪造。规则只增不删标签，已有 topic: 标签一律保留。",
+  "topN": 3,
+  "minFeatureHits": 1,
+  "scoreWeights": {
+    "surface": 4,
+    "body": 2,
+    "price": 2,
+    "data": 2
+  },
+  "featureTerms": {
+    "topic:claim-risk": ["低价", "套路", "靠谱", "真的吗", "骗局"],
+    "topic:entry": ["办理入口", "办理官网", "正规渠道", "哪里办理"],
+    "topic:eligibility": ["年龄要求", "身份证", "办理条件", "年龄限制"],
+    "topic:apply-procedure": ["办理流程", "办理方式", "激活方式", "审核"],
+    "topic:operators": ["移动", "联通", "电信", "广电"],
+    "topic:plan-validity": ["长期", "永久", "不换号", "合约期限", "号码保留"],
+    "topic:pricing": ["月租", "资费", "收费", "多少钱"],
+    "topic:usage-troubleshoot": ["销户", "注销", "不够用", "不一致", "接入点"],
+    "topic:spec-params": ["通用流量", "全国通用", "无限流量", "定向流量", "多少流量"]
+  },
+  "reportPath": "reports/nav-topics.json"
+}

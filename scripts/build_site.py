@@ -115,6 +115,7 @@ def _write_generated(root: Path, report: dict, *, with_categories: bool = False)
 
     articles = ((load_json(root / "data" / "articles.json", {}) or {}).get("articles") or [])
     list_rows: list[dict] = []
+    jsonld_pages: dict[str, dict] = {}
     for article in articles:
         if not isinstance(article, dict) or not article.get("id"):
             continue
@@ -124,20 +125,35 @@ def _write_generated(root: Path, report: dict, *, with_categories: bool = False)
         display_date = str(article.get("generatedAt") or "")[:10]
         labels = _question_labels(root, question_ids)
         nav_links = _article_nav_links(root, article)
+        article_title = str(article.get("title") or article_id)
+        card_desc = str(article.get("cardDesc") or "")
+        # SEO：每页独立 description（cardDesc 真值，无则 questionLabels 摘要，均不造数字）。
+        seo_desc = _seo_description(card_desc, "；".join(x["label"] for x in labels[:2]))
         params = {
-            "title": str(article.get("title") or article_id),
+            "title": article_title,
             "layout": "single",
             "articleId": article_id,
             "url": f"/articles/{article_id}/",
+            "description": seo_desc,
             "questionId": question_ids,
             "questionLabels": labels,
-            "cardDesc": str(article.get("cardDesc") or ""),
+            "cardDesc": card_desc,
             "navLinks": nav_links,
             "origin": str(article.get("origin") or ""),
             # 用非保留键 updatedOn，避免 Hugo 把 date 当保留字段解析成完整时间戳。
             "updatedOn": display_date,
             "hasHeadings": _has_headings(body),
         }
+        if display_date:
+            # sitemap 的 lastmod 用此非保留字段，避免 date 保留字段破坏排序。
+            params["seoModified"] = display_date
+        article_ld = _article_jsonld(article, _site_base_url(root), display_date)
+        breadcrumb = _breadcrumb_jsonld(
+            [("首页", "/"), ("全部文章", "/articles/"), (article_title, f"/articles/{article_id}/")],
+            _site_base_url(root))
+        combined = _graph_jsonld(article_ld, breadcrumb)
+        if combined and jsonld_pages is not None:
+            jsonld_pages[f"/articles/{article_id}/"] = combined
         page = target / "articles" / f"{article_id}.md"
         page.write_text(_front_matter(params) + "\n" + body + "\n", encoding="utf-8")
         # 列表派生行（B 类）：日期截断/标签/入口数全部构建期算好，列表页只读。
@@ -161,7 +177,8 @@ def _write_generated(root: Path, report: dict, *, with_categories: bool = False)
     # 文章列表页：Hugo 用 .Site.RegularPages（section=articles）渲染，倒序取用。
     arts_dir = target / "articles"
     (arts_dir / "_index.md").write_text(
-        _front_matter({"title": "全部文章", "layout": "bloglist", "url": "/articles/"}) + "\n",
+        _front_matter({"title": "全部文章", "layout": "bloglist", "url": "/articles/",
+                       "description": "按问题类整理的流量卡选购文章，结论只依据已核对的官方详情。"}) + "\n",
         encoding="utf-8",
     )
     report["generatedArticleList"] = True
@@ -176,7 +193,6 @@ def _write_generated(root: Path, report: dict, *, with_categories: bool = False)
     stale_home = target / "_index.md"
     if stale_home.exists():
         stale_home.unlink()
-    jsonld_pages: dict[str, dict] = {}
     if home_ld:
         jsonld_pages["/"] = home_ld
     # B 类运行时数据：由构建期按 data/ 真实数据算好，Hugo 只读，不写人工 content/_index.md。
@@ -220,7 +236,8 @@ def _write_generated(root: Path, report: dict, *, with_categories: bool = False)
         status_dir = target / "status"
         status_dir.mkdir(parents=True, exist_ok=True)
         (status_dir / "_index.md").write_text(
-            _front_matter({"title": "运行状态", "layout": "status", "url": "/status/"}) + "\n",
+            _front_matter({"title": "运行状态", "layout": "status", "url": "/status/",
+                           "description": "产线运行状态与阶段记录（内部运维页）。"}) + "\n",
             encoding="utf-8",
         )
         report["generatedStatus"] = True
@@ -407,10 +424,15 @@ def _write_nav_pages(root: Path, target: Path, report: dict,
         outbound = str(nav.get("url") or "")
         tags = [str(t) for t in (nav.get("tags") or []) if str(t).strip()]
         related_nav = _related_nav_views(cards or [], nav_id, tags[0] if tags else "")
+        nav_title = str(nav.get("title") or nav_id)
+        nav_summary = str(nav.get("summary") or "")
+        nav_date = _seo_date(page.get("checkedAt"), page.get("verifiedAt"))
         params = {
-            "title": str(nav.get("title") or nav_id),
+            "title": nav_title,
             "layout": "nav",
             "url": f"/nav/{nav_id}/",
+            "description": _seo_description(nav_summary, f"{nav_title}的资费、流量与办理限制核对。"),
+            **({"seoModified": nav_date} if nav_date else {}),
             "navId": nav_id,
             "outbound": outbound,
             "rel": "sponsored nofollow noopener",
@@ -491,6 +513,78 @@ def _ledger_stats(root: Path) -> dict:
         "minPrice": (f"{min(prices):g}" if prices else ""),
         "lastChecked": dates[-1] if dates else "",
     }
+
+
+def _seo_date(*values: Any) -> str:
+    """从真实字段取首个 YYYY-MM-DD；无真实日期返回空串（不填构建日、不造时间）。"""
+    for value in values:
+        text = str(value or "")[:10]
+        if re.match(r"^\d{4}-\d{2}-\d{2}$", text):
+            return text
+    return ""
+
+
+def _detail_dates(root: Path) -> dict[str, str]:
+    """navId → 详情最后核对日期（只取 checkedAt/verifiedAt 真实字段）。"""
+    details = ((load_json(root / "data" / "nav-details.json", {}) or {}).get("pages") or [])
+    out: dict[str, str] = {}
+    for page in details:
+        if not isinstance(page, dict) or not page.get("navId"):
+            continue
+        date = _seo_date(page.get("checkedAt"), page.get("verifiedAt"))
+        if date:
+            out[str(page["navId"])] = date
+    return out
+
+
+def _seo_description(primary: Any, fallback: Any = "") -> str:
+    """SEO 描述只取真实字段：主字段为空才退到次字段，都不为空串（由 head 回退站点描述）。"""
+    return str(primary or "").strip() or str(fallback or "").strip()
+
+
+def _breadcrumb_jsonld(items: list[tuple[str, str]], base_url: str) -> dict:
+    """面包屑结构化数据：name/url 都由真实页面路径生成，零网络零推断。"""
+    return {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": idx, "name": name,
+             "item": f"{base_url.rstrip('/')}{path}"}
+            for idx, (name, path) in enumerate(items, start=1)
+        ],
+    }
+
+
+def _article_jsonld(article: dict, base_url: str, display_date: str) -> dict | None:
+    """文章页 Article JSON-LD；只取真实标题/日期/摘要，缺字段如实省略。"""
+    article_id = str(article.get("id") or "")
+    headline = str(article.get("title") or "")
+    if not article_id or not headline:
+        return None
+    url = f"{base_url.rstrip('/')}/articles/{article_id}/"
+    ld: dict[str, object] = {
+        "@type": "Article",
+        "headline": headline,
+        "mainEntityOfPage": url,
+        "inLanguage": "zh-CN",
+    }
+    if display_date:
+        ld["datePublished"] = display_date
+        ld["dateModified"] = display_date
+    desc = _seo_description(article.get("cardDesc"))
+    if desc:
+        ld["description"] = desc
+    return ld
+
+
+def _graph_jsonld(*objects: dict | None) -> dict | None:
+    """同页多个结构化对象合并为 @graph；只有一个对象时原样返回。"""
+    items = [obj for obj in objects if isinstance(obj, dict) and obj]
+    if not items:
+        return None
+    if len(items) == 1:
+        return items[0] if "@context" in items[0] else {
+            "@context": "https://schema.org", **items[0]}
+    return {"@context": "https://schema.org", "@graph": items}
 
 
 def _product_jsonld(nav: dict, tags: list[str]) -> dict | None:
@@ -735,10 +829,16 @@ def _write_rank_pages(root: Path, target: Path, report: dict,
         if not matched:
             continue
         topic_dir.mkdir(parents=True, exist_ok=True)
+        topic_title = str(concept.get("prefLabel") or qid)
+        topic_note = str(concept.get("definition") or "")
+        topic_dates = [_seo_date(a.get("generatedAt")) for a in matched if isinstance(a, dict)]
+        topic_dates = [d for d in topic_dates if d]
         params = {
-            "title": str(concept.get("prefLabel") or qid),
+            "title": topic_title,
             "layout": "topic", "url": f"/topics/{qid}/",
-            "topicNote": str(concept.get("definition") or ""),
+            "description": _seo_description(topic_note, f"{topic_title}的常见问题与核对要点。"),
+            **({"seoModified": max(topic_dates)} if topic_dates else {}),
+            "topicNote": topic_note,
             "topicId": qid,
             "articles": [{"id": str(a.get("id")), "title": str(a.get("title") or a.get("id")),
                           "url": f"/articles/{a.get('id')}/",
@@ -789,10 +889,13 @@ def _write_region_pages(root: Path, target: Path, report: dict,
         if not available_ids and not city_limited and not blocked_ids:
             continue  # 不生成空壳页
         slug = str(prov["slug"])
+        region_title = f"{prov.get('short') or prov.get('name') or slug}可办理套餐"
         params = {
-            "title": f"{prov.get('short') or prov.get('name') or slug}可办理套餐",
+            "title": region_title,
             "layout": "region",
             "url": f"/regions/{slug}/",
+            "description": _seo_description(
+                disclaimer, f"{region_title}：按官方详情整理的可办理范围与限制。"),
             "regionName": str(prov.get("name") or ""),
             "regionShort": str(prov.get("short") or prov.get("name") or ""),
             "regionSlug": slug,

@@ -1122,5 +1122,91 @@ class SeoTests(unittest.TestCase):
         self.assertNotIn("range .Site.RegularPages", sitemap)
 
 
+class SeoOptimizationTests(unittest.TestCase):
+    """批次 AH SEO 优化：独立描述、sitemap 时间/去重、og:image、robots、JSON-LD。"""
+
+    def test_head_exposes_og_image_and_status_noindex(self):
+        head = (REPO / "layouts" / "partials" / "head.html").read_text(encoding="utf-8")
+        self.assertIn('property="og:image"', head)
+        self.assertIn('name="twitter:image"', head)
+        self.assertIn('.Params.image', head)
+        self.assertIn('noindex,follow', head)
+        self.assertIn('eq .RelPermalink "/status/"', head)
+
+    def test_sitemap_uses_seo_modified_and_dedup(self):
+        sitemap = (REPO / "layouts" / "sitemap.xml").read_text(encoding="utf-8")
+        self.assertIn('.Params.seoModified', sitemap)
+        self.assertNotIn('.Lastmod.Format', sitemap)
+        self.assertIn('isset $seen .RelPermalink', sitemap)
+        self.assertIn('hasPrefix .RelPermalink "/status/"', sitemap)
+        self.assertIn('<lastmod>', sitemap)
+
+    def test_robots_template_declares_sitemap(self):
+        robots = (REPO / "layouts" / "robots.txt").read_text(encoding="utf-8")
+        self.assertIn('User-agent: *', robots)
+        self.assertIn('Sitemap: {{ .Site.BaseURL }}sitemap.xml', robots)
+        self.assertIn('Disallow: /generated/', robots)
+
+    def test_seo_helpers_only_use_real_dates(self):
+        self.assertEqual(build_site._seo_date("2026-12-04T10:00:00Z"), "2026-12-04")
+        self.assertEqual(build_site._seo_date("", "bad-date", None), "")
+        # 真实仓 nav-details 无日期字段 → 如实返回空，不伪造构建日。
+        self.assertEqual(build_site._detail_dates(REPO), {})
+        # 临时样本验证有真实字段时才提取。
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "data").mkdir()
+            (root / "data" / "nav-details.json").write_text(json.dumps({
+                "pages": [{"navId": "n1", "checkedAt": "2026-12-01T10:00:00Z"},
+                          {"navId": "n2", "verifiedAt": "2026-12-03"},
+                          {"navId": "n3"}]}, ensure_ascii=False), encoding="utf-8")
+            dates = build_site._detail_dates(root)
+            self.assertEqual(dates, {"n1": "2026-12-01", "n2": "2026-12-03"})
+
+    def test_article_jsonld_and_breadcrumb_from_real_fields(self):
+        article = {"id": "article-x", "title": "测试文章", "cardDesc": "要点"}
+        ld = build_site._article_jsonld(article, "https://example.com/", "2026-12-04")
+        self.assertEqual(ld["@type"], "Article")
+        self.assertEqual(ld["headline"], "测试文章")
+        self.assertEqual(ld["datePublished"], "2026-12-04")
+        self.assertEqual(ld["dateModified"], "2026-12-04")
+        self.assertEqual(ld["description"], "要点")
+        self.assertEqual(ld["mainEntityOfPage"], "https://example.com/articles/article-x/")
+        self.assertEqual(build_site._article_jsonld({}, "https://example.com/", ""), None)
+        crumb = build_site._breadcrumb_jsonld(
+            [("首页", "/"), ("全部文章", "/articles/")], "https://example.com/")
+        self.assertEqual(crumb["@type"], "BreadcrumbList")
+        self.assertEqual([x["position"] for x in crumb["itemListElement"]], [1, 2])
+
+    def test_graph_jsonld_merges_multiple_objects(self):
+        one = build_site._graph_jsonld({"@type": "Article"})
+        self.assertEqual(one["@type"], "Article")
+        self.assertEqual(one["@context"], "https://schema.org")
+        many = build_site._graph_jsonld({"@type": "Article"}, {"@type": "BreadcrumbList"})
+        self.assertEqual(len(many["@graph"]), 2)
+        self.assertIsNone(build_site._graph_jsonld(None))
+
+    def test_write_generated_injects_description_and_article_jsonld(self):
+        root = make_root(with_nav=True)
+        report = {}
+        build_site._write_generated(root, report)
+        doc = json.loads((root / "data" / "jsonld-runtime.json").read_text(encoding="utf-8"))
+        # 首页仍为 ItemList（不破坏原契约）；文章页新增 Article+Breadcrumb @graph。
+        self.assertEqual(doc["pages"]["/"]["@type"], "ItemList")
+        article_pages = [k for k in doc["pages"] if k.startswith("/articles/article")]
+        self.assertTrue(article_pages, "应至少有一篇详情页 JSON-LD")
+        ld = doc["pages"][article_pages[0]]
+        self.assertIn("@graph", ld)
+        types = [x["@type"] for x in ld["@graph"]]
+        self.assertIn("Article", types)
+        self.assertIn("BreadcrumbList", types)
+        # 文章 front matter 含独立 description。
+        article_mds = [p for p in (root / "content" / "generated" / "articles").glob("*.md")
+                       if not p.name.startswith("_")]
+        self.assertTrue(article_mds)
+        self.assertIn('description: "卡片描述"', article_mds[0].read_text(encoding="utf-8"))
+
+
 if __name__ == "__main__":
     unittest.main()
