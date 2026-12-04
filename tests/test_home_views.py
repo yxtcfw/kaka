@@ -91,20 +91,69 @@ class HomeViewsTests(unittest.TestCase):
         self.assertEqual(report["homeUnclassifiedCount"], 1)
         self.assertEqual(report["homeFeaturedCount"], 1)
 
+    def _write_collections(self, root, cards):
+        report = {}
+        home = V._write_home_runtime(root, report, cards)
+        jsonld = {}
+        V._write_collection_pages(root, root / "content", report, cards=cards,
+                                  front_matter_fn=lambda p: json.dumps(p, ensure_ascii=False),
+                                  home=home, jsonld_pages=jsonld)
+        return report, jsonld
+
     def test_write_collection_pages_includes_all_groups(self):
         tmp, root = make_root()
         self.addCleanup(tmp.cleanup)
         cards = [card("m-1", "移动"), card("u-1", "联通"), card("n-1", "")]
-        report = {}
-        home = V._write_home_runtime(root, report, cards)
-        V._write_collection_pages(root, root / "content", report, cards=cards,
-                                  front_matter_fn=lambda p: json.dumps(p, ensure_ascii=False),
-                                  home=home)
+        report, jsonld = self._write_collections(root, cards)
         out = (root / "content" / "collections" / "all.md").read_text(encoding="utf-8")
         self.assertIn('"operator": "移动"', out)
         self.assertIn('"operator": "未分类"', out)
         self.assertEqual(report["collectionGroups"], 5)
-        self.assertEqual(report["generatedCollectionPages"], 1)
+        # 总页 + 5 个独立运营商页（含未分类）
+        self.assertEqual(report["generatedCollectionPages"], 6)
+        self.assertEqual(report["generatedOperatorPages"], 5)
+        self.assertIn("/collections/all/", jsonld)
+
+    def test_operator_pages_one_slug_one_page(self):
+        tmp, root = make_root()
+        self.addCleanup(tmp.cleanup)
+        cards = [card("m-1", "移动"), card("u-1", "联通"), card("n-1", "")]
+        report, jsonld = self._write_collections(root, cards)
+        coll = root / "content" / "collections"
+        for slug in ("mobile", "unicom", "telecom", "broadcast", "unclassified"):
+            self.assertTrue((coll / f"{slug}.md").exists(), slug)
+        mobile = json.loads((coll / "mobile.md").read_text(encoding="utf-8"))
+        self.assertEqual(mobile["url"], "/collections/mobile/")
+        self.assertEqual(mobile["title"], "移动套餐合集")
+        self.assertEqual(mobile["currentSlug"], "mobile")
+        self.assertEqual([g["operator"] for g in mobile["groups"]], ["移动"])
+        self.assertEqual([g["count"] for g in mobile["groups"]], [1])
+        # 顶部导航指向独立页，不落锚点
+        self.assertIn({"operator": "移动", "slug": "mobile",
+                       "url": "/collections/mobile/", "count": 1}, mobile["operatorNav"])
+        self.assertIn("/collections/mobile/", jsonld)
+
+    def test_operator_page_only_own_cards(self):
+        tmp, root = make_root()
+        self.addCleanup(tmp.cleanup)
+        cards = [card("m-1", "移动"), card("m-2", "移动"),
+                 card("u-1", "联通"), card("n-1", "")]
+        self._write_collections(root, cards)
+        coll = root / "content" / "collections"
+        mobile = json.loads((coll / "mobile.md").read_text(encoding="utf-8"))
+        ids = [c["navId"] for g in mobile["groups"] for c in g["items"]]
+        self.assertEqual(ids, ["m-1", "m-2"])
+        unclassified = json.loads((coll / "unclassified.md").read_text(encoding="utf-8"))
+        ids = [c["navId"] for g in unclassified["groups"] for c in g["items"]]
+        self.assertEqual(ids, ["n-1"])
+
+    def test_collection_configurable_base_url(self):
+        cfg = dict(HOME_CFG, collectionUrl="/compendium/everything/")
+        tmp, root = make_root(cfg)
+        self.addCleanup(tmp.cleanup)
+        self._write_collections(root, [card("m-1", "移动")])
+        mobile = json.loads((root / "content" / "collections" / "mobile.md").read_text(encoding="utf-8"))
+        self.assertEqual(mobile["url"], "/compendium/mobile/")
 
     def test_build_cards_passes_operator(self):
         tmp, root = make_root()

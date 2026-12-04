@@ -1,0 +1,16 @@
+{
+  "schema": "faq-config/v1",
+  "enabled": true,
+  "source": "haoka87",
+  "endpoint": "https://lingqu.87haoka.cn/api/shop/sysQuestion/list",
+  "displayPosition": 2,
+  "pageSize": 200,
+  "sourcePage": "https://lingqu.87haoka.cn/shop/#/pages-sub/customer/question/index?promoCode=zkBwYZ9d",
+  "groups": {
+    "18": "通用办理",
+    "15": "套餐与实名",
+    "1": "基础操作",
+    "17": "宽带",
+    "3": "物流配送"
+  }
+}

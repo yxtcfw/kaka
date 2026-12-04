@@ -1315,5 +1315,89 @@ class StaleRegionOutputTests(unittest.TestCase):
             self.assertNotIn("prunedRegionOutputs", report)
 
 
+class FaqPageTests(unittest.TestCase):
+    def _root(self, tmp, faq_doc):
+        root = Path(tmp)
+        (root / "data").mkdir(parents=True, exist_ok=True)
+        (root / "content").mkdir(parents=True, exist_ok=True)
+        if faq_doc is not None:
+            (root / "data" / "faqs.json").write_text(
+                json.dumps(faq_doc, ensure_ascii=False), encoding="utf-8")
+        return root
+
+    def test_no_data_skips_faq_page(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self._root(tmp, None)
+            report: dict = {}
+            ld: dict = {}
+            build_site._faq_page(root, root / "content" / "generated", report, ld)
+            self.assertFalse(report["generatedFaqPage"])
+            self.assertFalse((root / "data" / "faq-runtime.json").exists())
+            self.assertNotIn("/faq/", ld)
+
+    def test_generates_runtime_page_and_jsonld(self):
+        faq_doc = {"schema": "faqs/v1", "segments": [
+            {"id": "official", "label": "官方", "source": "haoka87", "sourceUrl": "https://x.example",
+             "groups": [{"id": "type-1", "label": "通用办理", "items": [
+                 {"id": "a", "question": "问一？", "answer": "答一"},
+                 {"id": "b", "question": "", "answer": "空问应过滤"},
+             ]}]},
+            {"id": "manual", "label": "通用办理", "source": "lm3", "sourceUrl": "",
+             "groups": [{"id": "manual-1", "label": "领卡前", "items": [
+                 {"id": "c", "question": "问二？", "answer": "答二"},
+             ]}]},
+        ]}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self._root(tmp, faq_doc)
+            report: dict = {}
+            ld: dict = {}
+            build_site._faq_page(root, root / "content" / "generated", report, ld)
+            self.assertTrue(report["generatedFaqPage"])
+            self.assertEqual(report["faqCount"], 2)
+            runtime = json.loads((root / "data" / "faq-runtime.json").read_text(encoding="utf-8"))
+            self.assertEqual(runtime["total"], 2)
+            self.assertEqual(len(runtime["segments"]), 2)
+            items = runtime["segments"][0]["groups"][0]["items"]
+            self.assertEqual(len(items), 1)  # 空问题被过滤
+            page = (root / "content" / "generated" / "faq" / "_index.md").read_text(encoding="utf-8")
+            self.assertIn("layout: \"faq\"", page)
+            self.assertIn("url: \"/faq/\"", page)
+            self.assertIn("faqCount: \"2\"", page)
+            self.assertEqual(ld["/faq/"]["@type"], "FAQPage")
+            self.assertEqual(len(ld["/faq/"]["mainEntity"]), 2)
+            self.assertEqual(ld["/faq/"]["mainEntity"][0]["acceptedAnswer"]["text"], "答一")
+
+    def test_empty_segments_do_not_create_empty_shell(self):
+        faq_doc = {"schema": "faqs/v1", "segments": [
+            {"id": "official", "label": "官方", "groups": [{"id": "g", "label": "组", "items": []}]},
+        ]}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self._root(tmp, faq_doc)
+            report: dict = {}
+            ld: dict = {}
+            build_site._faq_page(root, root / "content" / "generated", report, ld)
+            self.assertFalse(report["generatedFaqPage"])
+            self.assertFalse((root / "content" / "generated" / "faq").exists())
+
+    def test_template_has_no_source_or_original_link(self):
+        repo = Path(__file__).resolve().parents[3]
+        tpl = (repo / "layouts" / "faq.html").read_text(encoding="utf-8")
+        self.assertNotIn("{{ with $seg.source }}", tpl)
+        self.assertNotIn("来源：", tpl)
+        self.assertNotIn("查看原文", tpl)
+        self.assertIn("faq-hero", tpl)
+        self.assertIn("faq-item__num", tpl)
+        self.assertIn("faq-item__icon", tpl)
+
+    def test_faq_styles_cover_new_states(self):
+        repo = Path(__file__).resolve().parents[3]
+        css = (repo / "static" / "css" / "site.css").read_text(encoding="utf-8")
+        self.assertIn(".faq-hero", css)
+        self.assertIn(".faq-item__num", css)
+        self.assertIn(".faq-item__icon::before", css)
+        self.assertIn(".faq-item[open]", css)
+        self.assertNotIn(".faq-item__q::before", css)
+
+
 if __name__ == "__main__":
     unittest.main()

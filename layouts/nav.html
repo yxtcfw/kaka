@@ -26,6 +26,7 @@
     {{ with .Params.outbound }}
     <div class="detail-hero__actions">
       <a class="sim-btn sim-btn--primary sim-btn--lg" href="{{ . }}" rel="{{ $.Params.rel | default "sponsored nofollow noopener" }}" target="_blank">{{ $.Site.Params.outboundLabel | default "查看入口" }}<span aria-hidden="true"> ↗</span></a>
+      <a class="sim-btn--link" href="{{ "/faq/" | relURL }}">{{ $.Site.Params.faqLinkLabel | default "常见问题" }}</a>
     </div>
     {{ end }}
   </div>
@@ -59,7 +60,7 @@
 
     {{ with .Params.outbound }}
     <div class="exit">
-      <p><a href="{{ . }}" rel="{{ $.Params.rel | default "sponsored nofollow noopener" }}" target="_blank">{{ $.Site.Params.outboundLabel | default "查看官方入口" }} ↗</a></p>
+      <p><a href="{{ . }}" rel="{{ $.Params.rel | default "sponsored nofollow noopener" }}" target="_blank">{{ $.Site.Params.outboundLabel | default "查看官方入口" }} ↗</a> · <a href="{{ "/faq/" | relURL }}">{{ $.Site.Params.faqLinkLabel | default "常见问题" }}</a></p>
       <p class="exit-note">{{ $.Site.Params.exitNote | default "页首与页尾为同一入口；第三方页面内容不由本站维护，使用前请核对实时信息。" }}</p>
     </div>
     {{ end }}

@@ -684,10 +684,16 @@ def _write_home_runtime(root: Path, report: dict, cards: list[dict]) -> dict:
 
 def _write_collection_pages(root: Path, target: Path, report: dict, *,
                             cards: list[dict], front_matter_fn: FrontMatterFn,
-                            home: dict | None = None) -> None:
+                            home: dict | None = None,
+                            jsonld_pages: dict[str, dict] | None = None) -> None:
+    """生成合集总页 + 每个运营商独立页（含未分类），复刻地区页一 slug 一页模式。
+
+    总页保留全量分组；独立页只含本组卡片。顶部导航通过 operatorNav 指向独立页。
+    """
     view = home or _home_views(root, cards)
     cfg = _load_home_config(root)
     collection_url = str(cfg.get("collectionUrl") or "/collections/all/")
+    collection_base = collection_url.rstrip("/").rsplit("/", 1)[0] or ""
     known = {str(g["operator"]) for g in view["groups"]}
     groups = []
     for g in view["groups"]:
@@ -696,22 +702,69 @@ def _write_collection_pages(root: Path, target: Path, report: dict, *,
         groups.append({"operator": op, "slug": str(g.get("slug") or ""),
                        "count": len(src), "items": src})
     unc = view["unclassified"]
+    unc_name = str(unc["name"])
     unc_src = [c for c in cards if str(c.get("operator") or "") not in known]
-    groups.append({"operator": str(unc["name"]), "slug": str(unc["slug"]),
+    groups.append({"operator": unc_name, "slug": str(unc["slug"]),
                    "count": len(unc_src), "items": unc_src})
-    params = {
+
+    # 顶部导航：每个分组指向自己的独立页；URL 由 collectionUrl 的父路径派生。
+    operator_nav = []
+    for g in groups:
+        slug = str(g.get("slug") or "")
+        if not slug:
+            continue
+        page_url = f"{collection_base}/{slug}/" if collection_base else f"/{slug}/"
+        operator_nav.append({"operator": g["operator"], "slug": slug,
+                             "url": page_url, "count": g["count"]})
+
+    coll_dir = target / "collections"
+    coll_dir.mkdir(parents=True, exist_ok=True)
+    base_url = _site_base_url(root)
+
+    # 总页：全量分组 + 指向独立页的导航。
+    all_slug = collection_url.strip("/").split("/")[-1] or "all"
+    all_params = {
         "title": "全部条目合集",
         "layout": "collections",
         "url": collection_url,
         "description": "按运营商分组列出全部已核对条目，资费以官方实时页面为准。",
         "groups": groups,
+        "operatorNav": operator_nav,
+        "currentSlug": "",
         "total": len(cards),
     }
-    slug = collection_url.strip("/").split("/")[-1] or "all"
-    coll_dir = target / "collections"
-    coll_dir.mkdir(parents=True, exist_ok=True)
-    (coll_dir / f"{slug}.md").write_text(front_matter_fn(params) + "\n", encoding="utf-8")
-    report["generatedCollectionPages"] = 1
+    (coll_dir / f"{all_slug}.md").write_text(
+        front_matter_fn(all_params) + "\n", encoding="utf-8")
+    all_ld = _item_list_jsonld(cards, base_url)
+    if all_ld and jsonld_pages is not None:
+        jsonld_pages[collection_url] = all_ld
+
+    # 独立页：一组一页，独立标题/面包屑/JSON-LD，只渲染本组卡片。
+    created = 1
+    for entry in operator_nav:
+        g = next(x for x in groups if str(x.get("slug")) == entry["slug"])
+        op = str(g["operator"])
+        title = f"{op}条目合集" if op == unc_name else f"{op}套餐合集"
+        params = {
+            "title": title,
+            "layout": "collections",
+            "url": entry["url"],
+            "description": _seo_description(
+                "", f"{title}：按官方详情核对的{op}套餐，资费以官方实时页面为准。"),
+            "groups": [g],
+            "operatorNav": operator_nav,
+            "currentSlug": entry["slug"],
+            "total": g["count"],
+        }
+        page_ld = _item_list_jsonld(g["items"], base_url)
+        if page_ld and jsonld_pages is not None:
+            jsonld_pages[entry["url"]] = page_ld
+        (coll_dir / f"{entry['slug']}.md").write_text(
+            front_matter_fn(params) + "\n", encoding="utf-8")
+        created += 1
+
+    report["generatedCollectionPages"] = created
+    report["generatedOperatorPages"] = created - 1
     report["collectionGroups"] = len(groups)
 
 
@@ -737,7 +790,8 @@ class FlowcardVertical(Vertical):
         _write_nav_cards_runtime(root, report, cards)
         home = _write_home_runtime(root, report, cards)
         _write_collection_pages(root, target, report, cards=cards,
-                                front_matter_fn=front_matter_fn, home=home)
+                                front_matter_fn=front_matter_fn, home=home,
+                                jsonld_pages=jsonld_pages)
         _write_nav_pages(root, target, report, jsonld_pages=jsonld_pages, cards=cards,
                          front_matter_fn=front_matter_fn, lexicon=lexicon)
         _write_rank_pages(root, target, report, jsonld_pages=jsonld_pages,

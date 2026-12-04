@@ -108,6 +108,61 @@ def _article_nav_links(root: Path, article: dict) -> list[dict]:
     return links
 
 
+def _faq_page(root: Path, target: Path, report: dict,
+              jsonld_pages: dict[str, dict]) -> None:
+    """FAQ 页：读 data/faqs.json（A 类，人工/采集写入），零数据时跳过不造空壳。
+
+    51 条长答案不塞 front matter，另写 data/faq-runtime.json 供 Hugo 只读渲染；
+    同时注入 FAQPage JSON-LD（仅依据真实条目）。
+    """
+    doc = load_json(root / "data" / "faqs.json", {}) or {}
+    segments = [s for s in (doc.get("segments") or []) if isinstance(s, dict)]
+    # 只保留有内容的段/组，按 A 类原顺序；total 以清洗后实际渲染条目为准
+    cleaned = []
+    for seg in segments:
+        groups = [{"id": str(g.get("id") or ""), "label": str(g.get("label") or ""),
+                   "items": [{"id": str(i.get("id") or ""),
+                              "question": str(i.get("question") or ""),
+                              "answer": str(i.get("answer") or "")}
+                             for i in (g.get("items") or []) if isinstance(i, dict)
+                             and i.get("question") and i.get("answer")]}
+                  for g in (seg.get("groups") or []) if isinstance(g, dict)]
+        groups = [g for g in groups if g["items"]]
+        if groups:
+            cleaned.append({"id": str(seg.get("id") or ""),
+                            "label": str(seg.get("label") or ""),
+                            "source": str(seg.get("source") or ""),
+                            "sourceUrl": str(seg.get("sourceUrl") or ""),
+                            "groups": groups})
+    total = sum(len(g["items"]) for s in cleaned for g in s["groups"])
+    if not total:
+        report["generatedFaqPage"] = False
+        return
+    runtime = {"schema": "faq-runtime/v1", "segments": cleaned, "total": total}
+    rt_path = root / "data" / "faq-runtime.json"
+    rt_path.write_text(json.dumps(runtime, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    report["faqRuntimeFile"] = str(rt_path.relative_to(root))
+
+    faq_dir = target / "faq"
+    faq_dir.mkdir(parents=True, exist_ok=True)
+    (faq_dir / "_index.md").write_text(
+        _front_matter({"title": "常见问题", "layout": "faq", "url": "/faq/",
+                       "description": "整理各平台官方常见问题与通用办理问答，按主题分组。",
+                       "faqCount": total}) + "\n", encoding="utf-8")
+    # FAQPage JSON-LD：mainEntity 只列真实问答（question/answer 均非空）
+    entities = []
+    for seg in cleaned:
+        for grp in seg["groups"]:
+            for item in grp["items"]:
+                entities.append({"@type": "Question", "name": item["question"],
+                                 "acceptedAnswer": {"@type": "Answer", "text": item["answer"]}})
+    if entities:
+        jsonld_pages["/faq/"] = {"@context": "https://schema.org", "@type": "FAQPage",
+                                 "mainEntity": entities}
+    report["generatedFaqPage"] = True
+    report["faqCount"] = total
+
+
 def _write_generated(root: Path, report: dict, *, with_categories: bool = False,
                      vertical_obj: Any = None) -> None:
     target = root / GENERATED_REL
@@ -227,6 +282,9 @@ def _write_generated(root: Path, report: dict, *, with_categories: bool = False,
         report["vertical"] = getattr(vertical_obj, "name", "")
     else:
         report["vertical"] = ""
+
+    # FAQ 页：站点级页面（非 vertical），数据来自 data/faqs.json；无数据时自动跳过。
+    _faq_page(root, target, report, jsonld_pages)
 
     jsonld_path = root / "data" / "jsonld-runtime.json"
     jsonld_path.write_text(json.dumps({"schema": "jsonld-runtime/v1", "pages": jsonld_pages},

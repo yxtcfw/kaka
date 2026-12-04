@@ -12,7 +12,13 @@
     <p class="section-note">{{ .Description }}</p>
   </header>
   <nav class="rank-nav" aria-label="运营商导航">
+    {{/* 优先独立运营商页导航；无 operatorNav 时回退旧锚点导航（兼容旧版 front matter）。 */}}
+    {{ $opNav := .Params.operatorNav | default (slice) }}
+    {{ if $opNav }}
+    {{ range $opNav }}<a href="{{ .url | relURL }}"{{ if eq .slug $.Params.currentSlug }} aria-current="page"{{ end }}>{{ .operator }} <span class="nav-group-count">{{ .count }}</span></a>{{ end }}
+    {{ else }}
     {{ range .Params.groups }}<a href="#group-{{ .slug }}">{{ .operator }}</a>{{ end }}
+    {{ end }}
   </nav>
   <p class="nav-ledger">共 {{ .Params.total }} 个条目 · 按运营商分组 · 参数以官方实时页面为准</p>
   {{ range .Params.groups }}
