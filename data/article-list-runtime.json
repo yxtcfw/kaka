@@ -104,6 +104,19 @@
         }
       ],
       "navCount": 3
+    },
+    {
+      "id": "article-q-plan-validity",
+      "title": "流量卡套餐“长期有效”怎么看？三张卡的期限与办理限制说明",
+      "cardDesc": "基于三张流量卡详情页原文，说明“长期有效”的实际期限与办理限制，并指出材料未涉及号码保留的相关信息。",
+      "displayDate": "2026-12-04",
+      "questionLabels": [
+        {
+          "id": "q-plan-validity",
+          "label": "套餐是否长期有效、能否保留原号码"
+        }
+      ],
+      "navCount": 3
     }
   ]
 }

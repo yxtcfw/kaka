@@ -66,7 +66,9 @@
         "广电",
         "19元/月",
         "130G通用",
-        "200分钟"
+        "200分钟",
+        "topic:eligibility",
+        "topic:apply-procedure"
       ]
     },
     {
@@ -208,7 +210,8 @@
         "联通",
         "39元/月",
         "235G通用",
-        "200分钟"
+        "200分钟",
+        "topic:operators"
       ]
     },
     {
@@ -221,7 +224,8 @@
         "电信",
         "39元/月",
         "160G通用",
-        "100分钟"
+        "100分钟",
+        "topic:pricing"
       ]
     },
     {
@@ -234,7 +238,8 @@
         "联通",
         "49元/月",
         "200G通用",
-        "300分钟"
+        "300分钟",
+        "topic:operators"
       ]
     },
     {
@@ -390,7 +395,11 @@
         "移动套餐",
         "移动",
         "30元/月",
-        "180G通用"
+        "180G通用",
+        "topic:eligibility",
+        "topic:apply-procedure",
+        "topic:pricing",
+        "topic:spec-params"
       ]
     },
     {
@@ -429,7 +438,11 @@
         "移动套餐",
         "移动",
         "30元/月",
-        "180G通用"
+        "180G通用",
+        "topic:eligibility",
+        "topic:apply-procedure",
+        "topic:pricing",
+        "topic:spec-params"
       ]
     },
     {
@@ -467,7 +480,8 @@
         "广电套餐",
         "广电",
         "29元/月",
-        "192G通用"
+        "192G通用",
+        "topic:usage-troubleshoot"
       ]
     },
     {
@@ -503,7 +517,8 @@
         "联通",
         "39元/月",
         "240G通用",
-        "50分钟"
+        "50分钟",
+        "topic:usage-troubleshoot"
       ]
     },
     {
@@ -529,7 +544,8 @@
         "广电",
         "topic:pricing",
         "39元/月",
-        "60G通用"
+        "60G通用",
+        "topic:usage-troubleshoot"
       ]
     },
     {
@@ -555,7 +571,8 @@
         "移动",
         "40元/月",
         "255G通用",
-        "200分钟"
+        "200分钟",
+        "topic:operators"
       ]
     },
     {
@@ -771,7 +788,8 @@
         "广电",
         "29元/月",
         "100G通用",
-        "100分钟"
+        "100分钟",
+        "topic:plan-validity"
       ]
     },
     {
@@ -834,7 +852,9 @@
         "电信",
         "19元/月",
         "240G通用",
-        "400分钟"
+        "400分钟",
+        "topic:plan-validity",
+        "topic:spec-params"
       ]
     },
     {
@@ -847,7 +867,8 @@
         "电信",
         "29元/月",
         "240G通用",
-        "400分钟"
+        "400分钟",
+        "topic:plan-validity"
       ]
     },
     {

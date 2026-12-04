@@ -4284,6 +4284,120 @@
       "source": "so360-suggest",
       "query": "低价29元流量卡办理",
       "collectedAt": "2026-12-04"
+    },
+    {
+      "term": "大流量卡办理电话",
+      "source": "so360-suggest",
+      "query": "大流量卡办理",
+      "collectedAt": "2026-12-04"
+    },
+    {
+      "term": "移动流量卡19元300g全国通用在哪办",
+      "source": "so360-suggest",
+      "query": "移动流量卡资费办理",
+      "collectedAt": "2026-12-04"
+    },
+    {
+      "term": "移动正规流量卡办理需要什么条件",
+      "source": "so360-suggest",
+      "query": "移动正规流量卡办理",
+      "collectedAt": "2026-12-04"
+    },
+    {
+      "term": "移动正规流量卡办理网点",
+      "source": "so360-suggest",
+      "query": "移动正规流量卡办理",
+      "collectedAt": "2026-12-04"
+    },
+    {
+      "term": "中国联通流量卡19元大王卡申请",
+      "source": "so360-suggest",
+      "query": "联通流量卡资费办理",
+      "collectedAt": "2026-12-04"
+    },
+    {
+      "term": "联通大流量卡官方办理",
+      "source": "so360-suggest",
+      "query": "联通大流量卡办理",
+      "collectedAt": "2026-12-04"
+    },
+    {
+      "term": "联通大流量卡29元135g真的假的",
+      "source": "so360-suggest",
+      "query": "联通大流量卡办理",
+      "collectedAt": "2026-12-04"
+    },
+    {
+      "term": "联通流量卡怎么选办理价格",
+      "source": "so360-suggest",
+      "query": "联通流量卡怎么选办理",
+      "collectedAt": "2026-12-04"
+    },
+    {
+      "term": "联通流量卡怎么选办理划算",
+      "source": "so360-suggest",
+      "query": "联通流量卡怎么选办理",
+      "collectedAt": "2026-12-04"
+    },
+    {
+      "term": "联通流量卡怎么办理",
+      "source": "so360-suggest",
+      "query": "联通流量卡怎么选办理",
+      "collectedAt": "2026-12-04"
+    },
+    {
+      "term": "联通正规流量卡办理需要什么条件",
+      "source": "so360-suggest",
+      "query": "联通正规流量卡办理",
+      "collectedAt": "2026-12-04"
+    },
+    {
+      "term": "联通正规流量卡办理网点",
+      "source": "so360-suggest",
+      "query": "联通正规流量卡办理",
+      "collectedAt": "2026-12-04"
+    },
+    {
+      "term": "电信流量卡办理宁波",
+      "source": "so360-suggest",
+      "query": "电信流量卡办理",
+      "collectedAt": "2026-12-04"
+    },
+    {
+      "term": "电信流量卡资费办理需要多久",
+      "source": "so360-suggest",
+      "query": "电信流量卡资费办理",
+      "collectedAt": "2026-12-04"
+    },
+    {
+      "term": "电信流量卡资费办理收费标准",
+      "source": "so360-suggest",
+      "query": "电信流量卡资费办理",
+      "collectedAt": "2026-12-04"
+    },
+    {
+      "term": "电信流量卡资费办理电话",
+      "source": "so360-suggest",
+      "query": "电信流量卡资费办理",
+      "collectedAt": "2026-12-04"
+    },
+    {
+      "term": "电信流量卡全国无限流量19元办理是真的吗",
+      "source": "so360-suggest",
+      "query": "电信流量卡资费办理",
+      "collectedAt": "2026-12-04"
+    },
+    {
+      "term": "电信29元流量卡办理网点查询",
+      "source": "so360-suggest",
+      "query": "电信29元流量卡办理",
+      "collectedAt": "2026-12-04"
+    },
+    {
+      "term": "电信29元流量卡办理营业厅",
+      "source": "so360-suggest",
+      "query": "电信29元流量卡办理",
+      "collectedAt": "2026-12-04"
     }
   ],
   "meta": {
@@ -4309,6 +4423,16 @@
           {
             "query": "低月租流量卡办理",
             "reason": "bing 无有效词条"
+          }
+        ]
+      },
+      {
+        "platform": "so360",
+        "reason": "1 条查询失败（已保留成功项）",
+        "failures": [
+          {
+            "query": "29元流量卡办理",
+            "reason": "fetch guard error: network (<urlopen error _ssl.c:994: The handshake operation timed out>)"
           }
         ]
       },
@@ -4358,7 +4482,7 @@
     "counts": {
       "baidu-suggest": 402,
       "bing-suggest": 13,
-      "so360-suggest": 298,
+      "so360-suggest": 317,
       "taobao-suggest": 1
     },
     "lastRunProviders": [
