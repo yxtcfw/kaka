@@ -8,7 +8,7 @@ import tomllib
 import unittest
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parents[3]
 SCRIPTS = REPO / "scripts"
 if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
@@ -31,6 +31,12 @@ def make_root(with_articles=True, with_status=True, with_nav=False):
     (root / "config" / "collections.json").write_text(
         (REPO / "config" / "collections.json").read_text(encoding="utf-8"), encoding="utf-8")
     (root / "hugo.toml").write_text('baseURL = "/"\n', encoding="utf-8")
+    (root / "config" / "vertical.json").write_text(json.dumps({
+        "schema": "vertical/v1", "default": "flowcard",
+        "verticals": {"flowcard": {"adapter": "flowcard"}},
+    }, ensure_ascii=False), encoding="utf-8")
+    (root / "config" / "lexicon.json").write_text(
+        (REPO / "config" / "lexicon.json").read_text(encoding="utf-8"), encoding="utf-8")
     (root / "data" / "tree.json").write_text(
         json.dumps({"schema": "tree/v1", "version": 1,
                     "root": {"id": "n0", "label": "根", "topic": "根", "children": ["n1"]},
@@ -125,7 +131,7 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(len(calls), 1)
         # 唯一允许的 data 写入是构建期 B 类运行时统计/结构化数据，其余 A/B 类文件零改动。
         runtime = {"ledger-runtime.json", "jsonld-runtime.json", "regions-runtime.json",
-                   "nav-cards-runtime.json", "article-list-runtime.json"}
+                   "nav-cards-runtime.json", "article-list-runtime.json", "home-runtime.json"}
         self.assertEqual({k: v for k, v in data_after.items() if k not in runtime}, data_before)
         self.assertTrue(runtime.issubset(data_after))
         generated = (root / "content" / "generated" / "articles" / "article-n1.md").read_text(encoding="utf-8")
@@ -148,8 +154,9 @@ class BuildTests(unittest.TestCase):
         self.assertIn('layout: "bloglist"',
                       (root / "content" / "generated" / "articles" / "_index.md").read_text(encoding="utf-8"))
         layout = (REPO / "layouts" / "single.html").read_text(encoding="utf-8")
-        self.assertNotIn("本文核对过的入口", layout)
-        self.assertNotIn(".Params.navLinks", layout)
+        # AJ2：文章页必须渲染内部入口内链（只指向 /nav/<navId>/，不带 sponsored 外链属性）。
+        self.assertIn("本文核对过的入口", layout)
+        self.assertIn(".Params.navLinks", layout)
         self.assertNotIn("sponsored nofollow noopener", layout)
         self.assertIn('partial "region-links.html"', layout)
         self.assertIn('"showArticleRegionLinks"', layout)
@@ -162,7 +169,7 @@ class BuildTests(unittest.TestCase):
         self.assertFalse(report["generatedCategories"])
         self.assertFalse((root / "content" / "generated" / "categories" / "_index.md").exists())
         list_tpl = (REPO / "layouts" / "list.html").read_text(encoding="utf-8")
-        self.assertIn("index .tags 0", list_tpl)  # 分类页按 tags 首项分组（显式生成时才用）
+        self.assertIn('index .Site.Data "home-runtime"', list_tpl)  # 分类页与首页一致，按运营商分组
 
     def test_categories_page_only_with_explicit_switch_and_user_data(self):
         root = make_root()
@@ -270,7 +277,7 @@ class NavPageTests(unittest.TestCase):
         self.assertEqual({k: v for k, v in data_after.items()
                           if k not in {"ledger-runtime.json", "jsonld-runtime.json",
                                        "regions-runtime.json", "nav-cards-runtime.json",
-                                       "article-list-runtime.json"}}, data_before)
+                                       "article-list-runtime.json", "home-runtime.json"}}, data_before)
 
     def test_article_links_only_to_nav_detail_pages(self):
         root = make_root(with_nav=True)
@@ -500,8 +507,10 @@ class FrontendTests(unittest.TestCase):
 
     def test_navlinks_v3_has_no_legacy_top_level_fields(self):
         doc = json.loads((REPO / "data" / "navlinks.json").read_text(encoding="utf-8"))
-        self.assertEqual(doc["schema"], "navlinks/v3")
-        allowed = {"navId", "title", "summary", "url", "image", "tags"}
+        self.assertEqual(doc["schema"], "navlinks/v5")
+        # source 审计标注；spec 是 v5 从接口原文直接抽取的前端字段
+        allowed = {"navId", "title", "summary", "url", "image", "tags", "source",
+                   "operator", "detailRef", "spec"}
         for item in doc["items"]:
             self.assertTrue(set(item.keys()).issubset(allowed), item.get("navId"))
             self.assertTrue(item.get("navId"))
@@ -512,7 +521,8 @@ class FrontendTests(unittest.TestCase):
     def test_category_page_groups_nav_by_first_tag(self):
         tpl = (REPO / "layouts" / "list.html").read_text(encoding="utf-8")
         for token in (".Site.Data.categories.items", 'index .Site.Data "nav-cards-runtime"',
-                      'partial "simcard.html"', "index .tags 0", 'id="group-'):
+                      'partial "simcard.html"', 'index .Site.Data "home-runtime"',
+                      '$op.operator', 'id="group-'):
             self.assertIn(token, tpl)
         self.assertNotIn(".Site.Data.navlinks.items", tpl)
         self.assertNotIn("cat-chips", tpl)
@@ -769,7 +779,7 @@ class FlipCardTests(unittest.TestCase):
     def test_front_image_back_details(self):
         for token in ('class="flip-card__face flip-card__face--front"',
                       'class="flip-card__face flip-card__face--back"',
-                      '{{ if $card.image }}', '$sim.headline', '$sim.chips',
+                      '{{ if and $card.image (not $isBlocked) }}', '$sim.headline', '$sim.chips',
                       '$sim.metrics', '$sim.blockText'):
             self.assertIn(token, self.card)
         # 背面详情仍在 DOM 中，未用 hidden / aria-hidden 整体屏蔽
@@ -777,7 +787,7 @@ class FlipCardTests(unittest.TestCase):
 
     def test_no_image_card_shows_details_without_flip(self):
         # 无主图走 {{ else }} 分支：直接铺详情，无 checkbox / label / flip 结构
-        static_branch = self.card.split('{{/* 无图：', 1)[1].split('*/}}', 1)[1]
+        static_branch = self.card.split('{{/* 无图或本地区明确不办：', 1)[1].split('*/}}', 1)[1]
         self.assertIn('nav-card nav-card--static', static_branch)
         self.assertIn('class="nav-card__detail"', static_branch)
         for token in ('$sim.headline', '$sim.chips', '$sim.metrics', '$sim.blockText'):
@@ -788,6 +798,16 @@ class FlipCardTests(unittest.TestCase):
         for token in ('.nav-card--static { display: block',
                       '.nav-card__detail { display: block; min-height: 220px'):
             self.assertIn(token, self.css)
+
+    def test_blocked_variant_skips_flip_and_image(self):
+        """本地区明确不办的卡不走翻转、不渲染主图：看图对不办的产品无意义。"""
+        self.assertIn('{{ $isBlocked := eq $variant "blocked" }}', self.card)
+        self.assertIn('{{ if and $card.image (not $isBlocked) }}', self.card)
+        # 静态分支仍带 variant 类名，blocked 的边框/透明度样式照常生效
+        self.assertIn('nav-card nav-card--static{{ with $variant }}', self.card)
+        static_branch = self.card.split('{{/* 无图或本地区明确不办：', 1)[1].split('*/}}', 1)[1]
+        self.assertNotIn('<img', static_branch)
+        self.assertNotIn('$card.image', static_branch)
 
     def test_large_screen_three_column_breakpoints(self):
         # ≥1200px 三列；基础两列与 <720px 单列保留
@@ -934,6 +954,37 @@ class SeoTests(unittest.TestCase):
         self.assertEqual(first["sim"]["headline"], "¥29/月 · 100G")
         self.assertEqual(first["sim"]["blockText"], "禁发 3 个地区，其余地区可发")
         self.assertEqual(len(doc["items"]), 2)
+
+    def test_non_api_source_also_gets_facts(self):
+        """新平台条目（非 api- 前缀）同样参与正文派生，不再被前缀排除。"""
+        root = make_root(with_nav=True)
+        nav = json.loads((root / "data" / "navlinks.json").read_text(encoding="utf-8"))
+        nav["items"].append({
+            "navId": "haoka87-999", "title": "新平台卡", "summary": "示例",
+            "url": "https://example.com/x", "tags": [], "source": "haoka87",
+        })
+        (root / "data" / "navlinks.json").write_text(
+            json.dumps(nav, ensure_ascii=False), encoding="utf-8")
+        details = json.loads((root / "data" / "nav-details.json").read_text(encoding="utf-8"))
+        details["pages"].append({
+            "navId": "haoka87-999", "title": "新平台卡",
+            "body": "套餐资费：39元/月。\n合约期限：12个月\n禁发地区：北京市\n",
+        })
+        (root / "data" / "nav-details.json").write_text(
+            json.dumps(details, ensure_ascii=False), encoding="utf-8")
+        report = {}
+        build_site._write_generated(root, report)
+        doc = json.loads((root / "data" / "nav-cards-runtime.json").read_text(encoding="utf-8"))
+        card = next(c for c in doc["items"] if c["navId"] == "haoka87-999")
+        labels = [f["label"] for f in card["keyFacts"]]
+        # 正文里有的标准标签（合约/禁发）应被派生；月租无标准 tag 时不伪造
+        self.assertIn("合约", labels)
+        self.assertIn("禁发", labels)
+        self.assertNotIn("月租", labels)
+        self.assertTrue(card["hasPage"])
+        report2 = {}
+        build_site._write_generated(root, report2)
+        self.assertGreaterEqual(report2.get("enrichedCards", {}).get("noCitys", 0), 1)
 
     def test_nav_cards_runtime_term_fact_order_and_same_price_skip(self):
         root = make_root(with_nav=True)
@@ -1206,6 +1257,62 @@ class SeoOptimizationTests(unittest.TestCase):
                        if not p.name.startswith("_")]
         self.assertTrue(article_mds)
         self.assertIn('description: "卡片描述"', article_mds[0].read_text(encoding="utf-8"))
+
+
+class ArticleEntryLinkTests(unittest.TestCase):
+    """AJ2：文章页必须渲染「本文核对过的入口」内链（此前模板漏接，数据白生成）。"""
+
+    def test_single_template_renders_nav_links(self):
+        tpl = (REPO / "layouts" / "single.html").read_text(encoding="utf-8")
+        self.assertIn(".Params.navLinks", tpl, "single.html 必须消费 navLinks")
+        self.assertIn("本文核对过的入口", tpl)
+        self.assertIn("showArticleNavLinks", tpl, "区块需可配置关闭")
+
+    def test_nav_links_only_point_to_detail_pages_with_body(self):
+        links = build_site._article_nav_links(REPO, {"navIds": ["api-5260", "api-4494", "不存在的id"]})
+        details = json.loads((REPO / "data" / "nav-details.json").read_text(encoding="utf-8"))["pages"]
+        with_body = {str(p["navId"]) for p in details if str(p.get("body") or "").strip()}
+        self.assertTrue(links, "真实仓应至少解析出一个入口")
+        for link in links:
+            self.assertEqual(link["url"], f"/nav/{link['id']}/")
+            self.assertIn(link["id"], with_body, "只允许指向有正文的详情页")
+            self.assertTrue(link["title"])
+
+    def test_article_without_nav_ids_yields_no_links(self):
+        self.assertEqual(build_site._article_nav_links(REPO, {"navIds": []}), [])
+        self.assertEqual(build_site._article_nav_links(REPO, {}), [])
+
+
+class StaleRegionOutputTests(unittest.TestCase):
+    """AJ1：配置移除地区后，输出目录旧页面必须清理（Hugo 不清输出目录）。"""
+
+    def _root(self, tmp: str, provinces: list[dict]) -> Path:
+        root = Path(tmp)
+        (root / "config").mkdir(parents=True, exist_ok=True)
+        (root / "config" / "regions.json").write_text(
+            json.dumps({"provinces": provinces}), encoding="utf-8")
+        return root
+
+    def test_prune_removes_regions_not_in_config(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self._root(tmp, [{"code": "110000", "name": "北京市", "short": "北京", "slug": "beijing"}])
+            out = root / "public"
+            for slug in ("beijing", "taiwan", "xianggang", "aomen"):
+                (out / "regions" / slug).mkdir(parents=True)
+                (out / "regions" / slug / "index.html").write_text("x", encoding="utf-8")
+            report: dict = {}
+            build_site._prune_stale_region_outputs(root, out, report)
+            self.assertTrue((out / "regions" / "beijing" / "index.html").is_file())
+            for slug in ("taiwan", "xianggang", "aomen"):
+                self.assertFalse((out / "regions" / slug).exists(), f"{slug} 残留会造成线上死链")
+            self.assertEqual(report["prunedRegionOutputs"], ["aomen", "taiwan", "xianggang"])
+
+    def test_prune_noop_when_output_missing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self._root(tmp, [])
+            report: dict = {}
+            build_site._prune_stale_region_outputs(root, root / "public", report)
+            self.assertNotIn("prunedRegionOutputs", report)
 
 
 if __name__ == "__main__":

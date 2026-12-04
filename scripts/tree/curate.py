@@ -85,7 +85,7 @@ def build_curated_tree(
     rules = rules_doc if rules_doc is not None else load_json(
         base / "config" / "curated-tree.json", {}
     )
-    signals = signals_doc if signals_doc is not None else load_json(base / "signals.json", {})
+    signals = signals_doc if signals_doc is not None else load_json(base / "data" / "signals.json", {})
     limits = load_json(base / "config" / "signals-tree.json", {})
     report: dict[str, Any] = {"stage": STAGE, "provider": "assistant-curated", "skipped": False}
 

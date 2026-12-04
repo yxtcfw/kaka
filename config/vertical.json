@@ -1,0 +1,11 @@
+{
+  "schema": "vertical/v1",
+  "default": "flowcard",
+  "verticals": {
+    "flowcard": {
+      "adapter": "flowcard",
+      "_comment": "流量卡导购品类：nav 卡片/详情页、榜单/专题、地区页，实现见 scripts/vertical/flowcard.py。"
+    }
+  },
+  "_comment": "A 类：品类产出注册。新增品类 = 新增 scripts/vertical/<adapter>.py + 注册一行。"
+}

@@ -34,25 +34,25 @@ class Resp:
 
 
 BRIEF_JSON = {
-    "reader_situation": "想办资费卡的人",
+    "reader_situation": "想办价格卡的人",
     "core_question": "办之前要核对什么？",
-    "one_sentence_answer": "先核对月租与限制",
+    "one_sentence_answer": "先核对基础费与限制",
     "scope_boundary": "只谈有 nav 详情页支撑的要点",
-    "must_cover": ["办理条件", "套外资费"],
+    "must_cover": ["申领条件", "额外价格"],
     "must_avoid": ["编造评价"],
     "intent": "problem",
     "parent_title": "根",
 }
 
 ARTICLE_JSON = {
-    "titleCandidates": ["月租29元适合谁？"],
+    "titleCandidates": ["基础费29元适合谁？"],
     "intro": [
-        {"title": "处境", "text": "29元/月含100GB，办理条件与首充、适用条件要求18周岁以上。"},
-        {"title": "差异", "text": "不同于旧方案，流量构成与到期资费、费用构成需要单独核对。"},
+        {"title": "处境", "text": "29元/月含100GB，申领条件与首次预付、适用条件要求18周岁以上。"},
+        {"title": "差异", "text": "不同于旧方案，流量构成与到期价格、费用构成需要单独核对。"},
         {"title": "判断", "text": "适合预算固定、能接受适用限制与限制说明的人。"},
-        {"title": "限制", "text": "套外资费与止损办法、异常与补救都应以页面原文为准。"},
+        {"title": "限制", "text": "额外价格与止损办法、异常与补救都应以页面原文为准。"},
     ],
-    "cardDesc": "月租与套外资费核对要点。",
+    "cardDesc": "基础费与额外价格核对要点。",
     "claims": [{"text": "29元/月", "navIds": ["nav-1"]}],
 }
 
@@ -88,14 +88,14 @@ def sample_docs():
     return {
         "tree_doc": {"schema": "tree/v1", "version": 1,
                      "root": {"id": "n0", "label": "根", "topic": "根", "children": ["n1"]},
-                     "nodes": [{"id": "n1", "label": "资费", "topic": "资费", "slug": "topic:pricing",
-                                "parent": "n0", "children": [], "keywords": ["月租", "流量"],
+                     "nodes": [{"id": "n1", "label": "价格", "topic": "价格", "slug": "topic:pricing",
+                                "parent": "n0", "children": [], "keywords": ["基础费", "流量"],
                                 "origin": "curated"}]},
         "nav_doc": {"items": [{"navId": "nav-1", "title": "入口A",
                                "url": "https://a.example",
-                               "tags": ["资费", "topic:pricing", "29元/月", "100GB通用"]}]},
+                               "tags": ["价格", "topic:pricing", "29元/月", "100GB通用"]}]},
         "details_doc": {"pages": [{"navId": "nav-1", "title": "入口A明细",
-                                   "body": "月租费用：29元/月\n通用流量：100GB\n年龄要求：18周岁\n首充要求：无\n超出资费：按页面说明",
+                                   "body": "基础费费用：29元/月\n通用额度：100GB\n年龄要求：18周岁\n首次预付要求：无\n超出价格：按页面说明",
                                    "intro": [], "outbound": "https://a.example"}]},
     }
 
@@ -105,15 +105,15 @@ def test_fact_cfg():
     return {
         "schema": "fact-sheet/v1",
         "fields": {
-            "monthly_fee": {"keys": ["月租费用", "nowPrice"], "label": "月租"},
-            "general_data": {"keys": ["通用流量"], "label": "通用流量"},
-            "activation_fee": {"keys": ["首充要求"], "label": "首充要求"},
+            "monthly_fee": {"keys": ["基础费费用", "nowPrice"], "label": "基础费"},
+            "general_data": {"keys": ["通用额度"], "label": "通用额度"},
+            "activation_fee": {"keys": ["首次预付要求"], "label": "首次预付要求"},
             "age_range": {"keys": ["年龄要求"], "label": "年龄要求"},
-            "overage_rate": {"keys": ["超出资费"], "label": "超出资费"},
+            "overage_rate": {"keys": ["超出价格"], "label": "超出价格"},
         },
         "comparisonCards": 3, "navPagesPerNode": 3, "minFactsPerNode": 0,
-        "maxFactChars": 240, "pitfallKeys": ["首充要求"],
-        "surprisingKeys": ["超出资费"], "tagPatterns": [],
+        "maxFactChars": 240, "pitfallKeys": ["首次预付要求"],
+        "surprisingKeys": ["超出价格"], "tagPatterns": [],
     }
 
 
@@ -152,7 +152,7 @@ def multi_node_docs():
                       "url": f"https://{i}.example", "tags": [f"topic:t{i}"]}
                      for i in range(1, 6)]}
     details = {"pages": [{"navId": f"nav-{i}", "title": f"明细{i}",
-                          "body": "月租费用：29元/月\n通用流量：100GB\n年龄要求：18周岁", "intro": []}
+                          "body": "基础费费用：29元/月\n通用额度：100GB\n年龄要求：18周岁", "intro": []}
                          for i in range(1, 6)]}
     return tree, nav, details
 
@@ -215,8 +215,8 @@ class FactSheetTests(unittest.TestCase):
 
 class BriefTests(unittest.TestCase):
     def test_skeleton_defaults_carry_no_topic_words(self):
-        """骨架默认 prompt 与确定性模板不得含流量卡行业词面。"""
-        industry = ("流量卡", "办理入口", "首充", "套外资费", "广电", "电信")
+        """骨架默认 prompt 与确定性模板不得含示例商品行业词面。"""
+        industry = ("示例商品", "申领入口", "首次预付", "额外价格", "甲网", "乙网")
         for cfg in (articles.DEFAULT_ARTICLE_CONFIG, articles.DEFAULT_BRIEF_CONFIG,
                     DEFAULT_FACT_CONFIG):
             blob = json.dumps(cfg, ensure_ascii=False)
@@ -246,7 +246,7 @@ class BriefTests(unittest.TestCase):
         self.assertEqual(brief["one_sentence_answer"], "先看重疾险")
         self.assertEqual(brief["must_cover"], ["条件A", "条件B"])
         self.assertEqual(brief["must_avoid"], ["臆测"])
-        self.assertNotIn("流量卡", json.dumps(brief, ensure_ascii=False))
+        self.assertNotIn("示例商品", json.dumps(brief, ensure_ascii=False))
 
     def test_specs_from_tags_uses_config_patterns(self):
         """标签反解规则来自 config；空规则时零反解，不内置行业字段。"""
@@ -255,18 +255,18 @@ class BriefTests(unittest.TestCase):
         self.assertEqual(specs_from_tags(["29元"], cfg), {"price": "29"})
 
     def test_deterministic_brief_has_no_fee_digits(self):
-        brief = articles.deterministic_brief({"label": "资费", "topic": "资费"})
+        brief = articles.deterministic_brief({"label": "价格", "topic": "价格"})
         blob = json.dumps(brief, ensure_ascii=False)
         self.assertNotRegex(blob, r"\d+\s*(?:元|G|个月)")
 
     def test_normalize_brief_rejects_fee_digits(self):
-        fallback = articles.deterministic_brief({"label": "资费"})
+        fallback = articles.deterministic_brief({"label": "价格"})
         out = articles.normalize_brief({"core_question": "29元怎么选？", "intent": "guide"}, fallback)
         self.assertEqual(out["core_question"], fallback["core_question"])
         self.assertEqual(out["intent"], "guide")
 
     def test_prompt_uses_nav_titles(self):
-        messages = articles.build_brief_prompt({"topic": "资费", "navTitles": ["入口A"]})
+        messages = articles.build_brief_prompt({"topic": "价格", "navTitles": ["入口A"]})
         self.assertIn("入口A", messages[1]["content"])
         self.assertNotIn("{navTitles}", messages[1]["content"])
 
@@ -285,7 +285,7 @@ class QualityTests(unittest.TestCase):
         cfg = light_cfg()
         facts = [{"value": "100GB", "navId": "nav-1", "field": "numeric_quote"}]
         result = articles.check_content_quality({
-            "body": "通用流量给到100GB，办理条件要求18周岁。",
+            "body": "通用额度给到100GB，申领条件要求18周岁。",
             "facts": facts + [{"value": "18周岁", "navId": "nav-1"}], "cfg": cfg,
         })
         self.assertTrue(result["ok"], result["failures"])
@@ -293,14 +293,14 @@ class QualityTests(unittest.TestCase):
     def test_research_number_is_rejected(self):
         """模型自行调研产出的数字不在 nav 事实层时仍被拦。"""
         result = articles.check_content_quality({
-            "body": "检索显示888元月租更划算。",
+            "body": "检索显示888元基础费更划算。",
             "facts": [{"value": "29元"}], "cfg": light_cfg(),
         })
         self.assertIn("number-alignment", [f["gate"] for f in result["failures"]])
 
     def test_generation_words_are_not_numbers(self):
         result = articles.check_content_quality({
-            "body": "5G 网络下 29元月租适合固定预算。",
+            "body": "5G 网络下 29元基础费适合固定预算。",
             "facts": [{"value": "29元"}], "cfg": light_cfg(),
         })
         self.assertTrue(result["ok"], result["failures"])
@@ -309,8 +309,8 @@ class QualityTests(unittest.TestCase):
         cfg = light_cfg()
         cfg["fuzzyWords"] = ["通常"]
         result = articles.check_content_quality({
-            "body": "通常都可以，办理条件已注明。",
-            "brief": {"must_cover": ["办理条件", "套外资费"]}, "facts": [], "cfg": cfg,
+            "body": "通常都可以，申领条件已注明。",
+            "brief": {"must_cover": ["申领条件", "额外价格"]}, "facts": [], "cfg": cfg,
         })
         gates = [f["gate"] for f in result["failures"]]
         self.assertIn("fuzzy", gates)
@@ -343,12 +343,12 @@ class QualityTests(unittest.TestCase):
 
 class PromptInputTests(unittest.TestCase):
     def test_input_placeholders_filled(self):
-        ctx = {"treeContext": "当前节点：资费", "brief": {"core_question": "怎么选？"},
-               "navDigest": "月租费用：29元/月",
-               "title": "资费", "cardDesc": "描述", "navIds": ["nav-1"]}
+        ctx = {"treeContext": "当前节点：价格", "brief": {"core_question": "怎么选？"},
+               "navDigest": "基础费费用：29元/月",
+               "title": "价格", "cardDesc": "描述", "navIds": ["nav-1"]}
         messages = articles.build_article_prompt(ctx, articles.DEFAULT_ARTICLE_CONFIG)
         user = messages[1]["content"]
-        for token in ("当前节点：资费", "月租费用：29元/月", "平实"):
+        for token in ("当前节点：价格", "基础费费用：29元/月", "平实"):
             self.assertIn(token, user)
         self.assertNotIn("{researchNotes}", user)
         self.assertNotIn("{treeContext}", user)
@@ -371,15 +371,15 @@ class PromptInputTests(unittest.TestCase):
 
     def test_model_title_overrides_placeholder_title(self):
         data = {"title": "合肥办卡先看这三关", "body": "正文", "cardDesc": "描述"}
-        base = {"navIds": ["nav-1"], "title": "运营商（自动归类）"}
+        base = {"navIds": ["nav-1"], "title": "服务商（自动归类）"}
         out = articles.normalize_bundle(data, base)
         self.assertEqual(out["title"], "合肥办卡先看这三关")
 
     def test_placeholder_title_kept_when_model_omits_title(self):
         data = {"body": "正文", "cardDesc": "描述"}
-        base = {"navIds": ["nav-1"], "title": "运营商（自动归类）"}
+        base = {"navIds": ["nav-1"], "title": "服务商（自动归类）"}
         out = articles.normalize_bundle(data, base)
-        self.assertEqual(out["title"], "运营商（自动归类）")
+        self.assertEqual(out["title"], "服务商（自动归类）")
 
     def test_normalize_bundle_still_accepts_legacy_paragraphs(self):
         data = {
@@ -458,7 +458,7 @@ class RunTests(unittest.TestCase):
         from articles.quality import check_general_evidence
         self.assertEqual(check_general_evidence("先看 entry 位置，再按官方实时页核对。"), [])
         self.assertEqual(check_general_evidence("这是 5G 网络的通用说明。"), [])
-        fails = check_general_evidence("月租 29元/月，2026年办理，保证办理成功")
+        fails = check_general_evidence("基础费 29元/月，2026年申领，保证申领成功")
         self.assertGreaterEqual(len(fails), 1)
         self.assertTrue(all(f["gate"] == "general-evidence" for f in fails))
         self.assertTrue(any("29元" in f["detail"] for f in fails))
@@ -568,12 +568,12 @@ class RunTests(unittest.TestCase):
         """
         docs = sample_docs()
         items, pages = [], []
-        body_ok = "月租费用：29元/月\n通用流量：100GB\n年龄要求：18周岁\n首充要求：无\n超出资费：按页面说明"
+        body_ok = "基础费费用：29元/月\n通用额度：100GB\n年龄要求：18周岁\n首次预付要求：无\n超出价格：按页面说明"
         for i in range(1, 6):
             nid = f"nav-{i}"
             items.append({"navId": nid, "title": f"入口{i}",
                           "url": f"https://{i}.example",
-                          "tags": ["资费", "topic:pricing", "29元/月", "100GB通用"]})
+                          "tags": ["价格", "topic:pricing", "29元/月", "100GB通用"]})
             pages.append({"navId": nid, "title": f"入口{i}明细", "body": body_ok,
                           "intro": [], "outbound": f"https://{i}.example"})
         docs["nav_doc"] = {"items": items}
@@ -762,17 +762,17 @@ class ManualReferenceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             cfg = dict(DEFAULT_FACT_CONFIG)
-            cfg["fields"] = {"monthly_fee": {"keys": ["月租费用"], "label": "月租"}}
+            cfg["fields"] = {"monthly_fee": {"keys": ["基础费费用"], "label": "基础费"}}
             cfg["manualReferences"] = {"enabled": True, "origin": "manual",
                                        "maxPerNode": 2, "maxChars": 200,
                                        "sourceLabel": "人工稿"}
             doc = {"articles": [
                 {"id": "m1", "title": "人工稿一", "questionId": ["q1"], "origin": "manual",
-                 "body": "月租费用：29元/月，首充100元。"},
+                 "body": "基础费费用：29元/月，首次预付100元。"},
                 {"id": "a1", "title": "自动稿", "questionId": ["q1"], "origin": "auto",
-                 "body": "月租费用：19元/月。"},
+                 "body": "基础费费用：19元/月。"},
                 {"id": "m2", "title": "人工稿二", "questionId": ["q2"], "origin": "manual",
-                 "body": "月租费用：39元/月。"},
+                 "body": "基础费费用：39元/月。"},
             ]}
             ref = articles.manual_reference_for_node(root, "q1", cfg=cfg, articles_doc=doc)
             self.assertEqual(ref["articleIds"], ["m1"])
@@ -786,10 +786,10 @@ class ManualReferenceTests(unittest.TestCase):
             self.assertEqual(off["facts"], [])
 
     def test_prompt_carries_manual_digest(self):
-        ctx = {"manualDigest": "人工稿一：月租费用29元/月", "manualRefIds": ["m1"],
-               "treeContext": "节点", "title": "资费"}
+        ctx = {"manualDigest": "人工稿一：基础费费用29元/月", "manualRefIds": ["m1"],
+               "treeContext": "节点", "title": "价格"}
         user = articles.build_article_prompt(ctx, articles.DEFAULT_ARTICLE_CONFIG)[1]["content"]
-        self.assertIn("人工稿一：月租费用29元/月", user)
+        self.assertIn("人工稿一：基础费费用29元/月", user)
         self.assertNotIn("{manualDigest}", user)
 
     def test_manual_backed_channel_without_nav_body(self):
@@ -797,7 +797,7 @@ class ManualReferenceTests(unittest.TestCase):
         docs["details_doc"] = {"pages": []}
         docs["articles_doc"] = {"articles": [{
             "id": "m1", "title": "人工稿一", "questionId": ["n1"], "origin": "manual",
-            "body": "月租费用：29元/月\n首充要求：无"}]}
+            "body": "基础费费用：29元/月\n首次预付要求：无"}]}
         fact_cfg = test_fact_cfg()
         fact_cfg["manualReferences"] = {"enabled": True, "origin": "manual",
                                         "maxPerNode": 2, "maxChars": 200,
@@ -805,8 +805,8 @@ class ManualReferenceTests(unittest.TestCase):
 
         def fetch(req, timeout=None):
             payload = json.loads(req.data.decode("utf-8"))
-            content = {"title": "资费核对", "cardDesc": "先看月租",
-                       "body": "月租是29元/月，先看首充。"}
+            content = {"title": "价格核对", "cardDesc": "先看基础费",
+                       "body": "基础费是29元/月，先看首次预付。"}
             return Resp({"choices": [{"message": {
                 "content": json.dumps(content, ensure_ascii=False)}}],
                 "model": "fake-model", "usage": {}})
@@ -830,10 +830,10 @@ class ManualReferenceTests(unittest.TestCase):
         facts = [{"field": "numeric_quote", "value": "29元/月", "sourceId": "m1",
                   "sourceKind": "manual-article"}]
         ok = articles.check_content_quality(
-            {"body": "月租是29元/月，先看首充。", "brief": {}, "facts": facts, "cfg": cfg}, {})
+            {"body": "基础费是29元/月，先看首次预付。", "brief": {}, "facts": facts, "cfg": cfg}, {})
         self.assertTrue(ok["ok"], ok["failures"])
         bad = articles.check_content_quality(
-            {"body": "月租是29元/月，先看首充。", "brief": {}, "facts": [], "cfg": cfg}, {})
+            {"body": "基础费是29元/月，先看首次预付。", "brief": {}, "facts": [], "cfg": cfg}, {})
         self.assertFalse(bad["ok"])
         self.assertTrue(any(f["gate"] == "number-alignment" for f in bad["failures"]))
 
@@ -846,9 +846,9 @@ class ManualReferenceTests(unittest.TestCase):
         neutral_brief = dict(BRIEF_JSON, must_cover=[], must_avoid=[])
         article_json = {
             "title": "分节文章", "cardDesc": "按小标题分节的正文。",
-            "body": "办理前先核对年龄、身份材料与地区限制。\n\n"
+            "body": "申领前先核对年龄、身份材料与地区限制。\n\n"
                     "## 核对入口\n\n入口要核对实名、配送方式、激活流程与售后路径。\n\n"
-                    "## 核对资费\n\n先看月租构成，再看首充、合约期与到期资费，以页面原文为准。",
+                    "## 核对价格\n\n先看基础费构成，再看首次预付、合约期与到期价格，以页面原文为准。",
         }
         prompts = []
 
@@ -919,13 +919,14 @@ class ManualReferenceTests(unittest.TestCase):
         )
         self.assertEqual(report["generated"], [])
         self.assertEqual(len(report["creationGateRejects"]), 1)
-        self.assertEqual(report["creationGateRejects"][0]["required"], 300)
+        self.assertEqual(report["creationGateRejects"][0]["required"], 500)
         self.assertIn("creation-gate", str(report["qualityRejects"][0]["reason"]))
 
     def _long_body_fetch(self):
         def fetch(req, timeout=None):
             content = {"title": "核对要点", "cardDesc": "先看入口",
-                       "body": "办理前先把入口、资费与限制逐项核清。" * 20}
+                       # 正文需达到 creationGate.minBodyChars=500（2026-12-04 由 300 提高）。
+                       "body": "申领前先把入口、价格与限制逐项核清。" * 30}
             return Resp({"choices": [{"message": {
                 "content": json.dumps(content, ensure_ascii=False)}}],
                 "model": "fake-model", "usage": {}})
@@ -950,7 +951,7 @@ class ManualReferenceTests(unittest.TestCase):
         ]}
         details = {"pages": [
             {"navId": f"nav-{i}", "title": f"入口{i}明细",
-             "body": "月租费用：29元/月\n通用流量：100GB",
+             "body": "基础费费用：29元/月\n通用额度：100GB",
              "intro": [], "outbound": f"https://{i}.example"}
             for i in (1, 2, 3)
         ]}

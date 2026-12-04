@@ -26,9 +26,9 @@ RULES = {
 }
 TREE = {
     "schema": "tree/v1", "version": 1,
-    "root": {"id": "n0", "label": "流量卡", "topic": "流量卡", "children": ["n1"]},
+    "root": {"id": "n0", "label": "示例商品", "topic": "示例商品", "children": ["n1"]},
     "nodes": [
-        {"id": "n1", "label": "资费套餐", "topic": "资费", "parent": "n0",
+        {"id": "n1", "label": "价格方案", "topic": "价格", "parent": "n0",
          "children": [], "keywords": [], "origin": "curated"},
     ],
 }

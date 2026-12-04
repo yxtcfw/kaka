@@ -14,20 +14,41 @@ if str(SCRIPTS) not in sys.path:
 
 import regions  # noqa: E402
 
+# 2026-12-04 用户 A 类决策：大陆运营商套餐不办理中国台湾/中国香港/中国澳门，
+# regions.json 只登记大陆 31 省、不为港澳台建地区页。真实信源原文（如 kakatx
+# 的「发货地区」）仍可能列出这三个省级行政区；它们不属于可归一业务地区，
+# 归一测试按已知例外跳过，其余真实片段仍必须全部归一。
+KNOWN_NON_BUSINESS_REGIONS = {"台湾省", "香港特别行政区", "澳门特别行政区"}
+
+# 2026-12-04 用户拍板：真实信源「禁发地区」可能细分到区县级、缩写或带粘连标点，
+# regions.json 的地区字典只到地级市层级，这些片段无省级归一结果。它们来自信源原文
+# （lm3 的区县级禁发名单），不属于已建地区页的业务地区；归一测试按已知例外跳过，
+# 其余真实片段仍必须全部归一。不篡改信源、不擅自扩 A 类字典口径。
+KNOWN_SUBCITY_FRAGMENTS = {
+    "FJ", "东桥", "仓山", "南安", "古田", "台江", "市南市北崂山李沧)",
+    "惠安)", "惠安）", "晋江", "泉港", "洛江", "石师", "福鼎", "闽侯）",
+    "霞浦）", "马尾", "鲤城", "鼓楼", "（丰泽", "（全区）。特别偏远无法送达",
+}
+
 
 def real_cfg() -> dict:
     return regions.load_region_config(REPO)
 
 
+def lex() -> dict:
+    """领域词表：地区字段名与口径词来自 config/lexicon.json，代码不写死。"""
+    return regions.load_lexicon(REPO)
+
+
 class ExtractTests(unittest.TestCase):
     def test_extract_fullwidth_colon(self):
-        self.assertEqual(regions.extract_region_fact("套餐资费：29元\n禁发地区：北京,西藏"), "北京,西藏")
+        self.assertEqual(regions.extract_region_fact("套餐资费：29元\n禁发地区：北京,西藏", lex()), "北京,西藏")
 
     def test_extract_ascii_colon(self):
-        self.assertEqual(regions.extract_region_fact("禁发地区:北京,西藏"), "北京,西藏")
+        self.assertEqual(regions.extract_region_fact("禁发地区:北京,西藏", lex()), "北京,西藏")
 
     def test_extract_missing_returns_empty(self):
-        self.assertEqual(regions.extract_region_fact("套餐资费：29元"), "")
+        self.assertEqual(regions.extract_region_fact("套餐资费：29元", lex()), "")
 
 
 class ParseTests(unittest.TestCase):
@@ -35,55 +56,55 @@ class ParseTests(unittest.TestCase):
         self.cfg = real_cfg()
 
     def test_allowlist_only_send(self):
-        p = regions.parse_region_statement("仅发重庆", self.cfg)
+        p = regions.parse_region_statement("仅发重庆", self.cfg, lex())
         self.assertEqual(p["kind"], "allowlist")
         self.assertEqual(p["tokens"], ["重庆"])
 
     def test_allowlist_only_support_with_cities(self):
-        p = regions.parse_region_statement("仅限福州、厦门", self.cfg)
+        p = regions.parse_region_statement("仅限福州、厦门", self.cfg, lex())
         self.assertEqual(p["kind"], "allowlist")
         self.assertEqual(p["tokens"], ["福州", "厦门"])
 
     def test_allowlist_mobile_qualified(self):
-        p = regions.parse_region_statement("仅限山东移动号码", self.cfg)
+        p = regions.parse_region_statement("仅限山东移动号码", self.cfg, lex())
         self.assertEqual(p["kind"], "allowlist")
         self.assertEqual(p["tokens"], ["山东移动号码"])
 
     def test_allowlist_strips_verb_suffix_not_city_scope(self):
         # 「办理/可办理」是动词后缀，剥掉后「江西地区」应精确命中整省，而非市级限制。
-        p = regions.parse_region_statement("仅限江西地区办理", self.cfg)
+        p = regions.parse_region_statement("仅限江西地区办理", self.cfg, lex())
         self.assertEqual(p["kind"], "allowlist")
         self.assertEqual(p["tokens"], ["江西地区"])
-        item = regions.classify_nav({"navId": "api-jx"}, "仅限江西地区办理", self.cfg)
+        item = regions.classify_nav({"navId": "api-jx"}, "仅限江西地区办理", self.cfg, lex())
         self.assertIn("360000", item["allowCodes"])
         self.assertEqual(item["partialCodes"], [])
 
     def test_allowlist_chongqing_district_stays_province_wide(self):
         # 不带「办理」的「重庆地区」原本正确，回归确认未被新规则破坏。
-        item = regions.classify_nav({"navId": "api-cq"}, "仅限重庆地区", self.cfg)
+        item = regions.classify_nav({"navId": "api-cq"}, "仅限重庆地区", self.cfg, lex())
         self.assertIn("500000", item["allowCodes"])
         self.assertEqual(item["partialCodes"], [])
 
     def test_denylist_comma_separated(self):
-        p = regions.parse_region_statement("北京,西藏,新疆,辽宁,吉林,黑龙江", self.cfg)
+        p = regions.parse_region_statement("北京,西藏,新疆,辽宁,吉林,黑龙江", self.cfg, lex())
         self.assertEqual(p["kind"], "denylist")
         self.assertEqual(len(p["tokens"]), 6)
 
     def test_denylist_mixed_spaces(self):
-        p = regions.parse_region_statement("广东省,河南省,江西省萍乡市,内蒙古自治区", self.cfg)
+        p = regions.parse_region_statement("广东省,河南省,江西省萍乡市,内蒙古自治区", self.cfg, lex())
         self.assertEqual(p["kind"], "denylist")
         self.assertIn("江西省萍乡市", p["tokens"])
 
     def test_unknown_audit(self):
-        p = regions.parse_region_statement("以运营商审核为准", self.cfg)
+        p = regions.parse_region_statement("以运营商审核为准", self.cfg, lex())
         self.assertEqual(p["kind"], "unknown")
         self.assertEqual(p["tokens"], [])
 
     def test_empty_is_unknown(self):
-        self.assertEqual(regions.parse_region_statement("", self.cfg)["kind"], "unknown")
+        self.assertEqual(regions.parse_region_statement("", self.cfg, lex())["kind"], "unknown")
 
     def test_missing_config_still_classifies(self):
-        p = regions.parse_region_statement("仅发四川", {})
+        p = regions.parse_region_statement("仅发四川", {}, lex())
         self.assertEqual(p["kind"], "allowlist")
         self.assertEqual(p["tokens"], ["四川"])
 
@@ -132,44 +153,44 @@ class ClassifyTests(unittest.TestCase):
 
     def test_allowlist_marks_other_provinces_blocked_in_view(self):
         nav = {"navId": "api-a", "title": "A"}
-        item = regions.classify_nav(nav, "仅发重庆", self.cfg)
+        item = regions.classify_nav(nav, "仅发重庆", self.cfg, lex())
         self.assertEqual(item["kind"], "allowlist")
         self.assertIn("500000", item["allowCodes"])
         self.assertNotIn("110000", item["allowCodes"])
 
     def test_denylist_excludes_only_named_provinces(self):
         nav = {"navId": "api-b", "title": "B"}
-        item = regions.classify_nav(nav, "北京,西藏,新疆,辽宁,吉林,黑龙江", self.cfg)
+        item = regions.classify_nav(nav, "北京,西藏,新疆,辽宁,吉林,黑龙江", self.cfg, lex())
         self.assertEqual(item["denyCodes"], ["110000", "540000", "650000", "210000", "220000", "230000"])
         self.assertEqual(item["partialCodes"], [])
 
     def test_denylist_city_only_does_not_block_whole_province(self):
         nav = {"navId": "api-c", "title": "C"}
-        item = regions.classify_nav(nav, "河北省承德市,广东省", self.cfg)
+        item = regions.classify_nav(nav, "河北省承德市,广东省", self.cfg, lex())
         self.assertIn("440000", item["denyCodes"])
         self.assertNotIn("130000", item["denyCodes"])
         self.assertIn("130000", item["partialCodes"])
 
     def test_unknown_goes_nowhere(self):
         nav = {"navId": "api-d", "title": "D"}
-        item = regions.classify_nav(nav, "以运营商审核为准", self.cfg)
+        item = regions.classify_nav(nav, "以运营商审核为准", self.cfg, lex())
         self.assertEqual(item["kind"], "unknown")
         self.assertEqual(item["allowCodes"], [])
         self.assertEqual(item["denyCodes"], [])
 
     def test_city_only_flag_and_scope_details(self):
-        allow = regions.classify_nav({"navId": "api-c1"}, "仅限福州、厦门", self.cfg)
+        allow = regions.classify_nav({"navId": "api-c1"}, "仅限福州、厦门", self.cfg, lex())
         self.assertTrue(allow["cityOnly"])
         self.assertIn("350000", allow["partialCodes"])
         allow_scopes = [d["token"] for d in allow["scopeDetails"]
                         if d["code"] == "350000" and not d["provinceWide"]]
         self.assertEqual(allow_scopes, ["福州", "厦门"])
-        deny = regions.classify_nav({"navId": "api-c2"}, "河北省承德市,广东省", self.cfg)
+        deny = regions.classify_nav({"navId": "api-c2"}, "河北省承德市,广东省", self.cfg, lex())
         self.assertTrue(deny["cityOnly"])
         hebei_city = [d["token"] for d in deny["scopeDetails"]
                       if d["code"] == "130000" and not d["provinceWide"] and not d["inAllow"]]
         self.assertEqual(hebei_city, ["河北省承德市"])
-        whole = regions.classify_nav({"navId": "api-c3"}, "仅发重庆", self.cfg)
+        whole = regions.classify_nav({"navId": "api-c3"}, "仅发重庆", self.cfg, lex())
         self.assertFalse(whole["cityOnly"])
 
 
@@ -183,7 +204,7 @@ class ViewTests(unittest.TestCase):
                   "hasPage": True, "keyFacts": facts, "sim": sim,
                   "image": "https://img.test/a.jpg"}]
         details = [{"navId": "api-key", "body": "禁发地区：广东省,河南省"}]
-        view = regions.build_region_views(cards, details, real_cfg())
+        view = regions.build_region_views(cards, details, real_cfg(), lex())
         hebei = next(p for p in view["provinces"] if p["code"] == "130000")
         self.assertEqual(hebei["availableCount"], 1)
         self.assertEqual(hebei["available"], ["api-key"])
@@ -198,13 +219,21 @@ class ViewTests(unittest.TestCase):
                   "summary": str(n.get("summary") or ""), "url": str(n.get("url") or ""),
                   "tags": [str(t) for t in (n.get("tags") or [])], "hasPage": True}
                  for n in (nav_docs.get("items") or []) if isinstance(n, dict) and n.get("navId")]
-        view = regions.build_region_views(cards, detail_docs.get("pages") or [], cfg)
+        view = regions.build_region_views(cards, detail_docs.get("pages") or [], cfg, lex())
         self.assertEqual(view["schema"], "regions-runtime/v2")
-        self.assertEqual(view["summary"]["provinceCount"], 34)
+        # 31 个省级行政区：中国台湾/中国香港/中国澳门不办理，已按用户决策移除。
+        self.assertEqual(view["summary"]["provinceCount"], 31)
         self.assertEqual(view["summary"]["itemCount"], len(cards))
-        self.assertEqual(len(view["provinces"]), 34)
-        self.assertEqual(view["summary"]["classified"]["unknown"], 2)
-        self.assertEqual(len(view["summary"]["unclassified"]), 2)
+        self.assertEqual(len(view["provinces"]), 31)
+        # 原 2 条历史 unknown 必须仍在；新增平台条目无地区标签时同样进 unknown（不伪造地区）
+        unclassified = view["summary"]["unclassified"]
+        self.assertIn("api-4278", unclassified)
+        self.assertIn("api-4127", unclassified)
+        self.assertEqual(view["summary"]["classified"]["unknown"], len(unclassified))
+        self.assertGreaterEqual(len(unclassified), 2)
+        self.assertIn("unmatchedTokens", view["summary"], "未归一片段必须暴露给审计")
+        slugs = {p["slug"] for p in view["provinces"]}
+        self.assertFalse(slugs & {"taiwan", "xianggang", "aomen"}, "不办理地区不得建页")
         beijing = next(p for p in view["provinces"] if p["code"] == "110000")
         self.assertGreater(beijing["availableCount"], 0)
         self.assertGreater(beijing["blockedCount"], 0)
@@ -225,7 +254,7 @@ class ViewTests(unittest.TestCase):
             {"navId": "api-hb", "body": "资费：19元\n禁发地区：河北省承德市,广东省"},
             {"navId": "api-cq", "body": "资费：39元\n禁发地区：仅发重庆"},
         ]
-        view = regions.build_region_views(cards, details, cfg)
+        view = regions.build_region_views(cards, details, cfg, lex())
         sc = next(p for p in view["provinces"] if p["code"] == "510000")
         limited = {c["navId"]: c for c in sc["cityLimited"]}
         self.assertIn("api-cd", limited)
@@ -246,7 +275,7 @@ class ViewTests(unittest.TestCase):
         self.assertIn("api-cq", chongqing["available"])
 
     def test_empty_inputs_do_not_fabricate(self):
-        view = regions.build_region_views([], [], real_cfg())
+        view = regions.build_region_views([], [], real_cfg(), lex())
         self.assertEqual(view["summary"]["itemCount"], 0)
         self.assertTrue(all(p["availableCount"] == 0 and p["blockedCount"] == 0
                             for p in view["provinces"]))
@@ -257,9 +286,11 @@ class ViewTests(unittest.TestCase):
         detail_docs = json.loads((REPO / "data" / "nav-details.json").read_text(encoding="utf-8"))
         unmatched: set[str] = set()
         for page in detail_docs.get("pages") or []:
-            text = regions.extract_region_fact(str(page.get("body") or ""))
-            parsed = regions.parse_region_statement(text, cfg)
+            text = regions.extract_region_fact(str(page.get("body") or ""), lex())
+            parsed = regions.parse_region_statement(text, cfg, lex())
             for token in parsed["tokens"]:
+                if token in KNOWN_NON_BUSINESS_REGIONS or token in KNOWN_SUBCITY_FRAGMENTS:
+                    continue
                 if regions.normalize_region(token, cfg) is None:
                     unmatched.add(token)
         self.assertEqual(unmatched, set(), f"未归一地区片段：{sorted(unmatched)}")
@@ -315,10 +346,25 @@ class FullPrefectureDictTests(unittest.TestCase):
             self.assertTrue(r["provinceWide"], f"{name} 应整省级，不得被城市别名覆盖")
 
     def test_all_city_codes_are_valid_provinces(self):
-        """字典里每个别名的省码都必须是 34 省级之一。"""
+        """字典里每个别名的省码都必须是 31 省级之一。"""
         valid = {str(p["code"]) for p in self.cfg["provinces"]}
         for alias, code in self.city.items():
             self.assertIn(str(code), valid, f"{alias} 指向非法省码 {code}")
+
+
+class UnmatchedTokenTests(unittest.TestCase):
+    """配置移除不办理地区后，官方正文若再现该地名，必须暴露给审计而非静默算作全国可办。"""
+
+    def test_unmatched_tokens_are_exposed_not_silently_dropped(self):
+        cfg = real_cfg()
+        cards = [{"navId": "api-tw", "title": "测试卡", "hasPage": False}]
+        details = [{"navId": "api-tw", "body": "禁发地区：台湾省"}]
+        view = regions.build_region_views(cards, details, cfg, lex())
+        unmatched = view["summary"].get("unmatchedTokens") or {}
+        self.assertIn("台湾省", unmatched, "未归一地区片段必须出现在 summary.unmatchedTokens")
+        self.assertIn("api-tw", unmatched["台湾省"])
+        slugs = {p["slug"] for p in view["provinces"]}
+        self.assertFalse(slugs & {"taiwan", "xianggang", "aomen"}, "不办理地区不得建页")
 
 
 class ShipmentScopeTests(unittest.TestCase):
@@ -327,7 +373,7 @@ class ShipmentScopeTests(unittest.TestCase):
     RAW = "发货地区:郑州市区、新郑、中牟、航空港区等0371范围以内"
 
     def test_shipment_scope_is_allowlist(self):
-        item = regions.classify_nav({"navId": "api-5827"}, self.RAW, real_cfg())
+        item = regions.classify_nav({"navId": "api-5827"}, self.RAW, real_cfg(), lex())
         self.assertEqual(item["kind"], "allowlist")
         self.assertEqual(item["allowCodes"], ["410000"])
         self.assertEqual(item["unmatched"], [])
@@ -341,7 +387,7 @@ class ShipmentScopeTests(unittest.TestCase):
                   "summary": str(n.get("summary") or ""), "url": str(n.get("url") or ""),
                   "tags": [str(t) for t in (n.get("tags") or [])], "hasPage": True}
                  for n in (nav_docs.get("items") or []) if isinstance(n, dict) and n.get("navId")]
-        view = regions.build_region_views(cards, detail_docs.get("pages") or [], cfg)
+        view = regions.build_region_views(cards, detail_docs.get("pages") or [], cfg, lex())
         xizang = next(p for p in view["provinces"] if p["code"] == "540000")
         self.assertNotIn("api-5827", xizang["available"])
         self.assertNotIn("api-5827", xizang["cityLimited"])
@@ -351,6 +397,116 @@ class ShipmentScopeTests(unittest.TestCase):
         self.assertEqual(len(scoped), 1)
         self.assertEqual(scoped[0]["scopeKind"], "cityAllow")
         self.assertIn("郑州市区", scoped[0]["scopeText"])
+
+
+class TitleExclusiveTests(unittest.TestCase):
+    """标题省名专属约束（2026-12-04 用户拍板：名称带地区的都是地区专属卡）。"""
+
+    def setUp(self):
+        self.cfg = real_cfg()
+        self.cfg["rules"]["titleExclusive"] = True
+
+    def _view(self, cards, details=None):
+        return regions.build_region_views(cards, details or [], self.cfg, lex())
+
+    def _zone(self, view, code):
+        return next(p for p in view["provinces"] if p["code"] == code)
+
+    def test_title_province_excludes_other_provinces(self):
+        # 广东靓丽卡正文只列了广东省内城市禁发，归一后 denyCodes 为空；
+        # 标题专属约束必须让它只进广东页，不进北京页。
+        cards = [{"navId": "lm3-gd", "title": "移动广东靓丽卡"}]
+        details = [{"navId": "lm3-gd", "body": "禁发地区：潮州，韶关，云浮不发"}]
+        view = self._view(cards, details)
+        guangdong = self._zone(view, "440000")
+        in_gd = [regions._card_ref_id(x) for bucket in ("available", "cityLimited")
+                 for x in guangdong[bucket]]
+        self.assertIn("lm3-gd", in_gd, "正文市内禁发应落广东页可办/部分可办区")
+        self.assertIn("lm3-gd", self._zone(view, "110000")["blocked"])
+
+    def test_title_unknown_statement_goes_only_to_title_province(self):
+        # 正文无地区口径（unknown）但标题带地区：只进标题省，全省可办。
+        cards = [{"navId": "hk-bj", "title": "北京专属【29元/月192G通用】"}]
+        view = self._view(cards)
+        self.assertIn("hk-bj", self._zone(view, "110000")["available"])
+        self.assertIn("hk-bj", self._zone(view, "310000")["blocked"])
+        # unclassified 是正文地区口径审计列表，标题专属不改写正文事实。
+        self.assertIn("hk-bj", view["summary"]["unclassified"])
+
+    def test_title_multi_province_allows_both(self):
+        cards = [{"navId": "xv-hn-gd", "title": "广电初雨卡【仅发河南广东】"}]
+        view = self._view(cards)
+        for code in ("410000", "440000"):
+            self.assertIn("xv-hn-gd", self._zone(view, code)["available"])
+        self.assertIn("xv-hn-gd", self._zone(view, "110000")["blocked"])
+
+    def test_title_city_fallback_picks_first_province(self):
+        # 「成都玉林卡」中玉林是成都片区，不得误判为广西专属。
+        card = {"navId": "lm3-cd", "title": "移动成都玉林卡"}
+        self.assertEqual(regions.title_region_codes(card, self.cfg), ["510000"])
+
+    def test_title_without_region_stays_neutral(self):
+        card = {"navId": "lm3-national", "title": "联通全国锦程卡"}
+        self.assertEqual(regions.title_region_codes(card, self.cfg), [])
+        view = self._view([card])
+        self.assertNotIn("lm3-national", self._zone(view, "110000")["blocked"])
+
+    def test_switch_off_keeps_old_behavior(self):
+        cfg = real_cfg()
+        cfg["rules"]["titleExclusive"] = False
+        card = {"navId": "lm3-gd", "title": "移动广东靓丽卡"}
+        self.assertEqual(regions.title_region_codes(card, cfg), [])
+
+    def test_real_beijing_has_no_title_exclusive_card_from_other_province(self):
+        nav_docs = json.loads((REPO / "data" / "navlinks.json").read_text(encoding="utf-8"))
+        detail_docs = json.loads((REPO / "data" / "nav-details.json").read_text(encoding="utf-8"))
+        cards = [{"navId": str(n["navId"]), "title": str(n.get("title") or "")}
+                 for n in nav_docs.get("items") or [] if n.get("navId")]
+        view = self._view(cards, detail_docs.get("pages") or [])
+        beijing = self._zone(view, "110000")
+        for nav_id in beijing["available"]:
+            card = next(c for c in cards if c["navId"] == nav_id)
+            codes = regions.title_region_codes(card, self.cfg)
+            self.assertFalse(codes and "110000" not in codes,
+                             f"{nav_id} {card['title']} 标题专属其他省却出现在北京")
+
+
+class ConcatProvinceTests(unittest.TestCase):
+    """连写省名拆分（2026-12-04 用户确认「新疆西藏云南」=禁发三个区域）。"""
+
+    def setUp(self):
+        self.cfg = real_cfg()
+
+    def test_three_concat_provinces_all_denied(self):
+        item = regions.classify_nav({"navId": "lm3-7453"}, "新疆西藏云南", self.cfg, lex())
+        self.assertEqual(item["kind"], "denylist")
+        self.assertEqual(item["denyCodes"], ["650000", "540000", "530000"])
+        self.assertEqual(item["partialCodes"], [])
+        self.assertEqual(item["unmatched"], [])
+
+    def test_province_plus_city_keeps_city_level(self):
+        # 单省名 + 更细地名不得拆成多省，仍走市级限制。
+        self.assertEqual(regions.split_concat_provinces("河北省承德市", self.cfg), [])
+        item = regions.classify_nav({"navId": "x"}, "河北省承德市", self.cfg, lex())
+        self.assertEqual(item["partialCodes"], ["130000"])
+        self.assertEqual(item["denyCodes"], [])
+
+    def test_allowlist_concat_splits_to_multiple_allow(self):
+        item = regions.classify_nav({"navId": "x"}, "仅发河南广东", self.cfg, lex())
+        self.assertEqual(item["kind"], "allowlist")
+        self.assertEqual(item["allowCodes"], ["410000", "440000"])
+
+    def test_real_concat_cards_denied_in_three_provinces(self):
+        nav_docs = json.loads((REPO / "data" / "navlinks.json").read_text(encoding="utf-8"))
+        detail_docs = json.loads((REPO / "data" / "nav-details.json").read_text(encoding="utf-8"))
+        cards = [{"navId": str(n["navId"]), "title": str(n.get("title") or "")}
+                 for n in nav_docs.get("items") or [] if n.get("navId")]
+        view = regions.build_region_views(cards, detail_docs.get("pages") or [], self.cfg, lex())
+        for nid in ("lm3-7452", "lm3-7453"):
+            for code in ("650000", "540000", "530000"):
+                prov = next(p for p in view["provinces"] if p["code"] == code)
+                self.assertIn(nid, prov["blocked"], f"{nid} 应在 {code} blocked")
+                self.assertNotIn(nid, prov["available"])
 
 
 if __name__ == "__main__":

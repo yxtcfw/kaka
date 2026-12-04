@@ -535,5 +535,50 @@ class TestRealModelConfig(unittest.TestCase):
         self.assertEqual(payload["provider"], {"require_parameters": True})
 
 
+class CoolingPrecheckTests(unittest.TestCase):
+    """AK1：冷却缩短为 5min；预检跳过只进 meta.skippedCooling，不污染 attempts。"""
+
+    def test_default_cooldown_is_five_minutes(self):
+        self.assertEqual(COOLDOWN_SEC, 300, "冷却应由 15min 缩短为 5min")
+        cfg = json.loads((REPO / "config" / "model.config.json").read_text(encoding="utf-8"))
+        self.assertEqual(cfg["cooldownSec"], 300, "A 类配置需与代码默认值一致")
+
+    def test_cooling_precheck_does_not_pollute_attempts(self):
+        calls = []
+        clock = lambda: datetime(2026, 12, 4, tzinfo=TZ8)
+        with _TmpRoot() as root:
+            cfg = _cfg(_provider("p1", env="TEST_API_KEYS"))
+            first = generate([], cfg, env={"TEST_API_KEYS": "bad,good"}, root=root,
+                             clock=clock,
+                             extra_models={"p1": _factory(calls, fail_keys={"bad"})})
+            self.assertTrue(first["ok"])
+            calls.clear()
+            second = generate([], cfg, env={"TEST_API_KEYS": "bad,good"}, root=root,
+                              clock=clock, extra_models={"p1": _factory(calls)})
+            self.assertTrue(second["ok"])
+            self.assertEqual([k for _, k in calls], ["good"], "冷却中的 key 不得被调用")
+            # 预检记录只进 meta，不进 attempts（历史 cooling 占 53% 曾让成功率失真）。
+            skipped = second["meta"]["skippedCooling"]
+            self.assertEqual([s["keyFingerprint"] for s in skipped], [fingerprint("bad")])
+            self.assertFalse(any(a.get("code") == "cooling" for a in second["meta"]["attempts"]))
+            state = load_state(root / "data" / "model_state.json")
+            self.assertFalse(any(a.get("code") == "cooling" for a in state.get("attempts") or []))
+
+    def test_all_keys_cooling_reports_skipped_without_attempts(self):
+        calls = []
+        clock = lambda: datetime(2026, 12, 4, tzinfo=TZ8)
+        with _TmpRoot() as root:
+            cfg = _cfg(_provider("p1", env="TEST_API_KEYS"))
+            generate([], cfg, env={"TEST_API_KEYS": "bad"}, root=root, clock=clock,
+                     extra_models={"p1": _factory(calls, fail_keys={"bad"})})
+            calls.clear()
+            out = generate([], cfg, env={"TEST_API_KEYS": "bad"}, root=root, clock=clock,
+                           extra_models={"p1": _factory(calls)})
+            self.assertFalse(out["ok"])
+            self.assertEqual(out["error"], "model_unavailable")
+            self.assertEqual(calls, [], "冷却中的 key 不得被调用")
+            self.assertEqual(len(out["meta"]["skippedCooling"]), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

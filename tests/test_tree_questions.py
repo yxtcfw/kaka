@@ -77,9 +77,9 @@ class TestContractsGate(unittest.TestCase):
             "schema": "question-tree/v1", "version": 1, "theme": "flow-card",
             "concepts": [{
                 "id": "q-entry-legitimacy", "type": "QuestionConcept",
-                "prefLabel": "办理入口在哪里、怎么判断正规",
-                "definition": "用户需要找到可信办理入口并判断正规性的问题类。",
-                "intent": "location", "keywords": ["流量卡哪里办理正规"],
+                "prefLabel": "申领入口在哪里、怎么判断正规",
+                "definition": "用户需要找到可信申领入口并判断正规性的问题类。",
+                "intent": "location", "keywords": ["示例商品哪里申领正规"],
                 "slug": "topic:entry",
             }],
         }
@@ -92,8 +92,8 @@ class TestContractsGate(unittest.TestCase):
             "schema": "question-tree/v1", "version": 1, "theme": "t",
             "concepts": [{
                 "id": "q-entry-legitimacy", "type": "QuestionConcept",
-                "prefLabel": "办理入口在哪里", "definition": "覆盖入口识别的问题类说明。",
-                "intent": "location", "keywords": ["办理入口"], "slug": "topic:entry",
+                "prefLabel": "申领入口在哪里", "definition": "覆盖入口识别的问题类说明。",
+                "intent": "location", "keywords": ["申领入口"], "slug": "topic:entry",
                 "articleIds": ["blog-1"],
             }],
         }
@@ -106,14 +106,14 @@ class TestContractsGate(unittest.TestCase):
             "concepts": [
                 {
                     "id": "q-entry-legitimacy", "type": "QuestionConcept",
-                    "prefLabel": "办理入口在哪里", "definition": "覆盖入口识别的问题类说明。",
-                    "intent": "location", "keywords": ["办理入口"], "slug": "topic:a",
+                    "prefLabel": "申领入口在哪里", "definition": "覆盖入口识别的问题类说明。",
+                    "intent": "location", "keywords": ["申领入口"], "slug": "topic:a",
                     "related": ["q-plan-comparison"],
                 },
                 {
                     "id": "q-plan-comparison", "type": "QuestionConcept",
-                    "prefLabel": "套餐怎么对比", "definition": "覆盖套餐比较的问题类说明。",
-                    "intent": "comparison", "keywords": ["套餐对比"], "slug": "topic:b",
+                    "prefLabel": "方案怎么对比", "definition": "覆盖方案比较的问题类说明。",
+                    "intent": "comparison", "keywords": ["方案对比"], "slug": "topic:b",
                     "related": ["q-entry-legitimacy"],
                 },
             ],
@@ -125,8 +125,8 @@ class TestContractsGate(unittest.TestCase):
         doc = {
             "schema": "question-candidates/v1", "version": 1, "theme": "t",
             "candidates": [{
-                "term": "办理入口在哪", "source": "baidu", "query": "办理",
-                "candidateQuestion": "办理入口在哪里", "intent": "location",
+                "term": "申领入口在哪", "source": "baidu", "query": "申领",
+                "candidateQuestion": "申领入口在哪里", "intent": "location",
                 "confidence": 0.8, "evidence": ["term", "source", "query"],
                 "status": "candidate", "evidenceText": "整段原文",
             }],
@@ -138,8 +138,8 @@ class TestContractsGate(unittest.TestCase):
         doc = {
             "schema": "question-candidates/v1", "version": 1, "theme": "t",
             "candidates": [{
-                "term": "办理入口在哪", "source": "baidu", "query": "办理",
-                "candidateQuestion": "办理入口在哪里", "intent": "location",
+                "term": "申领入口在哪", "source": "baidu", "query": "申领",
+                "candidateQuestion": "申领入口在哪里", "intent": "location",
                 "confidence": 0.8, "evidence": ["term", "source", "query"],
                 "status": "accepted", "matchedConceptId": "q-nope", "reason": "人工确认",
             }],
@@ -169,14 +169,14 @@ class TestBuildCandidates(unittest.TestCase):
         self.schema = CANDIDATE_SCHEMA
 
     def test_empty_rules_produce_no_candidates(self):
-        result = build_candidates(signals_for(["流量卡哪里办理正规"]), {}, candidate_schema=self.schema)
+        result = build_candidates(signals_for(["示例商品哪里申领正规"]), {}, candidate_schema=self.schema)
         self.assertEqual(result["doc"]["candidates"], [])
         self.assertEqual(result["errors"], [])
         self.assertEqual(result["stats"]["droppedNoClass"], 1)
 
     def test_three_themes_use_same_engine(self):
         cases = [
-            ("flow-card", "办理入口在哪里、怎么判断正规", "哪里办理|办理入口|正规", "location", "流量卡"),
+            ("flow-card", "申领入口在哪里、怎么判断正规", "哪里申领|申领入口|正规", "location", "示例商品"),
             ("insurance", "理赔需要准备哪些材料", "理赔材料|报案准备", "procedure", "保险"),
             ("digital", "手机要怎么按需求选", "手机怎么选|选购", "selection", "手机"),
         ]
@@ -197,56 +197,56 @@ class TestBuildCandidates(unittest.TestCase):
                 self.assertTrue(all(c["evidence"] == ["term", "source", "query"] for c in result["doc"]["candidates"]))
 
     def test_pure_entity_terms_are_dropped(self):
-        rules = rules_for("flow-card", "办理入口在哪里", "哪里办理|办理入口", "location", "流量卡")
-        result = build_candidates(signals_for(["流量卡流量卡"]), rules, candidate_schema=self.schema)
+        rules = rules_for("flow-card", "申领入口在哪里", "哪里申领|申领入口", "location", "示例商品")
+        result = build_candidates(signals_for(["示例商品示例商品"]), rules, candidate_schema=self.schema)
         self.assertEqual(result["doc"]["candidates"], [])
         self.assertEqual(result["stats"]["droppedPureEntity"], 1)
 
     def test_duplicate_term_source_pairs_are_dropped(self):
-        rules = rules_for("flow-card", "办理入口在哪里", "哪里办理", "location", "流量卡")
-        doc = signals_for(["流量卡哪里办理正规", "流量卡哪里办理正规"])
+        rules = rules_for("flow-card", "申领入口在哪里", "哪里申领", "location", "示例商品")
+        doc = signals_for(["示例商品哪里申领正规", "示例商品哪里申领正规"])
         result = build_candidates(doc, rules, candidate_schema=self.schema)
         self.assertEqual(len(result["doc"]["candidates"]), 1)
 
     def test_min_sources_filters_question_class(self):
-        rules = rules_for("flow-card", "办理入口在哪里", "哪里办理|办理入口", "location", "流量卡")
+        rules = rules_for("flow-card", "申领入口在哪里", "哪里申领|申领入口", "location", "示例商品")
         rules["filters"]["minSources"] = 2
-        doc = signals_for(["流量卡哪里办理正规", "流量卡办理入口在哪"])
+        doc = signals_for(["示例商品哪里申领正规", "示例商品申领入口在哪"])
         result = build_candidates(doc, rules, candidate_schema=self.schema)
         self.assertEqual(result["doc"]["candidates"], [])
         self.assertEqual(result["stats"]["droppedMinSources"], 2)
 
     def test_intent_only_terms_do_not_become_candidates(self):
-        rules = rules_for("flow-card", "办理入口在哪里", "哪里办理", "location", "流量卡")
-        rules["intentPatterns"] = {"location": "正规|办理入口|哪里"}
-        result = build_candidates(signals_for(["正规套餐推荐"]), rules, candidate_schema=self.schema)
+        rules = rules_for("flow-card", "申领入口在哪里", "哪里申领", "location", "示例商品")
+        rules["intentPatterns"] = {"location": "正规|申领入口|哪里"}
+        result = build_candidates(signals_for(["正规方案推荐"]), rules, candidate_schema=self.schema)
         self.assertEqual(result["doc"]["candidates"], [])
         self.assertEqual(result["stats"]["intentOnly"], 1)
 
     def test_invalid_intent_pattern_is_ignored(self):
-        rules = rules_for("flow-card", "办理入口在哪里", "哪里办理", "flow-card-specific", "流量卡")
-        result = build_candidates(signals_for(["流量卡哪里办理正规"]), rules, candidate_schema=self.schema)
+        rules = rules_for("flow-card", "申领入口在哪里", "哪里申领", "flow-card-specific", "示例商品")
+        result = build_candidates(signals_for(["示例商品哪里申领正规"]), rules, candidate_schema=self.schema)
         self.assertEqual(result["doc"]["candidates"], [])
 
     def test_bad_regex_does_not_crash(self):
-        rules = rules_for("flow-card", "办理入口在哪里", "[", "location", "流量卡")
-        result = build_candidates(signals_for(["流量卡哪里办理正规"]), rules, candidate_schema=self.schema)
+        rules = rules_for("flow-card", "申领入口在哪里", "[", "location", "示例商品")
+        result = build_candidates(signals_for(["示例商品哪里申领正规"]), rules, candidate_schema=self.schema)
         self.assertEqual(result["doc"]["candidates"], [])
 
     def test_output_always_passes_candidate_contract(self):
-        rules = rules_for("flow-card", "办理入口在哪里、怎么判断正规", "哪里办理", "location", "流量卡")
-        result = build_candidates(signals_for(["流量卡哪里办理正规"] * 3), rules, candidate_schema=self.schema)
+        rules = rules_for("flow-card", "申领入口在哪里、怎么判断正规", "哪里申领", "location", "示例商品")
+        result = build_candidates(signals_for(["示例商品哪里申领正规"] * 3), rules, candidate_schema=self.schema)
         self.assertEqual(validate_candidate_contract(result["doc"], schema_doc=self.schema), [])
 
 
 class TestGroupProposal(unittest.TestCase):
     def setUp(self):
-        self.rules = rules_for("flow-card", "办理入口在哪里、怎么判断正规", "哪里办理", "location", "流量卡")
+        self.rules = rules_for("flow-card", "申领入口在哪里、怎么判断正规", "哪里申领", "location", "示例商品")
 
     def candidate(self, term, status="candidate", question=None, intent="location", matched=None, reason=None):
         row = {
-            "term": term, "source": "baidu-suggest", "query": "办理",
-            "candidateQuestion": question or "办理入口在哪里、怎么判断正规",
+            "term": term, "source": "baidu-suggest", "query": "申领",
+            "candidateQuestion": question or "申领入口在哪里、怎么判断正规",
             "intent": intent, "confidence": 0.8,
             "evidence": ["term", "source", "query"], "status": status,
         }
@@ -273,12 +273,12 @@ class TestGroupProposal(unittest.TestCase):
         self.assertEqual(result["newNodes"], [])
 
     def test_candidate_cluster_produces_question_concept(self):
-        doc = {"candidates": [self.candidate(f"流量卡哪里办理正规{i}") for i in range(3)]}
+        doc = {"candidates": [self.candidate(f"示例商品哪里申领正规{i}") for i in range(3)]}
         result = group_proposal(doc, {"concepts": []}, self.rules, tree_schema=TREE_SCHEMA)
         self.assertEqual(len(result["newNodes"]), 1)
         node = result["newNodes"][0]
         self.assertEqual(node["id"], "q-entry")
-        self.assertEqual(node["id"], _concept_id("办理入口在哪里、怎么判断正规", "entry"))
+        self.assertEqual(node["id"], _concept_id("申领入口在哪里、怎么判断正规", "entry"))
         self.assertEqual(node["type"], "QuestionConcept")
         self.assertEqual(node["intent"], "location")
         self.assertEqual(len(node["keywords"]), 3)
@@ -320,8 +320,8 @@ class TestGroupProposal(unittest.TestCase):
 
 class TestRunQuestionsAndCLI(unittest.TestCase):
     def test_run_questions_injected_docs_zero_write(self):
-        rules = rules_for("flow-card", "办理入口在哪里、怎么判断正规", "哪里办理|办理入口|正规", "location", "流量卡")
-        signals = signals_for(["流量卡哪里办理正规", "流量卡办理入口在哪", "正规办理渠道"])
+        rules = rules_for("flow-card", "申领入口在哪里、怎么判断正规", "哪里申领|申领入口|正规", "location", "示例商品")
+        signals = signals_for(["示例商品哪里申领正规", "示例商品申领入口在哪", "正规申领渠道"])
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "config").mkdir()
@@ -342,13 +342,13 @@ class TestRunQuestionsAndCLI(unittest.TestCase):
             self.assertTrue(report["approvalRequired"])
 
     def test_run_questions_uses_disk_docs(self):
-        rules = rules_for("flow-card", "办理入口在哪里、怎么判断正规", "哪里办理|办理入口|正规", "location", "流量卡")
+        rules = rules_for("flow-card", "申领入口在哪里、怎么判断正规", "哪里申领|申领入口|正规", "location", "示例商品")
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             for sub in ("config", "schemas", "data"):
                 (root / sub).mkdir()
             (root / "config" / "question-tree-rules.json").write_text(json.dumps(rules, ensure_ascii=False), encoding="utf-8")
-            (root / "signals.json").write_text(json.dumps(signals_for(["流量卡哪里办理正规", "流量卡办理入口在哪", "正规办理渠道"]), ensure_ascii=False), encoding="utf-8")
+            (root / "data" / "signals.json").write_text(json.dumps(signals_for(["示例商品哪里申领正规", "示例商品申领入口在哪", "正规申领渠道"]), ensure_ascii=False), encoding="utf-8")
             (root / "schemas" / "question-tree-v1.json").write_text(json.dumps(TREE_SCHEMA, ensure_ascii=False), encoding="utf-8")
             (root / "schemas" / "question-candidates-v1.json").write_text(json.dumps(CANDIDATE_SCHEMA, ensure_ascii=False), encoding="utf-8")
             report = run_questions(root, now_fn=lambda: "2026-11-30")
@@ -366,13 +366,13 @@ class TestRunQuestionsAndCLI(unittest.TestCase):
 
     def test_real_repo_applied_tree_is_idempotent_and_zero_write(self):
         """批次 3：问题树已写入后，真跑识别重复 ID、零提案、零写盘。"""
-        if not (REPO / "signals.json").is_file():
-            self.skipTest("骨架副本仓无 signals.json")
+        if not (REPO / "data" / "signals.json").is_file():
+            self.skipTest("骨架副本仓无 data/signals.json")
         rules = json.loads(
             (REPO / "config" / "question-tree-rules.json").read_text(encoding="utf-8")
         )
         self.assertEqual(rules["theme"], "flow-card")
-        watched = ("signals.json", "data/tree.json")
+        watched = ("data/signals.json", "data/tree.json")
         before = {name: (REPO / name).read_bytes() for name in watched}
 
         report = run_questions(REPO, now_fn=lambda: "2026-11-30")
@@ -390,12 +390,12 @@ class TestRunQuestionsAndCLI(unittest.TestCase):
 
     def test_real_rules_require_two_sources_per_class(self):
         """批次 2：每类问题至少跨两个采集来源，单源词不足以支撑提案。"""
-        if not (REPO / "signals.json").is_file():
-            self.skipTest("骨架副本仓无 signals.json")
+        if not (REPO / "data" / "signals.json").is_file():
+            self.skipTest("骨架副本仓无 data/signals.json")
         rules = json.loads(
             (REPO / "config" / "question-tree-rules.json").read_text(encoding="utf-8")
         )
-        signals = json.loads((REPO / "signals.json").read_text(encoding="utf-8"))
+        signals = json.loads((REPO / "data" / "signals.json").read_text(encoding="utf-8"))
         built = build_candidates(signals, rules, now_fn=lambda: "2026-11-30", root=REPO)
         self.assertEqual(built["errors"], [])
         by_question: dict[str, set] = {}
@@ -411,9 +411,9 @@ class TestQuestionTreeApply(unittest.TestCase):
     def setUp(self):
         self.node = {
             "id": "q-entry-location", "type": "QuestionConcept",
-            "prefLabel": "办理入口在哪里、怎么判断正规",
-            "definition": "用户需要找到可信办理入口并判断渠道是否正规的问题类。",
-            "intent": "location", "keywords": ["流量卡哪里办理正规"],
+            "prefLabel": "申领入口在哪里、怎么判断正规",
+            "definition": "用户需要找到可信申领入口并判断渠道是否正规的问题类。",
+            "intent": "location", "keywords": ["示例商品哪里申领正规"],
             "slug": "topic:entry",
         }
         self.report = {
@@ -481,13 +481,13 @@ class TestQuestionTreeApply(unittest.TestCase):
             )
             self.assertTrue(is_question_tree(doc))
             view = tree_nodes(doc)
-            self.assertEqual(view[0]["label"], "办理入口在哪里、怎么判断正规")
+            self.assertEqual(view[0]["label"], "申领入口在哪里、怎么判断正规")
             self.assertEqual(view[0]["coreQuestion"], view[0]["prefLabel"])
 
             before = (root / "data" / "tree.json").read_bytes()
             curated = build_curated_tree(
                 root, rules_doc={"nodes": [{"id": "x", "label": "x", "pattern": "词"}], "parents": []},
-                signals_doc=signals_for(["流量卡哪里办理正规"]), dry_run=True,
+                signals_doc=signals_for(["示例商品哪里申领正规"]), dry_run=True,
             )
             self.assertTrue(curated["skipped"])
             self.assertIn("question-tree/v1", curated["reason"])

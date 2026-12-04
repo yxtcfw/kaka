@@ -376,7 +376,7 @@ def run_questions(
     rules = rules_doc if rules_doc is not None else load_json(
         base / "config" / "question-tree-rules.json", {}
     )
-    signals = signals_doc if signals_doc is not None else load_json(base / "signals.json", {})
+    signals = signals_doc if signals_doc is not None else load_json(base / "data" / "signals.json", {})
     tree = tree_doc if tree_doc is not None else load_json(base / "data" / "tree.json", None)
     if not isinstance(rules, dict):
         rules = {}

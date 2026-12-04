@@ -1,0 +1,9 @@
+{
+  "schema": "catalog-source/v1",
+  "enabled": true,
+  "secret": "mySecretKey123",
+  "endpoint": "https://server.gantanhao.com/api/product/productListH5",
+  "detailBase": "https://lm3.cn/about",
+  "fromParam": "3%40C%40%40roqropCr%3BrtCA%3BBBDC%3BoDD%3E%3BtAFGqort%3FBs%3F3%40C%40%40",
+  "cardDescMax": 60
+}

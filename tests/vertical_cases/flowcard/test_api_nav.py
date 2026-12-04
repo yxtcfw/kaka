@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 SCRIPTS = ROOT / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 
@@ -162,7 +162,8 @@ class TestApiNav(unittest.TestCase):
         cfg = {"categoryByIsp": {"广电": "广电套餐"}, "rel": "sponsored nofollow noopener"}
         mapped = api_nav.map_product(_product(), cfg)
         self.assertEqual(set(mapped.keys()),
-                         {"navId", "title", "summary", "url", "tags", "_marketing"})
+                         {"navId", "title", "summary", "url", "tags", "source", "operator",
+                          "spec", "_marketing"})
         self.assertEqual(mapped["navId"], "api-5260")
         self.assertEqual(mapped["tags"][0], "广电套餐")  # tags[0] 为主分类
         self.assertIn("192G通用", mapped["tags"])  # 规格转可读标签
@@ -189,6 +190,14 @@ class TestApiNav(unittest.TestCase):
         self.assertEqual(len(merged["items"]), 3)
         again = api_nav.merge_nav(merged["items"], fresh)
         self.assertEqual(again["added"], [])
+
+    def test_merge_nav_refreshes_url_when_host_changes(self):
+        existing = [{"navId": "api-1", "url": "https://old.test/p?tk=t&pro=a"}]
+        fresh = [{"navId": "api-1", "url": "https://new.test/p?tk=t&pro=a"}]
+        merged = api_nav.merge_nav(existing, fresh)
+        self.assertEqual(merged["added"], [])
+        self.assertEqual(merged["refreshed_ids"], ["api-1"])
+        self.assertEqual(merged["items"][0]["url"], fresh[0]["url"])
 
     def test_run_sync_dry_run_zero_write(self):
         def http_fn(url, timeout):

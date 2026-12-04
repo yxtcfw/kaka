@@ -4,6 +4,8 @@ name: content-pipeline
 # 单一 job 顺序执行，前一步不结束不进下一步；联网步骤显式 --network。
 # nav 外部接口偶发降级不阻断创作：同步步骤 continue-on-error，失败留在 reports/ 可审计。
 # 主题关联只按 A 类规则高精度命中打 topic: 标签（只增不删、幂等、留快照与证据），零证据主题只报告不伪造。
+# 每步带 id，构建前由 scripts/pipeline_status.py 汇总真实 step outcome 写 data/status.json，
+# 避免线上 /status/ 页长期停留在上一次本地全链的旧状态；降级步用 :soft 标注不阻断整轮。
 # bot 回写成功后显式 dispatch site-deploy：GITHUB_TOKEN 的 push 不会触发其他 workflow。
 on:
   schedule:
@@ -43,38 +45,63 @@ jobs:
           fi
 
       - name: 1/9 联想词采集（联网、追加去重）
+        id: collect
         run: python3 scripts/collect.py --network
 
       - name: 2/9 曝光回流（联网）
+        id: metrics
         run: python3 scripts/tree/cli.py metrics --network
         env:
           BING_API_KEY: ${{ secrets.BING_API_KEY }}
           GSC_SERVICE_ACCOUNT: ${{ secrets.GSC_SERVICE_ACCOUNT }}
 
       - name: 3/9 曝光归因生成问题并自动写树
+        id: questions
         run: python3 scripts/tree/cli.py questions --apply
 
       - name: 4/9 修剪问题树（提案留痕，不自动删节点）
+        id: prune
         run: python3 scripts/tree/cli.py prune
 
       - name: 5/9 nav 目录同步（联网）
+        id: sync
         continue-on-error: true
         run: python3 scripts/sync_catalog.py --network --apply
 
       - name: 6/9 主图映射（联网）
+        id: images
         continue-on-error: true
         run: python3 scripts/sync_images.py --network --apply
 
       - name: 7/9 nav 主题自动关联（A 类规则、只增不删）
+        id: topics
         run: python3 scripts/articles/link_topics.py --apply
 
       - name: 8/9 AI 模型创作（问题 + 参考答案）
+        id: articles
         run: python3 scripts/articles/cli.py write --provider openrouter
         env:
           OPENROUTER_API_KEYS: ${{ secrets.OPENROUTER_API_KEYS }}
           DEEPSEEK_API_KEYS: ${{ secrets.DEEPSEEK_API_KEYS }}
 
+      # 汇总真实 step outcome；未跑到的步标 skipped，不假定成功。生成于构建之前，
+      # 故 build 固定标 skipped（结果下一轮体现），不伪造为已完成。
+      # continue-on-error：状态汇总是辅助步骤，自身失败（例如下游 outcome 为空）不得阻断构建。
+      - name: 生成运行状态（写 data/status.json）
+        continue-on-error: true
+        run: |
+          python3 scripts/pipeline_status.py --apply --network \
+            --stage "collect=${{ steps.collect.outcome }}" \
+            --stage "metrics=${{ steps.metrics.outcome }}" \
+            --stage "questions=${{ steps.questions.outcome }}" \
+            --stage "prune=${{ steps.prune.outcome }}" \
+            --stage "sync=${{ steps.sync.outcome }}:soft" \
+            --stage "images=${{ steps.images.outcome }}:soft" \
+            --stage "topics=${{ steps.topics.outcome }}" \
+            --stage "articles=${{ steps.articles.outcome }}"
+
       - name: 9/9 页面构建
+        id: build
         run: python3 scripts/build_site.py --root . --out public
 
       - name: 回写数据（触发自动部署）

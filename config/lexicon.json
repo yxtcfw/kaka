@@ -1,0 +1,199 @@
+{
+  "schema": "lexicon/v1",
+  "version": 1,
+  "_comment": "领域词表：采集/解析/生成链路用到的行业专有词。骨架内置一套示例（流量卡类），建其他主题站点时整体替换本文件即可，不必改代码。本文件是骨架中唯一允许含行业词的文件（守门对其豁免）。词表缺失或对应段为空时，解析一律安全降级为「无法判定」，绝不猜测。",
+  "regions": {
+    "_comment": "地区语义解析：详情正文字段标签、白名单/模糊口径关键词、动词后缀。",
+    "factLabels": [
+      "禁发地区：",
+      "禁发地区:",
+      "发货地区：",
+      "发货地区:",
+      "发货范围：",
+      "发货区域：",
+      "可发地区："
+    ],
+    "allowKeywords": [
+      "仅发",
+      "仅限",
+      "仅支持",
+      "仅可",
+      "可办理",
+      "发货地区",
+      "发货范围",
+      "发货区域",
+      "可发地区"
+    ],
+    "unknownKeywords": [
+      "以运营商审核为准",
+      "以实际审核为准",
+      "以审核为准",
+      "详询运营商",
+      "以官方为准"
+    ],
+    "verbSuffixes": [
+      "可办理",
+      "办理"
+    ]
+  },
+  "apiNav": {
+    "_comment": "商品目录 API → nav 卡片：详情字段标签、非禁发口径标记、兜底文案与标签模板。",
+    "detailLabels": {
+      "合约期限": "contractPeriod",
+      "禁发地区": "noCitys",
+      "年龄要求": "ages",
+      "配送方式": "expressMeth",
+      "激活方式": "actMeth"
+    },
+    "nonDenylistMarkers": [
+      "仅发",
+      "仅限",
+      "仅支持",
+      "仅可",
+      "可办理",
+      "发货地区",
+      "发货范围",
+      "发货区域",
+      "可发地区",
+      "以运营商审核为准",
+      "以实际审核为准",
+      "以审核为准",
+      "详询运营商",
+      "以官方为准"
+    ],
+    "defaultCategory": "资费套餐",
+    "descFallback": "运营商产品目录参数页",
+    "titleFallback": "运营商套餐",
+    "priceTierTemplate": "{price}元档",
+    "generalFlowTemplate": "通用{value}G",
+    "talkTemplate": "通话{value}分钟",
+    "ageTemplate": "年龄{value}岁",
+    "selectNumValue": "支持选号",
+    "selectNumLabel": "可选号",
+    "photosValue": "需传照片",
+    "photosLabel": "需照片",
+    "noCitysTagTemplate": "禁发{count}地",
+    "keyFactOrder": [
+      [
+        "noCitys",
+        "禁发",
+        true
+      ],
+      [
+        "contractPeriod",
+        "合约",
+        true
+      ],
+      [
+        "ages",
+        "年龄",
+        false
+      ],
+      [
+        "expressMeth",
+        "配送",
+        false
+      ],
+      [
+        "actMeth",
+        "激活",
+        false
+      ]
+    ],
+    "keyFactCountValueTemplate": "{count}地"
+  },
+  "productDetail": {
+    "_comment": "详情 API → 转录正文：字段标签映射、段落标题与文案模板。",
+    "fieldLabels": [
+      [
+        "套餐名称",
+        [
+          "pack",
+          "name"
+        ]
+      ],
+      [
+        "套餐资费",
+        [
+          "pack",
+          "packageDetail"
+        ]
+      ],
+      [
+        "首充要求",
+        [
+          "pack",
+          "rechargeLink"
+        ]
+      ],
+      [
+        "禁发地区",
+        [
+          "pack",
+          "noCitys"
+        ]
+      ],
+      [
+        "资费套餐",
+        [
+          "pud",
+          "taocan"
+        ]
+      ],
+      [
+        "通用流量",
+        [
+          "pud",
+          "tyLiuliang"
+        ]
+      ],
+      [
+        "定向流量",
+        [
+          "pud",
+          "dxLiuliang"
+        ]
+      ]
+    ],
+    "sectionTitles": {
+      "whatIncluded": "套餐包含什么",
+      "howToApply": "怎么办理",
+      "whoCanApply": "谁能办理",
+      "noShipAreas": "禁发地区"
+    },
+    "templates": {
+      "priceLine": "月租费用：{value}",
+      "handlingLine": "办理方式：{value}",
+      "conditionLine": "办理条件：{value}",
+      "noShipLine": "以下地区不办理：{value}",
+      "disclaimer": "信息转录自官方详情，具体资费以官方实时页面为准。"
+    }
+  },
+  "articles": {
+    "_comment": "创作门禁：禁用措辞与 general 证据范围的写作约束。",
+    "bannedPatterns": [
+      "官方认证",
+      "官方授权",
+      "官方承诺",
+      "运营商承诺",
+      "保证办理",
+      "100%",
+      "包过",
+      "必下"
+    ],
+    "generalScopeConstraint": "不得写任何具体数字、日期、资费、优惠或运营商承诺；"
+  },
+  "tree": {
+    "_comment": "问题树校验：裸主题桶词表（命中即提示人工审核，不阻断）。",
+    "bucketWords": [
+      "运营商",
+      "办理入口",
+      "资费套餐",
+      "流量额度",
+      "选购对比",
+      "数码产品",
+      "手机",
+      "保险"
+    ]
+  }
+}

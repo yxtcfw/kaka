@@ -1,0 +1,7 @@
+{
+  "schema": "catalog-source/v1",
+  "enabled": true,
+  "mallId": "YUvl0H0H8%2FX55aKtyHQGQw%3D%3D",
+  "endpoint": "https://api.haokavip.com/open/shop/goods",
+  "cardDescMax": 60
+}

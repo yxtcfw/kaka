@@ -30,8 +30,28 @@ TREE_FORBIDDEN = {
     "publishedAt", "price", "specs",
 }
 CANDIDATE_FORBIDDEN = {"concepts", "tree", "questionId", "body", "url", "href", "image"}
-BUCKET_WORDS = {"运营商", "办理入口", "资费套餐", "流量额度", "选购对比", "数码产品", "手机", "保险"}
 QUESTION_MARKERS = ("怎么", "如何", "哪里", "哪些", "什么", "是否", "要不要", "会不会", "吗", "为什么")
+
+
+def load_lexicon(root: Any) -> dict:
+    """读领域词表 config/lexicon.json；缺失/非法返回空结构（调用方按「无词表」处理）。"""
+    try:
+        doc = json.loads((Path(root) / "config" / "lexicon.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return doc if isinstance(doc, dict) else {}
+
+
+def _bucket_words(lexicon: dict | None) -> set[str]:
+    """裸主题桶词表来自 config/lexicon.json 的 tree.bucketWords（代码不写死主题词）。
+
+    词表缺失时返回空集：QT004 只少一条 warning，不影响 errors，校验不会因此放过结构问题。
+    """
+    part = (lexicon or {}).get("tree")
+    raw = (part or {}).get("bucketWords") if isinstance(part, dict) else None
+    if not isinstance(raw, list):
+        return set()
+    return {str(x) for x in raw if str(x).strip()}
 
 
 def _dump_key(value: Any) -> str:
@@ -127,7 +147,7 @@ def load_schema(root: Any, filename: str, schema_doc: Optional[dict] = None) -> 
     return doc if isinstance(doc, dict) else None
 
 
-def tree_semantic_errors(doc: dict) -> tuple[list[str], list[str]]:
+def tree_semantic_errors(doc: dict, lexicon: dict | None = None) -> tuple[list[str], list[str]]:
     """QT001–QT007；返回 (errors, warnings)。"""
     errors: list[str] = []
     warnings: list[str] = []
@@ -158,7 +178,7 @@ def tree_semantic_errors(doc: dict) -> tuple[list[str], list[str]]:
             if parent == cid:
                 errors.append(f"QT002 {cid}: parent self ref")
         label = str(concept.get("prefLabel") or "")
-        if label in BUCKET_WORDS or not any(m in label for m in QUESTION_MARKERS):
+        if label in _bucket_words(lexicon) or not any(m in label for m in QUESTION_MARKERS):
             warnings.append(f"QT004 {cid}: prefLabel is not a question class: {label!r}")
 
     by_id = {c.get("id"): c for c in concepts if isinstance(c, dict)}
@@ -258,15 +278,17 @@ def validate_tree_contract(
     root: Any = None,
     schema_doc: Optional[dict] = None,
     include_warnings: bool = False,
+    lexicon: Optional[dict] = None,
 ) -> tuple[list[str], list[str]]:
     """问题树契约门禁：结构 + QT 语义。"""
-    schema = load_schema(root or Path(__file__).resolve().parents[2], TREE_SCHEMA_FILE, schema_doc)
+    base = root or Path(__file__).resolve().parents[2]
+    schema = load_schema(base, TREE_SCHEMA_FILE, schema_doc)
     if schema is None:
         return [f"missing schema file: schemas/{TREE_SCHEMA_FILE}"], []
     if not isinstance(doc, dict):
         return ["$: expected object"], []
     errors = validate(doc, schema, schema)
-    semantic, warnings = tree_semantic_errors(doc)
+    semantic, warnings = tree_semantic_errors(doc, lexicon if lexicon is not None else load_lexicon(base))
     errors.extend(semantic)
     return errors, warnings if include_warnings else []
 

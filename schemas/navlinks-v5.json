@@ -1,0 +1,224 @@
+{
+  "schema": "navlinks/v5",
+  "version": 5,
+  "title": "导航条目数据契约（v5）",
+  "description": "在 v4 基础上增加可选 spec 结构化字段：把各平台接口原文中现成的资费/流量/通话/年龄/合约/配送/首充/限制字段逐字抽到前端可用层。契约是采集/处理者的输出规范，不是渲染层清洗规则。operator 承担首页运营商分类，source 仅标注来源平台不做分类。",
+  "principles": [
+    "navId 全局唯一，后缀取信源的稳定唯一标识；url 中若含动态加密 hash 不得作 navId（会漂移导致同商品重复入库）",
+    "operator 从信源派生（移动/联通/电信/广电），判定不了留空进未分类；不编造、不从平台名推断",
+    "source 仅作平台审计标注（flowcard/haoka87/xv1/haomifi/lm3/kakatx），不承担分类职责",
+    "办理链接 url 必须为 http(s) 绝对地址，指向该条目的官方办理页",
+    "正文在 nav-details.json、图片在 nav-images.json，均以 navId 关联",
+    "spec 每个字段只转录信源接口原文已有的结构化值；原文没有的字段省略整个键，不从正文正则倒推、不编造",
+    "可选字段无值省略整个键"
+  ],
+  "enforcement": {
+    "where": [
+      "采集器 map_item 写入前",
+      "汇聚脚本入口",
+      "构建前"
+    ],
+    "onFailure": "拒绝写入/阻断构建，回报字段路径与规则编号；不静默丢弃、不补造数据",
+    "dryRun": "校验默认零写盘",
+    "versioning": "契约变更升 version；生产者必须声明所遵循的 version"
+  },
+  "x-supportedKeywords": [
+    "type",
+    "required",
+    "properties",
+    "items",
+    "enum",
+    "pattern",
+    "minLength",
+    "maxLength",
+    "description"
+  ],
+  "topLevel": {
+    "type": "object",
+    "required": [
+      "schema",
+      "version",
+      "items"
+    ],
+    "properties": {
+      "schema": {
+        "type": "string",
+        "enum": [
+          "navlinks/v5"
+        ]
+      },
+      "version": {
+        "type": "integer"
+      },
+      "_comment": {
+        "type": "string"
+      },
+      "items": {
+        "type": "array",
+        "items": {
+          "$ref": "#/definitions/navItem"
+        }
+      }
+    }
+  },
+  "definitions": {
+    "navItem": {
+      "type": "object",
+      "required": [
+        "navId",
+        "title",
+        "summary",
+        "url",
+        "source",
+        "operator",
+        "tags"
+      ],
+      "properties": {
+        "navId": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+-[A-Za-z0-9._-]{4,}$",
+          "minLength": 6,
+          "maxLength": 128,
+          "unique": true,
+          "description": "全局唯一标识；后缀取信源的稳定唯一标识（展示 id / pro / goods_id 等）。注意：url 中的加密 hash 若含动态片段，不得作 navId。",
+          "example": "haomifi-73628174"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "条目标题，转录自信源"
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "卡片摘要，转录自信源，不编造"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https?://[^\\s]+$",
+          "description": "办理链接，http(s) 绝对地址，指向该条目官方办理页；逐字转录自信源。"
+        },
+        "source": {
+          "description": "来源平台标注，仅审计用，不做分类",
+          "enum": [
+            "flowcard",
+            "haoka87",
+            "xv1",
+            "haomifi",
+            "lm3",
+            "kakatx"
+          ]
+        },
+        "operator": {
+          "description": "运营商分类；从信源标题/正文/标签派生；判定不了留空进未分类，禁止从平台名推断",
+          "enum": [
+            "移动",
+            "联通",
+            "电信",
+            "广电",
+            ""
+          ]
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "机器标签；tags[0] 不再承担分类职责，分类一律看 operator"
+        },
+        "image": {
+          "type": "string",
+          "pattern": "^https?://[^\\s]+$",
+          "description": "可选：外链图片 URL，不本地化"
+        },
+        "detailRef": {
+          "type": "string",
+          "description": "可选：指向 nav-details.json 的同名 navId；正文存在时省略也可由 navId 关联"
+        },
+        "spec": {
+          "type": "object",
+          "description": "可选：从信源接口原文直接抽取的前端字段。每个键只在原文有值时出现，不推断、不编造。",
+          "properties": {
+            "monthlyFee": {
+              "type": "string",
+              "description": "接口原文月租/月费（如 29 或 29.9），不加单位不换算"
+            },
+            "generalFlow": {
+              "type": "string",
+              "description": "接口原文通用流量数值（如 192）"
+            },
+            "directionalFlow": {
+              "type": "string",
+              "description": "接口原文定向流量数值"
+            },
+            "voiceMinutes": {
+              "type": "string",
+              "description": "接口原文通话分钟数"
+            },
+            "ageRange": {
+              "type": "string",
+              "description": "接口原文年龄限制，逐字转录"
+            },
+            "contractTerm": {
+              "type": "string",
+              "description": "接口原文合约期/期限，逐字转录"
+            },
+            "delivery": {
+              "type": "string",
+              "description": "接口原文配送/激活方式，逐字转录"
+            },
+            "prepay": {
+              "type": "string",
+              "description": "接口原文首充/预存要求，逐字转录"
+            },
+            "restrictedAreas": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "接口原文明确的禁发/不发货地区列表；只收接口直接给出的列表或文本片段，不从地理字典推断"
+            }
+          }
+        }
+      }
+    }
+  },
+  "rules": [
+    {
+      "id": "NV001",
+      "level": "error",
+      "check": "navId 全局唯一；重复即拒绝写入"
+    },
+    {
+      "id": "NV002",
+      "level": "error",
+      "check": "navId 后缀来自信源稳定唯一标识；不得用含动态片段的 url hash（会漂移导致同商品重复入库）"
+    },
+    {
+      "id": "NV003",
+      "level": "error",
+      "check": "source 必须为枚举值之一"
+    },
+    {
+      "id": "NV004",
+      "level": "error",
+      "check": "operator 必须为枚举值之一；空串表示未分类，允许"
+    },
+    {
+      "id": "NV005",
+      "level": "error",
+      "check": "url 为 http(s) 绝对地址"
+    },
+    {
+      "id": "NV006",
+      "level": "warning",
+      "check": "operator 为空的条目进未分类，不阻断构建但需报告计数"
+    },
+    {
+      "id": "NV007",
+      "level": "error",
+      "check": "v5 文档 version 必须为 5；spec 字段只允许上述键且值类型匹配，缺值省略整个键"
+    }
+  ]
+}

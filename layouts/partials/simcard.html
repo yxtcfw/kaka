@@ -1,4 +1,6 @@
 {{/* 零 JS 卡片：有主图 → 上半翻转（正面图 / 背面详情），无主图 → 直接显示详情面不翻转。
+     variant=blocked（本地区明确不办）同样走静态详情面且不渲染主图：看图对“不办”的产品无意义，
+     地区页该类卡占多数，去掉翻转与图片可省约 60% 页面体积与对应图片请求。
      两分支下半区都是固定条（名称 / 价格 / 入口），链接全在条上，翻转区无可点链接。
      触发只用 checkbox + :checked，无任何脚本；背面详情仍在 DOM 中可被抓取。
      所有值来自构建期 sim/keyFacts，模板只渲染不推断。
@@ -14,8 +16,9 @@
 {{ $hasPage := $card.hasPage }}
 {{ $outbound := $card.url | default "" }}
 {{ $detailURL := printf "/nav/%s/" $navId | relURL }}
+{{ $isBlocked := eq $variant "blocked" }}
 
-{{ if $card.image }}
+{{ if and $card.image (not $isBlocked) }}
 {{/* 有图：页内自增序号，保证同一页面多张卡（含跨榜同卡）checkbox id 唯一 */}}
 {{ $seq := add (page.Scratch.Get "flipcard-seq" | default 0) 1 }}
 {{ page.Scratch.Set "flipcard-seq" $seq }}
@@ -51,7 +54,7 @@
   </div>
 </article>
 {{ else }}
-{{/* 无图：直接铺详情面，不生成 checkbox / label / flip 结构，不做无意义翻转 */}}
+{{/* 无图或本地区明确不办：直接铺详情面，不生成 checkbox / label / flip 结构，不做无意义翻转 */}}
 <article class="nav-card nav-card--static{{ with $variant }} nav-card--{{ . }}{{ end }}">
   <div class="nav-card__detail">
     {{ with $sim.headline }}<span class="sim-card__headline">{{ . }}</span>{{ end }}

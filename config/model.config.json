@@ -1,9 +1,8 @@
 {
   "schemaVersion": "model.config/v1",
-  "_comment": "A 类规则骨架：默认 mock（零 key 零网络）。key 不写此文件——云端由 GitHub Actions secrets 注入、本地由环境变量提供，代码统一读 os.environ。OpenRouter 按 [主模型, 兜底] 顺序配置：ernie free 优先，官方 Free Models Router（openrouter/free）兜底，均零计费。empty_content 属 model 级错误，keypad 自动换下一个模型，故必须保留至少两个模型避免单次空内容导致当天零创作；响应 model 回传实际命中模型。API 端点不走网页 guard，配额由 cooldownSec + keypad 控制。",
+  "_comment": "A 类规则骨架：默认 mock（零 key 零网络）。key 不写此文件——云端由 GitHub Actions secrets 注入、本地由环境变量提供，代码统一读 os.environ。OpenRouter 按 [主模型, 兜底] 顺序配置：ernie free 优先，官方 Free Models Router（openrouter/free）兜底，均零计费。empty_content 属 model 级错误，keypad 自动换下一个模型，故必须保留至少两个模型避免单次空内容导致当天零创作；响应 model 回传实际命中模型。API 端点不走网页 guard，配额由 cooldownSec + keypad 控制。cooldownSec=300（5min，原 15min）：历史 attempts 里冷却跳过占 53%，预检命中只计入 meta.skippedCooling、不写 attempts，成功率统计不再被预检噪音淹没。",
   "defaultProvider": "mock",
-  "maxCallsPerRun": 1,
-  "cooldownSec": 900,
+  "cooldownSec": 300,
   "temperature": 0.4,
   "maxTokens": 4000,
   "callSpacingSec": 2,

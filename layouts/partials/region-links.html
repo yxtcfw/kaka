@@ -1,18 +1,18 @@
-{{/* 各省办理入口：只读 regions-runtime 派生数据，不写死省份名，零客户端 JS。 */}}
+{{/* 各地区入口：只读 regions-runtime 派生数据，不写死地区名，零客户端 JS。 */}}
 {{ $site := .Site }}
 {{ $regions := index .Site.Data "regions-runtime" | default dict }}
 {{ with $regions.provinces }}
 <section class="section article-region-links" id="article-regions">
   <div class="section-head">
-    <h2 class="section-title">{{ $site.Params.articleRegionTitle | default "各省办理入口" }}</h2>
-    <p class="section-note">{{ $site.Params.articleRegionNote | default "选择所在省份，只列出该地区可办理的套餐。" }}</p>
+    <h2 class="section-title">{{ $site.Params.articleRegionTitle | default "各地区入口" }}</h2>
+    <p class="section-note">{{ $site.Params.articleRegionNote | default "选择所在地区，只列出该地区可用的条目。" }}</p>
   </div>
   <div class="region-grid">
     {{ range . }}
     {{ if or .availableCount .blockedCount }}
     <a class="region-tile" href="{{ printf "/regions/%s/" .slug | relURL }}">
       <span class="region-tile__name">{{ .short | default .name }}</span>
-      <span class="region-tile__count">{{ add .availableCount .cityLimitedCount }} 个可办</span>
+      <span class="region-tile__count">{{ add .availableCount .cityLimitedCount }}{{ $site.Params.regionTileCountSuffix | default " 个条目" }}</span>
     </a>
     {{ end }}
     {{ end }}

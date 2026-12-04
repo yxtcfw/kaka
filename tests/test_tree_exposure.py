@@ -26,12 +26,12 @@ def rules(exposure_min=1000):
         "schema": "question-tree-rules/v1",
         "version": 1,
         "theme": "test-theme",
-        "intentPatterns": {"location": "入口|哪里办理|办理渠道"},
+        "intentPatterns": {"location": "入口|哪里申领|申领渠道"},
         "objectLexicon": ["测试品类"],
         "questionClasses": [{
             "id": "entry",
-            "label": "办理入口在哪里、怎么判断正规",
-            "pattern": "入口|哪里办理|办理渠道",
+            "label": "申领入口在哪里、怎么判断正规",
+            "pattern": "入口|哪里申领|申领渠道",
             "intent": "location",
             "definition": "用户需要找到可信入口的问题类。",
             "slug": "topic:entry",
@@ -88,7 +88,7 @@ class ExposureTests(unittest.TestCase):
 
     def test_new_terms_only_from_real_page_data(self):
         articles = {"schema": "articles/v1", "articles": [
-            {"id": "a1", "title": "办理入口在哪里，怎么判断正规",
+            {"id": "a1", "title": "申领入口在哪里，怎么判断正规",
              "questionId": [], "origin": "manual"}]}
         cfg = {"enabled": True, "minImpressions": 1000, "maxTermsPerPage": 3}
         result = build_exposure(self.root, metrics([row("/articles/a1", 2500)]),
@@ -96,14 +96,14 @@ class ExposureTests(unittest.TestCase):
                                 tree_doc={"concepts": []}, rules_doc=rules())
         self.assertEqual(result["stats"]["newTerms"], 1)
         signal = result["signals"][0]
-        self.assertEqual(signal["term"], "办理入口在哪里，怎么判断正规")
+        self.assertEqual(signal["term"], "申领入口在哪里，怎么判断正规")
         self.assertEqual(signal["source"], "exposure:bing")
         self.assertEqual(signal["query"], "/articles/a1")
         self.assertEqual(signal["exposure"]["impressions"], 2500.0)
 
     def test_below_threshold_and_unmatched_terms_dropped(self):
         articles = {"schema": "articles/v1", "articles": [
-            {"id": "a1", "title": "办理入口在哪里怎么判断正规", "questionId": []}]}
+            {"id": "a1", "title": "申领入口在哪里怎么判断正规", "questionId": []}]}
         cfg = {"enabled": True, "minImpressions": 1000}
         low = build_exposure(self.root, metrics([row("/articles/a1", 999)]),
                              config=cfg, articles_doc=articles, rules_doc=rules())
@@ -125,7 +125,7 @@ class ExposureTests(unittest.TestCase):
         self.assertEqual(merged["items"][0]["source"], "baidu-suggest")
 
     def test_exposure_exemption_only_when_configured(self):
-        items = [{"term": f"办理入口在哪里-{i}", "source": "exposure:bing",
+        items = [{"term": f"申领入口在哪里-{i}", "source": "exposure:bing",
                   "query": "/articles/a1", "exposure": {"impressions": 2000}}
                  for i in range(3)]
         doc = {"schema": "signals/v1", "items": items}
@@ -153,10 +153,10 @@ class ExposureTests(unittest.TestCase):
         for name in ("question-tree-v1.json", "question-candidates-v1.json"):
             shutil.copy(SCHEMAS / name, self.root / "schemas" / name)
         for rel, doc in (
-            ("signals.json", {"schema": "signals/v1", "items": []}),
+            ("data/signals.json", {"schema": "signals/v1", "items": []}),
             ("data/metrics/latest.json", metrics([row("/articles/a1", 2500)])),
             ("data/articles.json", {"articles": [
-                {"id": "a1", "title": "办理入口在哪里，怎么判断正规", "questionId": []}]}),
+                {"id": "a1", "title": "申领入口在哪里，怎么判断正规", "questionId": []}]}),
             ("data/navlinks.json", {"items": []}),
             ("data/nav-details.json", {"pages": []}),
             ("data/tree.json", {"schema": "question-tree/v1", "concepts": []}),
@@ -186,7 +186,7 @@ class ExposureTests(unittest.TestCase):
             metrics_doc=metrics([row("/articles/a1", 2500)]),
             exposure_config={"enabled": True, "minImpressions": 1000},
             articles_doc={"articles": [
-                {"id": "a1", "title": "办理入口在哪里，怎么判断正规", "questionId": []}]},
+                {"id": "a1", "title": "申领入口在哪里，怎么判断正规", "questionId": []}]},
             nav_doc={"items": []}, details_doc={"pages": []},
             now_fn=lambda: "2026-12-02",
             candidate_schema=CANDIDATE_SCHEMA, tree_schema=TREE_SCHEMA,
@@ -211,7 +211,7 @@ class ExposureTests(unittest.TestCase):
             metrics_doc=metrics([row("/articles/a1", 2500)]),
             exposure_config={"enabled": True, "minImpressions": 1000},
             articles_doc={"articles": [
-                {"id": "a1", "title": "办理入口在哪里，怎么判断正规", "questionId": []}]},
+                {"id": "a1", "title": "申领入口在哪里，怎么判断正规", "questionId": []}]},
             nav_doc={"items": []}, details_doc={"pages": []},
             now_fn=lambda: "2026-12-02",
             candidate_schema=CANDIDATE_SCHEMA, tree_schema=TREE_SCHEMA,

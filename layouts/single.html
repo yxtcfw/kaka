@@ -22,7 +22,18 @@
 
     <div class="prose">{{ .Content }}</div>
 
-    {{/* 文末各省办理入口：默认开启，跟随站点配置可关；数据来自派生 runtime，零写死省份名。 */}}
+    {{/* 本文核对过的入口：数据由 build_site.py 从文章 navIds 派生，只指向有正文的 /nav/<navId>/。 */}}
+    {{ if and (ne (index (.Site.Params.modules | default dict) "showArticleNavLinks" | default true) false) .Params.navLinks }}
+    <section class="related article-entries" aria-label="本文核对过的入口">
+      <h2>{{ .Site.Params.articleEntriesTitle | default "本文核对过的入口" }}</h2>
+      <ul class="posts">
+        {{ range .Params.navLinks }}<li><a href="{{ .url | relURL }}">{{ .title }}</a></li>{{ end }}
+      </ul>
+      <p class="article-entries__note">{{ .Site.Params.articleEntriesNote | default "以上条目的信息均转录自已核对的来源页面，使用前请以原页面实时信息为准。" }}</p>
+    </section>
+    {{ end }}
+
+    {{/* 文末各地区入口：默认开启，跟随站点配置可关；数据来自派生 runtime，零写死地区名。 */}}
     {{ if ne (index (.Site.Params.modules | default dict) "showArticleRegionLinks" | default true) false }}
     {{ partial "region-links.html" . }}
     {{ end }}

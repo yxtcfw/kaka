@@ -38,17 +38,18 @@ DEFAULT_RULES = {
     "nodeRotation": True,
     "dailyLimit": 1,
     "dailyCountMode": "per-run",
-    "creationGate": {"requireMaterial": True, "minBodyChars": 300},
+    "creationGate": {"requireMaterial": True, "minBodyChars": 500},
     "minBodyChars": 0,
     "bannedTitlePatterns": [],
     "bannedBodyPhrases": [],
     "factPolicy": "reference-with-gate",
     "noNavPolicy": {
         "allowGeneral": False,
+        # 数字/日期形态是通用约束；领域禁用措辞由 config/lexicon.json 的
+        # articles.bannedPatterns 追加，骨架代码不写死主题词。
         "bannedPatterns": [
             r"\d+(?:\.\d+)?\s*(?:元|GB|G|个月|周岁|分钟|条|%)",
             r"\d{4}年|\d{1,2}月\d{1,2}日",
-            r"官方认证|官方授权|官方承诺|运营商承诺|保证办理|100%|包过|必下",
         ],
         "excludedNumberWords": ["2G", "3G", "4G", "5G", "6G"],
     },
@@ -120,9 +121,42 @@ def _rotation_order(nodes: list[dict], articles: list[dict]) -> tuple[list[dict]
 # general 通道的 prompt 口径：明确无事实层时的写作边界。
 GENERAL_EVIDENCE_POLICY = (
     "本次没有可验证的 nav 详情页正文。只写问题的拆解、判断框架与通用方法，"
-    "不得写任何具体数字、日期、资费、优惠或运营商承诺；"
+    "{scope_constraint}"
     "不得声称来自官方或任何来源；若需要具体参数，提示读者以官方实时页面为准。"
 )
+
+
+def load_lexicon(root) -> dict:
+    """读领域词表 config/lexicon.json；缺失/非法返回空结构。"""
+    try:
+        doc = json.loads((Path(root) / "config" / "lexicon.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return doc if isinstance(doc, dict) else {}
+
+
+def _lexicon_articles(lexicon: dict | None) -> dict:
+    part = (lexicon or {}).get("articles")
+    return part if isinstance(part, dict) else {}
+
+
+def general_evidence_policy(lexicon: dict | None = None) -> str:
+    """general 通道写作边界；领域约束句来自词表，缺失时用中性兜底。"""
+    constraint = str(_lexicon_articles(lexicon).get("generalScopeConstraint")
+                     or "不得写任何具体数字、日期、价格、优惠或承诺；")
+    return GENERAL_EVIDENCE_POLICY.format(scope_constraint=constraint)
+
+
+def banned_patterns_with_lexicon(rules: dict, lexicon: dict | None = None) -> list[str]:
+    """规则里的 bannedPatterns + 词表里的领域禁用措辞（去重，顺序稳定）。"""
+    base = [str(x) for x in ((rules or {}).get("noNavPolicy") or {}).get("bannedPatterns") or []]
+    extra = [str(x) for x in (_lexicon_articles(lexicon).get("bannedPatterns") or [])
+             if str(x).strip()]
+    if extra:
+        joined = "|".join(extra)
+        if joined not in base:
+            base.append(joined)
+    return base
 NAV_BACKED_EVIDENCE_POLICY = (
     "有 nav 详情页正文：只依据原文事实创作，数字必须来自给定事实层，"
     "不得编造材料里没有的数字、日期、来源或承诺。"
@@ -224,6 +258,10 @@ def run_write_articles(
     now_fn = now_fn or _now
     rules = rules if rules is not None else load_json(base / "config" / "article-rules.json", DEFAULT_RULES)
     rules = dict(DEFAULT_RULES, **(rules if isinstance(rules, dict) else {}))
+    lexicon = load_lexicon(base)
+    no_nav = dict(rules.get("noNavPolicy") or {})
+    no_nav["bannedPatterns"] = banned_patterns_with_lexicon(rules, lexicon)
+    rules["noNavPolicy"] = no_nav
     new_only = bool(rules.get("newOnly"))
     daily_limit = max(0, int(rules.get("dailyLimit") or 0))
     daily_mode = str(rules.get("dailyCountMode") or "per-run")
@@ -487,7 +525,7 @@ def run_write_articles(
             "allowedNumbers": [], "allowedFactIds": [], "bannedWords": [],
             "keywords": node.get("keywords") or [], "existingTitles": existing_titles,
             "evidenceScope": evidence_scope,
-            "evidencePolicy": (GENERAL_EVIDENCE_POLICY if is_general else
+            "evidencePolicy": (general_evidence_policy(lexicon) if is_general else
                                 (MANUAL_BACKED_EVIDENCE_POLICY
                                  if evidence_scope == "manual-backed"
                                  else NAV_BACKED_EVIDENCE_POLICY)),
@@ -590,4 +628,5 @@ def run_write_articles(
 
 
 __all__ = ["STAGE", "DEFAULT_RULES", "run_write_articles", "_nav_details_passed",
+           "load_lexicon", "general_evidence_policy", "banned_patterns_with_lexicon",
            "_next_article_id", "_rotation_order", "_question_ids"]

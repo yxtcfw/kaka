@@ -184,13 +184,15 @@ def check_general_evidence(body: str, no_nav_policy: dict | None = None) -> list
 
 DEFAULT_NO_NAV_POLICY = {
     "allowGeneral": True,
+    # 数字/日期形态是通用约束；领域禁用措辞由调用方从 config/lexicon.json
+    # 的 articles.bannedPatterns 合并进来，骨架代码不写死主题词。
     "bannedPatterns": [
         r"\d+(?:\.\d+)?\s*(?:元|GB|G|个月|周岁|分钟|条|%)",
         r"\d{4}年|\d{1,2}月\d{1,2}日",
-        r"官方认证|官方授权|官方承诺|运营商承诺|保证办理|100%|包过|必下",
     ],
     "excludedNumberWords": ["2G", "3G", "4G", "5G", "6G"],
 }
+
 
 
 def quality_failure(bundle: dict, rules: dict | None = None) -> str:

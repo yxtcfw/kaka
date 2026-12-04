@@ -1,0 +1,30 @@
+{{ define "main" }}
+{{ if .Site.Params.modules.showBreadcrumb | default true }}
+<nav class="crumb" aria-label="面包屑">
+  <a href="{{ "/" | relURL }}">{{ .Site.Params.nav.home | default "首页" }}</a>
+  <span class="sep" aria-hidden="true">/</span>
+  <span aria-current="page">{{ .Title }}</span>
+</nav>
+{{ end }}
+<section>
+  <header class="article-header">
+    <h1 class="article-title">{{ .Title }}</h1>
+    <p class="section-note">{{ .Description }}</p>
+  </header>
+  <nav class="rank-nav" aria-label="运营商导航">
+    {{ range .Params.groups }}<a href="#group-{{ .slug }}">{{ .operator }}</a>{{ end }}
+  </nav>
+  <p class="nav-ledger">共 {{ .Params.total }} 个条目 · 按运营商分组 · 参数以官方实时页面为准</p>
+  {{ range .Params.groups }}
+  <div class="nav-group" id="group-{{ .slug }}">
+    <div class="nav-group-head">
+      <h2 class="nav-group-title">{{ .operator }}</h2>
+      <span class="nav-group-count">{{ .count }} 个</span>
+    </div>
+    <div class="nav-grid">
+      {{ range .items }}{{ partial "simcard.html" (dict "card" .) }}{{ end }}
+    </div>
+  </div>
+  {{ end }}
+</section>
+{{ end }}

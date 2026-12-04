@@ -77,7 +77,7 @@ def compute_report(
 ) -> dict:
     """只读计算就绪度；注入参数仅用于测试，路径一律由 root 派生。"""
     base = Path(root)
-    signals = signals_doc if signals_doc is not None else load_json(base / "signals.json", {})
+    signals = signals_doc if signals_doc is not None else load_json(base / "data" / "signals.json", {})
     rules = rules_doc if rules_doc is not None else load_json(base / "config" / "signals-tree.json", {})
     cadence = cadence_doc if cadence_doc is not None else load_json(base / "config" / "tree-cadence.json", {})
     tree = tree_doc if tree_doc is not None else load_json(base / "data" / "tree.json", None)

@@ -70,10 +70,10 @@ class LinkTopicsTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             rules = dict(DEFAULT_RULES, topN=1,
-                         featureTerms={"topic:pricing": ["月租"]})
+                         featureTerms={"topic:pricing": ["基础费"]})
             cards = [{"navId": "n1", "title": "卡", "tags": ["手动标签", "topic:entry"]}]
             make_root(root, concepts=[concept("topic:pricing")],
-                      cards=cards, bodies=[{"navId": "n1", "body": "月租"}], rules=rules)
+                      cards=cards, bodies=[{"navId": "n1", "body": "基础费"}], rules=rules)
             doc, report = plan_links(root, load_rules(root))
             self.assertEqual(report["added"], 1)
             self.assertEqual(doc["items"][0]["tags"], ["手动标签", "topic:entry", "topic:pricing"])
@@ -95,9 +95,9 @@ class LinkTopicsTests(unittest.TestCase):
     def test_dry_run_zero_write_and_apply_writes_report(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            rules = dict(DEFAULT_RULES, topN=1, featureTerms={"topic:operators": ["联通"]})
+            rules = dict(DEFAULT_RULES, topN=1, featureTerms={"topic:operators": ["丙网"]})
             make_root(root, concepts=[concept("topic:operators")],
-                      cards=[{"navId": "n1", "title": "联通卡", "tags": []}], rules=rules)
+                      cards=[{"navId": "n1", "title": "丙网卡", "tags": []}], rules=rules)
             before = (root / "data" / "navlinks.json").read_text(encoding="utf-8")
             dry = run_link_topics(root, dry_run=True, rules=load_rules(root))
             self.assertEqual(dry["wrote"], [])

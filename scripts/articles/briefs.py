@@ -1,4 +1,4 @@
-"""articles.briefs —— 命题卡（树给问题，不含资费数字）。
+"""articles.briefs —— 命题卡（树给问题，不含具体价格数字）。
 
 优先级：人工 overrides > 已落盘 data/briefs.json > 模型生成 > 确定性回退。
 命题卡只描述读者处境与要回答的问题，数字是 Fact Sheet 的职责。
@@ -24,7 +24,7 @@ DEFAULT_BRIEF_CONFIG = {
     "maxListItems": 6,
     "overrides": {},
     "system": (
-        "你是内容策划助手，把内容树节点转成一张命题卡。只输出 JSON，不写具体资费数字。"
+        "你是内容策划助手，把内容树节点转成一张命题卡。只输出 JSON，不写具体价格数字。"
         "字段：reader_situation / core_question / one_sentence_answer / scope_boundary / "
         "parent_title / must_cover / must_avoid / intent。"
     ),

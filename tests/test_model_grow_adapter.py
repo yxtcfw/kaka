@@ -26,8 +26,8 @@ def _tree_doc():
     doc = empty_tree()
     doc["root"].update({"label": "根", "topic": "根主题"})
     doc["nodes"].append({
-        "id": "n1", "label": "办理入口", "topic": "办理入口主题",
-        "parent": "n0", "children": [], "keywords": ["办理"], "origin": "manual",
+        "id": "n1", "label": "申领入口", "topic": "申领入口主题",
+        "parent": "n0", "children": [], "keywords": ["申领"], "origin": "manual",
     })
     doc["root"]["children"] = ["n1"]
     return doc
@@ -65,8 +65,8 @@ class _TmpRoot:
             json.dumps(_rules(), ensure_ascii=False), encoding="utf-8")
         (self.root / "data" / "tree.json").write_text(
             json.dumps(_tree_doc(), ensure_ascii=False), encoding="utf-8")
-        (self.root / "signals.json").write_text(
-            json.dumps(_signals(["月租多少", "副卡办理", "流量不够", "到期资费", "禁发地区", "年龄限制"]),
+        (self.root / "data" / "signals.json").write_text(
+            json.dumps(_signals(["基础费多少", "副卡申领", "流量不够", "到期价格", "限制地区", "年龄限制"]),
                        ensure_ascii=False), encoding="utf-8")
         return self.root
 
@@ -76,21 +76,21 @@ class _TmpRoot:
 
 class TestPrompt(unittest.TestCase):
     def test_messages_structure(self):
-        msgs = build_grow_prompt(["月租多少", "副卡办理"], _rules(), _tree_doc(),
+        msgs = build_grow_prompt(["基础费多少", "副卡申领"], _rules(), _tree_doc(),
                                  {"parentIds": ["n0", "n1"], "nodeSummary": [],
                                   "minTermsPerNode": 2})
         self.assertEqual([m["role"] for m in msgs], ["system", "user"])
         self.assertIn("grouped", msgs[0]["content"])
         self.assertIn("newNodes", msgs[0]["content"])
         payload = json.loads(msgs[1]["content"].split("\n", 1)[1])
-        self.assertEqual(payload["terms"], ["月租多少", "副卡办理"])
+        self.assertEqual(payload["terms"], ["基础费多少", "副卡申领"])
         self.assertIn("n0", payload["candidateParentIds"])
 
     def test_terms_dedupe_and_truncate(self):
-        terms = ["月租多少"] * 5 + ["副卡办理"]
+        terms = ["基础费多少"] * 5 + ["副卡申领"]
         msgs = build_grow_prompt(terms, {}, _tree_doc(), {"parentIds": ["n0"]})
         payload = json.loads(msgs[1]["content"].split("\n", 1)[1])
-        self.assertEqual(payload["terms"], ["月租多少", "副卡办理"])
+        self.assertEqual(payload["terms"], ["基础费多少", "副卡申领"])
 
     def test_forbidden_fields_spelled_out(self):
         msgs = build_grow_prompt([], {}, _tree_doc(), {})
@@ -101,16 +101,16 @@ class TestPrompt(unittest.TestCase):
 class TestNormalize(unittest.TestCase):
     def test_drops_script_fields(self):
         out = normalize_suggestion({
-            "grouped": {"n1": ["月租"]},
-            "newNodes": [{"label": "资费", "parent": "n0", "topic": "t",
-                          "keywords": ["月租"], "id": "evil", "questionId": "x",
+            "grouped": {"n1": ["基础费"]},
+            "newNodes": [{"label": "价格", "parent": "n0", "topic": "t",
+                          "keywords": ["基础费"], "id": "evil", "questionId": "x",
                           "author": "evil", "url": "http://evil"}],
             "note": "ok", "byline": "evil",
         })
         blob = json.dumps(out, ensure_ascii=False)
         for f in FORBIDDEN:
             self.assertNotIn(f'"{f}"', blob)
-        self.assertEqual(out["newNodes"][0]["label"], "资费")
+        self.assertEqual(out["newNodes"][0]["label"], "价格")
 
     def test_missing_parent_dropped(self):
         out = normalize_suggestion({
@@ -137,7 +137,7 @@ class TestAdapterFallback(unittest.TestCase):
                      "keysEnv": "NO_SUCH_KEY", "models": ["openrouter/free"]}]},
                 root=root, env={}, dry_run=True,
             )
-            result = fn(["月租多少", "副卡办理"], _rules(), _tree_doc(),
+            result = fn(["基础费多少", "副卡申领"], _rules(), _tree_doc(),
                         {"parentIds": ["n0", "n1"], "minTermsPerNode": 2, "maxNewNodes": 1})
             self.assertIsInstance(result, dict)
             self.assertIn("回退", result["note"])
@@ -151,7 +151,7 @@ class TestAdapterFallback(unittest.TestCase):
                                 "models": ["mock-deterministic"]}]},
                 root=root, env={}, dry_run=True, on_result=meta_seen.append,
             )
-            fn(["月租多少"], _rules(), _tree_doc(),
+            fn(["基础费多少"], _rules(), _tree_doc(),
                {"parentIds": ["n0"], "minTermsPerNode": 2, "maxNewNodes": 1})
             self.assertEqual(len(meta_seen), 1)
             self.assertNotIn("secret", json.dumps(meta_seen))
@@ -166,9 +166,9 @@ class TestGrowIntegration(unittest.TestCase):
         def fake_suggest(terms, rules, tree, opts):
             calls.append(terms)
             return {
-                "grouped": {"n1": ["月租多少"]},
-                "newNodes": [{"label": "到期资费", "parent": "n0",
-                              "topic": "资费", "keywords": ["到期资费", "套外资费"]}],
+                "grouped": {"n1": ["基础费多少"]},
+                "newNodes": [{"label": "到期价格", "parent": "n0",
+                              "topic": "价格", "keywords": ["到期价格", "额外价格"]}],
                 "note": "model fake",
             }
 

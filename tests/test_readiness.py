@@ -23,8 +23,8 @@ def write_json(path: Path, doc: dict) -> None:
 class ReadinessTests(unittest.TestCase):
     def test_gates_report_current_threshold_gap_and_owner(self):
         root = Path(tempfile.mkdtemp())
-        terms = [f"流量卡{i}" for i in range(5)]
-        write_json(root / "signals.json", {
+        terms = [f"示例商品{i}" for i in range(5)]
+        write_json(root / "data" / "signals.json", {
             "schema": "signals/v1",
             "items": [{"term": term, "source": "baidu"} for term in terms],
         })
@@ -57,8 +57,8 @@ class ReadinessTests(unittest.TestCase):
 
     def test_ready_when_all_gates_pass(self):
         root = Path(tempfile.mkdtemp())
-        terms = [f"流量卡{i}" for i in range(10)]
-        write_json(root / "signals.json", {
+        terms = [f"示例商品{i}" for i in range(10)]
+        write_json(root / "data" / "signals.json", {
             "schema": "signals/v1",
             "items": [{"term": term, "source": "baidu" if i < 5 else "sogou"}
                       for i, term in enumerate(terms)],
@@ -68,12 +68,12 @@ class ReadinessTests(unittest.TestCase):
             "signals": {"signalsMin": 10, "signalsSourcesMin": 2, "signalsNewRateMax": 0.1},
             "growThreshold": {"minUncoveredTerms": 0, "minUnmappedTerms": 0,
                               "requireSignalsPassed": True},
-            "mapping": {"流量卡": "n1"},
+            "mapping": {"示例商品": "n1"},
         })
         write_json(root / "data" / "tree.json", {
             "schema": "tree/v1", "version": 1,
             "root": {"id": "n0", "label": "根", "topic": "根", "children": ["n1"]},
-            "nodes": [{"id": "n1", "label": "资费", "parent": "n0", "children": [],
+            "nodes": [{"id": "n1", "label": "价格", "parent": "n0", "children": [],
                        "keywords": terms}],
         })
         write_json(root / "reports" / ".tree-state.json", {"signatures": terms})
@@ -84,7 +84,7 @@ class ReadinessTests(unittest.TestCase):
 
     def test_write_only_on_explicit_flag_and_zero_other_write(self):
         root = Path(tempfile.mkdtemp())
-        write_json(root / "signals.json", {"schema": "signals/v1", "items": []})
+        write_json(root / "data" / "signals.json", {"schema": "signals/v1", "items": []})
         report = readiness.compute_report(root)
         before = {p.relative_to(root): p.read_bytes() for p in root.rglob("*") if p.is_file()}
 

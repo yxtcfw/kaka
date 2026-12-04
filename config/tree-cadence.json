@@ -1,7 +1,6 @@
 {
   "schema": "rules/tree-cadence/v1",
   "_comment": "A 类建树节奏规则。骨架为空，按实例仓调度人工填写。overdueDays 是兜底触发天数（宽于周调度以容忍调度失败）；growThreshold 逐字段覆盖 signals-tree.json 的同名阈值。示例（须人工审阅）：overdueDays=10；growThreshold={\"minUncoveredTerms\":50,\"minUnmappedTerms\":20}。",
-  "weeklyCron": "",
   "overdueDays": 10,
   "growThreshold": {}
 }

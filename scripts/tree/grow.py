@@ -166,7 +166,7 @@ def run_grow_tree(
     cadence = cadence_doc if cadence_doc is not None else load_json(
         base / "config" / "tree-cadence.json", {}
     )
-    signals = signals_doc if signals_doc is not None else load_json(base / "signals.json", {})
+    signals = signals_doc if signals_doc is not None else load_json(base / "data" / "signals.json", {})
     if not isinstance(rules, dict):
         rules = {}
     if not isinstance(cadence, dict):

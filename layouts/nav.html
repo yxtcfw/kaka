@@ -25,7 +25,7 @@
     {{ with $sim.blockText }}<p class="sim-card__block">{{ . }}</p>{{ end }}
     {{ with .Params.outbound }}
     <div class="detail-hero__actions">
-      <a class="sim-btn sim-btn--primary sim-btn--lg" href="{{ . }}" rel="{{ $.Params.rel | default "sponsored nofollow noopener" }}" target="_blank">{{ $.Site.Params.outboundLabel | default "查看办理入口" }}<span aria-hidden="true"> ↗</span></a>
+      <a class="sim-btn sim-btn--primary sim-btn--lg" href="{{ . }}" rel="{{ $.Params.rel | default "sponsored nofollow noopener" }}" target="_blank">{{ $.Site.Params.outboundLabel | default "查看入口" }}<span aria-hidden="true"> ↗</span></a>
     </div>
     {{ end }}
   </div>
@@ -37,7 +37,7 @@
 
     {{ if and (.Site.Params.modules.showRelatedNav | default true) .Params.relatedNav }}
     <section class="related-nav">
-      <h2>{{ $.Site.Params.relatedNavTitle | default "相关套餐" }}</h2>
+      <h2>{{ $.Site.Params.relatedNavTitle | default "相关条目" }}</h2>
       <ul class="related-nav__grid">
         {{ range .Params.relatedNav }}<li><a class="related-nav__item" href="{{ .url | relURL }}">
           <span class="related-nav__title">{{ .title }}</span>
@@ -60,7 +60,7 @@
     {{ with .Params.outbound }}
     <div class="exit">
       <p><a href="{{ . }}" rel="{{ $.Params.rel | default "sponsored nofollow noopener" }}" target="_blank">{{ $.Site.Params.outboundLabel | default "查看官方入口" }} ↗</a></p>
-      <p class="exit-note">{{ $.Site.Params.exitNote | default "页首与页尾为同一办理入口；第三方页面内容不由本站维护，办理前请核对实时信息。" }}</p>
+      <p class="exit-note">{{ $.Site.Params.exitNote | default "页首与页尾为同一入口；第三方页面内容不由本站维护，使用前请核对实时信息。" }}</p>
     </div>
     {{ end }}
   </div>

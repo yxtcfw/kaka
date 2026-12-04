@@ -1,11 +1,15 @@
 """models.keypad —— 多 key 轮换 + 指纹冷却 + 跨供应商降级。
 
 策略（复刻生产仓已验证纪律）：
-  1. 同供应商按顺序用 key；401/402/403/429 或额度/限流关键词 → 该 key 冷却 15min，
-     立刻切同供应商下一条 key；
+  1. 同供应商按顺序用 key；401/402/403/429 或额度/限流关键词 → 该 key 冷却
+     （429 只 45s，其余按 cooldownSec 默认 5min），立刻切同供应商下一条 key；
   2. 模型/链路级失败（404/5xx/超时/模型不存在）→ 换同供应商下一个模型；
   3. 该供应商模型与 key 全不可用 → 跨到下一个供应商；
   4. 全部不可用 → 返回 model_unavailable，由调用方判 degraded，不伪造。
+
+冷却预检（AK1）：调用前先判 key 是否冷却中，命中只计入 meta.skippedCooling，
+不再写入 attempts —— attempts 只保留真实调用记录，避免统计被预检噪音淹没
+（历史数据里 cooling 跳过曾占 53%，导致成功率失真）。
 
 key 统一从 os.environ 读（云端 GitHub Actions secrets 注入 / 本地 shell env var），
 一套路径覆盖两处；状态 data/model_state.json 只存指纹/冷却/attempts，任何路径不写明文 key。
@@ -27,8 +31,8 @@ from tree.store import atomic_write_json, load_json
 
 from .base import ModelError, fingerprint
 
-COOLDOWN_SEC = 900
-# 限流是短时故障，不该让单 key 整轮连坐 15 分钟；鉴权/额度仍按 15 分钟。
+COOLDOWN_SEC = 300
+# 限流是短时故障，不该让单 key 整轮连坐；鉴权/额度按 cooldownSec（默认 5min）。
 RATE_LIMIT_CODES = {"http_429", "rate_limit", "ratelimit"}
 RATE_LIMIT_COOLDOWN_SEC = 45
 MAX_ATTEMPTS = 100
@@ -277,6 +281,7 @@ def generate(
                     cooldown_sec=(config or {}).get("cooldownSec", COOLDOWN_SEC),
                     clock=clock, persist=persist_state and path is not None)
     attempts: list[dict] = []
+    skipped_cooling: list[dict] = []
     order = _provider_order(config or {}, forced_provider)
     extra_models = extra_models or {}
 
@@ -299,7 +304,9 @@ def generate(
             for key in keys:
                 fp = fingerprint(key)
                 if fp and keypad.cooling(fp):
-                    attempts.append(keypad.record(pid, model_name, fp, "skipped", "cooling"))
+                    # 预检跳过：只记 meta，不写 attempts（避免预检噪音淹没真实调用统计）。
+                    skipped_cooling.append({"provider": pid, "model": model_name,
+                                            "keyFingerprint": fp})
                     continue
                 try:
                     factory = extra_models.get(pid)
@@ -337,6 +344,7 @@ def generate(
                     "usedKeyFingerprint": fp,
                     "attempts": attempts,
                     "attemptCount": len(attempts) + 1,
+                    "skippedCooling": skipped_cooling,
                 })
                 return {"ok": True, "data": data, "meta": merged}
 
@@ -344,7 +352,8 @@ def generate(
     return {"ok": False, "error": "model_unavailable",
             "reason": "全部供应商/密钥/模型均不可用",
             "attempts": attempts,
-            "meta": {"attemptCount": len(attempts), "keypad": keypad.summary()}}
+            "meta": {"attemptCount": len(attempts), "skippedCooling": skipped_cooling,
+                     "keypad": keypad.summary()}}
 
 
 __all__ = [

@@ -1,0 +1,32 @@
+{
+  "schema": "catalog-sources/v1",
+  "default": "flowcard",
+  "sources": {
+    "flowcard": {
+      "adapter": "flowcard",
+      "configFile": "api-nav.json",
+      "_comment": "流量卡推广目录：列表 API + 官方详情 API，实现见 scripts/catalog/flowcard.py。"
+    },
+    "haoka87": {
+      "adapter": "haoka87",
+      "configFile": "catalog-haoka87.json"
+    },
+    "xv1": {
+      "adapter": "xv1",
+      "configFile": "catalog-xv1.json"
+    },
+    "haomifi": {
+      "adapter": "haomifi",
+      "configFile": "catalog-haomifi.json"
+    },
+    "lm3": {
+      "adapter": "lm3",
+      "configFile": "catalog-lm3.json"
+    },
+    "kakatx": {
+      "adapter": "kakatx",
+      "configFile": "catalog-kakatx.json"
+    }
+  },
+  "_comment": "A 类：品类+平台数据源注册。新增品类 = 新增 scripts/catalog/<adapter>.py + 在 sources 注册一行。"
+}

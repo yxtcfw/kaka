@@ -29,10 +29,10 @@ PRUNE_RULES = {
 TREE = {
     "schema": "tree/v1",
     "version": 1,
-    "root": {"id": "n0", "label": "流量卡", "topic": "流量卡", "children": ["n1", "n2"]},
+    "root": {"id": "n0", "label": "示例商品", "topic": "示例商品", "children": ["n1", "n2"]},
     "nodes": [
-        {"id": "n1", "label": "资费套餐", "topic": "资费", "parent": "n0", "children": [], "keywords": [], "origin": "curated"},
-        {"id": "n2", "label": "办理攻略", "topic": "办理", "parent": "n0", "children": [], "keywords": [], "origin": "curated"},
+        {"id": "n1", "label": "价格方案", "topic": "价格", "parent": "n0", "children": [], "keywords": [], "origin": "curated"},
+        {"id": "n2", "label": "申领攻略", "topic": "申领", "parent": "n0", "children": [], "keywords": [], "origin": "curated"},
     ],
 }
 
@@ -58,7 +58,7 @@ class PruneStateTests(unittest.TestCase):
 
     def test_slugify_keeps_chinese_and_folds_symbols(self):
         self.assertEqual(slugify("A Active"), "a-active")
-        self.assertEqual(slugify("资费/套餐_2026"), "资费-套餐-2026")
+        self.assertEqual(slugify("价格/方案_2026"), "价格-方案-2026")
         self.assertEqual(slugify("!!!"), "item")
 
 

@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 SCRIPTS = ROOT / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 
@@ -18,6 +18,10 @@ def make_root() -> Path:
     tmp = Path(tempfile.mkdtemp(prefix="sync-catalog-"))
     (tmp / "config").mkdir()
     (tmp / "data").mkdir()
+    (tmp / "config" / "catalog-sources.json").write_text(json.dumps({
+        "schema": "catalog-sources/v1", "default": "flowcard",
+        "sources": {"flowcard": {"adapter": "flowcard", "configFile": "api-nav.json"}},
+    }, ensure_ascii=False), encoding="utf-8")
     (tmp / "config" / "api-nav.json").write_text(json.dumps({
         "schema": "api-nav/v1", "enabled": True,
         "endpoint": "https://api.test/list", "detailEndpoint": "https://api.test/detail",

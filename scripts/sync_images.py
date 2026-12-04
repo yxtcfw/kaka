@@ -100,13 +100,83 @@ def run_sync_images(root: Path | str, *, http_fn: Callable | None = None,
     return report
 
 
+def run_catalog_images(root: Path | str, *, sources: list[str], http_fn: Callable | None = None,
+                       sleep_fn: Callable | None = None, network: bool = False,
+                       dry_run: bool = True) -> dict:
+    """多源图片采集：逐源拉列表 → image_from_list → 幂等合并 nav-images.json。
+
+    只有 catalog-sources.json 注册且实现 image_from_list 的源参与；单源失败不阻断。
+    flowcard 走 run_sync_images 的原生 path 逻辑，不在本函数覆盖。
+    """
+    import catalog
+    from catalog import _common as C
+
+    base = Path(root)
+    nav_doc = load_json(base / "data" / "navlinks.json", {}) or {}
+    known = {str(n.get("navId")) for n in (nav_doc.get("items") or [])
+             if isinstance(n, dict) and n.get("navId")}
+    all_items: list[dict] = []
+    per_source: list[dict] = []
+    for name in sources:
+        try:
+            source_obj = catalog.get_source(name, base)
+        except Exception as exc:
+            per_source.append({"source": name, "ok": False,
+                               "reason": f"{type(exc).__name__}: {exc}", "items": 0})
+            continue
+        if "image_from_list" not in type(source_obj).__dict__:
+            per_source.append({"source": name, "ok": True, "skipped": True,
+                               "reason": "该源未实现 image_from_list", "items": 0})
+            continue
+        cfg = dict(source_obj.default_config(), **source_obj.config)
+        if cfg.get("enabled") is False:
+            per_source.append({"source": name, "ok": True, "skipped": True,
+                               "reason": "enabled=false", "items": 0})
+            continue
+        try:
+            fetched = source_obj.fetch_list(cfg, http_fn=http_fn, sleep_fn=sleep_fn, network=network)
+        except Exception as exc:
+            per_source.append({"source": name, "ok": False,
+                               "reason": f"{type(exc).__name__}: {exc}", "items": 0})
+            continue
+        pairs = [(raw, mapped) for raw in fetched["items"]
+                 if (mapped := source_obj.map_item(raw, cfg)) is not None]
+        found: list[dict] = []
+        for raw, nav in pairs:
+            nav_id = str(nav.get("navId") or "")
+            if nav_id not in known:
+                continue
+            url = source_obj.image_from_list(raw, nav, cfg)
+            if url.startswith(("http://", "https://")):
+                found.append({"navId": nav_id, "image": url})
+        all_items.extend(found)
+        per_source.append({"source": name, "ok": True, "items": len(found),
+                           "fetched": fetched["meta"]["fetched"]})
+
+    merged = C.upsert_images(base, all_items, sources=sources, dry_run=dry_run)
+    errors = [s["reason"] for s in per_source if not s["ok"]]
+    report = {
+        "stage": "sync-images-catalog", "sources": sources,
+        "ok": not errors, "errors": errors, "perSource": per_source,
+        "candidates": len(all_items), "merged": merged,
+        "wrote": merged.get("wrote", False), "dryRun": bool(dry_run),
+    }
+    return report
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="商品主图映射（默认 dry-run，零网络零写盘）")
     parser.add_argument("--root", default=str(REPO_ROOT), help="实例仓根目录")
     parser.add_argument("--apply", action="store_true", help="实际写 data/nav-images.json")
     parser.add_argument("--network", action="store_true", help="启用真实请求（默认零网络）")
+    parser.add_argument("--sources", default="", help="逗号分隔的 catalog 源（多源图片采集）")
     args = parser.parse_args(argv)
-    report = run_sync_images(args.root, network=args.network, dry_run=not args.apply)
+    if args.sources.strip():
+        sources = [s.strip() for s in args.sources.split(",") if s.strip()]
+        report = run_catalog_images(args.root, sources=sources,
+                                    network=args.network, dry_run=not args.apply)
+    else:
+        report = run_sync_images(args.root, network=args.network, dry_run=not args.apply)
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return 0 if report.get("ok", False) else 1
 

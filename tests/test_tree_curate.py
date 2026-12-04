@@ -31,9 +31,9 @@ RULES = {
     "fallback": "n1",
     "parents": [{"id": "auto-scene", "label": "场景卡种", "parent": "n0"}],
     "nodes": [
-        {"id": "n1", "label": "资费套餐", "pattern": "资费|月租|多少钱", "parent": "n0"},
-        {"id": "auto-sub", "label": "副卡办理", "pattern": "副卡.*办理|办理.*副卡", "parent": "auto-scene"},
-        {"id": "n2", "label": "办理攻略", "pattern": "办理|申请", "parent": "n0"},
+        {"id": "n1", "label": "价格方案", "pattern": "价格|基础费|多少钱", "parent": "n0"},
+        {"id": "auto-sub", "label": "副卡申领", "pattern": "副卡.*申领|申领.*副卡", "parent": "auto-scene"},
+        {"id": "n2", "label": "申领攻略", "pattern": "申领|申请", "parent": "n0"},
     ],
 }
 
@@ -45,12 +45,12 @@ LIMITS = {
 }
 
 TERMS = [
-    "流量卡资费",
-    "月租多少",
-    "副卡办理条件",
-    "副卡办理流程",
-    "流量卡办理入口",
-    "办理攻略",
+    "示例商品价格",
+    "基础费多少",
+    "副卡申领条件",
+    "副卡申领流程",
+    "示例商品申领入口",
+    "申领攻略",
 ]
 
 
@@ -73,7 +73,7 @@ class TreeCurateTests(unittest.TestCase):
             (self.root / folder).mkdir()
         self.write_json("config/curated-tree.json", RULES)
         self.write_json("config/signals-tree.json", LIMITS)
-        self.write_json("signals.json", signals_doc(TERMS))
+        self.write_json("data/signals.json", signals_doc(TERMS))
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -90,24 +90,24 @@ class TreeCurateTests(unittest.TestCase):
         rules = {
             "fallback": "n1",
             "nodes": [
-                {"id": "n1", "label": "资费", "pattern": "资费|价格"},
-                {"id": "sub", "label": "副卡", "pattern": "副卡.*办理"},
-                {"id": "n2", "label": "办理", "pattern": "办理", "aliasOf": "sub"},
+                {"id": "n1", "label": "价格", "pattern": "价格|价格"},
+                {"id": "sub", "label": "副卡", "pattern": "副卡.*申领"},
+                {"id": "n2", "label": "申领", "pattern": "申领", "aliasOf": "sub"},
             ],
         }
         buckets, labels = assign_terms(
-            ["副卡办理条件", "移动资费", "流量卡价格", "随便一个词"], rules
+            ["副卡申领条件", "移动价格", "示例商品价格", "随便一个词"], rules
         )
-        self.assertEqual(buckets["sub"], ["副卡办理条件"])
-        self.assertEqual(buckets["n1"], ["移动资费", "流量卡价格", "随便一个词"])
+        self.assertEqual(buckets["sub"], ["副卡申领条件"])
+        self.assertEqual(buckets["n1"], ["移动价格", "示例商品价格", "随便一个词"])
         self.assertEqual(labels["sub"], "副卡")
 
     def test_empty_tree_is_valid(self):
         self.assertEqual(validate_tree(empty_tree()), [])
 
     def test_node_id_is_deterministic(self):
-        self.assertEqual(make_node_id("资费套餐"), make_node_id("资费套餐"))
-        self.assertNotEqual(make_node_id("资费套餐"), make_node_id("办理攻略"))
+        self.assertEqual(make_node_id("价格方案"), make_node_id("价格方案"))
+        self.assertNotEqual(make_node_id("价格方案"), make_node_id("申领攻略"))
 
     def test_empty_rules_skip_without_writing(self):
         self.write_json("config/curated-tree.json", {"schema": "rules/curated-tree/v1"})
@@ -119,7 +119,7 @@ class TreeCurateTests(unittest.TestCase):
         self.assertEqual(self.read_json("reports/curate-tree.json")["skipped"], True)
 
     def test_no_signals_skip_without_writing(self):
-        self.write_json("signals.json", signals_doc([]))
+        self.write_json("data/signals.json", signals_doc([]))
         report = build_curated_tree(self.root)
         self.assertTrue(report["skipped"])
         self.assertIn("无 signals", report["reason"])
@@ -135,7 +135,7 @@ class TreeCurateTests(unittest.TestCase):
         self.assertEqual(by_id["auto-scene"]["parent"], "n0")
         self.assertEqual(by_id["auto-sub"]["parent"], "auto-scene")
         self.assertIn("auto-sub", by_id["auto-scene"]["children"])
-        self.assertEqual(by_id["auto-sub"]["keywords"], ["副卡办理条件", "副卡办理流程"])
+        self.assertEqual(by_id["auto-sub"]["keywords"], ["副卡申领条件", "副卡申领流程"])
         self.assertTrue(all(node.get("origin") == "curated" for node in tree["nodes"]))
         self.assertEqual(report["provider"], "assistant-curated")
         self.assertEqual(report["covered"], len(TERMS))
@@ -156,7 +156,7 @@ class TreeCurateTests(unittest.TestCase):
             {"id": "bad", "label": "坏节点", "pattern": "坏词", "parent": "missing-parent"}
         )
         self.write_json("config/curated-tree.json", rules)
-        self.write_json("signals.json", signals_doc(TERMS + ["坏词一", "坏词二"]))
+        self.write_json("data/signals.json", signals_doc(TERMS + ["坏词一", "坏词二"]))
         report = build_curated_tree(self.root)
         self.assertFalse(report["skipped"])
         self.assertIn({"id": "bad", "reason": "invalid-parent"}, report["rejected"])
@@ -197,18 +197,18 @@ class TreeCurateTests(unittest.TestCase):
         first = build_curated_tree(self.root)
         self.assertFalse(first["skipped"])
         self.write_json(
-            "signals.json",
+            "data/signals.json",
             signals_doc(
-                ["月租多少", "资费标准", "副卡办理条件", "副卡办理流程", "办理攻略", "申请入口"]
+                ["基础费多少", "价格标准", "副卡申领条件", "副卡申领流程", "申领攻略", "申请入口"]
             ),
         )
         second = build_curated_tree(self.root)
         self.assertFalse(second["skipped"])
         tree = self.read_json("data/tree.json")
         by_id = {node["id"]: node for node in tree["nodes"]}
-        self.assertEqual(by_id["n1"]["keywords"], ["月租多少", "资费标准"])
-        self.assertNotIn("流量卡资费", by_id["n1"]["keywords"])
-        self.assertEqual(by_id["auto-sub"]["keywords"], ["副卡办理条件", "副卡办理流程"])
+        self.assertEqual(by_id["n1"]["keywords"], ["基础费多少", "价格标准"])
+        self.assertNotIn("示例商品价格", by_id["n1"]["keywords"])
+        self.assertEqual(by_id["auto-sub"]["keywords"], ["副卡申领条件", "副卡申领流程"])
 
     def test_rerun_is_idempotent(self):
         build_curated_tree(self.root)
@@ -220,15 +220,15 @@ class TreeCurateTests(unittest.TestCase):
         self.assertEqual(first, second)
 
     def test_compute_stats_without_state_file(self):
-        self.write_json("signals.json", signals_doc(["月租多少", "副卡办理条件"]))
-        stats = compute_stats(self.read_json("signals.json"), {})
+        self.write_json("data/signals.json", signals_doc(["基础费多少", "副卡申领条件"]))
+        stats = compute_stats(self.read_json("data/signals.json"), {})
         self.assertEqual(stats["count"], 2)
         self.assertEqual(stats["sources"], 1)
         self.assertEqual(stats["newRate"], 1.0)
 
     def test_compute_stats_uses_previous_signatures(self):
         stats = compute_stats(
-            self.read_json("signals.json"), {"signatures": TERMS[:3]}
+            self.read_json("data/signals.json"), {"signatures": TERMS[:3]}
         )
         self.assertEqual(stats["count"], len(TERMS))
         self.assertEqual(stats["sources"], 1)

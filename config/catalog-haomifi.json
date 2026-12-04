@@ -1,0 +1,8 @@
+{
+  "schema": "catalog-source/v1",
+  "enabled": true,
+  "agentId": "418eeb419bf29b34",
+  "endpoint": "https://hyapi.haomifi.com/v11/micro_store_list/page_goods",
+  "siteBase": "https://ec.haomifi.com/#",
+  "cardDescMax": 60
+}

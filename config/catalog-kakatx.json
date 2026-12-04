@@ -1,0 +1,8 @@
+{
+  "schema": "catalog-source/v1",
+  "enabled": true,
+  "token": "MTYzMTIzfDE3OTYzNjgyMzUxNTZoYW9rYTY2Ng",
+  "endpoint": "https://haoka.kakatx.com/haoka/index/goods",
+  "detailBase": "https://haoka.kakatx.com/web/#/pages/detail/index1",
+  "cardDescMax": 60
+}

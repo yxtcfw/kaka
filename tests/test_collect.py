@@ -15,26 +15,26 @@ if str(SCRIPTS) not in sys.path:
 import collect  # noqa: E402
 from collectors import UnknownPlatformError, get_collector  # noqa: E402
 
-BAIDU_RAW = 'autoskillcb({q:"流量卡",p:false,s:["流量卡办理","流量卡资费"]});'
-BAIDU_BRACKET_RAW = 'cb({s:["流量卡]测评","正常词"]});'
+BAIDU_RAW = 'autoskillcb({q:"示例商品",p:false,s:["示例商品申领","示例商品价格"]});'
+BAIDU_BRACKET_RAW = 'cb({s:["示例商品]测评","正常词"]});'
 BING_HTML = (
-    '<ul><li class="b_suggest"><a><span>流量卡怎么选</span></a></li>'
-    '<li class="b_suggest"><a><span>流量卡对比</span></a></li></ul>'
+    '<ul><li class="b_suggest"><a><span>示例商品怎么选</span></a></li>'
+    '<li class="b_suggest"><a><span>示例商品对比</span></a></li></ul>'
 )
-BING_JSON = '{"suggestions":[{"txt":"流量卡价格"},{"txt":"大流量卡"}]}'
+BING_JSON = '{"suggestions":[{"txt":"示例商品价格"},{"txt":"大示例商品"}]}'
 BING_AS_JSONP = (
     'autoskillcb({"AS":{"Results":[{"Suggests":['
-    '{"Txt":"流量卡推荐"},{"Txt":"流量卡套餐"}]}]}});'
+    '{"Txt":"示例商品推荐"},{"Txt":"示例商品方案"}]}]}});'
 )
-SO360_RAW = '{"result":["流量卡攻略","流量卡避坑"]}'
-SO360_JSONP = 'autoskillcb({"result":[{"word":"流量卡9.9元100g"},{"word":"办理入口"}]});'
+SO360_RAW = '{"result":["示例商品攻略","示例商品避坑"]}'
+SO360_JSONP = 'autoskillcb({"result":[{"word":"示例商品9.9元100g"},{"word":"申领入口"}]});'
 TAOBAO_JSONP = (
     'autoskillcb({"result":['
-    '["流量卡无限量全国通用","1000"],["流量卡19元月租长期不变","800"]]});'
+    '["示例商品无限量全国通用","1000"],["示例商品19元基础费长期不变","800"]]});'
 )
 TAOBAO_EMPTY = 'autoskillcb({"result":[]});'
-SOGOU_RAW = 'cb({"result":["流量卡测评"]});'
-GOOGLE_RAW = '["流量卡",["流量卡办理","流量卡测评"],["",""]]'
+SOGOU_RAW = 'cb({"result":["示例商品测评"]});'
+GOOGLE_RAW = '["示例商品",["示例商品申领","示例商品测评"],["",""]]'
 
 SAMPLES = {
     "suggestion.baidu.com": BAIDU_RAW,
@@ -61,7 +61,7 @@ ALL_CONFIG = {
     "minQueryLength": 3,
     "maxQueryLength": 20,
     "prefixes": [""],
-    "suffixes": ["办理"],
+    "suffixes": ["申领"],
     "platforms": {
         "baidu": {"enabled": True},
         "bing": {"enabled": True},
@@ -76,45 +76,45 @@ ALL_CONFIG = {
 class CollectorParseTests(unittest.TestCase):
     def test_baidu_parse_jsonp(self):
         terms = get_collector("baidu").parse(BAIDU_RAW)
-        self.assertEqual(terms, ["流量卡办理", "流量卡资费"])
+        self.assertEqual(terms, ["示例商品申领", "示例商品价格"])
 
     def test_baidu_quote_aware_bracket_in_term(self):
         terms = get_collector("baidu").parse(BAIDU_BRACKET_RAW)
-        self.assertEqual(terms, ["流量卡]测评", "正常词"])
+        self.assertEqual(terms, ["示例商品]测评", "正常词"])
 
     def test_bing_parse_html(self):
         self.assertEqual(
-            get_collector("bing").parse(BING_HTML), ["流量卡怎么选", "流量卡对比"]
+            get_collector("bing").parse(BING_HTML), ["示例商品怎么选", "示例商品对比"]
         )
 
     def test_bing_parse_json(self):
         self.assertEqual(
-            get_collector("bing").parse(BING_JSON), ["流量卡价格", "大流量卡"]
+            get_collector("bing").parse(BING_JSON), ["示例商品价格", "大示例商品"]
         )
 
     def test_bing_parse_new_as_jsonp(self):
         self.assertEqual(
-            get_collector("bing").parse(BING_AS_JSONP), ["流量卡推荐", "流量卡套餐"]
+            get_collector("bing").parse(BING_AS_JSONP), ["示例商品推荐", "示例商品方案"]
         )
 
     def test_bing_build_url_uses_new_endpoint(self):
-        url = get_collector("bing").build_url("流量卡")
+        url = get_collector("bing").build_url("示例商品")
         self.assertIn("api.bing.com/qsonhs.aspx", url)
         self.assertIn("type=cb", url)
         self.assertIn("cb=", url)
 
     def test_so360_parse(self):
         self.assertEqual(
-            get_collector("so360").parse(SO360_RAW), ["流量卡攻略", "流量卡避坑"]
+            get_collector("so360").parse(SO360_RAW), ["示例商品攻略", "示例商品避坑"]
         )
 
     def test_so360_parse_new_jsonp(self):
         self.assertEqual(
-            get_collector("so360").parse(SO360_JSONP), ["流量卡9.9元100g", "办理入口"]
+            get_collector("so360").parse(SO360_JSONP), ["示例商品9.9元100g", "申领入口"]
         )
 
     def test_so360_build_url_uses_new_endpoint(self):
-        url = get_collector("so360").build_url("流量卡")
+        url = get_collector("so360").build_url("示例商品")
         self.assertIn("sug.so.360.cn/suggest", url)
         self.assertIn("word=", url)
         self.assertIn("format=json", url)
@@ -122,7 +122,7 @@ class CollectorParseTests(unittest.TestCase):
     def test_taobao_parse_jsonp(self):
         self.assertEqual(
             get_collector("taobao").parse(TAOBAO_JSONP),
-            ["流量卡无限量全国通用", "流量卡19元月租长期不变"],
+            ["示例商品无限量全国通用", "示例商品19元基础费长期不变"],
         )
 
     def test_taobao_parse_empty_raises(self):
@@ -131,17 +131,17 @@ class CollectorParseTests(unittest.TestCase):
             get_collector("taobao").parse(TAOBAO_EMPTY)
 
     def test_taobao_build_url(self):
-        url = get_collector("taobao").build_url("流量卡")
+        url = get_collector("taobao").build_url("示例商品")
         self.assertIn("suggest.taobao.com/sug", url)
         self.assertIn("code=utf-8", url)
         self.assertIn("callback=", url)
 
     def test_sogou_parse_jsonp(self):
-        self.assertEqual(get_collector("sogou").parse(SOGOU_RAW), ["流量卡测评"])
+        self.assertEqual(get_collector("sogou").parse(SOGOU_RAW), ["示例商品测评"])
 
     def test_google_parse(self):
         self.assertEqual(
-            get_collector("google").parse(GOOGLE_RAW), ["流量卡办理", "流量卡测评"]
+            get_collector("google").parse(GOOGLE_RAW), ["示例商品申领", "示例商品测评"]
         )
 
     def test_unknown_platform_raises(self):
@@ -160,37 +160,37 @@ class QueryBuildTests(unittest.TestCase):
             "minQueryLength": 3,
             "maxQueryLength": 20,
             "prefixes": ["", "移动"],
-            "suffixes": ["办理", "资费"],
+            "suffixes": ["申领", "价格"],
         }
-        queries = collect.build_queries(["流量卡", "大流量卡"], cfg)
+        queries = collect.build_queries(["示例商品", "大示例商品"], cfg)
         self.assertEqual(len(queries), 5)
         self.assertEqual(len(set(queries)), 5)
         self.assertTrue(all(3 <= len(q) <= 20 for q in queries))
 
     def test_extract_seeds(self):
         self.assertEqual(
-            collect.extract_seeds({"seeds": ["流量卡", "", "流量卡"]}), ["流量卡"]
+            collect.extract_seeds({"seeds": ["示例商品", "", "示例商品"]}), ["示例商品"]
         )
 
     def test_no_duplicated_suffix(self):
         cfg = {
             "maxQueries": 36, "minQueryLength": 3, "maxQueryLength": 20,
-            "prefixes": [""], "suffixes": ["办理", "资费", "攻略"],
+            "prefixes": [""], "suffixes": ["申领", "价格", "攻略"],
         }
-        queries = collect.build_queries(["流量卡办理", "流量卡资费"], cfg)
-        self.assertNotIn("流量卡办理办理", queries)
-        self.assertNotIn("流量卡资费资费", queries)
-        self.assertIn("流量卡办理", queries)
+        queries = collect.build_queries(["示例商品申领", "示例商品价格"], cfg)
+        self.assertNotIn("示例商品申领申领", queries)
+        self.assertNotIn("示例商品价格价格", queries)
+        self.assertIn("示例商品申领", queries)
 
     def test_no_duplicated_prefix(self):
         self.assertEqual(
-            collect.join_query_parts("大流量", "大流量卡", ""), "大流量卡"
+            collect.join_query_parts("大流量", "大流量示例", ""), "大流量示例"
         )
         self.assertEqual(
-            collect.join_query_parts("", "流量卡办理", "办理"), "流量卡办理"
+            collect.join_query_parts("", "示例商品申领", "申领"), "示例商品申领"
         )
         self.assertEqual(
-            collect.join_query_parts("移动", "流量卡", "办理"), "移动流量卡办理"
+            collect.join_query_parts("移动", "示例商品", "申领"), "移动示例商品申领"
         )
 
 
@@ -198,6 +198,7 @@ class CollectFlowTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name)
+        (self.root / "data").mkdir(exist_ok=True)
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -205,7 +206,7 @@ class CollectFlowTests(unittest.TestCase):
     def test_all_platforms_unified_items(self):
         doc, report = collect.collect(
             self.root,
-            seeds_doc={"schema": "seeds/v1", "seeds": ["流量卡"]},
+            seeds_doc={"schema": "seeds/v1", "seeds": ["示例商品"]},
             config=ALL_CONFIG,
             fetch_fn=sample_fetch,
             dry_run=True,
@@ -224,7 +225,7 @@ class CollectFlowTests(unittest.TestCase):
         self.assertTrue(all(str(k).endswith("-suggest") for k in doc["meta"]["counts"]))
         for item in doc["items"]:
             self.assertTrue({"term", "source", "query", "collectedAt"} <= set(item))
-            self.assertEqual(item["query"], "流量卡办理")
+            self.assertEqual(item["query"], "示例商品申领")
             self.assertTrue(item["term"])
 
     def test_single_platform_failure_degrades_but_continues(self):
@@ -235,7 +236,7 @@ class CollectFlowTests(unittest.TestCase):
 
         doc, report = collect.collect(
             self.root,
-            seeds_doc={"seeds": ["流量卡"]},
+            seeds_doc={"seeds": ["示例商品"]},
             config=ALL_CONFIG,
             fetch_fn=flaky_bing,
             dry_run=True,
@@ -250,7 +251,7 @@ class CollectFlowTests(unittest.TestCase):
 
         doc, report = collect.collect(
             self.root,
-            seeds_doc={"seeds": ["流量卡"]},
+            seeds_doc={"seeds": ["示例商品"]},
             config=ALL_CONFIG,
             fetch_fn=always_fail,
             dry_run=True,
@@ -264,15 +265,15 @@ class CollectFlowTests(unittest.TestCase):
     def test_dedup_across_platforms(self):
         doc, _ = collect.collect(
             self.root,
-            seeds_doc={"seeds": ["流量卡"]},
+            seeds_doc={"seeds": ["示例商品"]},
             config=ALL_CONFIG,
             fetch_fn=sample_fetch,
             dry_run=True,
         )
         terms = [i["term"] for i in doc["items"]]
         self.assertEqual(len(terms), len(set(terms)))
-        # baidu 与 google 都返回「流量卡办理」，只保留首次来源
-        matches = [i for i in doc["items"] if i["term"] == "流量卡办理"]
+        # baidu 与 google 都返回「示例商品申领」，只保留首次来源
+        matches = [i for i in doc["items"] if i["term"] == "示例商品申领"]
         self.assertEqual(len(matches), 1)
         self.assertEqual(matches[0]["source"], "baidu-suggest")
 
@@ -281,12 +282,12 @@ class CollectFlowTests(unittest.TestCase):
             self.root, seeds_doc={"seeds": []}, fetch_fn=sample_fetch, dry_run=True
         )
         self.assertEqual(doc["items"], [])
-        self.assertEqual(report["skipped"][0]["reason"], "无种子词（seeds.json 为空或缺失）")
+        self.assertEqual(report["skipped"][0]["reason"], "无种子词（data/seeds.json 为空或缺失）")
 
     def test_no_fetch_fn_skips(self):
         doc, report = collect.collect(
             self.root,
-            seeds_doc={"seeds": ["流量卡"]},
+            seeds_doc={"seeds": ["示例商品"]},
             config=ALL_CONFIG,
             fetch_fn=None,
             dry_run=True,
@@ -299,7 +300,7 @@ class CollectFlowTests(unittest.TestCase):
         config["platforms"] = {"google": {"enabled": False}}
         _, report = collect.collect(
             self.root,
-            seeds_doc={"seeds": ["流量卡"]},
+            seeds_doc={"seeds": ["示例商品"]},
             config=config,
             fetch_fn=sample_fetch,
             dry_run=True,
@@ -310,25 +311,25 @@ class CollectFlowTests(unittest.TestCase):
         (self.root / "config").mkdir(exist_ok=True)
         collect.collect(
             self.root,
-            seeds_doc={"seeds": ["流量卡"]},
+            seeds_doc={"seeds": ["示例商品"]},
             config=ALL_CONFIG,
             fetch_fn=sample_fetch,
             dry_run=True,
         )
-        self.assertFalse((self.root / "signals.json").exists())
+        self.assertFalse((self.root / "data" / "signals.json").exists())
 
     def test_write_signals_schema(self):
         (self.root / "config").mkdir(exist_ok=True)
         doc, report = collect.collect(
             self.root,
-            seeds_doc={"seeds": ["流量卡"]},
+            seeds_doc={"seeds": ["示例商品"]},
             config=ALL_CONFIG,
             fetch_fn=sample_fetch,
             dry_run=False,
             collected_at="2026-11-28",
         )
         self.assertTrue(report["wrote"])
-        written = json.loads((self.root / "signals.json").read_text(encoding="utf-8"))
+        written = json.loads((self.root / "data" / "signals.json").read_text(encoding="utf-8"))
         self.assertEqual(written, doc)
         self.assertEqual(written["schema"], "signals/v1")
         for item in written["items"]:
@@ -341,7 +342,7 @@ class CollectFlowTests(unittest.TestCase):
             "schema": "signals/v1",
             "items": [{"term": "保留词", "source": "baidu-suggest"}],
         }
-        (self.root / "signals.json").write_text(
+        (self.root / "data" / "signals.json").write_text(
             json.dumps(existing, ensure_ascii=False), encoding="utf-8"
         )
         _, report = collect.collect(
@@ -355,7 +356,7 @@ class CollectFlowTests(unittest.TestCase):
         self.assertTrue(report["skippedWrite"])
         self.assertIn("no-new-terms", report["reason"])
         self.assertEqual(
-            json.loads((self.root / "signals.json").read_text(encoding="utf-8")),
+            json.loads((self.root / "data" / "signals.json").read_text(encoding="utf-8")),
             existing,
         )
 
@@ -366,12 +367,12 @@ class CollectFlowTests(unittest.TestCase):
             "items": [{"term": "历史词", "source": "legacy-suggest",
                        "collectedAt": "2026-01-01"}],
         }
-        (self.root / "signals.json").write_text(
+        (self.root / "data" / "signals.json").write_text(
             json.dumps(legacy, ensure_ascii=False), encoding="utf-8"
         )
         doc, report = collect.collect(
             self.root,
-            seeds_doc={"seeds": ["流量卡"]},
+            seeds_doc={"seeds": ["示例商品"]},
             config=ALL_CONFIG,
             fetch_fn=sample_fetch,
             dry_run=False,
@@ -379,7 +380,7 @@ class CollectFlowTests(unittest.TestCase):
         )
         self.assertTrue(report["wrote"])
         self.assertGreater(report["added"], 0)
-        written = json.loads((self.root / "signals.json").read_text(encoding="utf-8"))
+        written = json.loads((self.root / "data" / "signals.json").read_text(encoding="utf-8"))
         self.assertEqual(written, doc)
         rows = {i["term"]: i for i in written["items"]}
         self.assertEqual(rows["历史词"]["source"], "legacy-suggest")
@@ -393,16 +394,16 @@ class CollectFlowTests(unittest.TestCase):
         (self.root / "config").mkdir(exist_ok=True)
         collect.collect(
             self.root,
-            seeds_doc={"seeds": ["流量卡"]},
+            seeds_doc={"seeds": ["示例商品"]},
             config=ALL_CONFIG,
             fetch_fn=sample_fetch,
             dry_run=False,
             collected_at="2026-12-02",
         )
-        first = (self.root / "signals.json").read_bytes()
+        first = (self.root / "data" / "signals.json").read_bytes()
         _, report = collect.collect(
             self.root,
-            seeds_doc={"seeds": ["流量卡"]},
+            seeds_doc={"seeds": ["示例商品"]},
             config=ALL_CONFIG,
             fetch_fn=sample_fetch,
             dry_run=False,
@@ -411,7 +412,7 @@ class CollectFlowTests(unittest.TestCase):
         self.assertEqual(report["added"], 0)
         self.assertFalse(report["wrote"])
         self.assertTrue(report["skippedWrite"])
-        self.assertEqual((self.root / "signals.json").read_bytes(), first)
+        self.assertEqual((self.root / "data" / "signals.json").read_bytes(), first)
 
     def test_single_source_round_keeps_prior_multi_source(self):
         (self.root / "config").mkdir(exist_ok=True)
@@ -422,19 +423,19 @@ class CollectFlowTests(unittest.TestCase):
                 {"term": "必应历史词", "source": "bing-suggest"},
             ],
         }
-        (self.root / "signals.json").write_text(
+        (self.root / "data" / "signals.json").write_text(
             json.dumps(prior, ensure_ascii=False), encoding="utf-8"
         )
         _, report = collect.collect(
             self.root,
-            seeds_doc={"seeds": ["流量卡"]},
+            seeds_doc={"seeds": ["示例商品"]},
             config=ALL_CONFIG,
             fetch_fn=sample_fetch,
             dry_run=False,
             platforms=["baidu"],
         )
         self.assertTrue(report["wrote"])
-        written = json.loads((self.root / "signals.json").read_text(encoding="utf-8"))
+        written = json.loads((self.root / "data" / "signals.json").read_text(encoding="utf-8"))
         terms = {i["term"] for i in written["items"]}
         self.assertIn("360历史词", terms)
         self.assertIn("必应历史词", terms)
@@ -448,7 +449,7 @@ class CollectFlowTests(unittest.TestCase):
             "schema": "signals/v1",
             "items": [{"term": "保留词", "source": "baidu-suggest"}],
         }
-        (self.root / "signals.json").write_text(
+        (self.root / "data" / "signals.json").write_text(
             json.dumps(existing, ensure_ascii=False), encoding="utf-8"
         )
         _, report = collect.collect(
@@ -462,7 +463,7 @@ class CollectFlowTests(unittest.TestCase):
         self.assertFalse(report["wrote"])
         self.assertIn("refuse-empty-overwrite", report["reason"])
         self.assertEqual(
-            json.loads((self.root / "signals.json").read_text(encoding="utf-8")),
+            json.loads((self.root / "data" / "signals.json").read_text(encoding="utf-8")),
             existing,
         )
 

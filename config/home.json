@@ -1,0 +1,14 @@
+{
+  "schema": "home/v1",
+  "version": 1,
+  "_comment": "A 类配置：首页按运营商分类的精选规则。featuredPerOperator 为每个运营商分类在首页展示的条目数；排序按 keyFacts 条数降序、同分按 navId 升序（稳定可复现）。其余条目只在合集页展示。operator 为空的条目不进首页，只在合集页「未分类」分组。",
+  "featuredPerOperator": 12,
+  "operators": [
+    {"name": "移动", "slug": "mobile"},
+    {"name": "联通", "slug": "unicom"},
+    {"name": "电信", "slug": "telecom"},
+    {"name": "广电", "slug": "broadcast"}
+  ],
+  "collectionUrl": "/collections/all/",
+  "unclassified": {"name": "未分类", "slug": "unclassified"}
+}

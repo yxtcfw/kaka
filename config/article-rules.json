@@ -20,7 +20,7 @@
   "dailyCountMode": "per-run",
   "creationGate": {
     "requireMaterial": true,
-    "minBodyChars": 300
+    "minBodyChars": 500
   },
   "minBodyChars": 0,
   "bannedTitlePatterns": [],

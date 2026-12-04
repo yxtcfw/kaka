@@ -48,7 +48,7 @@ def load_json(path, default=None):
 
 
 def extract_seeds(doc) -> list:
-    """从 seeds.json 提取种子词，仅接受字符串，去空去重。"""
+    """从 data/seeds.json 提取种子词，仅接受字符串，去空去重。"""
     if isinstance(doc, list):
         raw = doc
     elif isinstance(doc, dict):
@@ -70,8 +70,8 @@ def extract_seeds(doc) -> list:
 def join_query_parts(prefix, seed, suffix) -> str:
     """拼接前缀/种子/后缀；种子已含该前后缀时不重复拼接，避免叠词。
 
-    例：seed=流量卡办理 + suffix=办理 -> 流量卡办理（不是 流量卡办理办理）；
-        seed=大流量卡 + prefix=大流量 -> 大流量卡（不是 大流量大流量卡）。
+    例：seed=主题词甲 + suffix=后缀 -> 主题词甲后缀（不是 主题词甲后缀后缀）；
+        seed=主题词乙 + prefix=前缀 -> 前缀主题词乙（不是 前缀前缀主题词乙）。
     """
     prefix = str(prefix or "").strip()
     seed = str(seed or "").strip()
@@ -175,7 +175,7 @@ def collect(
 ):
     """执行采集，返回 (signals_doc, report)。
 
-    root: 实例仓根目录（相对路径 seeds.json / config/suggest.json / signals.json 基于它）。
+    root: 实例仓根目录（相对路径 data/seeds.json / config/suggest.json / data/signals.json 基于它）。
     fetch_fn: 注入的网络函数，签名 fn(url, *, headers=None, timeout=None) -> str。
     platforms: 可选列表，覆盖配置里的平台启停选择。
     replace: True 时恢复覆盖式写入（仅显式纠错用）；默认按 term 追加去重。
@@ -186,7 +186,7 @@ def collect(
     )
     cfg = cfg or DEFAULT_CONFIG
     seeds_doc = seeds_doc if seeds_doc is not None else load_json(
-        root / "seeds.json", {}
+        root / "data" / "seeds.json", {}
     )
     seeds = extract_seeds(seeds_doc)
     collected_at = collected_at or date.today().isoformat()
@@ -197,7 +197,7 @@ def collect(
     counts = {}
 
     if not seeds:
-        skipped.append({"platform": "*", "reason": "无种子词（seeds.json 为空或缺失）"})
+        skipped.append({"platform": "*", "reason": "无种子词（data/seeds.json 为空或缺失）"})
     elif fetch_fn is None:
         skipped.append({"platform": "*", "reason": "未注入 fetch_fn，网络采集未启用"})
     else:
@@ -296,14 +296,14 @@ def collect(
     }
 
     if not dry_run:
-        target = Path(out_path) if out_path else root / "signals.json"
+        target = Path(out_path) if out_path else root / "data" / "signals.json"
         existing = load_json(target, {})
         if replace:
             # 显式覆盖：保留原有「零结果不覆盖」保护，供人工纠错使用。
             existing_count = len(existing.get("items") or []) if isinstance(existing, dict) else 0
             if not unique and existing_count > 0:
                 report["skippedWrite"] = True
-                report["reason"] = "refuse-empty-overwrite: 采集结果为 0，保留现有 signals.json"
+                report["reason"] = "refuse-empty-overwrite: 采集结果为 0，保留现有 data/signals.json"
                 return doc, report
             report["added"] = len(unique)
         else:
@@ -313,7 +313,7 @@ def collect(
             report["total"] = len(merged)
             if not added:
                 report["skippedWrite"] = True
-                report["reason"] = "no-new-terms: 无新增词条，保留现有 signals.json"
+                report["reason"] = "no-new-terms: 无新增词条，保留现有 data/signals.json"
                 return doc, report
             doc["items"] = merged
             merged_counts = dict(Counter(
@@ -377,9 +377,9 @@ def main(argv=None) -> int:
         description="多平台联想词采集（seeds/v1 -> signals/v1，仅标准库）"
     )
     parser.add_argument("--root", default=str(REPO_ROOT), help="实例仓根目录")
-    parser.add_argument("--seeds", default=None, help="种子词 JSON，默认 <root>/seeds.json")
+    parser.add_argument("--seeds", default=None, help="种子词 JSON，默认 <root>/data/seeds.json")
     parser.add_argument("--config", default=None, help="采集配置，默认 <root>/config/suggest.json")
-    parser.add_argument("--out", default=None, help="输出 signals JSON，默认 <root>/signals.json")
+    parser.add_argument("--out", default=None, help="输出 signals JSON，默认 <root>/data/signals.json")
     parser.add_argument("--platforms", default=None, help="逗号分隔平台列表，覆盖配置启停")
     parser.add_argument("--dry-run", action="store_true", help="只输出报告，不写盘")
     parser.add_argument("--network", action="store_true", help="启用 urllib 真实请求（默认关闭）")
@@ -388,7 +388,7 @@ def main(argv=None) -> int:
 
     root = Path(args.root).resolve()
     cfg = load_json(args.config or root / "config" / "suggest.json", DEFAULT_CONFIG)
-    seeds_doc = load_json(args.seeds or root / "seeds.json", {})
+    seeds_doc = load_json(args.seeds or root / "data" / "seeds.json", {})
     platforms = (
         [item.strip() for item in args.platforms.split(",") if item.strip()]
         if args.platforms else None

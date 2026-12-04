@@ -5,8 +5,10 @@
 {{ $userCats := (.Site.Data.categories.items | default (slice)) }}
 {{ $cardData := index .Site.Data "nav-cards-runtime" | default dict }}
 {{ $navItems := $cardData.items | default (slice) }}
-{{ $cats := newScratch }}
-{{ range $navItems }}{{ with index .tags 0 }}{{ $cats.SetInMap "cats" . . }}{{ end }}{{ end }}
+{{/* 列表页分组与首页一致：按运营商分类，不按平台名。 */}}
+{{ $home := index .Site.Data "home-runtime" | default dict }}
+{{ $operators := $home.groups | default (slice) }}
+{{ $unclassified := $home.unclassified | default dict }}
 <section>
   <h1>{{ .Title }}</h1>
   <p class="section-note">{{ .Site.Params.listNote | default "按用户创建的分类浏览已核对的条目参数。" }}</p>
@@ -24,16 +26,29 @@
   </div>
   {{ end }}
 
-  {{ range $cats.GetSortedMapValues "cats" }}
-  {{ $cat := . }}
-  {{ $count := 0 }}{{ range $navItems }}{{ if eq (index .tags 0) $cat }}{{ $count = add $count 1 }}{{ end }}{{ end }}
-  <div class="nav-group" id="group-{{ $cat | urlquery }}">
+  {{ range $operators }}
+  {{ $op := . }}
+  <div class="nav-group" id="group-{{ $op.slug }}">
     <div class="nav-group-head">
-      <h3 class="nav-group-title">{{ $cat }}</h3>
-      <span class="nav-group-count">{{ $count }} 个</span>
+      <h3 class="nav-group-title">{{ $op.operator }}</h3>
+      <span class="nav-group-count">{{ $op.total }} 个</span>
     </div>
     <div class="nav-grid">
-      {{ range $navItems }}{{ if eq (index .tags 0) $cat }}
+      {{ range $navItems }}{{ if eq (.operator | default "") $op.operator }}
+      {{ partial "simcard.html" (dict "card" .) }}
+      {{ end }}{{ end }}
+    </div>
+  </div>
+  {{ end }}
+  {{ $uncCount := 0 }}{{ range $navItems }}{{ if not (.operator | default "") }}{{ $uncCount = add $uncCount 1 }}{{ end }}{{ end }}
+  {{ if gt $uncCount 0 }}
+  <div class="nav-group" id="group-{{ $unclassified.slug | default "unclassified" }}">
+    <div class="nav-group-head">
+      <h3 class="nav-group-title">{{ $unclassified.name | default "未分类" }}</h3>
+      <span class="nav-group-count">{{ $uncCount }} 个</span>
+    </div>
+    <div class="nav-grid">
+      {{ range $navItems }}{{ if not (.operator | default "") }}
       {{ partial "simcard.html" (dict "card" .) }}
       {{ end }}{{ end }}
     </div>

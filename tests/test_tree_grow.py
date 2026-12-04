@@ -68,15 +68,15 @@ def signals_doc(terms, sources=None):
 BASE_TREE = {
     "schema": "tree/v1",
     "version": 1,
-    "root": {"id": "n0", "label": "流量卡", "topic": "流量卡", "children": ["n1"]},
+    "root": {"id": "n0", "label": "示例商品", "topic": "示例商品", "children": ["n1"]},
     "nodes": [
         {
             "id": "n1",
-            "label": "资费套餐",
-            "topic": "资费",
+            "label": "价格方案",
+            "topic": "价格",
             "parent": "n0",
             "children": [],
-            "keywords": ["移动资费", "联通套餐"],
+            "keywords": ["移动价格", "丙网方案"],
             "origin": "curated",
         }
     ],
@@ -85,23 +85,23 @@ BASE_TREE = {
 
 class ClusterTests(unittest.TestCase):
     def test_bigrams_and_jaccard(self):
-        self.assertEqual(bigrams("流量卡"), {"流量", "量卡"})
+        self.assertEqual(bigrams("示例商品"), {"示例", "例商", "商品"})
         self.assertEqual(jaccard({"ab", "bc"}, {"ab", "bc"}), 1.0)
         self.assertEqual(jaccard(set(), {"ab"}), 0.0)
         self.assertEqual(bigrams("A"), {"A"})
 
     def test_filter_terms_dedupe_stopwords_length(self):
         out = filter_terms(
-            ["月租多少", "月租多少", "的", "a", "副卡办理流程"],
+            ["基础费多少", "基础费多少", "的", "a", "副卡申领流程"],
             stop_words=["的"],
             min_len=2,
             max_len=6,
         )
-        # 去重、停用词剔除、长度边界（"a" 单字符被剔除，"副卡办理流程" 6 字保留）
-        self.assertEqual(out, ["月租多少", "副卡办理流程"])
+        # 去重、停用词剔除、长度边界（"a" 单字符被剔除，"副卡申领流程" 6 字保留）
+        self.assertEqual(out, ["基础费多少", "副卡申领流程"])
 
     def test_cluster_is_deterministic_and_groups_similar_terms(self):
-        terms = ["副卡办理条件", "副卡办理流程", "副卡办理入口", "国际漫游资费", "国际漫游开通"]
+        terms = ["副卡申领条件", "副卡申领流程", "副卡申领入口", "国际漫游价格", "国际漫游开通"]
         first = cluster_terms(terms, min_terms=2)
         second = cluster_terms(list(reversed(terms)), min_terms=2)
         self.assertEqual(first, second)
@@ -109,7 +109,7 @@ class ClusterTests(unittest.TestCase):
         self.assertTrue(all(len(item["terms"]) >= 2 for item in first))
 
     def test_cluster_too_few_terms_returns_empty(self):
-        self.assertEqual(cluster_terms(["副卡办理条件"], min_terms=2), [])
+        self.assertEqual(cluster_terms(["副卡申领条件"], min_terms=2), [])
 
 
 class StatsTests(unittest.TestCase):
@@ -131,11 +131,11 @@ class StatsTests(unittest.TestCase):
 
     def test_compute_coverage_uncovered_and_unmapped(self):
         rules = json.loads(json.dumps(LOW_RULES))
-        rules["mapping"] = {"资费|套餐": "n1"}
-        cov = compute_coverage(["移动资费", "副卡办理", "国际漫游"], BASE_TREE, rules)
-        self.assertIn("移动资费", cov["covered"])
-        self.assertIn("副卡办理", cov["uncovered"])
-        self.assertEqual(cov["unmappedCount"], 2)  # 副卡办理 / 国际漫游 均不命中 mapping
+        rules["mapping"] = {"价格|方案": "n1"}
+        cov = compute_coverage(["移动价格", "副卡申领", "国际漫游"], BASE_TREE, rules)
+        self.assertIn("移动价格", cov["covered"])
+        self.assertIn("副卡申领", cov["uncovered"])
+        self.assertEqual(cov["unmappedCount"], 2)  # 副卡申领 / 国际漫游 均不命中 mapping
 
     def test_grow_thresholds_defaults_and_override(self):
         defaults = grow_thresholds({})
@@ -176,7 +176,7 @@ class GrowGateTests(unittest.TestCase):
         # 只有 2 个词，signals 判据与 uncovered 阈值都不满足
         report = run_grow_tree(
             self.root,
-            signals_doc=signals_doc(["月租多少", "副卡办理"]),
+            signals_doc=signals_doc(["基础费多少", "副卡申领"]),
             tree_doc=BASE_TREE,
             suggest_fn=fake_model,
         )
@@ -236,7 +236,7 @@ class GrowGateTests(unittest.TestCase):
         rules = json.loads(json.dumps(LOW_RULES))
         rules["autoNodePatterns"] = {"国际漫游": "国际漫游"}
         self.write_json("config/signals-tree.json", rules)
-        terms = [f"国际漫游词{i}" for i in range(10)] + [f"副卡办理词{i}" for i in range(10)]
+        terms = [f"国际漫游词{i}" for i in range(10)] + [f"副卡申领词{i}" for i in range(10)]
         report = run_grow_tree(
             self.root,
             signals_doc=signals_doc(terms, sources=["baidu", "bing"] + ["baidu"] * 18),
@@ -256,7 +256,7 @@ class GrowGateTests(unittest.TestCase):
         rules = json.loads(json.dumps(LOW_RULES))
         rules["autoNodePatterns"] = {"国际漫游": "国际漫游"}
         self.write_json("config/signals-tree.json", rules)
-        terms = [f"国际漫游词{i}" for i in range(10)] + [f"副卡办理词{i}" for i in range(10)]
+        terms = [f"国际漫游词{i}" for i in range(10)] + [f"副卡申领词{i}" for i in range(10)]
         report = run_grow_tree(
             self.root,
             signals_doc=signals_doc(terms, sources=["baidu", "bing"] + ["baidu"] * 18),
@@ -279,7 +279,7 @@ class GrowGateTests(unittest.TestCase):
     def test_dry_run_zero_write_even_when_gate_passes(self):
         rules = json.loads(json.dumps(LOW_RULES))
         rules["autoNodePatterns"] = {"国际漫游": "国际漫游"}
-        terms = [f"国际漫游词{i}" for i in range(10)] + [f"副卡办理词{i}" for i in range(10)]
+        terms = [f"国际漫游词{i}" for i in range(10)] + [f"副卡申领词{i}" for i in range(10)]
         report = run_grow_tree(
             self.root,
             rules_doc=rules,
@@ -305,7 +305,7 @@ class GrowGateTests(unittest.TestCase):
                 "grouped": {},
                 "newNodes": [
                     {"label": "坏父节点", "parent": "missing", "keywords": ["国际漫游词0", "国际漫游词1"]},
-                    {"label": "资费套餐", "parent": "n0", "keywords": ["国际漫游词0", "国际漫游词1"]},
+                    {"label": "价格方案", "parent": "n0", "keywords": ["国际漫游词0", "国际漫游词1"]},
                     {"label": "有效节点", "parent": "n0", "keywords": ["国际漫游词0", "国际漫游词1"]},
                 ],
             }
@@ -321,7 +321,7 @@ class GrowGateTests(unittest.TestCase):
         self.assertFalse(report["skipped"])
         reasons = {(item["label"], item["reason"]) for item in report["rejectedNodes"]}
         self.assertIn(("坏父节点", "invalid-parent"), reasons)
-        self.assertIn(("资费套餐", "duplicate-label"), reasons)
+        self.assertIn(("价格方案", "duplicate-label"), reasons)
         self.assertEqual(report["proposedNodes"], 1)
 
     def test_max_new_nodes_per_run_enforced(self):
