@@ -1,7 +1,7 @@
 {
   "schema": "status/v1",
-  "stage": "orchestrate",
-  "generatedAt": "2026-12-02T09:09:01.089427+00:00",
+  "stage": "content-pipeline",
+  "generatedAt": "2026-12-05T06:29:59.355047+00:00",
   "dryRun": false,
   "network": true,
   "provider": "openrouter",
@@ -9,59 +9,80 @@
   "stages": [
     {
       "stage": "collect",
-      "rawStage": "collect",
-      "skipped": true,
       "ok": true,
-      "reason": "skipped"
+      "skipped": false,
+      "outcome": "success",
+      "reason": "写 data/signals.json；无独立报告产物"
     },
     {
       "stage": "metrics",
-      "rawStage": "metrics",
-      "skipped": false,
       "ok": true,
-      "reason": "主 bing 与兜底 site-estimate 均失败：siteUrl/domain 为空，无法构造 siteUrl / domain/siteUrl 为空，无法做 site: 估算"
+      "skipped": false,
+      "outcome": "success",
+      "counts": {
+        "rows": 0
+      },
+      "reason": "provider=bing rows=0；Bing 返回 0 行：站点可能未验证/未收录"
     },
     {
       "stage": "questions",
-      "rawStage": "questions",
-      "skipped": false,
       "ok": true,
-      "reason": "done"
+      "skipped": false,
+      "outcome": "success",
+      "reason": "写 data/tree.json；无独立报告产物"
     },
     {
-      "stage": "tree",
-      "rawStage": "tree",
-      "skipped": true,
+      "stage": "prune",
       "ok": true,
-      "reason": "tree.json 已升级为 question-tree/v1，旧 grow 拒绝写回分类桶；请用 questions --apply; 回流为空：不判断页面，也不修剪内容树"
+      "skipped": false,
+      "outcome": "success",
+      "counts": {
+        "rows": 0
+      },
+      "reason": "status=no-data rows=0；回流为空：不判断页面，也不修剪内容树"
     },
     {
       "stage": "sync",
-      "rawStage": "sync",
-      "skipped": false,
       "ok": true,
-      "reason": "done"
+      "skipped": false,
+      "outcome": "success",
+      "reason": "写 data/navlinks.json 与 nav-details.json；无独立报告产物"
     },
     {
       "stage": "images",
-      "rawStage": "images",
-      "skipped": false,
       "ok": true,
-      "reason": "done"
+      "skipped": false,
+      "outcome": "success",
+      "reason": "写 data/nav-images.json；无独立报告产物"
+    },
+    {
+      "stage": "topics",
+      "ok": true,
+      "skipped": false,
+      "outcome": "success",
+      "counts": {
+        "added": 0,
+        "noEvidence": 2
+      },
+      "reason": "新增 topic 标签 0 个；零证据主题 2 个（只报告不伪造）"
     },
     {
       "stage": "articles",
-      "rawStage": "articles",
-      "skipped": false,
       "ok": true,
-      "reason": "done"
+      "skipped": false,
+      "outcome": "success",
+      "counts": {
+        "generated": 1,
+        "modelCalls": 1,
+        "articleCount": 11
+      },
+      "reason": "generated=1 modelCalls=1 articleCount=11"
     },
     {
       "stage": "build",
-      "rawStage": "build-site",
-      "skipped": false,
       "ok": true,
-      "reason": "done"
+      "skipped": true,
+      "reason": "状态页生成于本轮构建之前；构建结果将在下一轮状态页体现"
     }
   ]
 }

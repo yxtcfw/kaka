@@ -16,7 +16,7 @@
     },
     {
       "id": "article-auto-ead8fe62",
-      "title": "资费套餐（自动归类）",
+      "title": "三款流量卡资费怎么核对：月租、流量与首充逐项看",
       "cardDesc": "对比广电飞润卡、江西广电专享卡、山东移动流量加包时，先核对月租构成、通用与定向流量、首充再充条件、合约期、年龄和地区限制",
       "displayDate": "2026-11-29",
       "questionLabels": [
@@ -29,7 +29,7 @@
     },
     {
       "id": "article-auto-e21dcec4",
-      "title": "移动流量卡怎么办理：先看移动飞坤卡的条件和首充",
+      "title": "移动飞坤卡怎么办：39元155G的条件、首充和销户先看",
       "cardDesc": "移动飞坤卡：39元/月，155G通用流量+100分钟通话；仅发合肥，18-27周岁，合约12个月，需工作人员处一次性首充",
       "displayDate": "2026-11-29",
       "questionLabels": [
@@ -127,6 +127,19 @@
         {
           "id": "q-usage-troubleshoot",
           "label": "流量不够用、注销或使用异常怎么处理"
+        }
+      ],
+      "navCount": 3
+    },
+    {
+      "id": "article-q-spec-params",
+      "title": "流量额度、套餐参数与全国通用范围怎么核对",
+      "cardDesc": "核对月租、流量拆分、全国/省内、首充、年龄与禁发地区。",
+      "displayDate": "2026-12-05",
+      "questionLabels": [
+        {
+          "id": "q-spec-params",
+          "label": "流量额度、套餐参数与全国通用范围是什么"
         }
       ],
       "navCount": 3

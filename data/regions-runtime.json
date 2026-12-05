@@ -2,9 +2,9 @@
   "schema": "regions-runtime/v2",
   "summary": {
     "provinceCount": 31,
-    "itemCount": 341,
+    "itemCount": 342,
     "classified": {
-      "allowlist": 155,
+      "allowlist": 156,
       "denylist": 46,
       "unknown": 140
     },
@@ -425,6 +425,7 @@
         "lm3-7507",
         "lm3-7517",
         "xv1-14400",
+        "api-6349",
         "lm3-7477",
         "lm3-7488",
         "lm3-7500",
@@ -601,7 +602,7 @@
       "partial": [],
       "availableCount": 5,
       "cityLimitedCount": 0,
-      "blockedCount": 300
+      "blockedCount": 301
     },
     {
       "code": "120000",
@@ -758,6 +759,7 @@
         "lm3-7507",
         "lm3-7517",
         "xv1-14400",
+        "api-6349",
         "lm3-7477",
         "lm3-7488",
         "lm3-7500",
@@ -921,7 +923,7 @@
       "partial": [],
       "availableCount": 33,
       "cityLimitedCount": 0,
-      "blockedCount": 272
+      "blockedCount": 273
     },
     {
       "code": "130000",
@@ -1102,6 +1104,7 @@
         "lm3-7507",
         "lm3-7517",
         "xv1-14400",
+        "api-6349",
         "lm3-7477",
         "lm3-7488",
         "lm3-7500",
@@ -1263,7 +1266,7 @@
       ],
       "availableCount": 35,
       "cityLimitedCount": 4,
-      "blockedCount": 266
+      "blockedCount": 267
     },
     {
       "code": "140000",
@@ -1438,6 +1441,7 @@
         "lm3-7507",
         "lm3-7517",
         "xv1-14400",
+        "api-6349",
         "lm3-7477",
         "lm3-7488",
         "lm3-7500",
@@ -1600,7 +1604,7 @@
       ],
       "availableCount": 31,
       "cityLimitedCount": 3,
-      "blockedCount": 271
+      "blockedCount": 272
     },
     {
       "code": "150000",
@@ -1611,6 +1615,7 @@
         "api-6240",
         "lm3-7515",
         "lm3-7518",
+        "api-5260",
         "api-5060",
         "api-5061",
         "api-5469",
@@ -1720,7 +1725,6 @@
         "lm3-7133",
         "lm3-7520",
         "api-4011",
-        "api-5260",
         "haoka87-2591",
         "haoka87-2594",
         "haoka87-2603",
@@ -1758,6 +1762,7 @@
         "lm3-7507",
         "lm3-7517",
         "xv1-14400",
+        "api-6349",
         "lm3-7477",
         "lm3-7488",
         "lm3-7500",
@@ -1918,7 +1923,7 @@
         "xv1-14397"
       ],
       "partial": [],
-      "availableCount": 28,
+      "availableCount": 29,
       "cityLimitedCount": 0,
       "blockedCount": 277
     },
@@ -2067,6 +2072,7 @@
         "lm3-7507",
         "lm3-7517",
         "xv1-14400",
+        "api-6349",
         "lm3-7477",
         "lm3-7488",
         "lm3-7500",
@@ -2240,7 +2246,7 @@
       "partial": [],
       "availableCount": 11,
       "cityLimitedCount": 0,
-      "blockedCount": 294
+      "blockedCount": 295
     },
     {
       "code": "220000",
@@ -2401,6 +2407,7 @@
         "lm3-7507",
         "lm3-7517",
         "xv1-14400",
+        "api-6349",
         "lm3-7477",
         "lm3-7488",
         "lm3-7500",
@@ -2567,7 +2574,7 @@
       ],
       "availableCount": 22,
       "cityLimitedCount": 1,
-      "blockedCount": 282
+      "blockedCount": 283
     },
     {
       "code": "230000",
@@ -2578,6 +2585,7 @@
         "api-6240",
         "lm3-7515",
         "lm3-7518",
+        "api-5260",
         "lm3-7457",
         "lm3-7461",
         "lm3-7481",
@@ -2676,7 +2684,6 @@
         "lm3-7133",
         "lm3-7520",
         "api-4011",
-        "api-5260",
         "haoka87-2591",
         "haoka87-2594",
         "haoka87-2603",
@@ -2722,6 +2729,7 @@
         "lm3-7507",
         "lm3-7517",
         "xv1-14400",
+        "api-6349",
         "lm3-7477",
         "lm3-7488",
         "lm3-7500",
@@ -2892,7 +2900,7 @@
       "partial": [
         "api-3684"
       ],
-      "availableCount": 11,
+      "availableCount": 12,
       "cityLimitedCount": 1,
       "blockedCount": 293
     },
@@ -3059,6 +3067,7 @@
         "lm3-7507",
         "lm3-7517",
         "xv1-14400",
+        "api-6349",
         "lm3-7477",
         "lm3-7488",
         "lm3-7500",
@@ -3214,7 +3223,7 @@
       "partial": [],
       "availableCount": 36,
       "cityLimitedCount": 0,
-      "blockedCount": 269
+      "blockedCount": 270
     },
     {
       "code": "320000",
@@ -3393,6 +3402,7 @@
         "lm3-7507",
         "lm3-7517",
         "xv1-14400",
+        "api-6349",
         "lm3-7477",
         "lm3-7488",
         "lm3-7500",
@@ -3556,7 +3566,7 @@
       ],
       "availableCount": 26,
       "cityLimitedCount": 4,
-      "blockedCount": 275
+      "blockedCount": 276
     },
     {
       "code": "330000",
@@ -3745,6 +3755,7 @@
         "lm3-7507",
         "lm3-7517",
         "xv1-14400",
+        "api-6349",
         "lm3-7477",
         "lm3-7488",
         "lm3-7500",
@@ -3903,7 +3914,7 @@
       ],
       "availableCount": 35,
       "cityLimitedCount": 5,
-      "blockedCount": 265
+      "blockedCount": 266
     },
     {
       "code": "340000",
@@ -4077,6 +4088,7 @@
         "lm3-7507",
         "lm3-7517",
         "xv1-14400",
+        "api-6349",
         "lm3-7477",
         "lm3-7488",
         "lm3-7500",
@@ -4235,7 +4247,7 @@
       ],
       "availableCount": 37,
       "cityLimitedCount": 2,
-      "blockedCount": 266
+      "blockedCount": 267
     },
     {
       "code": "350000",
@@ -4442,6 +4454,7 @@
         "lm3-7507",
         "lm3-7517",
         "xv1-14400",
+        "api-6349",
         "lm3-7477",
         "lm3-7488",
         "haoka87-6432",
@@ -4602,7 +4615,7 @@
       ],
       "availableCount": 35,
       "cityLimitedCount": 9,
-      "blockedCount": 261
+      "blockedCount": 262
     },
     {
       "code": "360000",
@@ -4769,6 +4782,7 @@
         "lm3-7507",
         "lm3-7517",
         "xv1-14400",
+        "api-6349",
         "lm3-7477",
         "lm3-7488",
         "lm3-7500",
@@ -4929,7 +4943,7 @@
       ],
       "availableCount": 40,
       "cityLimitedCount": 1,
-      "blockedCount": 264
+      "blockedCount": 265
     },
     {
       "code": "370000",
@@ -5146,6 +5160,7 @@
         "lm3-7507",
         "lm3-7517",
         "xv1-14400",
+        "api-6349",
         "lm3-7477",
         "lm3-7488",
         "lm3-7500",
@@ -5301,7 +5316,7 @@
       ],
       "availableCount": 48,
       "cityLimitedCount": 10,
-      "blockedCount": 247
+      "blockedCount": 248
     },
     {
       "code": "410000",
@@ -5311,6 +5326,7 @@
       "available": [
         "xv1-14306",
         "xv1-14305",
+        "api-5260",
         "api-5060",
         "api-5061",
         "api-5469",
@@ -5454,7 +5470,6 @@
         "lm3-7518",
         "lm3-7520",
         "api-4011",
-        "api-5260",
         "haoka87-2591",
         "haoka87-2594",
         "haoka87-2603",
@@ -5494,6 +5509,7 @@
         "lm3-7507",
         "lm3-7517",
         "xv1-14400",
+        "api-6349",
         "lm3-7477",
         "lm3-7488",
         "lm3-7500",
@@ -5656,7 +5672,7 @@
         "lm3-7417",
         "lm3-7483"
       ],
-      "availableCount": 31,
+      "availableCount": 32,
       "cityLimitedCount": 7,
       "blockedCount": 267
     },
@@ -5878,6 +5894,7 @@
         "lm3-7507",
         "lm3-7517",
         "xv1-14400",
+        "api-6349",
         "lm3-7477",
         "lm3-7488",
         "lm3-7500",
@@ -6035,7 +6052,7 @@
       ],
       "availableCount": 43,
       "cityLimitedCount": 11,
-      "blockedCount": 251
+      "blockedCount": 252
     },
     {
       "code": "430000",
@@ -6199,6 +6216,7 @@
         "lm3-7507",
         "lm3-7517",
         "xv1-14400",
+        "api-6349",
         "lm3-7477",
         "lm3-7488",
         "lm3-7500",
@@ -6355,7 +6373,7 @@
       "partial": [],
       "availableCount": 40,
       "cityLimitedCount": 0,
-      "blockedCount": 265
+      "blockedCount": 266
     },
     {
       "code": "440000",
@@ -6567,6 +6585,7 @@
         "lm3-7507",
         "lm3-7517",
         "xv1-14400",
+        "api-6349",
         "lm3-7477",
         "lm3-7488",
         "lm3-7500",
@@ -6722,7 +6741,7 @@
       ],
       "availableCount": 34,
       "cityLimitedCount": 9,
-      "blockedCount": 262
+      "blockedCount": 263
     },
     {
       "code": "450000",
@@ -6919,6 +6938,7 @@
         "lm3-7507",
         "lm3-7517",
         "xv1-14400",
+        "api-6349",
         "lm3-7500",
         "haoka87-6432",
         "lm3-7487",
@@ -7079,7 +7099,7 @@
       ],
       "availableCount": 37,
       "cityLimitedCount": 7,
-      "blockedCount": 261
+      "blockedCount": 262
     },
     {
       "code": "460000",
@@ -7241,6 +7261,7 @@
         "lm3-7507",
         "lm3-7517",
         "xv1-14400",
+        "api-6349",
         "lm3-7477",
         "lm3-7488",
         "lm3-7500",
@@ -7399,7 +7420,7 @@
       "partial": [],
       "availableCount": 34,
       "cityLimitedCount": 0,
-      "blockedCount": 271
+      "blockedCount": 272
     },
     {
       "code": "500000",
@@ -7567,6 +7588,7 @@
         "lm3-7507",
         "lm3-7517",
         "xv1-14400",
+        "api-6349",
         "lm3-7477",
         "lm3-7488",
         "lm3-7500",
@@ -7719,7 +7741,7 @@
       "partial": [],
       "availableCount": 55,
       "cityLimitedCount": 0,
-      "blockedCount": 250
+      "blockedCount": 251
     },
     {
       "code": "510000",
@@ -7887,6 +7909,11 @@
         },
         {
           "navId": "lm3-7517",
+          "scopeText": "仅成都可办",
+          "scopeKind": "cityAllow"
+        },
+        {
+          "navId": "api-6349",
           "scopeText": "仅成都可办",
           "scopeKind": "cityAllow"
         },
@@ -8151,11 +8178,12 @@
         "kakatx-15586",
         "lm3-7507",
         "lm3-7517",
+        "api-6349",
         "lm3-7487",
         "api-3684"
       ],
       "availableCount": 56,
-      "cityLimitedCount": 23,
+      "cityLimitedCount": 24,
       "blockedCount": 226
     },
     {
@@ -8329,6 +8357,7 @@
         "lm3-7507",
         "lm3-7517",
         "xv1-14400",
+        "api-6349",
         "lm3-7477",
         "lm3-7488",
         "lm3-7500",
@@ -8493,7 +8522,7 @@
       ],
       "availableCount": 31,
       "cityLimitedCount": 3,
-      "blockedCount": 271
+      "blockedCount": 272
     },
     {
       "code": "530000",
@@ -8669,6 +8698,7 @@
         "lm3-7507",
         "lm3-7517",
         "xv1-14400",
+        "api-6349",
         "lm3-7477",
         "lm3-7488",
         "lm3-7500",
@@ -8845,7 +8875,7 @@
       ],
       "availableCount": 15,
       "cityLimitedCount": 6,
-      "blockedCount": 284
+      "blockedCount": 285
     },
     {
       "code": "540000",
@@ -8985,6 +9015,7 @@
         "lm3-7507",
         "lm3-7517",
         "xv1-14400",
+        "api-6349",
         "lm3-7477",
         "lm3-7488",
         "lm3-7500",
@@ -9164,7 +9195,7 @@
       "partial": [],
       "availableCount": 0,
       "cityLimitedCount": 0,
-      "blockedCount": 305
+      "blockedCount": 306
     },
     {
       "code": "610000",
@@ -9345,6 +9376,7 @@
         "lm3-7507",
         "lm3-7517",
         "xv1-14400",
+        "api-6349",
         "lm3-7477",
         "lm3-7488",
         "lm3-7500",
@@ -9501,7 +9533,7 @@
       ],
       "availableCount": 38,
       "cityLimitedCount": 3,
-      "blockedCount": 264
+      "blockedCount": 265
     },
     {
       "code": "620000",
@@ -9661,6 +9693,7 @@
         "lm3-7507",
         "lm3-7517",
         "xv1-14400",
+        "api-6349",
         "lm3-7477",
         "lm3-7488",
         "lm3-7500",
@@ -9821,7 +9854,7 @@
       "partial": [],
       "availableCount": 36,
       "cityLimitedCount": 0,
-      "blockedCount": 269
+      "blockedCount": 270
     },
     {
       "code": "630000",
@@ -9980,6 +10013,7 @@
         "lm3-7507",
         "lm3-7517",
         "xv1-14400",
+        "api-6349",
         "lm3-7477",
         "lm3-7488",
         "lm3-7500",
@@ -10141,7 +10175,7 @@
       "partial": [],
       "availableCount": 31,
       "cityLimitedCount": 0,
-      "blockedCount": 274
+      "blockedCount": 275
     },
     {
       "code": "640000",
@@ -10297,6 +10331,7 @@
         "lm3-7507",
         "lm3-7517",
         "xv1-14400",
+        "api-6349",
         "lm3-7477",
         "lm3-7488",
         "lm3-7500",
@@ -10461,7 +10496,7 @@
       "partial": [],
       "availableCount": 28,
       "cityLimitedCount": 0,
-      "blockedCount": 277
+      "blockedCount": 278
     },
     {
       "code": "650000",
@@ -10613,6 +10648,7 @@
         "lm3-7507",
         "lm3-7517",
         "xv1-14400",
+        "api-6349",
         "lm3-7477",
         "lm3-7488",
         "lm3-7500",
@@ -10793,7 +10829,7 @@
       ],
       "availableCount": 1,
       "cityLimitedCount": 2,
-      "blockedCount": 302
+      "blockedCount": 303
     }
   ]
 }

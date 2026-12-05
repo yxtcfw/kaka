@@ -7548,6 +7548,27 @@
         "delivery": "京东",
         "prepay": "激活时快递处首充100元"
       }
+    },
+    {
+      "navId": "api-6349",
+      "title": "移动四川专享卡【29.9元170G+100分钟】仅发成都",
+      "summary": "移动 29.9元包含170G通用+100分钟，通用170G·通话100分钟·年龄18-60岁",
+      "url": "https://web.haokalingqu.com/pdetails?tk=c8570adcb7030e9b&pro=9c51e042f444b61e",
+      "source": "flowcard",
+      "operator": "移动",
+      "tags": [
+        "移动套餐",
+        "移动",
+        "30元/月",
+        "170G通用",
+        "100分钟"
+      ],
+      "spec": {
+        "monthlyFee": "30",
+        "generalFlow": "170",
+        "voiceMinutes": "100",
+        "ageRange": "18-60"
+      }
     }
   ]
 }
