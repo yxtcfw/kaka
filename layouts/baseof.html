@@ -5,7 +5,7 @@
   <a class="skip-link" href="#main">跳到主要内容</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="{{ "/" | relURL }}"><span class="brand-mark" aria-hidden="true">{{ substr .Site.Title 0 1 }}</span><span class="brand-text">{{ .Site.Title }}</span></a>
+      <a class="brand" href="{{ "/" | relURL }}"><span class="brand-mark{{ if .Site.Params.brandIcon }} has-icon{{ end }}" aria-hidden="true">{{ with .Site.Params.brandIcon }}<img src="{{ . | relURL }}" alt="">{{ else }}{{ substr .Site.Title 0 1 }}{{ end }}</span><span class="brand-text">{{ .Site.Title }}</span></a>
       <nav class="site-nav" aria-label="站点导航">
         <a href="{{ "/" | relURL }}"{{ if .IsHome }} aria-current="page"{{ end }}>{{ .Site.Params.nav.home | default "首页" }}</a>
         <a href="{{ "/articles/" | relURL }}"{{ if eq .RelPermalink ("/articles/" | relURL) }} aria-current="page"{{ end }}>{{ .Site.Params.nav.articles | default "文章" }}</a>

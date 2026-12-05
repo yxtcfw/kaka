@@ -4,6 +4,7 @@
 <title>{{ if .Title }}{{ .Title }} · {{ end }}{{ .Site.Title }}</title>
 <meta name="description" content="{{ .Description | default .Site.Params.description }}">
 <link rel="canonical" href="{{ .Permalink }}">
+<link rel="icon" href="{{ "/favicon.svg" | relURL }}" type="image/svg+xml">
 <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
 <meta property="og:title" content="{{ .Title | default .Site.Title }}">
 <meta property="og:description" content="{{ .Description | default .Site.Params.description }}">

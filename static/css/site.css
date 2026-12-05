@@ -155,6 +155,8 @@ th, td { padding: 0.6rem; border: 1px solid var(--border); text-align: left; }
   display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px;
   background: var(--accent); color: #fff; font-size: 15px; font-weight: 700;
 }
+.brand-mark.has-icon { background: transparent; }
+.brand-mark img { display: block; width: 100%; height: 100%; }
 .site-nav, .site-head nav { display: flex; align-items: center; flex-wrap: wrap; gap: clamp(10px, 2vw, 22px); font-size: var(--font-size-md); }
 .site-nav a, .site-head nav a { color: var(--text-2); }
 .site-nav a:hover, .site-head nav a:hover { color: var(--accent); text-decoration: none; }
