@@ -393,5 +393,43 @@ class MultiSourceTests(unittest.TestCase):
         self.assertFalse(rep["ok"])  # 单源失败 → 整体非 ok，但另一源仍执行
 
 
+class DisplayGuardTests(unittest.TestCase):
+    """P0 数据语义纠偏：白名单/单价/脏标题的归一契约。"""
+
+    def test_allow_regions_are_not_written_as_forbidden(self):
+        intro = [{"title": "禁发地区", "text": "以下地区不办理：仅限重庆地区。"}]
+        out = C.normalize_region_intro(intro)
+        self.assertEqual(out[0]["title"], "可发地区")
+        self.assertIn("可发地区：", out[0]["text"])
+        self.assertNotIn("不办理", out[0]["text"])
+
+        intro2 = [{"title": "禁发地区", "text": "以下地区不办理：仅发河南 广东。"}]
+        out2 = C.normalize_region_intro(intro2)
+        self.assertEqual(out2[0]["title"], "可发地区")
+
+    def test_real_forbidden_list_untouched(self):
+        intro = [{"title": "禁发地区",
+                  "text": "以下地区不办理：广东省,河南省,江苏省。"}]
+        out = C.normalize_region_intro(intro)
+        self.assertEqual(out, intro)
+
+    def test_is_allow_region(self):
+        self.assertTrue(C.is_allow_region("仅限重庆"))
+        self.assertTrue(C.is_allow_region("发货区域：北京市"))
+        self.assertFalse(C.is_allow_region("广东,河南,江苏"))
+
+    def test_voice_rate_not_treated_as_minutes(self):
+        self.assertIsNone(lm3.extract_voice_minutes({"subName": "广州卡39元包85G+0.19分钟"}))
+        self.assertEqual(lm3.extract_voice_minutes({"subName": "卡39元包150G+200分钟"}), "200")
+        cleaned, changed = C.normalize_voice_text("广州卡39元包85G+0.19分钟")
+        self.assertIn("0.19元/分钟", cleaned)
+        self.assertTrue(changed)
+
+    def test_title_trailing_separator_cleaned(self):
+        self.assertEqual(C.normalize_title("（秒返）联通化龙卡【激活后发货】·"),
+                         "（秒返）联通化龙卡【激活后发货】")
+        self.assertEqual(C.normalize_title("正常标题"), "正常标题")
+
+
 if __name__ == "__main__":
     unittest.main()

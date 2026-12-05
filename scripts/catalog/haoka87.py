@@ -65,7 +65,7 @@ def map_item(raw: dict, cfg: dict | None = None) -> dict | None:
             break
     nav = C.make_nav(
         nav_id=f"{SOURCE_NAME}-{gid}",
-        title=str(item.get("name") or ""),
+        title=C.normalize_title(item.get("name") or ""),
         summary=C.clamp(item.get("des") or item.get("tips") or "", int(cfg.get("cardDescMax") or 60)),
         url=url, tags=tags, source=SOURCE_NAME,
     )

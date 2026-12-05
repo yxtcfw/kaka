@@ -105,6 +105,80 @@ def spec(**values: Any) -> dict:
     return out
 
 
+# ---------------------------------------------------------------- 展示口径归一（纯函数，零网络）
+# 根因：平台把「仅发/仅限/发货区域」这类白名单原文也塞进「禁发地区」字段，
+# 下游一旦按「以下地区不办理：{原文}」渲染，语义就完全反了。统一在此纠偏，
+# 生成源（objective_intro）与展示层（vertical 渲染前）共用同一套判定，避免漂移。
+
+_ALLOW_MARKERS = ("仅发", "仅限", "仅支持", "仅可", "可办理",
+                  "发货地区", "发货范围", "发货区域", "可发地区")
+
+
+def is_allow_region(text: Any) -> bool:
+    """地区原文是否为白名单口径（可发），而非真禁发清单。"""
+    raw = text_value(text)
+    return bool(raw) and any(marker in raw for marker in _ALLOW_MARKERS)
+
+
+def normalize_region_intro(intro: Any, lexicon: dict | None = None) -> list[dict]:
+    """纠偏 intro 分段：白名单口径不进「禁发地区」段，改正向「可发地区」。
+
+    只改 title 含「禁发」且正文判为白名单的分段；其余原样保留（幂等）。
+    lexicon 可覆盖标题文案，缺省用中文常量。
+    """
+    segs = intro if isinstance(intro, list) else []
+    lex_pd = (lexicon or {}).get("productDetail") or {}
+    titles = lex_pd.get("sectionTitles") or {}
+    no_ship = str(titles.get("noShipAreas") or "禁发地区")
+    allow_title = str(titles.get("allowAreas") or "可发地区")
+    templates = lex_pd.get("templates") or {}
+    # 词表模板形如「以下地区不办理：{value}」；取冒号前部分作为正文前缀，
+    # 不能拿整串去 startswith（含 {value} 占位符永远匹配不上）。
+    no_ship_tpl = str(templates.get("noShipLine") or "以下地区不办理：{value}").split("：", 1)[0]
+    allow_tpl = str(templates.get("allowLine") or "可发地区：{value}").split("：", 1)[0]
+    out: list[dict] = []
+    for seg in segs:
+        if not isinstance(seg, dict):
+            out.append(seg)
+            continue
+        title = str(seg.get("title") or "")
+        text = str(seg.get("text") or "")
+        if no_ship in title and text.startswith(f"{no_ship_tpl}："):
+            raw = text[len(no_ship_tpl) + 1:].rstrip("。").strip()
+            if is_allow_region(raw):
+                out.append({"title": allow_title, "text": f"{allow_tpl}：{raw}。"})
+                continue
+        out.append(seg)
+    return out
+
+
+def normalize_title(title: Any) -> str:
+    """清洗标题尾部孤立的 ·/- 等分隔符（前端拼站点名会产生双间隔）。"""
+    text = text_value(title).rstrip()
+    while text and text[-1] in "·-–—、，, ":
+        text = text[:-1].rstrip()
+    return text
+
+
+_MINUTE_RATE_RE = re.compile(r"\+(\d+(?:\.\d+)?)分钟")
+
+
+def normalize_voice_text(text: Any) -> tuple[str, bool]:
+    """把宣传语里「+0.19分钟」（单价漏写元）纠为「+0.19元/分钟」。
+
+    返回 (清洗后文本, 是否发生改写)。只处理小于 1 的分钟数——包内通话分钟
+    不会是小数，≥1 的如「+200分钟」是真实分钟数，原样保留。
+    """
+    raw = text_value(text)
+
+    def repl(match: re.Match) -> str:
+        number = float(match.group(1))
+        return f"{match.group(1)}元/分钟" if 0 < number < 1 else match.group(0)
+
+    cleaned = _MINUTE_RATE_RE.sub(repl, raw)
+    return cleaned, cleaned != raw
+
+
 _OPERATORS = ("移动", "联通", "电信", "广电")
 
 

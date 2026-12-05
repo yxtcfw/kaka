@@ -686,202 +686,6 @@
           }
         },
         {
-          "navId": "lm3-7383",
-          "title": "56686-移动广州来仪卡",
-          "summary": "广州来仪卡49元包85G+0.19分钟",
-          "url": "https://lm3.cn/about?from=3%40C%40%40roqropCr%3BrtCA%3BBBDC%3BoDD%3E%3BtAFGqort%3FBs%3F3%40C%40%40&codeNumber=56686",
-          "operator": "移动",
-          "tags": [
-            "lm3",
-            "移动",
-            "18-27周岁",
-            "可发:仅发广州"
-          ],
-          "hasPage": true,
-          "keyFacts": [
-            {
-              "label": "月租",
-              "value": "49元/月"
-            },
-            {
-              "label": "通用",
-              "value": "85G"
-            },
-            {
-              "label": "通话",
-              "value": "0.19分钟"
-            },
-            {
-              "label": "年龄",
-              "value": "18-27周岁"
-            },
-            {
-              "label": "合约",
-              "value": "48个月"
-            },
-            {
-              "label": "配送",
-              "value": "线下派送"
-            },
-            {
-              "label": "激活",
-              "value": "快递员上门激活"
-            }
-          ],
-          "sim": {
-            "headline": "¥49/月 · 85G",
-            "price": "¥49",
-            "chips": [
-              {
-                "label": "合约",
-                "value": "48个月",
-                "tone": "amber"
-              },
-              {
-                "label": "通用",
-                "value": "85G",
-                "tone": "brand"
-              },
-              {
-                "label": "通话",
-                "value": "0.19分钟",
-                "tone": "green"
-              },
-              {
-                "label": "年龄",
-                "value": "18-27周岁",
-                "tone": "muted"
-              }
-            ],
-            "metrics": [
-              {
-                "label": "月租费用",
-                "value": "¥49"
-              },
-              {
-                "label": "通用流量",
-                "value": "85G"
-              },
-              {
-                "label": "通话分钟",
-                "value": "0.19分钟"
-              },
-              {
-                "label": "合约期",
-                "value": "48个月"
-              }
-            ],
-            "blockText": ""
-          },
-          "spec": {
-            "monthlyFee": "49",
-            "generalFlow": "85",
-            "voiceMinutes": "0.19",
-            "ageRange": "18-27周岁",
-            "contractTerm": "48个月",
-            "delivery": "线下派送",
-            "prepay": "激活时快递处专属渠道首充100元"
-          }
-        },
-        {
-          "navId": "lm3-7384",
-          "title": "56687-移动广州飞鹏卡",
-          "summary": "广州飞鹏卡39元包55G+0.19分钟",
-          "url": "https://lm3.cn/about?from=3%40C%40%40roqropCr%3BrtCA%3BBBDC%3BoDD%3E%3BtAFGqort%3FBs%3F3%40C%40%40&codeNumber=56687",
-          "operator": "移动",
-          "tags": [
-            "lm3",
-            "移动",
-            "18-27周岁",
-            "可发:仅发广州"
-          ],
-          "hasPage": true,
-          "keyFacts": [
-            {
-              "label": "月租",
-              "value": "39元/月"
-            },
-            {
-              "label": "通用",
-              "value": "55G"
-            },
-            {
-              "label": "通话",
-              "value": "0.19分钟"
-            },
-            {
-              "label": "年龄",
-              "value": "18-27周岁"
-            },
-            {
-              "label": "合约",
-              "value": "48个月"
-            },
-            {
-              "label": "配送",
-              "value": "线下派送"
-            },
-            {
-              "label": "激活",
-              "value": "快递员上门激活"
-            }
-          ],
-          "sim": {
-            "headline": "¥39/月 · 55G",
-            "price": "¥39",
-            "chips": [
-              {
-                "label": "合约",
-                "value": "48个月",
-                "tone": "amber"
-              },
-              {
-                "label": "通用",
-                "value": "55G",
-                "tone": "brand"
-              },
-              {
-                "label": "通话",
-                "value": "0.19分钟",
-                "tone": "green"
-              },
-              {
-                "label": "年龄",
-                "value": "18-27周岁",
-                "tone": "muted"
-              }
-            ],
-            "metrics": [
-              {
-                "label": "月租费用",
-                "value": "¥39"
-              },
-              {
-                "label": "通用流量",
-                "value": "55G"
-              },
-              {
-                "label": "通话分钟",
-                "value": "0.19分钟"
-              },
-              {
-                "label": "合约期",
-                "value": "48个月"
-              }
-            ],
-            "blockText": ""
-          },
-          "spec": {
-            "monthlyFee": "39",
-            "generalFlow": "55",
-            "voiceMinutes": "0.19",
-            "ageRange": "18-27周岁",
-            "contractTerm": "48个月",
-            "delivery": "线下派送",
-            "prepay": "激活时快递处专属渠道首充100元"
-          }
-        },
-        {
           "navId": "lm3-7421",
           "title": "56724-移动成都月季卡",
           "summary": "成都月季卡39.9元包255G+200分钟",
@@ -1078,16 +882,16 @@
           }
         },
         {
-          "navId": "lm3-7451",
-          "title": "56754-移动广州天籁卡",
-          "summary": "广州天籁卡39元包85G+0.19分钟",
-          "url": "https://lm3.cn/about?from=3%40C%40%40roqropCr%3BrtCA%3BBBDC%3BoDD%3E%3BtAFGqort%3FBs%3F3%40C%40%40&codeNumber=56754",
+          "navId": "lm3-7467",
+          "title": "56770-移动浙江年糕卡",
+          "summary": "浙江年糕卡39元包150G+500分钟+会员",
+          "url": "https://lm3.cn/about?from=3%40C%40%40roqropCr%3BrtCA%3BBBDC%3BoDD%3E%3BtAFGqort%3FBs%3F3%40C%40%40&codeNumber=56770",
           "operator": "移动",
           "tags": [
             "lm3",
             "移动",
-            "18-27周岁",
-            "可发:仅发广州"
+            "18-28周岁",
+            "可发:仅发浙江省内"
           ],
           "hasPage": true,
           "keyFacts": [
@@ -1097,51 +901,51 @@
             },
             {
               "label": "通用",
-              "value": "85G"
+              "value": "150G"
             },
             {
               "label": "通话",
-              "value": "0.19分钟"
+              "value": "500分钟"
             },
             {
               "label": "年龄",
-              "value": "18-27周岁"
+              "value": "18-28周岁"
             },
             {
               "label": "合约",
-              "value": "48个月"
+              "value": "6个月"
             },
             {
               "label": "配送",
-              "value": "京东/顺丰"
+              "value": "顺丰"
             },
             {
               "label": "激活",
-              "value": "快递员上门激活"
+              "value": "自行激活"
             }
           ],
           "sim": {
-            "headline": "¥39/月 · 85G",
+            "headline": "¥39/月 · 150G",
             "price": "¥39",
             "chips": [
               {
                 "label": "合约",
-                "value": "48个月",
+                "value": "6个月",
                 "tone": "amber"
               },
               {
                 "label": "通用",
-                "value": "85G",
+                "value": "150G",
                 "tone": "brand"
               },
               {
                 "label": "通话",
-                "value": "0.19分钟",
+                "value": "500分钟",
                 "tone": "green"
               },
               {
                 "label": "年龄",
-                "value": "18-27周岁",
+                "value": "18-28周岁",
                 "tone": "muted"
               }
             ],
@@ -1152,27 +956,220 @@
               },
               {
                 "label": "通用流量",
-                "value": "85G"
+                "value": "150G"
               },
               {
                 "label": "通话分钟",
-                "value": "0.19分钟"
+                "value": "500分钟"
               },
               {
                 "label": "合约期",
-                "value": "48个月"
+                "value": "6个月"
               }
             ],
             "blockText": ""
           },
           "spec": {
             "monthlyFee": "39",
-            "generalFlow": "85",
-            "voiceMinutes": "0.19",
-            "ageRange": "18-27周岁",
-            "contractTerm": "48个月",
-            "delivery": "京东/顺丰",
-            "prepay": "激活时快递处专属渠道直充100"
+            "generalFlow": "150",
+            "voiceMinutes": "500",
+            "ageRange": "18-28周岁",
+            "contractTerm": "6个月",
+            "delivery": "顺丰",
+            "prepay": "下单时预存100（激活后销户不退费）"
+          }
+        },
+        {
+          "navId": "lm3-7478",
+          "title": "56781-移动广东靓丽卡",
+          "summary": "广东靓丽卡39元包135G+0.19元/分钟（多运营商随机）",
+          "url": "https://lm3.cn/about?from=3%40C%40%40roqropCr%3BrtCA%3BBBDC%3BoDD%3E%3BtAFGqort%3FBs%3F3%40C%40%40&codeNumber=56781",
+          "operator": "移动",
+          "tags": [
+            "lm3",
+            "移动",
+            "禁发:潮州，韶关，云浮不发",
+            "18-70周岁"
+          ],
+          "hasPage": true,
+          "keyFacts": [
+            {
+              "label": "月租",
+              "value": "39元/月"
+            },
+            {
+              "label": "通用",
+              "value": "135G"
+            },
+            {
+              "label": "年龄",
+              "value": "18-70周岁"
+            },
+            {
+              "label": "合约",
+              "value": "无"
+            },
+            {
+              "label": "配送",
+              "value": "线下派送"
+            },
+            {
+              "label": "激活",
+              "value": "快递员上门激活"
+            },
+            {
+              "label": "禁发",
+              "value": "3地"
+            }
+          ],
+          "sim": {
+            "headline": "¥39/月 · 135G",
+            "price": "¥39",
+            "chips": [
+              {
+                "label": "合约",
+                "value": "无",
+                "tone": "amber"
+              },
+              {
+                "label": "通用",
+                "value": "135G",
+                "tone": "brand"
+              },
+              {
+                "label": "年龄",
+                "value": "18-70周岁",
+                "tone": "muted"
+              }
+            ],
+            "metrics": [
+              {
+                "label": "月租费用",
+                "value": "¥39"
+              },
+              {
+                "label": "通用流量",
+                "value": "135G"
+              },
+              {
+                "label": "通话分钟",
+                "value": "—"
+              },
+              {
+                "label": "合约期",
+                "value": "无"
+              }
+            ],
+            "blockText": "禁发 3 个地区，其余地区可发"
+          },
+          "spec": {
+            "monthlyFee": "39",
+            "generalFlow": "135",
+            "ageRange": "18-70周岁",
+            "contractTerm": "无",
+            "delivery": "线下派送",
+            "prepay": "激活时需快递处一次性首充100",
+            "restrictedAreas": [
+              "潮州，韶关，云浮不发"
+            ]
+          }
+        },
+        {
+          "navId": "lm3-7487",
+          "title": "56790-移动四川灯火卡",
+          "summary": "四川灯火卡39.9元包220G+200分钟",
+          "url": "https://lm3.cn/about?from=3%40C%40%40roqropCr%3BrtCA%3BBBDC%3BoDD%3E%3BtAFGqort%3FBs%3F3%40C%40%40&codeNumber=56790",
+          "operator": "移动",
+          "tags": [
+            "lm3",
+            "移动",
+            "18-60周岁",
+            "可发:仅发成都"
+          ],
+          "hasPage": true,
+          "keyFacts": [
+            {
+              "label": "月租",
+              "value": "39.9元/月"
+            },
+            {
+              "label": "通用",
+              "value": "220G"
+            },
+            {
+              "label": "通话",
+              "value": "200分钟"
+            },
+            {
+              "label": "年龄",
+              "value": "18-60周岁"
+            },
+            {
+              "label": "合约",
+              "value": "72个月"
+            },
+            {
+              "label": "配送",
+              "value": "线下派送/随机快递"
+            },
+            {
+              "label": "激活",
+              "value": "快递员上门激活"
+            }
+          ],
+          "sim": {
+            "headline": "¥39.9/月 · 220G",
+            "price": "¥39.9",
+            "chips": [
+              {
+                "label": "合约",
+                "value": "72个月",
+                "tone": "amber"
+              },
+              {
+                "label": "通用",
+                "value": "220G",
+                "tone": "brand"
+              },
+              {
+                "label": "通话",
+                "value": "200分钟",
+                "tone": "green"
+              },
+              {
+                "label": "年龄",
+                "value": "18-60周岁",
+                "tone": "muted"
+              }
+            ],
+            "metrics": [
+              {
+                "label": "月租费用",
+                "value": "¥39.9"
+              },
+              {
+                "label": "通用流量",
+                "value": "220G"
+              },
+              {
+                "label": "通话分钟",
+                "value": "200分钟"
+              },
+              {
+                "label": "合约期",
+                "value": "72个月"
+              }
+            ],
+            "blockText": ""
+          },
+          "spec": {
+            "monthlyFee": "39.9",
+            "generalFlow": "220",
+            "voiceMinutes": "200",
+            "ageRange": "18-60周岁",
+            "contractTerm": "72个月",
+            "delivery": "线下派送/随机快递",
+            "prepay": "激活时交付人员处首充200/300元（省内证件首充200，省外证件首充300）"
           }
         }
       ],

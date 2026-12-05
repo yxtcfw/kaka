@@ -241,6 +241,11 @@ def _spec_facts_from_view(spec: dict | None) -> list[dict]:
         value = str(spec.get(key) or "").strip()
         if not value or value in {"0", "0.0"}:
             continue
+        # 通话分钟 <1 的是单价漏写「元」的脏值（如 0.19 实为 0.19元/分钟），
+        # 包内分钟不可能小于 1；展示层不输出，避免误导为通话时长。
+        if key == "voiceMinutes" and re.fullmatch(r"\d+(?:\.\d+)?", value) \
+                and 0 < float(value) < 1:
+            continue
         if suffix and re.fullmatch(r"\d+(?:\.\d+)?", value):
             value = f"{value}{suffix}"
         out.append({"label": label, "value": value})
@@ -366,9 +371,12 @@ def _build_cards(root: Path, lexicon: dict | None = None) -> tuple[list[dict], d
         spec_view_facts = _spec_facts_from_view(view_spec)
         merged = _order_facts(_dedupe_facts(
             spec_view_facts + spec_facts + facts + extra_facts), lexicon)
+        # 展示层归一：存量数据里残留的脏 title/宣传语在此纠偏，防止 bot 回写覆盖后复发。
+        display_title = api_nav.normalize_title(nav.get("title") or nav_id)
+        display_summary, _ = api_nav.normalize_voice_text(nav.get("summary") or "")
         cards.append({
-            "navId": nav_id, "title": str(nav.get("title") or nav_id),
-            "summary": str(nav.get("summary") or ""), "url": str(nav.get("url") or ""),
+            "navId": nav_id, "title": display_title,
+            "summary": display_summary, "url": str(nav.get("url") or ""),
             "operator": str(nav.get("operator") or ""),
             "tags": tags, "hasPage": bool(body.strip()), "keyFacts": merged,
             "sim": _sim_view(merged, lexicon),
@@ -460,7 +468,7 @@ def _write_nav_pages(root: Path, target: Path, report: dict, *,
             skipped.append(nav_id)
             continue
         intro_md: list[str] = []
-        for seg in (page.get("intro") or []):
+        for seg in api_nav.normalize_region_intro(page.get("intro"), lexicon):
             if not isinstance(seg, dict):
                 continue
             seg_title = str(seg.get("title") or "").strip()
@@ -472,8 +480,8 @@ def _write_nav_pages(root: Path, target: Path, report: dict, *,
         outbound = str(nav.get("url") or "")
         tags = [str(t) for t in (nav.get("tags") or []) if str(t).strip()]
         related_nav = _related_nav_views(cards or [], nav_id, tags[0] if tags else "")
-        nav_title = str(nav.get("title") or nav_id)
-        nav_summary = str(nav.get("summary") or "")
+        nav_title = api_nav.normalize_title(nav.get("title") or nav_id)
+        nav_summary, _ = api_nav.normalize_voice_text(nav.get("summary") or "")
         nav_date = _seo_date(page.get("checkedAt"), page.get("verifiedAt"))
         params = {
             "title": nav_title, "layout": "nav", "url": f"/nav/{nav_id}/",
@@ -481,7 +489,7 @@ def _write_nav_pages(root: Path, target: Path, report: dict, *,
             **({"seoModified": nav_date} if nav_date else {}),
             "navId": nav_id, "outbound": outbound,
             "rel": "sponsored nofollow noopener",
-            "summary": str(nav.get("summary") or ""), "tags": tags,
+            "summary": nav_summary, "tags": tags,
             "category": tags[0] if tags else "", "source": str(page.get("source") or ""),
             "relatedArticles": related.get(nav_id, []),
         }

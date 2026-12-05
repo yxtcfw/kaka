@@ -34,6 +34,11 @@ current_price_from_tags = _impl.current_price_from_tags
 term_fact_from_detail = _impl.term_fact_from_detail
 key_facts_from_detail = _impl.key_facts_from_detail
 enrich_nav_items = _impl.enrich_nav_items
+from catalog import _common as _common_impl  # noqa: E402
+
+normalize_region_intro = _common_impl.normalize_region_intro
+normalize_title = _common_impl.normalize_title
+normalize_voice_text = _common_impl.normalize_voice_text
 map_product = _impl.map_product
 dedupe_products = _impl.dedupe_products
 merge_nav = _impl.merge_nav

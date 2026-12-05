@@ -110,7 +110,13 @@ def extract_voice_minutes(item: dict) -> str | None:
     """
     text = str(item.get("subName") or item.get("name") or "")
     m = re.search(r"\+(\d+(?:\.\d+)?)分钟", text)
-    return m.group(1) if m else None
+    if not m:
+        return None
+    # 单价漏写「元」的「+0.19分钟」不是包内分钟数；归一后原串已带「元/分钟」，
+    # 不再命中本正则，自然返回 None，不把单价当分钟数落库。
+    if C.normalize_voice_text(m.group(0))[1]:
+        return None
+    return m.group(1)
 
 
 _AREA_ALLOW_MARKERS = (
@@ -155,11 +161,12 @@ def map_item(raw: dict, cfg: dict | None = None) -> dict | None:
         tags.append(f"{'可发' if scope == 'exclusive' else '禁发'}:{area_text}")
     if item.get("ageLimit"):
         tags.append(str(item["ageLimit"]))
+    title = C.normalize_title(item.get("name") or item.get("subName") or "")
+    summary_raw, _ = C.normalize_voice_text(item.get("subName") or item.get("otherRemarks") or "")
     nav = C.make_nav(
         nav_id=f"{SOURCE_NAME}-{gid}",
-        title=str(item.get("name") or item.get("subName") or ""),
-        summary=C.clamp(item.get("subName") or item.get("otherRemarks") or "",
-                        int(cfg.get("cardDescMax") or 60)),
+        title=title,
+        summary=C.clamp(summary_raw, int(cfg.get("cardDescMax") or 60)),
         url=url, tags=tags, source=SOURCE_NAME,
     )
     nav["spec"] = C.spec(

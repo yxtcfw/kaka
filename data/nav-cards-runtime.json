@@ -6951,7 +6951,7 @@
     },
     {
       "navId": "haoka87-6439",
-      "title": "（秒返）联通化龙卡【激活后发货】·",
+      "title": "（秒返）联通化龙卡【激活后发货】",
       "summary": "联通化龙卡【39元200G通用200分钟】",
       "url": "https://lingqu.87haoka.cn/shop/#/pages/goods/index?goodsId=6439&promoCode=zkBwYZ9d",
       "operator": "联通",
@@ -22495,7 +22495,7 @@
     {
       "navId": "lm3-7451",
       "title": "56754-移动广州天籁卡",
-      "summary": "广州天籁卡39元包85G+0.19分钟",
+      "summary": "广州天籁卡39元包85G0.19元/分钟",
       "url": "https://lm3.cn/about?from=3%40C%40%40roqropCr%3BrtCA%3BBBDC%3BoDD%3E%3BtAFGqort%3FBs%3F3%40C%40%40&codeNumber=56754",
       "operator": "移动",
       "tags": [
@@ -22513,10 +22513,6 @@
         {
           "label": "通用",
           "value": "85G"
-        },
-        {
-          "label": "通话",
-          "value": "0.19分钟"
         },
         {
           "label": "年龄",
@@ -22550,11 +22546,6 @@
             "tone": "brand"
           },
           {
-            "label": "通话",
-            "value": "0.19分钟",
-            "tone": "green"
-          },
-          {
             "label": "年龄",
             "value": "18-27周岁",
             "tone": "muted"
@@ -22571,7 +22562,7 @@
           },
           {
             "label": "通话分钟",
-            "value": "0.19分钟"
+            "value": "—"
           },
           {
             "label": "合约期",
@@ -24344,7 +24335,7 @@
     {
       "navId": "lm3-7384",
       "title": "56687-移动广州飞鹏卡",
-      "summary": "广州飞鹏卡39元包55G+0.19分钟",
+      "summary": "广州飞鹏卡39元包55G0.19元/分钟",
       "url": "https://lm3.cn/about?from=3%40C%40%40roqropCr%3BrtCA%3BBBDC%3BoDD%3E%3BtAFGqort%3FBs%3F3%40C%40%40&codeNumber=56687",
       "operator": "移动",
       "tags": [
@@ -24362,10 +24353,6 @@
         {
           "label": "通用",
           "value": "55G"
-        },
-        {
-          "label": "通话",
-          "value": "0.19分钟"
         },
         {
           "label": "年龄",
@@ -24399,11 +24386,6 @@
             "tone": "brand"
           },
           {
-            "label": "通话",
-            "value": "0.19分钟",
-            "tone": "green"
-          },
-          {
             "label": "年龄",
             "value": "18-27周岁",
             "tone": "muted"
@@ -24420,7 +24402,7 @@
           },
           {
             "label": "通话分钟",
-            "value": "0.19分钟"
+            "value": "—"
           },
           {
             "label": "合约期",
@@ -24442,7 +24424,7 @@
     {
       "navId": "lm3-7383",
       "title": "56686-移动广州来仪卡",
-      "summary": "广州来仪卡49元包85G+0.19分钟",
+      "summary": "广州来仪卡49元包85G0.19元/分钟",
       "url": "https://lm3.cn/about?from=3%40C%40%40roqropCr%3BrtCA%3BBBDC%3BoDD%3E%3BtAFGqort%3FBs%3F3%40C%40%40&codeNumber=56686",
       "operator": "移动",
       "tags": [
@@ -24460,10 +24442,6 @@
         {
           "label": "通用",
           "value": "85G"
-        },
-        {
-          "label": "通话",
-          "value": "0.19分钟"
         },
         {
           "label": "年龄",
@@ -24497,11 +24475,6 @@
             "tone": "brand"
           },
           {
-            "label": "通话",
-            "value": "0.19分钟",
-            "tone": "green"
-          },
-          {
             "label": "年龄",
             "value": "18-27周岁",
             "tone": "muted"
@@ -24518,7 +24491,7 @@
           },
           {
             "label": "通话分钟",
-            "value": "0.19分钟"
+            "value": "—"
           },
           {
             "label": "合约期",
@@ -29665,10 +29638,6 @@
           "value": "200G"
         },
         {
-          "label": "通话",
-          "value": "0.15分钟"
-        },
-        {
           "label": "年龄",
           "value": "18-65"
         },
@@ -29687,11 +29656,6 @@
             "tone": "brand"
           },
           {
-            "label": "通话",
-            "value": "0.15分钟",
-            "tone": "green"
-          },
-          {
             "label": "年龄",
             "value": "18-65",
             "tone": "muted"
@@ -29708,7 +29672,7 @@
           },
           {
             "label": "通话分钟",
-            "value": "0.15分钟"
+            "value": "—"
           },
           {
             "label": "合约期",

@@ -639,8 +639,15 @@ def objective_intro(title: str, source_body: str, lexicon: dict | None = None) -
         segments.append({"title": label("sectionWhoCanApply", "谁能办理"),
                          "text": f"{label('templateCondition', '办理条件')}：{'，'.join(conditions)}。"})
     if area:
-        segments.append({"title": label("sectionNoShipAreas", "禁发地区"),
-                         "text": f"{label('templateNoShip', '以下地区不办理')}：{area}。"})
+        from ._common import normalize_region_intro, is_allow_region
+        allow = is_allow_region(area)
+        seg_title = label("allowAreas", "可发地区") if allow else label("sectionNoShipAreas", "禁发地区")
+        tpl_key = "templateAllow" if allow else "templateNoShip"
+        tpl_fallback = "可发地区" if allow else "以下地区不办理"
+        segments.append({"title": seg_title,
+                         "text": f"{label(tpl_key, tpl_fallback)}：{area}。"})
+        # 双保险：生成源已按口径选文案，再过一遍归一函数确保不自相矛盾。
+        segments = normalize_region_intro(segments, lexicon)
     if not segments:
         return []
     segments.append({"title": "", "text": label("templateDisclaimer",
