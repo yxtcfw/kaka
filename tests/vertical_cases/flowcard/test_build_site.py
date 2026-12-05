@@ -495,7 +495,7 @@ class FrontendTests(unittest.TestCase):
     def test_simcard_uses_sim189_info_layer(self):
         card = (REPO / "layouts" / "partials" / "simcard.html").read_text(encoding="utf-8")
         for token in ("$sim.headline", "$sim.chips", "$sim.metrics", "$sim.blockText",
-                      "$sim.price", "查看详情", "官方办理", "$card.checkedDate", "checked-badge",
+                      "$sim.price", "查看详情", "官方办理", "$card.checkedDate", "checked-badge", "核对日期：",
                       "sponsored nofollow noopener", "flip-card__face--front",
                       'loading="lazy"', "sim-card__metrics"):
             self.assertIn(token, card)

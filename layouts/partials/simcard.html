@@ -24,6 +24,7 @@
 {{ page.Scratch.Set "flipcard-seq" $seq }}
 {{ $flipID := printf "fc-%d" $seq }}
 <article class="nav-card nav-card--flip{{ with $variant }} nav-card--{{ . }}{{ end }}">
+  {{ with $card.checkedDate }}<span class="checked-badge" title="核对日期 {{ . }}">核对日期：{{ . }}</span>{{ end }}
   <div class="flip-card">
     <input class="flip-card__toggle sr-only" type="checkbox" id="{{ $flipID }}" aria-label="翻转查看 {{ $title }} 详情">
     <label class="flip-card__scene" for="{{ $flipID }}" title="点按翻转查看详情">
@@ -46,7 +47,6 @@
   <div class="nav-card__bar">
     <h3 class="nav-card__title">{{ if $hasPage }}<a href="{{ $detailURL }}">{{ $title }}</a>{{ else if $outbound }}<a href="{{ $outbound }}" rel="sponsored nofollow noopener" target="_blank">{{ $title }}</a>{{ else }}{{ $title }}{{ end }}</h3>
     {{ with $badgeText }}<span class="region-badge{{ with $badgeKind }} region-badge--{{ . }}{{ end }}">{{ . }}</span>{{ end }}
-    {{ with $card.checkedDate }}<span class="checked-badge" title="核对日期 {{ . }}">核对 {{ substr . 5 5 }}</span>{{ end }}
     <div class="sim-card__actions">
       {{ with $sim.price }}<span class="sim-card__price">{{ . }}<small>/月</small></span>{{ end }}
       {{ if $hasPage }}<a class="sim-btn sim-btn--ghost" href="{{ $detailURL }}">查看详情</a>{{ end }}
@@ -57,6 +57,7 @@
 {{ else }}
 {{/* 无图或本地区明确不办：直接铺详情面，不生成 checkbox / label / flip 结构，不做无意义翻转 */}}
 <article class="nav-card nav-card--static{{ with $variant }} nav-card--{{ . }}{{ end }}">
+  {{ with $card.checkedDate }}<span class="checked-badge" title="核对日期 {{ . }}">核对日期：{{ . }}</span>{{ end }}
   <div class="nav-card__detail">
     {{ with $sim.headline }}<span class="sim-card__headline">{{ . }}</span>{{ end }}
     {{ with $sim.chips }}<span class="sim-card__chips">{{ range . }}<span class="sim-chip sim-chip--{{ .tone }}">{{ .label }} {{ .value }}</span>{{ end }}</span>{{ end }}
@@ -67,7 +68,6 @@
   <div class="nav-card__bar">
     <h3 class="nav-card__title">{{ if $hasPage }}<a href="{{ $detailURL }}">{{ $title }}</a>{{ else if $outbound }}<a href="{{ $outbound }}" rel="sponsored nofollow noopener" target="_blank">{{ $title }}</a>{{ else }}{{ $title }}{{ end }}</h3>
     {{ with $badgeText }}<span class="region-badge{{ with $badgeKind }} region-badge--{{ . }}{{ end }}">{{ . }}</span>{{ end }}
-    {{ with $card.checkedDate }}<span class="checked-badge" title="核对日期 {{ . }}">核对 {{ substr . 5 5 }}</span>{{ end }}
     <div class="sim-card__actions">
       {{ with $sim.price }}<span class="sim-card__price">{{ . }}<small>/月</small></span>{{ end }}
       {{ if $hasPage }}<a class="sim-btn sim-btn--ghost" href="{{ $detailURL }}">查看详情</a>{{ end }}

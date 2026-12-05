@@ -345,6 +345,7 @@ main { max-width: var(--container); margin: 0 auto; padding: 2rem clamp(16px, 4v
 .rank-nav a:hover { border-color: var(--accent); color: var(--accent); }
 .rank-nav a[aria-current="page"] { border-color: var(--accent); background: var(--brand-50); color: var(--accent); font-weight: 600; }
 .nav-card { display: flex; align-items: flex-start; gap: 12px; padding: 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); color: var(--text); transition: border-color 0.12s ease, box-shadow 0.12s ease; }
+.nav-card { position: relative; }
 a.nav-card:hover { border-color: var(--accent); box-shadow: var(--shadow-sm); text-decoration: none; }
 .nav-card__body { flex: 1 1 auto; min-width: 0; }
 .nav-card__title { margin: 0; font-size: var(--font-size-md); font-weight: 600; line-height: 1.4; letter-spacing: -0.01em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -475,7 +476,7 @@ a.nav-card:hover .nav-card__title { color: var(--accent); }
 .nav-card--city { border-left: 3px solid var(--warn); }
 .nav-card--blocked { border-left: 3px solid var(--border-strong); opacity: 0.72; }
 .region-badge { display: inline-block; margin-top: 8px; padding: 2px 8px; border: 1px solid var(--border-strong); border-radius: 999px; color: var(--muted); font-size: var(--font-size-xs); }
-.checked-badge { display: inline-block; margin-top: 8px; margin-left: 6px; padding: 2px 8px; border: 1px solid var(--border); border-radius: 999px; background: var(--bg-subtle); color: var(--text-2); font-size: var(--font-size-xs); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.checked-badge { position: absolute; top: 8px; right: 8px; z-index: 5; display: inline-block; padding: 2px 8px; border: 1px solid var(--border); border-radius: 999px; background: var(--bg); box-shadow: var(--shadow-sm); color: var(--text-2); font-size: var(--font-size-xs); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .region-note, .region-disclaimer { margin: 16px 0 0; color: var(--muted); font-size: var(--font-size-sm); line-height: 1.65; }
 .empty-note { color: var(--muted); font-size: var(--font-size-md); }
 
