@@ -4577,7 +4577,7 @@
   "unclassified": {
     "name": "未分类",
     "slug": "unclassified",
-    "count": 15,
+    "count": 14,
     "items": [
       {
         "navId": "haoka87-2576",
@@ -5618,79 +5618,9 @@
           "prepay": "激活当月专属渠道充值100元",
           "costPerformance": 1.54
         }
-      },
-      {
-        "navId": "kakatx-14773",
-        "title": "通天猴三网充电宝显示屏随身wifi",
-        "summary": "月底不清零，30天有效期，支持流量结转，支持七天无理由退货，五年质保，不限速，提前一天停机。",
-        "url": "https://haoka.kakatx.com/web/#/pages/detail/index1?goods_id=14773",
-        "operator": "",
-        "tags": [
-          "kakatx",
-          "随机",
-          "1500",
-          "0",
-          "0"
-        ],
-        "hasPage": true,
-        "keyFacts": [
-          {
-            "label": "通用",
-            "value": "1500G"
-          },
-          {
-            "label": "年龄",
-            "value": "18-60"
-          },
-          {
-            "label": "配送",
-            "value": "圆通快递"
-          }
-        ],
-        "sim": {
-          "headline": "1500G",
-          "price": "",
-          "chips": [
-            {
-              "label": "通用",
-              "value": "1500G",
-              "tone": "brand"
-            },
-            {
-              "label": "年龄",
-              "value": "18-60",
-              "tone": "muted"
-            }
-          ],
-          "metrics": [
-            {
-              "label": "月租费用",
-              "value": "—"
-            },
-            {
-              "label": "通用流量",
-              "value": "1500G"
-            },
-            {
-              "label": "通话分钟",
-              "value": "—"
-            },
-            {
-              "label": "合约期",
-              "value": "—"
-            }
-          ],
-          "blockText": ""
-        },
-        "spec": {
-          "generalFlow": "1500",
-          "ageRange": "18-60",
-          "delivery": "圆通快递",
-          "prepay": "https://wulian.kakatx.com/h5/#/pages/package/index"
-        }
       }
     ]
   },
-  "total": 342,
+  "total": 341,
   "featuredTotal": 48
 }

@@ -50,6 +50,42 @@ class ExtractTests(unittest.TestCase):
     def test_extract_missing_returns_empty(self):
         self.assertEqual(regions.extract_region_fact("套餐资费：29元", lex()), "")
 
+    def test_statement_keeps_allow_label(self):
+        st = regions.extract_region_statement("发货地区：北京 上海", lex())
+        self.assertEqual(st["label"], "发货地区：")
+        self.assertEqual(st["value"], "北京 上海")
+        self.assertEqual(st["kindHint"], "发货地区")
+
+    def test_shipping_statement_is_allowlist_not_denylist(self):
+        st = regions.extract_region_statement("发货地区：北京 上海", lex())
+        result = regions.classify_nav({"navId": "unit-ship"}, st, real_cfg(), lex())
+        self.assertEqual(result["kind"], "allowlist")
+        self.assertIn("110000", result["allowCodes"])
+        self.assertIn("310000", result["allowCodes"])
+        self.assertEqual(result["denyCodes"], [])
+
+    def test_special_regions_normalize_with_china_prefix(self):
+        cfg = real_cfg()
+        cases = {
+            "香港特别行政区": ("CN-HK", "中国香港特别行政区"),
+            "澳门特别行政区": ("CN-MO", "中国澳门特别行政区"),
+            "台湾省": ("CN-TW", "中国台湾省"),
+        }
+        for token, (code, name) in cases.items():
+            r = regions.normalize_region(token, cfg)
+            self.assertIsNotNone(r, token)
+            self.assertTrue(r["special"])
+            self.assertEqual(r["code"], code)
+            self.assertEqual(r["name"], name)
+
+    def test_special_regions_excluded_from_unmatched(self):
+        st = regions.extract_region_statement(
+            "发货地区：北京 香港特别行政区 澳门特别行政区 台湾省", lex())
+        result = regions.classify_nav({"navId": "unit-special"}, st, real_cfg(), lex())
+        self.assertEqual(result["kind"], "allowlist")
+        self.assertEqual(set(result["specialCodes"]), {"CN-HK", "CN-MO", "CN-TW"})
+        self.assertEqual(result["unmatched"], [])
+
 
 class ParseTests(unittest.TestCase):
     def setUp(self):
@@ -225,11 +261,13 @@ class ViewTests(unittest.TestCase):
         self.assertEqual(view["summary"]["provinceCount"], 31)
         self.assertEqual(view["summary"]["itemCount"], len(cards))
         self.assertEqual(len(view["provinces"]), 31)
-        # 原 2 条历史 unknown 必须仍在；新增平台条目无地区标签时同样进 unknown（不伪造地区）
+        # 正文口径为 unknown 的条目：标题专属的进 titleOnly，其余保留在 unclassified 审计。
         unclassified = view["summary"]["unclassified"]
         self.assertIn("api-4278", unclassified)
         self.assertIn("api-4127", unclassified)
-        self.assertEqual(view["summary"]["classified"]["unknown"], len(unclassified))
+        title_only = view["summary"]["titleOnly"]
+        self.assertEqual(view["summary"]["classified"]["unknown"],
+                         len(unclassified) + len(title_only))
         self.assertGreaterEqual(len(unclassified), 2)
         self.assertIn("unmatchedTokens", view["summary"], "未归一片段必须暴露给审计")
         slugs = {p["slug"] for p in view["provinces"]}
@@ -355,16 +393,19 @@ class FullPrefectureDictTests(unittest.TestCase):
 class UnmatchedTokenTests(unittest.TestCase):
     """配置移除不办理地区后，官方正文若再现该地名，必须暴露给审计而非静默算作全国可办。"""
 
-    def test_unmatched_tokens_are_exposed_not_silently_dropped(self):
+    def test_special_regions_are_audited_not_built_as_provinces(self):
         cfg = real_cfg()
         cards = [{"navId": "api-tw", "title": "测试卡", "hasPage": False}]
         details = [{"navId": "api-tw", "body": "禁发地区：台湾省"}]
         view = regions.build_region_views(cards, details, cfg, lex())
         unmatched = view["summary"].get("unmatchedTokens") or {}
-        self.assertIn("台湾省", unmatched, "未归一地区片段必须出现在 summary.unmatchedTokens")
-        self.assertIn("api-tw", unmatched["台湾省"])
+        self.assertNotIn("台湾省", unmatched, "港澳台已归一到 specialRegions，不再算 unmatched")
+        special = view["summary"].get("specialRegions") or {}
+        self.assertIn("CN-TW", special)
+        self.assertIn("api-tw", special["CN-TW"]["navIds"])
+        self.assertEqual(special["CN-TW"]["name"], "中国台湾省")
         slugs = {p["slug"] for p in view["provinces"]}
-        self.assertFalse(slugs & {"taiwan", "xianggang", "aomen"}, "不办理地区不得建页")
+        self.assertFalse(slugs & {"taiwan", "xianggang", "aomen"}, "特殊地区不得建省级页")
 
 
 class ShipmentScopeTests(unittest.TestCase):
@@ -430,8 +471,9 @@ class TitleExclusiveTests(unittest.TestCase):
         view = self._view(cards)
         self.assertIn("hk-bj", self._zone(view, "110000")["available"])
         self.assertIn("hk-bj", self._zone(view, "310000")["blocked"])
-        # unclassified 是正文地区口径审计列表，标题专属不改写正文事实。
-        self.assertIn("hk-bj", view["summary"]["unclassified"])
+        # 标题专属由 titleOnly 审计；unclassified 只保留既无正文口径也无标题专属的条目。
+        self.assertIn("hk-bj", view["summary"]["titleOnly"])
+        self.assertNotIn("hk-bj", view["summary"]["unclassified"])
 
     def test_title_multi_province_allows_both(self):
         cards = [{"navId": "xv-hn-gd", "title": "广电初雨卡【仅发河南广东】"}]

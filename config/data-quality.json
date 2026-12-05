@@ -1,0 +1,28 @@
+{
+  "schema": "data-quality/v1",
+  "_comment": "实例仓清洗规则：只写流量卡行业词表与字段标签；骨架通用代码按这些键读取，不内置行业字段。",
+  "excludedTitlePatterns": ["随身wifi", "充电宝", "路由器", "摄像头", "显示屏"],
+  "requiredFields": ["navId", "title", "url"],
+  "operatorPatterns": [
+    {"pattern": "移动", "operator": "移动"},
+    {"pattern": "联通", "operator": "联通"},
+    {"pattern": "电信", "operator": "电信"},
+    {"pattern": "广电", "operator": "广电"}
+  ],
+  "operatorLabels": ["运营商", "所属运营商"],
+  "feeLabels": ["月租", "优惠月租", "月租费用", "资费套餐"],
+  "generalFlowLabels": ["通用流量", "全国通用流量"],
+  "directedFlowLabels": ["定向流量"],
+  "voiceLabels": ["通话时长", "通话", "语音"],
+  "ageLabels": ["年龄要求", "年龄"],
+  "contractLabels": ["合约期限", "合约期"],
+  "firstChargeLabels": ["首充要求", "首充"],
+  "shippingLabels": ["配送方式"],
+  "activationLabels": ["激活方式"],
+  "sort": {
+    "primary": "costPerformance",
+    "order": "desc",
+    "missingLast": true,
+    "tieBreakers": ["generalFlow", "navId"]
+  }
+}

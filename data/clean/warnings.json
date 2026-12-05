@@ -1,0 +1,375 @@
+{
+  "schema": "dq-warnings/v1",
+  "items": [
+    {
+      "navId": "haoka87-6400",
+      "rule": "DQ001",
+      "detail": "operator missing; kept as 未分类"
+    },
+    {
+      "navId": "haoka87-2577",
+      "rule": "DQ001",
+      "detail": "operator missing; kept as 未分类"
+    },
+    {
+      "navId": "haoka87-2594",
+      "rule": "DQ001",
+      "detail": "operator missing; kept as 未分类"
+    },
+    {
+      "navId": "haoka87-2547",
+      "rule": "DQ001",
+      "detail": "operator missing; kept as 未分类"
+    },
+    {
+      "navId": "haoka87-2545",
+      "rule": "DQ001",
+      "detail": "operator missing; kept as 未分类"
+    },
+    {
+      "navId": "haoka87-2576",
+      "rule": "DQ001",
+      "detail": "operator missing; kept as 未分类"
+    },
+    {
+      "navId": "haoka87-2575",
+      "rule": "DQ001",
+      "detail": "operator missing; kept as 未分类"
+    },
+    {
+      "navId": "haoka87-2574",
+      "rule": "DQ001",
+      "detail": "operator missing; kept as 未分类"
+    },
+    {
+      "navId": "haomifi-73628174",
+      "rule": "DQ001",
+      "detail": "operator missing; kept as 未分类"
+    },
+    {
+      "navId": "haomifi-73627829",
+      "rule": "DQ001",
+      "detail": "operator missing; kept as 未分类"
+    },
+    {
+      "navId": "haomifi-73628143",
+      "rule": "DQ001",
+      "detail": "operator missing; kept as 未分类"
+    },
+    {
+      "navId": "haomifi-73628011",
+      "rule": "DQ001",
+      "detail": "operator missing; kept as 未分类"
+    },
+    {
+      "navId": "haomifi-73627802",
+      "rule": "DQ001",
+      "detail": "operator missing; kept as 未分类"
+    },
+    {
+      "navId": "haomifi-73628148",
+      "rule": "DQ001",
+      "detail": "operator missing; kept as 未分类"
+    },
+    {
+      "navId": "lm3-7510",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "FJ"
+    },
+    {
+      "navId": "lm3-7500",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "鼓楼"
+    },
+    {
+      "navId": "lm3-7500",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "台江"
+    },
+    {
+      "navId": "lm3-7500",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "仓山"
+    },
+    {
+      "navId": "lm3-7500",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "马尾"
+    },
+    {
+      "navId": "lm3-7500",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "闽侯）"
+    },
+    {
+      "navId": "lm3-7500",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "鲤城"
+    },
+    {
+      "navId": "lm3-7500",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "晋江"
+    },
+    {
+      "navId": "lm3-7500",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "石师"
+    },
+    {
+      "navId": "lm3-7500",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "洛江"
+    },
+    {
+      "navId": "lm3-7500",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "南安"
+    },
+    {
+      "navId": "lm3-7500",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "泉港"
+    },
+    {
+      "navId": "lm3-7500",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "惠安)"
+    },
+    {
+      "navId": "lm3-7485",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "鼓楼"
+    },
+    {
+      "navId": "lm3-7485",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "台江"
+    },
+    {
+      "navId": "lm3-7485",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "仓山"
+    },
+    {
+      "navId": "lm3-7485",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "马尾"
+    },
+    {
+      "navId": "lm3-7485",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "闽侯）"
+    },
+    {
+      "navId": "lm3-7485",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "（丰泽"
+    },
+    {
+      "navId": "lm3-7485",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "鲤城"
+    },
+    {
+      "navId": "lm3-7485",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "晋江"
+    },
+    {
+      "navId": "lm3-7485",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "石师"
+    },
+    {
+      "navId": "lm3-7485",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "洛江"
+    },
+    {
+      "navId": "lm3-7485",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "南安"
+    },
+    {
+      "navId": "lm3-7485",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "泉港"
+    },
+    {
+      "navId": "lm3-7485",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "惠安）"
+    },
+    {
+      "navId": "lm3-7485",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "东桥"
+    },
+    {
+      "navId": "lm3-7485",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "古田"
+    },
+    {
+      "navId": "lm3-7485",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "福鼎"
+    },
+    {
+      "navId": "lm3-7485",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "霞浦）"
+    },
+    {
+      "navId": "lm3-7485",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "（全区）。特别偏远无法送达"
+    },
+    {
+      "navId": "lm3-7470",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "鼓楼"
+    },
+    {
+      "navId": "lm3-7470",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "台江"
+    },
+    {
+      "navId": "lm3-7470",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "仓山"
+    },
+    {
+      "navId": "lm3-7470",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "马尾"
+    },
+    {
+      "navId": "lm3-7470",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "闽侯）"
+    },
+    {
+      "navId": "lm3-7470",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "（丰泽"
+    },
+    {
+      "navId": "lm3-7470",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "鲤城"
+    },
+    {
+      "navId": "lm3-7470",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "晋江"
+    },
+    {
+      "navId": "lm3-7470",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "石师"
+    },
+    {
+      "navId": "lm3-7470",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "洛江"
+    },
+    {
+      "navId": "lm3-7470",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "南安"
+    },
+    {
+      "navId": "lm3-7470",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "泉港"
+    },
+    {
+      "navId": "lm3-7470",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "惠安）"
+    },
+    {
+      "navId": "lm3-7470",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "东桥"
+    },
+    {
+      "navId": "lm3-7470",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "古田"
+    },
+    {
+      "navId": "lm3-7470",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "福鼎"
+    },
+    {
+      "navId": "lm3-7470",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "霞浦）"
+    },
+    {
+      "navId": "lm3-7470",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "（全区）。特别偏远无法送达"
+    },
+    {
+      "navId": "lm3-7133",
+      "rule": "DQ003",
+      "detail": "unmatched region token",
+      "token": "市南市北崂山李沧)"
+    }
+  ]
+}

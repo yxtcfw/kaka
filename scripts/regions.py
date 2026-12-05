@@ -62,21 +62,42 @@ def _provinces(cfg: dict) -> list[dict]:
     return [p for p in (items or []) if isinstance(p, dict) and p.get("code")]
 
 
-def extract_region_fact(body: str, lexicon: dict | None = None) -> str:
-    """从详情正文逐字取地区字段行的值；词表缺失或未命中返回空串，不推断。
+def _special_regions(cfg: dict) -> list[dict]:
+    """港澳台等特殊地区：不并入 31 省，表述统一用「中国…」。"""
+    items = (cfg or {}).get("specialRegions")
+    return [p for p in (items or []) if isinstance(p, dict) and p.get("code")]
 
-    字段标签来自 config/lexicon.json 的 regions.factLabels —— 骨架不写死任何
-    行业字段名；词表为空时返回空串，调用方按 unknown 处理（不进任何地区页）。
+
+def extract_region_statement(body: str, lexicon: dict | None = None) -> dict:
+    """从详情正文取地区字段，保留字段标签以判定 allow/deny 口径。
+
+    根因修复：旧实现只返回标签后面的裸 value，导致「发货地区：…」丢掉
+    allow 关键词后被 parse_region_statement 误判为 denylist。这里返回
+    {label, value, raw, kindHint}，调用方可用 label 参与语义判定。
     """
-    labels = _lex_list(lexicon, "regions", "factLabels")
+    labels = sorted(_lex_list(lexicon, "regions", "factLabels"), key=len, reverse=True)
     if not labels:
-        return ""
+        return {"label": "", "value": "", "raw": "", "kindHint": ""}
     for line in str(body or "").splitlines():
         text = line.strip()
         for label in labels:
             if text.startswith(label):
-                return text[len(label):].strip()
-    return ""
+                value = text[len(label):].strip()
+                return {"label": label, "value": value,
+                        "raw": text, "kindHint": label.rstrip("：: ")}
+    return {"label": "", "value": "", "raw": "", "kindHint": ""}
+
+
+def extract_region_fact(body: str, lexicon: dict | None = None) -> str:
+    """兼容旧签名：只返回地区字段的裸值；新调用方应使用 extract_region_statement。"""
+    return str(extract_region_statement(body, lexicon).get("value") or "")
+
+
+def _region_view(prov: dict, *, province_wide: bool, matched: str,
+                 special: bool = False) -> dict:
+    view = _province_view(prov, province_wide=province_wide, matched=matched)
+    view["special"] = special
+    return view
 
 
 def parse_region_statement(text: str, cfg: dict | None = None,
@@ -148,6 +169,16 @@ def normalize_region(name: str, cfg: dict | None = None) -> dict | None:
             a = str(alias or "").strip()
             if a:
                 aliases[a] = prov
+
+    # 0) 港澳台等特殊地区先于省份匹配：不进 31 省，标记 special。
+    for special in _special_regions(cfg):
+        special_aliases = [special.get("name"), special.get("short")]
+        special_aliases.extend(special.get("aliases") or [])
+        for alias in special_aliases:
+            a = str(alias or "").strip()
+            if a and a == token:
+                return _region_view(special, province_wide=True,
+                                    matched=a, special=True)
 
     # 1) 精确命中省级名称/简称/别名：整省级不可用/可用。
     if token in aliases:
@@ -281,15 +312,32 @@ def split_concat_provinces(token: str, cfg: dict | None = None) -> list[dict]:
             for _, (_, prov) in sorted(hits.items(), key=lambda kv: kv[1][0])]
 
 
-def classify_nav(nav: dict, fact_text: str, cfg: dict,
+def classify_nav(nav: dict, fact_text: str | dict, cfg: dict,
                  lexicon: dict | None = None) -> dict:
-    """单条商品 → {kind, allowCodes, denyCodes, partialCodes, unmatched}。"""
+    """单条商品 → {kind, allowCodes, denyCodes, partialCodes, specialCodes, unmatched}。"""
+    # 兼容旧 str 调用；新调用传 statement dict，用字段标签保留白名单语义。
+    label = ""
+    if isinstance(fact_text, dict):
+        label = str(fact_text.get("label") or "")
+        value = str(fact_text.get("value") or "")
+        allow_kw = [str(x) for x in (_rules(cfg).get("allowKeywords") or
+                                     _lex_list(lexicon, "regions", "allowKeywords"))]
+        # 白名单字段标签必须保留，供 parse_region_statement 判定 allowlist；
+        # 禁发字段标签不是地区，不能作为 token 进入归一。
+        fact_text = f"{label}{value}" if label and any(k in label for k in allow_kw) else value
     parsed = parse_region_statement(fact_text, cfg, lexicon)
+    if label:
+        allow_kw = [str(x) for x in (_rules(cfg).get("allowKeywords") or
+                                     _lex_list(lexicon, "regions", "allowKeywords"))]
+        if any(kw in label for kw in allow_kw):
+            parsed["kind"] = "allowlist"
+            parsed.setdefault("reason", "label:" + label.rstrip("：: "))
     result = {
         "navId": str(nav.get("navId") or ""),
         "kind": parsed["kind"],
         "raw": parsed["raw"],
-        "allowCodes": [], "denyCodes": [], "partialCodes": [], "unmatched": [],
+        "allowCodes": [], "denyCodes": [], "partialCodes": [],
+        "specialCodes": [], "unmatched": [],
         # 每个地区片段的归一明细，供省级页标注具体城市（原文片段，不伪造）。
         "scopeDetails": [], "cityOnly": False,
     }
@@ -309,8 +357,13 @@ def classify_nav(nav: dict, fact_text: str, cfg: dict,
                 "code": code,
                 "provinceWide": bool(region["provinceWide"]),
                 "inAllow": parsed["kind"] == "allowlist",
+                "special": bool(region.get("special")),
             }
             result["scopeDetails"].append(detail)
+            if region.get("special"):
+                if code not in result["specialCodes"]:
+                    result["specialCodes"].append(code)
+                continue
             if parsed["kind"] == "allowlist":
                 if code not in result["allowCodes"]:
                     result["allowCodes"].append(code)
@@ -347,10 +400,15 @@ def build_region_views(cards: list[dict], details_pages: list[dict],
 
     valid_cards = [c for c in (cards or []) if isinstance(c, dict) and c.get("navId")]
     classifications: list[dict] = []
+    title_only: set[str] = set()
     for nav in valid_cards:
         nav_id = str(nav["navId"])
-        fact = extract_region_fact(by_nav_body.get(nav_id, ""), lexicon)
-        classifications.append(classify_nav(nav, fact, cfg, lexicon))
+        statement = extract_region_statement(by_nav_body.get(nav_id, ""), lexicon)
+        item = classify_nav(nav, statement, cfg, lexicon)
+        classifications.append(item)
+        # 正文无地区字段但标题有明确专属地：按标题口径进对应省，不算未分类。
+        if item["kind"] == "unknown" and title_region_codes(nav, cfg):
+            title_only.add(nav_id)
     class_by_id = {item["navId"]: item for item in classifications}
 
     kind_count = {"allowlist": 0, "denylist": 0, "unknown": 0}
@@ -430,12 +488,20 @@ def build_region_views(cards: list[dict], details_pages: list[dict],
             "blockedCount": len(blocked),
         })
 
-    unclassified = [item["navId"] for item in classifications if item["kind"] == "unknown"]
+    unclassified = [item["navId"] for item in classifications
+                    if item["kind"] == "unknown" and item["navId"] not in title_only]
     # 未归一的地区片段必须暴露给审计：静默忽略会让该卡在所有省都被算作可办。
     unmatched: dict[str, list[str]] = {}
     for item in classifications:
         for token in item.get("unmatched") or []:
             unmatched.setdefault(str(token), []).append(item["navId"])
+    special_names = {str(s.get("code")): str(s.get("name") or "")
+                     for s in _special_regions(cfg)}
+    special_regions: dict[str, dict] = {}
+    for item in classifications:
+        for code in item.get("specialCodes") or []:
+            entry = special_regions.setdefault(str(code), {"name": special_names.get(str(code), str(code)), "navIds": []})
+            entry["navIds"].append(item["navId"])
     rules = _rules(cfg)
     return {
         "schema": "regions-runtime/v2",
@@ -444,7 +510,9 @@ def build_region_views(cards: list[dict], details_pages: list[dict],
             "itemCount": len(classifications),
             "classified": kind_count,
             "unclassified": unclassified,
+            "titleOnly": sorted(title_only),
             "unmatchedTokens": unmatched,
+            "specialRegions": special_regions,
             "disclaimer": str(rules.get("disclaimer") or
                               "地区口径依据官方详情整理，最终以官方实时审核为准。"),
         },
