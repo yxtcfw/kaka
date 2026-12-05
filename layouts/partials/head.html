@@ -9,7 +9,7 @@
 <meta property="og:description" content="{{ .Description | default .Site.Params.description }}">
 <meta property="og:url" content="{{ .Permalink }}">
 <meta property="og:site_name" content="{{ .Site.Title }}">
-{{ with .Params.image }}<meta property="og:image" content="{{ . }}">
+{{ with (.Params.image | default .Site.Params.ogImage) }}<meta property="og:image" content="{{ . }}">
 <meta name="twitter:image" content="{{ . }}">{{ end }}
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#1d4ed8">

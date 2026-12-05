@@ -10,6 +10,7 @@ unsafe = false
 
 [params]
 description = "流量卡选购指南：资费、办理入口与适用限制的整理与核对"
+ogImage = "https://kaka.yxtcfw.cn/og-image.png"
 footer = "数据由 Python 产线写入，Hugo 只读渲染。"
 # 首屏 eyebrow 显示的站点域名（A 类）；留空则回退到 heroEyebrow 默认值。
 siteDomain = "kaka.yxtcfw.cn"

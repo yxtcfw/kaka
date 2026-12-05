@@ -242,17 +242,11 @@ def _write_generated(root: Path, report: dict, *, with_categories: bool = False,
     )
     report["generatedArticleList"] = True
 
-    # 首页 ItemList JSON-LD：只依据真实 nav 列表，不伪造。
-    home_ld = _item_list_jsonld(
-        ((load_json(root / "data" / "navlinks.json", {}) or {}).get("items") or []),
-        _site_base_url(root))
     # 首页由人工 content/_index.md 提供；不再生成 generated/_index.md（其 url="/" 会与首页争抢路由，
     # 使 Hugo 按 section 回退 list.html，统计块失效）。统计与 JSON-LD 只写 data/，Hugo 只读。
     stale_home = target / "_index.md"
     if stale_home.exists():
         stale_home.unlink()
-    if home_ld:
-        jsonld_pages["/"] = home_ld
 
     # 站内搜索已移除：不生成搜索页，也不需要静态索引（零客户端 JS）。
     # 分类页：默认不生成。分类由用户创建（data/categories.json），内容树不自动产分类。
@@ -283,6 +277,20 @@ def _write_generated(root: Path, report: dict, *, with_categories: bool = False,
     else:
         report["vertical"] = ""
 
+    # 首页 ItemList JSON-LD：与首页实际可见的精选卡片对齐，避免全量 nav 过度标注。
+    home_doc = load_json(root / "data" / "home-runtime.json", {}) or {}
+    featured: list[dict] = []
+    for group in (home_doc.get("groups") or []):
+        if isinstance(group, dict):
+            featured.extend([x for x in (group.get("featured") or []) if isinstance(x, dict)])
+    home_ld = _item_list_jsonld(featured, _site_base_url(root))
+    if home_ld is None:
+        home_ld = _item_list_jsonld(
+            ((load_json(root / "data" / "navlinks.json", {}) or {}).get("items") or []),
+            _site_base_url(root))
+    if home_ld:
+        jsonld_pages["/"] = home_ld
+
     # FAQ 页：站点级页面（非 vertical），数据来自 data/faqs.json；无数据时自动跳过。
     _faq_page(root, target, report, jsonld_pages)
 
@@ -309,18 +317,25 @@ def _write_generated(root: Path, report: dict, *, with_categories: bool = False,
 def _item_list_jsonld(navs: list[dict], base_url: str) -> dict | None:
     """从真实 nav 列表构造 ItemList JSON-LD；空列表返回 None。"""
     entries = []
-    for i, nav in enumerate(navs or [], start=1):
+    for nav in (navs or []):
         if not isinstance(nav, dict) or not nav.get("navId"):
+            continue
+        if nav.get("hasPage") is False:
             continue
         entries.append({
             "@type": "ListItem",
-            "position": i,
+            "position": len(entries) + 1,
             "name": str(nav.get("title") or nav["navId"]),
             "url": f"{base_url.rstrip('/')}/nav/{nav['navId']}/",
         })
     if not entries:
         return None
-    return {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": entries}
+    return {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "numberOfItems": len(entries),
+        "itemListElement": entries,
+    }
 
 
 def _site_base_url(root: Path) -> str:

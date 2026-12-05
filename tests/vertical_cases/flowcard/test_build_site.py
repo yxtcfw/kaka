@@ -867,16 +867,26 @@ class SeoTests(unittest.TestCase):
         self.assertIn("application/ld+json", head)
         self.assertNotIn("FAQPage", head)
         self.assertNotIn("append $items", head)
+        self.assertIn(".Params.image | default .Site.Params.ogImage", head)
 
     def test_item_list_jsonld_from_real_navs(self):
         ld = build_site._item_list_jsonld(
             [{"navId": "api-1", "title": "A"}, {"navId": "api-2", "title": "B"}],
             "https://kaka.yxtcfw.cn/")
         self.assertEqual(ld["@type"], "ItemList")
+        self.assertEqual(ld["numberOfItems"], 2)
         self.assertEqual(len(ld["itemListElement"]), 2)
         self.assertEqual(ld["itemListElement"][0]["position"], 1)
         self.assertEqual(ld["itemListElement"][1]["url"], "https://kaka.yxtcfw.cn/nav/api-2/")
         self.assertIsNone(build_site._item_list_jsonld([], "https://example.com/"))
+
+    def test_item_list_jsonld_skips_entries_without_page(self):
+        ld = build_site._item_list_jsonld([
+            {"navId": "api-1", "title": "A", "hasPage": False},
+            {"navId": "api-2", "title": "B", "hasPage": True},
+        ], "https://kaka.yxtcfw.cn/")
+        self.assertEqual(ld["numberOfItems"], 1)
+        self.assertEqual(ld["itemListElement"][0]["url"], "https://kaka.yxtcfw.cn/nav/api-2/")
 
     def test_ledger_stats_computed_from_real_data(self):
         root = make_root(with_nav=True)
@@ -911,6 +921,8 @@ class SeoTests(unittest.TestCase):
         self.assertEqual(doc["schema"], "jsonld-runtime/v1")
         self.assertIn("/", doc["pages"])
         self.assertEqual(doc["pages"]["/"]["@type"], "ItemList")
+        self.assertEqual(doc["pages"]["/"]["numberOfItems"],
+                         len(doc["pages"]["/"]["itemListElement"]))
         self.assertEqual(report["jsonldRuntimeFile"], "data/jsonld-runtime.json")
         self.assertGreaterEqual(report["jsonldPageCount"], 1)
 

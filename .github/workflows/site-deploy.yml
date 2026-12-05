@@ -46,6 +46,10 @@ jobs:
           extended: false
       - name: Build site for Pages
         run: python3 scripts/build_site.py --root . --out public
+      - name: Write IndexNow key file
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: python3 scripts/indexnow.py --root . --write-key
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -65,3 +69,8 @@ jobs:
         run: |
           echo "both deploy attempts failed; job must be red"
           exit 1
+      - name: Notify IndexNow
+        if: ${{ success() }}
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: python3 scripts/indexnow.py --root . --sitemap public/sitemap.xml --send

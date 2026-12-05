@@ -1,0 +1,13 @@
+{
+  "schema": "indexnow/v1",
+  "enabled": true,
+  "endpoint": "https://api.indexnow.org/indexnow",
+  "sitemap": "public/sitemap.xml",
+  "outDir": "public",
+  "keyEnv": "INDEXNOW_KEY",
+  "keyFileRoot": true,
+  "submitAllOnDeploy": true,
+  "maxUrls": 10000,
+  "key": "c1df56ac56ed50c402df5058bfca2c59",
+  "_comment": "IndexNow key 按协议需公开托管（public/<key>.txt），用户已授权明文写入本实例仓配置；环境变量 INDEXNOW_KEY 可覆盖。脚本默认 dry-run，只有 --send 才联网。"
+}
