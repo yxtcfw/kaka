@@ -2272,7 +2272,8 @@
       "tags": [
         "xv1",
         "中国广电",
-        "期限36"
+        "期限36",
+        "topic:spec-params"
       ],
       "spec": {
         "monthlyFee": "29",
@@ -2320,7 +2321,8 @@
       "tags": [
         "xv1",
         "中国广电",
-        "期限60"
+        "期限60",
+        "topic:spec-params"
       ],
       "spec": {
         "monthlyFee": "29",
@@ -2620,7 +2622,8 @@
       "tags": [
         "xv1",
         "中国电信",
-        "期限24"
+        "期限24",
+        "topic:pricing"
       ],
       "spec": {
         "monthlyFee": "39",
@@ -2666,7 +2669,8 @@
       "tags": [
         "xv1",
         "中国广电",
-        "期限240"
+        "期限240",
+        "topic:pricing"
       ],
       "spec": {
         "monthlyFee": "29",
@@ -3560,7 +3564,8 @@
       "tags": [
         "xv1",
         "中国电信",
-        "期限24"
+        "期限24",
+        "topic:usage-troubleshoot"
       ],
       "spec": {
         "monthlyFee": "39.5",
@@ -3801,7 +3806,8 @@
       "tags": [
         "xv1",
         "中国联通",
-        "期限240"
+        "期限240",
+        "topic:usage-troubleshoot"
       ],
       "spec": {
         "monthlyFee": "56",
@@ -3921,7 +3927,8 @@
       "tags": [
         "xv1",
         "中国电信",
-        "期限24"
+        "期限24",
+        "topic:usage-troubleshoot"
       ],
       "spec": {
         "monthlyFee": "38",
@@ -3945,7 +3952,8 @@
       "tags": [
         "xv1",
         "中国移动",
-        "期限12"
+        "期限12",
+        "topic:pricing"
       ],
       "spec": {
         "monthlyFee": "29.9",
@@ -4349,7 +4357,8 @@
         "lm3",
         "联通",
         "禁发:北京，新疆，西藏，辽宁，黑龙江，其他以运营商审核为准",
-        "18-30周岁"
+        "18-30周岁",
+        "topic:apply-procedure"
       ],
       "spec": {
         "monthlyFee": "29",

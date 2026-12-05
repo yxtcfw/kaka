@@ -4398,6 +4398,108 @@
       "source": "so360-suggest",
       "query": "电信29元流量卡办理",
       "collectedAt": "2026-12-04"
+    },
+    {
+      "term": "大流量卡办理入口无合约卡",
+      "source": "baidu-suggest",
+      "query": "大流量卡办理",
+      "collectedAt": "2026-12-05"
+    },
+    {
+      "term": "移动流量卡办理需要三十五岁之前吗",
+      "source": "baidu-suggest",
+      "query": "移动流量卡办理",
+      "collectedAt": "2026-12-05"
+    },
+    {
+      "term": "移动流量套餐资费一览表2024",
+      "source": "baidu-suggest",
+      "query": "移动流量卡资费办理",
+      "collectedAt": "2026-12-05"
+    },
+    {
+      "term": "移动有流量卡吗怎么办理",
+      "source": "baidu-suggest",
+      "query": "移动大流量卡办理",
+      "collectedAt": "2026-12-05"
+    },
+    {
+      "term": "29元300G联通流量卡办理",
+      "source": "baidu-suggest",
+      "query": "联通流量卡办理",
+      "collectedAt": "2026-12-05"
+    },
+    {
+      "term": "联通大流量卡选号",
+      "source": "baidu-suggest",
+      "query": "联通大流量卡办理",
+      "collectedAt": "2026-12-05"
+    },
+    {
+      "term": "流量卡怎么选办理流程",
+      "source": "so360-suggest",
+      "query": "流量卡怎么选办理",
+      "collectedAt": "2026-12-05"
+    },
+    {
+      "term": "2026大流量卡推荐",
+      "source": "so360-suggest",
+      "query": "流量卡推荐办理",
+      "collectedAt": "2026-12-05"
+    },
+    {
+      "term": "移动大流量卡办理需要多少钱",
+      "source": "so360-suggest",
+      "query": "移动大流量卡办理",
+      "collectedAt": "2026-12-05"
+    },
+    {
+      "term": "移动大流量卡办理条件",
+      "source": "so360-suggest",
+      "query": "移动大流量卡办理",
+      "collectedAt": "2026-12-05"
+    },
+    {
+      "term": "移动大流量卡办理流程",
+      "source": "so360-suggest",
+      "query": "移动大流量卡办理",
+      "collectedAt": "2026-12-05"
+    },
+    {
+      "term": "移动流量卡怎么选办理价格",
+      "source": "so360-suggest",
+      "query": "移动流量卡怎么选办理",
+      "collectedAt": "2026-12-05"
+    },
+    {
+      "term": "移动流量卡怎么选办理便宜",
+      "source": "so360-suggest",
+      "query": "移动流量卡怎么选办理",
+      "collectedAt": "2026-12-05"
+    },
+    {
+      "term": "电信星卡29元235g流量卡是真的吗",
+      "source": "so360-suggest",
+      "query": "电信29元流量卡办理",
+      "collectedAt": "2026-12-05"
+    },
+    {
+      "term": "电信29元流量卡套餐都包含什么",
+      "source": "so360-suggest",
+      "query": "电信29元流量卡办理",
+      "collectedAt": "2026-12-05"
+    },
+    {
+      "term": "电信流量卡怎么选办理套餐",
+      "source": "so360-suggest",
+      "query": "电信流量卡怎么选办理",
+      "collectedAt": "2026-12-05"
+    },
+    {
+      "term": "低价流量卡办理官网",
+      "source": "so360-suggest",
+      "query": "低价流量卡办理",
+      "collectedAt": "2026-12-05"
     }
   ],
   "meta": {
@@ -4423,16 +4525,6 @@
           {
             "query": "低月租流量卡办理",
             "reason": "bing 无有效词条"
-          }
-        ]
-      },
-      {
-        "platform": "so360",
-        "reason": "1 条查询失败（已保留成功项）",
-        "failures": [
-          {
-            "query": "29元流量卡办理",
-            "reason": "fetch guard error: network (<urlopen error _ssl.c:994: The handshake operation timed out>)"
           }
         ]
       },
@@ -4480,9 +4572,9 @@
       }
     ],
     "counts": {
-      "baidu-suggest": 402,
+      "baidu-suggest": 408,
       "bing-suggest": 13,
-      "so360-suggest": 317,
+      "so360-suggest": 328,
       "taobao-suggest": 1
     },
     "lastRunProviders": [
