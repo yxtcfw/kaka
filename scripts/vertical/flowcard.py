@@ -25,6 +25,7 @@ import api_nav  # noqa: E402
 import collection_rules  # noqa: E402
 import cost_perf  # noqa: E402
 import regions  # noqa: E402
+from make_material_pack import build_scene_for_nav_ids  # noqa: E402
 
 from .base import Vertical, load_lexicon  # noqa: E402
 
@@ -635,6 +636,7 @@ def _write_region_pages(root: Path, target: Path, report: dict, *,
                   if isinstance(c, dict) and c.get("navId")}
     region_dir = target / "regions"
     created = 0
+    material_created = 0
     for prov in provinces:
         available_ids = [regions._card_ref_id(x) for x in (prov.get("available") or [])]
         city_limited = [c for c in (prov.get("cityLimited") or []) if isinstance(c, dict)]
@@ -642,11 +644,25 @@ def _write_region_pages(root: Path, target: Path, report: dict, *,
         if not available_ids and not city_limited and not blocked_ids:
             continue
         slug = str(prov["slug"])
-        region_title = f"{prov.get('short') or prov.get('name') or slug}可办理套餐"
+        region_short = str(prov.get("short") or prov.get("name") or slug)
+        region_title = f"{region_short}可办理套餐"
+        # 地区创作素材：仅取全省可办理条目，最多 compareTopN 张；
+        # 部分城市与明确不办不进素材，避免创作时误写成可办理推荐。
+        material_copy = ""
+        if available_ids:
+            mat_cfg = load_json(root / "config" / "material-pack.json", {}) or {}
+            mat_n = max(1, int(mat_cfg.get("compareTopN") or 10))
+            scene = build_scene_for_nav_ids(
+                root, available_ids[:mat_n], scope="compare",
+                title=f"{region_short}可办理套餐创作素材")
+            material_copy = str(scene.get("copyText") or "")
+        if material_copy:
+            material_created += 1
         params = {
             "title": region_title, "layout": "region", "url": f"/regions/{slug}/",
             "description": _seo_description(
                 disclaimer, f"{region_title}：按官方详情整理的可办理范围与限制。"),
+            "materialCopy": material_copy,
             "regionName": str(prov.get("name") or ""),
             "regionShort": str(prov.get("short") or prov.get("name") or ""),
             "regionSlug": slug, "regionNote": disclaimer,
@@ -664,12 +680,19 @@ def _write_region_pages(root: Path, target: Path, report: dict, *,
         (region_dir / f"{slug}.md").write_text(front_matter_fn(params) + "\n", encoding="utf-8")
         created += 1
     report["generatedRegionPages"] = created
+    report["regionMaterialCount"] = material_created
 
 
 def _write_nav_cards_runtime(root: Path, report: dict, cards: list[dict]) -> None:
     path = root / "data" / "nav-cards-runtime.json"
-    path.write_text(json.dumps({"schema": "nav-cards-runtime/v1", "items": cards},
-                               ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    # Hugo 只读模板消费字段：operator 被 list.html 分组依赖，keyFacts/spec 被
+    # 榜单与事实门禁读取，都必须保留；tags 是构建期中间字段，不进运行时产物。
+    # 紧凑序列化：Hugo 不依赖缩进，去掉 indent 空白可省约一半体积。
+    slim = [{k: v for k, v in card.items() if k != "tags"}
+            for card in cards]
+    path.write_text(json.dumps({"schema": "nav-cards-runtime/v1", "items": slim},
+                               ensure_ascii=False, separators=(",", ":")) + "\n",
+                    encoding="utf-8")
     report["navCardsRuntimeFile"] = str(path.relative_to(root))
     report["navCardCount"] = len(cards)
 
@@ -742,12 +765,16 @@ def _write_collection_pages(root: Path, target: Path, report: dict, *,
                             jsonld_pages: dict[str, dict] | None = None) -> None:
     """生成合集总页 + 每个运营商独立页（含未分类），复刻地区页一 slug 一页模式。
 
-    总页保留全量分组；独立页只含本组卡片。顶部导航通过 operatorNav 指向独立页。
+    总页每组只保留 Top N 卡片并给组内入口；独立页保留本组全量卡片。顶部导航同样指向独立页。
     """
     view = home or _home_views(root, cards)
     cfg = _load_home_config(root)
     collection_url = str(cfg.get("collectionUrl") or "/collections/all/")
     collection_base = collection_url.rstrip("/").rsplit("/", 1)[0] or ""
+    try:
+        top_n = max(1, int(cfg.get("collectionGroupTopN") or 6))
+    except (TypeError, ValueError):
+        top_n = 6
     known = {str(g["operator"]) for g in view["groups"]}
     groups = []
     for g in view["groups"]:
@@ -775,14 +802,25 @@ def _write_collection_pages(root: Path, target: Path, report: dict, *,
     coll_dir.mkdir(parents=True, exist_ok=True)
     base_url = _site_base_url(root)
 
-    # 总页：全量分组 + 指向独立页的导航。
+    # 总页：每组 Top N + 组内独立页入口，避免一次铺全量卡片。
+    all_groups = []
+    for g in groups:
+        slug = str(g.get("slug") or "")
+        shown = list(g["items"][:top_n])
+        more_url = ""
+        if slug and g["count"] > len(shown):
+            more_url = f"{collection_base}/{slug}/" if collection_base else f"/{slug}/"
+        all_groups.append({"operator": g["operator"], "slug": slug,
+                           "count": g["count"], "items": shown,
+                           "moreUrl": more_url})
+
     all_slug = collection_url.strip("/").split("/")[-1] or "all"
     all_params = {
         "title": "全部条目合集",
         "layout": "collections",
         "url": collection_url,
-        "description": "按运营商分组列出全部已核对条目，资费以官方实时页面为准。",
-        "groups": groups,
+        "description": "按运营商分组列出每组精选条目，完整列表见运营商独立页；资费以官方实时页面为准。",
+        "groups": all_groups,
         "operatorNav": operator_nav,
         "currentSlug": "",
         "total": len(cards),

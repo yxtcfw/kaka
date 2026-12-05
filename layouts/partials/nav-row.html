@@ -1,0 +1,22 @@
+{{/* 地区页紧凑行：只用于「明确不办 / 仅部分城市可办」这类非主推出口。
+     不渲染图片、翻转结构与按钮组，仅保留可索引标题、关键参数、状态标签与一个出口链接。
+     入参：card / badgeText / badgeKind / variant。 */}}
+{{ $card := .card }}
+{{ $navId := $card.navId | default "" }}
+{{ $title := $card.title | default $navId }}
+{{ $sim := $card.sim | default dict }}
+{{ $hasPage := $card.hasPage }}
+{{ $outbound := $card.url | default "" }}
+{{ $detailURL := printf "/nav/%s/" $navId | relURL }}
+{{ $badgeText := .badgeText | default "" }}
+{{ $badgeKind := .badgeKind | default "" }}
+{{ $variant := .variant | default "" }}
+{{ $href := $detailURL }}{{ $rel := "" }}
+{{ if and (not $hasPage) $outbound }}{{ $href = $outbound }}{{ $rel = "sponsored nofollow noopener" }}{{ end }}
+<li class="nav-row{{ with $variant }} nav-row--{{ . }}{{ end }}">
+  <a class="nav-row__link" href="{{ $href }}"{{ with $rel }} rel="{{ . }}" target="_blank"{{ end }}>
+    <span class="nav-row__title">{{ $title }}</span>
+    {{ with $sim.headline }}<span class="nav-row__meta">{{ . }}</span>{{ end }}
+    {{ with $badgeText }}<span class="region-badge{{ with $badgeKind }} region-badge--{{ . }}{{ end }}">{{ . }}</span>{{ end }}
+  </a>
+</li>

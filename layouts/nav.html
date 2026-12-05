@@ -36,15 +36,6 @@
   <div class="article-body">
     <div class="prose">{{ .Content }}</div>
 
-    {{ with .Params.materialCopy }}
-    <section class="material-copy">
-      <h2>创作素材</h2>
-      <p>以下内容来自已核对字段与详情正文，可直接全选复制，粘到任意模型使用；不含办理链接。</p>
-      <textarea class="material-copy__text" readonly rows="18" aria-label="创作素材">{{ . }}</textarea>
-      <p><a class="btn" href="{{ "/prompts/" | relURL }}">查看创作提示词</a></p>
-    </section>
-    {{ end }}
-
     {{ if and (.Site.Params.modules.showRelatedNav | default true) .Params.relatedNav }}
     <section class="related-nav">
       <h2>{{ $.Site.Params.relatedNavTitle | default "相关条目" }}</h2>
@@ -72,6 +63,15 @@
       <p><a href="{{ . }}" rel="{{ $.Params.rel | default "sponsored nofollow noopener" }}" target="_blank">{{ $.Site.Params.outboundLabel | default "官方办理" }} ↗</a> · <a href="{{ "/faq/" | relURL }}">{{ $.Site.Params.faqLinkLabel | default "常见问题" }}</a></p>
       <p class="exit-note">{{ $.Site.Params.exitNote | default "页首与页尾为同一入口；第三方页面内容不由本站维护，使用前请核对实时信息。" }}</p>
     </div>
+    {{ end }}
+
+    {{ with .Params.materialCopy }}
+    <section class="material-copy">
+      <h2>创作素材</h2>
+      <p>以下内容来自已核对字段与详情正文，可直接全选复制，粘到任意模型使用；不含办理链接。</p>
+      <textarea class="material-copy__text" readonly rows="18" aria-label="创作素材">{{ . }}</textarea>
+      <p><a class="btn" href="{{ "/prompts/" | relURL }}">查看创作提示词</a></p>
+    </section>
     {{ end }}
   </div>
 

@@ -15,6 +15,11 @@
   <nav class="rank-nav" aria-label="榜单导航">
     {{ range .Params.rankNav }}<a href="{{ printf "/ranks/%s/" .slug | relURL }}"{{ if eq $.Params.rankSlug .slug }} aria-current="page"{{ end }}>{{ .title }}</a>{{ end }}
   </nav>
+  <div class="nav-grid">
+    {{ range .Params.items }}
+    {{ partial "simcard.html" (dict "card" .) }}
+    {{ end }}
+  </div>
   {{ with .Params.materialCopy }}
   <section class="material-copy">
     <h2>整榜创作素材</h2>
@@ -23,10 +28,5 @@
     <p><a class="btn" href="{{ "/prompts/" | relURL }}">查看创作提示词</a></p>
   </section>
   {{ end }}
-  <div class="nav-grid">
-    {{ range .Params.items }}
-    {{ partial "simcard.html" (dict "card" .) }}
-    {{ end }}
-  </div>
 </section>
 {{ end }}

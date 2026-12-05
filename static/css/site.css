@@ -339,6 +339,9 @@ main { max-width: var(--container); margin: 0 auto; padding: 2rem clamp(16px, 4v
 .nav-group-title { font-size: clamp(19px, 2.2vw, 23px); margin: 0; letter-spacing: -0.01em; }
 .nav-group-count { color: var(--muted); font-size: var(--font-size-sm); font-variant-numeric: tabular-nums; }
 .nav-group-note { color: var(--muted); font-size: var(--font-size-sm); margin: 0 0 var(--space-md); }
+.nav-group-more { margin: 10px 0 0; font-size: var(--font-size-sm); }
+.nav-group-more a { color: var(--accent); text-decoration: none; }
+.nav-group-more a:hover { text-decoration: underline; }
 .nav-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .rank-nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
 .rank-nav a { padding: 5px 10px; border: 1px solid var(--border); border-radius: 999px; color: var(--text-2); font-size: var(--font-size-xs); text-decoration: none; }
@@ -477,6 +480,17 @@ a.nav-card:hover .nav-card__title { color: var(--accent); }
 .nav-card--blocked { border-left: 3px solid var(--border-strong); opacity: 0.72; }
 .region-badge { display: inline-block; margin-top: 8px; padding: 2px 8px; border: 1px solid var(--border-strong); border-radius: 999px; color: var(--muted); font-size: var(--font-size-xs); }
 .checked-badge { position: absolute; top: 8px; right: 8px; z-index: 5; display: inline-block; padding: 2px 8px; border: 1px solid var(--border); border-radius: 999px; background: var(--bg); box-shadow: var(--shadow-sm); color: var(--text-2); font-size: var(--font-size-xs); font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* 地区页非主推出口用紧凑行：无图、无翻转、无按钮组，只留可索引文本与一个出口。 */
+.nav-row-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; }
+.nav-row { min-width: 0; }
+.nav-row__link { display: flex; align-items: baseline; gap: 8px; min-width: 0; padding: 7px 10px; border: 1px solid var(--border); border-radius: var(--radius); color: var(--text); text-decoration: none; font-size: var(--font-size-sm); }
+.nav-row__link:hover { border-color: var(--accent); color: var(--accent); }
+.nav-row__title { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nav-row__meta { flex: 0 0 auto; color: var(--muted); font-variant-numeric: tabular-nums; }
+.nav-row .region-badge { flex: 0 0 auto; margin-top: 0; padding: 1px 7px; }
+.nav-row--city .nav-row__link { border-left: 3px solid var(--warn); }
+.nav-row--blocked { opacity: 0.72; }
+.nav-row--blocked .nav-row__link { border-left: 3px solid var(--border-strong); }
 .region-note, .region-disclaimer { margin: 16px 0 0; color: var(--muted); font-size: var(--font-size-sm); line-height: 1.65; }
 .empty-note { color: var(--muted); font-size: var(--font-size-md); }
 
@@ -503,6 +517,7 @@ a.nav-card:hover .nav-card__title { color: var(--accent); }
   .post-row .post-day { font-size: var(--font-size-lg); }
   .post-row .post-ym { margin-top: 0; }
   .nav-grid { grid-template-columns: 1fr; }
+  .nav-row-list { grid-template-columns: 1fr; }
   .ledger-row { grid-template-columns: 1fr; gap: 4px; }
   .nav-card__title { -webkit-line-clamp: 3; }
   .nav-card__media { display: none; }

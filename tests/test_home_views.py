@@ -129,6 +129,25 @@ class HomeViewsTests(unittest.TestCase):
         self.assertEqual(report["generatedOperatorPages"], 5)
         self.assertIn("/collections/all/", jsonld)
 
+    def test_all_page_limits_groups_to_top_n_and_keeps_full_operator_pages(self):
+        tmp, root = make_root(dict(HOME_CFG, collectionGroupTopN=1))
+        self.addCleanup(tmp.cleanup)
+        cards = [card("m-1", "移动"), card("m-2", "移动"),
+                 card("u-1", "联通"), card("u-2", "联通")]
+        self._write_collections(root, cards)
+        all_doc = json.loads((root / "content" / "collections" / "all.md").read_text(encoding="utf-8"))
+        mobile = next(g for g in all_doc["groups"] if g["operator"] == "移动")
+        self.assertEqual(mobile["count"], 2)
+        self.assertEqual([c["navId"] for c in mobile["items"]], ["m-1"])
+        self.assertEqual(mobile["moreUrl"], "/collections/mobile/")
+        # 未超出 Top N 的分组不给多余入口
+        broadcast = next(g for g in all_doc["groups"] if g["operator"] == "广电")
+        self.assertEqual(broadcast["moreUrl"], "")
+        # 独立页仍是全量，可被索引
+        mobile_page = json.loads((root / "content" / "collections" / "mobile.md").read_text(encoding="utf-8"))
+        self.assertEqual([c["navId"] for c in mobile_page["groups"][0]["items"]],
+                         ["m-1", "m-2"])
+
     def test_operator_pages_one_slug_one_page(self):
         tmp, root = make_root()
         self.addCleanup(tmp.cleanup)

@@ -38,24 +38,32 @@
 
   {{ with .Params.regionCityLimited }}
   <div class="section-head region-city-head"><h2 class="section-title">仅部分城市可办</h2></div>
-  <p class="section-note">{{ $.Site.Params.regionCityNote | default "以下套餐依据官方详情只覆盖部分城市，具体范围见卡片标注。" }}</p>
-  <div class="nav-grid">
+  <p class="section-note">{{ $.Site.Params.regionCityNote | default "以下套餐依据官方详情只覆盖部分城市，具体范围见行内标注。" }}</p>
+  <ul class="nav-row-list">
     {{ range $entry := . }}{{ with $cardIndex.Get $entry.navId }}
-    {{ $card := . }}
-    {{ partial "simcard.html" (dict "card" $card "variant" "city" "badgeText" $entry.scopeText "badgeKind" "city" "hideBlock" "yes") }}
+    {{ partial "nav-row.html" (dict "card" . "badgeText" $entry.scopeText "badgeKind" "city" "variant" "city") }}
     {{ end }}{{ end }}
-  </div>
+  </ul>
   {{ end }}
 
   {{ with .Params.regionBlocked }}
   <div class="section-head region-blocked-head"><h2 class="section-title">明确不办</h2></div>
-  <div class="nav-grid">
+  <ul class="nav-row-list">
     {{ range $navId := . }}{{ with $cardIndex.Get $navId }}
-    {{ partial "simcard.html" (dict "card" . "variant" "blocked" "badgeText" "本地区不办" "badgeKind" "blocked" "hideBlock" "yes") }}
+    {{ partial "nav-row.html" (dict "card" . "badgeText" "本地区不办" "badgeKind" "blocked" "variant" "blocked") }}
     {{ end }}{{ end }}
-  </div>
+  </ul>
   {{ end }}
 
   <p class="region-disclaimer">{{ .Params.regionNote }}</p>
+
+  {{ with .Params.materialCopy }}
+  <section class="material-copy">
+    <h2>本地区创作素材</h2>
+    <p>以下内容仅来自本地区全省可办理套餐的已核对字段，可直接全选复制，粘到任意模型使用；不含办理链接。</p>
+    <textarea class="material-copy__text" readonly rows="16" aria-label="本地区创作素材">{{ . }}</textarea>
+    <p><a class="btn" href="{{ "/prompts/" | relURL }}">查看创作提示词</a></p>
+  </section>
+  {{ end }}
 </section>
 {{ end }}

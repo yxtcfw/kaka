@@ -22,6 +22,7 @@
   </nav>
   <p class="nav-ledger">共 {{ .Params.total }} 个条目 · 按运营商分组 · 参数以官方实时页面为准</p>
   {{ partial "list-meta.html" (dict "site" $.Site) }}
+  {{ $isAll := not .Params.currentSlug }}
   {{ range .Params.groups }}
   <div class="nav-group" id="group-{{ .slug }}">
     <div class="nav-group-head">
@@ -31,6 +32,9 @@
     <div class="nav-grid">
       {{ range .items }}{{ partial "simcard.html" (dict "card" .) }}{{ end }}
     </div>
+    {{ if $isAll }}{{ with .moreUrl }}
+    <p class="nav-group-more"><a href="{{ . | relURL }}">查看该运营商全部入口 →</a></p>
+    {{ end }}{{ end }}
   </div>
   {{ end }}
 </section>

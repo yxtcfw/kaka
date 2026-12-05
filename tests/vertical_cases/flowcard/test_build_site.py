@@ -7,6 +7,7 @@ import tempfile
 import tomllib
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 REPO = Path(__file__).resolve().parents[3]
 SCRIPTS = REPO / "scripts"
@@ -531,6 +532,17 @@ class FrontendTests(unittest.TestCase):
         self.assertNotIn("where $navItems \"category\"", tpl)
         self.assertNotIn(".Site.Data.tree.nodes", tpl)
 
+    def test_collection_all_page_has_top_n_more_link(self):
+        tpl = (REPO / "layouts" / "collections.html").read_text(encoding="utf-8")
+        css = (REPO / "static" / "css" / "site.css").read_text(encoding="utf-8")
+        self.assertIn('$isAll := not .Params.currentSlug', tpl)
+        self.assertIn('{{ with .moreUrl }}', tpl)
+        self.assertIn('查看该运营商全部入口', tpl)
+        self.assertIn('partial "simcard.html"', tpl)  # 独立页仍用完整卡
+        self.assertIn('.nav-group-more', css)
+        cfg = json.loads((REPO / "config" / "home.json").read_text(encoding="utf-8"))
+        self.assertTrue(1 <= int(cfg.get("collectionGroupTopN") or 0) <= 20)
+
     def test_css_has_navcard_tag_variants_and_no_host(self):
         css = (REPO / "static" / "css" / "site.css").read_text(encoding="utf-8")
         for token in (".nav-card__tags", ".tag--topic", ".tag--spec",
@@ -956,6 +968,22 @@ class SeoTests(unittest.TestCase):
         self.assertIn("classified", report["regionSummary"])
         self.assertIn("disclaimer", report["regionSummary"])
 
+    def test_nav_cards_runtime_drops_build_only_fields_and_uses_compact_json(self):
+        root = make_root(with_nav=True)
+        report = {}
+        build_site._write_generated(root, report)
+        raw = (root / "data" / "nav-cards-runtime.json").read_text(encoding="utf-8")
+        doc = json.loads(raw)
+        self.assertEqual(doc["schema"], "nav-cards-runtime/v1")
+        for card in doc["items"]:
+            self.assertNotIn("tags", card)
+            self.assertIn("navId", card)
+            self.assertIn("operator", card)  # list.html 分组依赖
+            self.assertIn("sim", card)
+            self.assertIn("keyFacts", card)  # 构建门禁仍依赖
+        self.assertNotIn("\n  ", raw)  # 紧凑序列化，不落缩进空白
+        self.assertTrue(raw.endswith("\n"))
+
     def test_nav_cards_runtime_carries_official_key_facts(self):
         root = make_root(with_nav=True)
         (root / "data" / "nav-details.json").write_text(json.dumps({
@@ -1183,6 +1211,63 @@ class SeoTests(unittest.TestCase):
         self.assertIn('region-badge--', shared)
         cfg = (REPO / "hugo.toml").read_text(encoding="utf-8")
         self.assertIn('regionCityNote', cfg)
+
+    def test_region_material_uses_available_only(self):
+        root = make_root(with_nav=True)
+        view = {"provinces": [
+            {"slug": "sichuan", "name": "四川省", "short": "四川",
+             "available": ["api-1", {"navId": "api-2"}],
+             "cityLimited": [{"navId": "api-3", "scopeText": "仅成都可办"}],
+             "blocked": ["api-4"],
+             "availableCount": 2, "cityLimitedCount": 1, "blockedCount": 1},
+        ], "summary": {"disclaimer": "以官方实时审核为准。"}}
+        captured = {}
+
+        def fake_scene(_root, nav_ids, **kwargs):
+            captured["ids"] = list(nav_ids)
+            captured["title"] = kwargs.get("title")
+            return {"copyText": "测试素材"}
+
+        with patch.object(build_site._vertical_flowcard, "build_scene_for_nav_ids", fake_scene):
+            report = {}
+            build_site._write_region_pages(
+                root, root / "content" / "generated", report, view=view)
+        self.assertEqual(captured["ids"], ["api-1", "api-2"])  # 仅全省可办
+        self.assertIn("四川", captured["title"])
+        self.assertEqual(report["regionMaterialCount"], 1)
+        page = (root / "content" / "generated" / "regions" / "sichuan.md").read_text(encoding="utf-8")
+        self.assertIn("materialCopy:", page)
+        self.assertIn("测试素材", page)
+
+    def test_material_copy_sits_at_content_bottom(self):
+        nav = (REPO / "layouts" / "nav.html").read_text(encoding="utf-8")
+        rank = (REPO / "layouts" / "rank.html").read_text(encoding="utf-8")
+        region = (REPO / "layouts" / "region.html").read_text(encoding="utf-8")
+        self.assertLess(nav.index('<div class="exit">'), nav.index('class="material-copy"'))
+        self.assertLess(nav.index('class="material-copy"'), nav.index('<aside class="toc"'))
+        self.assertLess(rank.index('class="nav-grid"'), rank.index('class="material-copy"'))
+        self.assertLess(region.index('region-disclaimer'), region.index('class="material-copy"'))
+
+    def test_region_secondary_zones_use_compact_rows(self):
+        tpl = (REPO / "layouts" / "region.html").read_text(encoding="utf-8")
+        row = (REPO / "layouts" / "partials" / "nav-row.html").read_text(encoding="utf-8")
+        css = (REPO / "static" / "css" / "site.css").read_text(encoding="utf-8")
+        # 仅部分城市 / 明确不办改为紧凑行；全省可办仍用完整卡
+        self.assertEqual(tpl.count('partial "nav-row.html"'), 2)
+        self.assertEqual(tpl.count('class="nav-row-list"'), 2)
+        self.assertIn('partial "simcard.html"', tpl)
+        self.assertIn('"badgeText" $entry.scopeText "badgeKind" "city"', tpl)
+        self.assertIn('"badgeText" "本地区不办" "badgeKind" "blocked"', tpl)
+        # 紧凑行只留可索引标题、关键参数、状态与一个出口
+        for token in ("nav-row__link", "nav-row__title", "region-badge",
+                      "sponsored nofollow noopener"):
+            self.assertIn(token, row)
+        for token in ("flip-card", "<img", "官方办理", "查看详情", "sim-card__actions"):
+            self.assertNotIn(token, row)
+        # 样式与移动端断点
+        self.assertIn(".nav-row-list {", css)
+        self.assertIn(".nav-row__link {", css)
+        self.assertIn(".nav-row-list { grid-template-columns: 1fr; }", css)
 
     def test_region_picker_removed_and_static_region_block_kept(self):
         base = (REPO / "layouts" / "baseof.html").read_text(encoding="utf-8")
