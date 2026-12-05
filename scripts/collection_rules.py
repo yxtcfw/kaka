@@ -21,6 +21,7 @@ SCRIPTS = Path(__file__).resolve().parent
 if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
+from make_material_pack import build_scene_for_nav_ids  # noqa: E402
 from tree.store import load_json  # noqa: E402
 
 CONFIG_REL = "config/collections.json"
@@ -259,6 +260,9 @@ def write_pages(root: Any, target: Path, report: dict, views: dict,
             continue
         rank_note = str(spec.get("note") or "")
         rank_title = str(spec.get("title") or slug)
+        nav_ids = [str(x.get("navId") or "") for x in items if isinstance(x, dict) and x.get("navId")]
+        material_scene = build_scene_for_nav_ids(
+            root, nav_ids, scope="compare", title=f"整榜创作素材：{rank_title}")
         params = {
             "title": rank_title,
             "layout": str(spec.get("layout") or "rank"),
@@ -268,6 +272,7 @@ def write_pages(root: Any, target: Path, report: dict, views: dict,
             "items": items,
             "rankNav": rank_nav,
             "rankSlug": slug,
+            "materialCopy": material_scene["copyText"],
         }
         fm = front_matter_fn(params) if front_matter_fn else (
             "---\n" + "\n".join(f"{k}: {json.dumps(v, ensure_ascii=False)}"

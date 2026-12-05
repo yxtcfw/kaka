@@ -165,6 +165,17 @@ class TestMockModel(unittest.TestCase):
         self.assertIn("newNodes", default_bundle())
         self.assertIn("note", default_bundle())
 
+    def test_article_schema_returns_article_fields(self):
+        schema = {"properties": {"title": {}, "body": {}, "cardDesc": {}}}
+        data, meta = MockModel().complete([], schema=schema)
+        self.assertTrue({"title", "body", "cardDesc"} <= set(data))
+        self.assertNotIn("newNodes", data)
+        self.assertGreaterEqual(len(str(data["body"])), 500)
+        self.assertLessEqual(len(str(data["cardDesc"])), 60)
+        for key in FORBIDDEN_FIELDS:
+            self.assertNotIn(key, data)
+        self.assertTrue(meta["mock"])
+
     def test_custom_data_drops_forbidden(self):
         payload = dict(default_bundle())
         payload["id"] = "nope"

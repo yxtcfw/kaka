@@ -73,6 +73,8 @@ def build_article_prompt(ctx: dict, cfg: dict, review_notes: str = "") -> list[d
         "navIds": json.dumps(ctx.get("navIds") or [], ensure_ascii=False),
         "style": str(cfg.get("style") or DEFAULT_ARTICLE_CONFIG["style"]),
         "reviewNotes": str(review_notes or "无"),
+        "reviewType": str(ctx.get("reviewType") or "无"),
+        "reviewStructure": str(ctx.get("reviewStructure") or "无"),
         # 证据口径：nav-backed=有正文事实层；general=无正文通道，禁数字/具体承诺。
         "evidencePolicy": str(ctx.get("evidencePolicy") or
                               "只依据给定材料创作，不得编造材料里没有的数字、日期、来源或具体承诺。"),
@@ -81,7 +83,8 @@ def build_article_prompt(ctx: dict, cfg: dict, review_notes: str = "") -> list[d
     def fill(text: str) -> str:
         return re.sub(
             r"\{(treeContext|brief|facts|navDigest|manualDigest|manualRefIds|allowedNumbers|"
-            r"factIds|bannedWords|fewshot|title|cardDesc|navIds|style|reviewNotes|evidencePolicy)\}",
+            r"factIds|bannedWords|fewshot|title|cardDesc|navIds|style|reviewNotes|"
+            r"reviewType|reviewStructure|evidencePolicy)\}",
             lambda m: values.get(m.group(1), m.group(0)), str(text),
         )
 

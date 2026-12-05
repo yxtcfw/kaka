@@ -1,14 +1,14 @@
 {
   "schema": "question-tree/v1",
-  "version": 1,
+  "version": 2,
   "theme": "flow-card",
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-05",
   "concepts": [
     {
       "id": "q-claim-risk",
       "type": "QuestionConcept",
-      "prefLabel": "低价与无限流量宣传是否可信、有哪些套路",
-      "definition": "用户对低价、无限流量、长期永久等宣传的真实性产生怀疑，需要识别套路与风险的问题类。",
+      "prefLabel": "低价与大流量宣传的避坑核对",
+      "definition": "按首充、合约期、定向流量、禁发地区、年龄限制等维度横切，点名哪些办理条件容易被忽略，并给出办理前的核对动作。",
       "intent": "risk",
       "keywords": [
         "低月租流量卡的套路",
@@ -38,19 +38,21 @@
         "低价流量卡骗局"
       ],
       "slug": "topic:claim-risk",
-      "scopeNote": "只处理可信度判断与风险识别，具体资费数字必须由 nav 详情页事实层提供。",
+      "scopeNote": "每个坑点必须由具体卡片字段支撑；只提示核对动作，不写无来源的传闻或泛化套路。",
       "altLabel": [
         "是不是真的",
         "低价卡套路",
         "靠谱吗"
       ],
-      "origin": "auto-reviewed"
+      "origin": "manual-reviewed",
+      "reviewType": "review-pitfall",
+      "reviewTypeLabel": "避坑清单"
     },
     {
       "id": "q-entry-location",
       "type": "QuestionConcept",
-      "prefLabel": "办理入口在哪里、怎么判断正规",
-      "definition": "用户需要找到可信办理入口，或判断某个渠道、官网、平台是否正规的问题类。",
+      "prefLabel": "办理渠道横评与正规性核对",
+      "definition": "围绕一组流量卡做横向比较：把月租、通用流量、首充、合约期、禁发地区等关键差异并排列出，说明各自的适用条件。",
       "intent": "location",
       "keywords": [
         "流量卡办理官网",
@@ -85,19 +87,21 @@
         "移动大流量卡办理入口2026"
       ],
       "slug": "topic:entry",
-      "scopeNote": "只覆盖入口识别与正规性判断，不展开具体资费数字、套餐参数与使用故障。",
+      "scopeNote": "只比较同页已列出的卡；缺字段的条目不参与排名结论，不虚构未核对的参数。",
       "altLabel": [
         "哪里办理正规",
         "办理入口在哪",
         "正规办理渠道"
       ],
-      "origin": "auto-reviewed"
+      "origin": "manual-reviewed",
+      "reviewType": "review-compare",
+      "reviewTypeLabel": "多卡横评"
     },
     {
       "id": "q-eligibility",
       "type": "QuestionConcept",
-      "prefLabel": "办理条件、年龄与所需材料是什么",
-      "definition": "用户需要确认自己是否满足办理资格、年龄限制或需要准备哪些材料的问题类。",
+      "prefLabel": "办理资格与年龄限制的避坑核对",
+      "definition": "按首充、合约期、定向流量、禁发地区、年龄限制等维度横切，点名哪些办理条件容易被忽略，并给出办理前的核对动作。",
       "intent": "eligibility",
       "keywords": [
         "29元流量卡办理要求",
@@ -124,19 +128,21 @@
         "电信老用户能改19元大流量卡吗"
       ],
       "slug": "topic:eligibility",
-      "scopeNote": "只覆盖资格与材料，不展开办理流程和入口位置。",
+      "scopeNote": "每个坑点必须由具体卡片字段支撑；只提示核对动作，不写无来源的传闻或泛化套路。",
       "altLabel": [
         "办理要求",
         "需要身份证吗",
         "年龄限制"
       ],
-      "origin": "auto-reviewed"
+      "origin": "manual-reviewed",
+      "reviewType": "review-pitfall",
+      "reviewTypeLabel": "避坑清单"
     },
     {
       "id": "q-apply-procedure",
       "type": "QuestionConcept",
-      "prefLabel": "办理流程、申请步骤与审核怎么办",
-      "definition": "用户已经决定办理，需要知道具体步骤、审核要求和预计时间的问题类。",
+      "prefLabel": "办理流程与审核环节的避坑核对",
+      "definition": "按首充、合约期、定向流量、禁发地区、年龄限制等维度横切，点名哪些办理条件容易被忽略，并给出办理前的核对动作。",
       "intent": "procedure",
       "keywords": [
         "流量卡怎么办理",
@@ -171,19 +177,21 @@
         "低价流量卡办理流程"
       ],
       "slug": "topic:apply-procedure",
-      "scopeNote": "只覆盖流程与审核，不包含入口推荐与资费核对。",
+      "scopeNote": "每个坑点必须由具体卡片字段支撑；只提示核对动作，不写无来源的传闻或泛化套路。",
       "altLabel": [
         "怎么办理",
         "办理流程",
         "审核不通过怎么办"
       ],
-      "origin": "auto-reviewed"
+      "origin": "manual-reviewed",
+      "reviewType": "review-pitfall",
+      "reviewTypeLabel": "避坑清单"
     },
     {
       "id": "q-plan-selection",
       "type": "QuestionConcept",
-      "prefLabel": "同需求下怎么选运营商、哪款套餐更划算",
-      "definition": "用户已明确自身需求，需要在运营商、套餐或产品之间做选择的问题类。",
+      "prefLabel": "单品测评：这张卡值不值得办",
+      "definition": "针对某一张流量卡做参数测评：月租、通用流量、通话、首充、合约与办理地区逐项核对，给出适用与不适用的人群判断。",
       "intent": "selection",
       "keywords": [
         "流量卡选哪家的比较好",
@@ -218,19 +226,21 @@
         "哪家运营商的流量卡最划算"
       ],
       "slug": "topic:operators",
-      "scopeNote": "只做选择框架与比较维度，不替代具体资费事实与办理入口结论。",
+      "scopeNote": "只写有 nav 详情或 key-facts 支撑的具体卡；每个数字必须能溯源，不作跨卡泛化推荐。",
       "altLabel": [
         "哪个最划算",
         "怎么选流量卡",
         "哪家运营商好"
       ],
-      "origin": "auto-reviewed"
+      "origin": "manual-reviewed",
+      "reviewType": "review-single",
+      "reviewTypeLabel": "单品测评"
     },
     {
       "id": "q-plan-validity",
       "type": "QuestionConcept",
-      "prefLabel": "套餐是否长期有效、能否保留原号码",
-      "definition": "用户关心套餐有效期、是否永久长期、能否不换号不换卡的问题类。",
+      "prefLabel": "单品测评：套餐期限与号码保留条件",
+      "definition": "针对某一张流量卡做参数测评：月租、通用流量、通话、首充、合约与办理地区逐项核对，给出适用与不适用的人群判断。",
       "intent": "validity",
       "keywords": [
         "联通29元无限流量套餐卡永久",
@@ -249,19 +259,21 @@
         "电信月租19元永久无限流量卡"
       ],
       "slug": "topic:plan-validity",
-      "scopeNote": "只覆盖期限与号码保留，不评估套餐价格或流量额度。",
+      "scopeNote": "只写有 nav 详情或 key-facts 支撑的具体卡；每个数字必须能溯源，不作跨卡泛化推荐。",
       "altLabel": [
         "永久套餐",
         "不换号",
         "长期有效"
       ],
-      "origin": "auto-reviewed"
+      "origin": "manual-reviewed",
+      "reviewType": "review-single",
+      "reviewTypeLabel": "单品测评"
     },
     {
       "id": "q-cost-pricing",
       "type": "QuestionConcept",
-      "prefLabel": "月租、资费与办理费用怎么核对",
-      "definition": "用户需要核对月租、资费、收费项目和办理费用如何计算的问题类。",
+      "prefLabel": "多卡横评：月租与实际成本对比",
+      "definition": "围绕一组流量卡做横向比较：把月租、通用流量、首充、合约期、禁发地区等关键差异并排列出，说明各自的适用条件。",
       "intent": "cost",
       "keywords": [
         "流量卡办理19元月租",
@@ -296,19 +308,21 @@
         "电信低月租大流量卡"
       ],
       "slug": "topic:pricing",
-      "scopeNote": "只定义核对方法，所有具体价格与数字必须来自 nav 详情页事实层，不在问题层断言。",
+      "scopeNote": "只比较同页已列出的卡；缺字段的条目不参与排名结论，不虚构未核对的参数。",
       "altLabel": [
         "月租多少",
         "资费一览表",
         "办理要钱吗"
       ],
-      "origin": "auto-reviewed"
+      "origin": "manual-reviewed",
+      "reviewType": "review-compare",
+      "reviewTypeLabel": "多卡横评"
     },
     {
       "id": "q-usage-troubleshoot",
       "type": "QuestionConcept",
-      "prefLabel": "流量不够用、注销或使用异常怎么处理",
-      "definition": "用户拿到卡之后遇到流量不足、无法正常使用、注销或账单异常等实际问题的问题类。",
+      "prefLabel": "使用异常与注销环节的避坑核对",
+      "definition": "按首充、合约期、定向流量、禁发地区、年龄限制等维度横切，点名哪些办理条件容易被忽略，并给出办理前的核对动作。",
       "intent": "troubleshoot",
       "keywords": [
         "流量卡怎么用在手机上",
@@ -322,19 +336,21 @@
         "电信流量卡怎么装到电脑上使用"
       ],
       "slug": "topic:usage-troubleshoot",
-      "scopeNote": "只覆盖售后与使用异常，不判断渠道正规性与资费高低。",
+      "scopeNote": "每个坑点必须由具体卡片字段支撑；只提示核对动作，不写无来源的传闻或泛化套路。",
       "altLabel": [
         "流量不够用怎么办",
         "怎么注销",
         "通用流量与实际流量不一致"
       ],
-      "origin": "auto-reviewed"
+      "origin": "manual-reviewed",
+      "reviewType": "review-pitfall",
+      "reviewTypeLabel": "避坑清单"
     },
     {
       "id": "q-spec-params",
       "type": "QuestionConcept",
-      "prefLabel": "流量额度、套餐参数与全国通用范围是什么",
-      "definition": "用户需要理解流量额度、套餐介绍、全国通用和无限流量等参数含义的问题类。",
+      "prefLabel": "单品测评：流量额度与通用范围核对",
+      "definition": "针对某一张流量卡做参数测评：月租、通用流量、通话、首充、合约与办理地区逐项核对，给出适用与不适用的人群判断。",
       "intent": "specification",
       "keywords": [
         "移动流量卡19元360g官方办理",
@@ -369,13 +385,15 @@
         "移动流量卡全国无限流量19元"
       ],
       "slug": "topic:spec-params",
-      "scopeNote": "只解释参数口径与阅读方法，不虚构具体克数或覆盖范围。",
+      "scopeNote": "只写有 nav 详情或 key-facts 支撑的具体卡；每个数字必须能溯源，不作跨卡泛化推荐。",
       "altLabel": [
         "多少流量",
         "套餐介绍",
         "全国通用"
       ],
-      "origin": "auto-reviewed"
+      "origin": "manual-reviewed",
+      "reviewType": "review-single",
+      "reviewTypeLabel": "单品测评"
     }
   ]
 }

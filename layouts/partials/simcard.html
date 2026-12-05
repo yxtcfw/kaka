@@ -46,10 +46,11 @@
   <div class="nav-card__bar">
     <h3 class="nav-card__title">{{ if $hasPage }}<a href="{{ $detailURL }}">{{ $title }}</a>{{ else if $outbound }}<a href="{{ $outbound }}" rel="sponsored nofollow noopener" target="_blank">{{ $title }}</a>{{ else }}{{ $title }}{{ end }}</h3>
     {{ with $badgeText }}<span class="region-badge{{ with $badgeKind }} region-badge--{{ . }}{{ end }}">{{ . }}</span>{{ end }}
+    {{ with $card.checkedDate }}<span class="checked-badge" title="核对日期 {{ . }}">核对 {{ substr . 5 5 }}</span>{{ end }}
     <div class="sim-card__actions">
       {{ with $sim.price }}<span class="sim-card__price">{{ . }}<small>/月</small></span>{{ end }}
       {{ if $hasPage }}<a class="sim-btn sim-btn--ghost" href="{{ $detailURL }}">查看详情</a>{{ end }}
-      {{ if $outbound }}<a class="sim-btn sim-btn--primary" href="{{ $outbound }}" rel="sponsored nofollow noopener" target="_blank">立即办理<span aria-hidden="true"> ↗</span></a>{{ end }}
+      {{ if $outbound }}<a class="sim-btn sim-btn--primary" href="{{ $outbound }}" rel="sponsored nofollow noopener" target="_blank">官方办理<span aria-hidden="true"> ↗</span></a>{{ end }}
     </div>
   </div>
 </article>
@@ -66,10 +67,11 @@
   <div class="nav-card__bar">
     <h3 class="nav-card__title">{{ if $hasPage }}<a href="{{ $detailURL }}">{{ $title }}</a>{{ else if $outbound }}<a href="{{ $outbound }}" rel="sponsored nofollow noopener" target="_blank">{{ $title }}</a>{{ else }}{{ $title }}{{ end }}</h3>
     {{ with $badgeText }}<span class="region-badge{{ with $badgeKind }} region-badge--{{ . }}{{ end }}">{{ . }}</span>{{ end }}
+    {{ with $card.checkedDate }}<span class="checked-badge" title="核对日期 {{ . }}">核对 {{ substr . 5 5 }}</span>{{ end }}
     <div class="sim-card__actions">
       {{ with $sim.price }}<span class="sim-card__price">{{ . }}<small>/月</small></span>{{ end }}
       {{ if $hasPage }}<a class="sim-btn sim-btn--ghost" href="{{ $detailURL }}">查看详情</a>{{ end }}
-      {{ if $outbound }}<a class="sim-btn sim-btn--primary" href="{{ $outbound }}" rel="sponsored nofollow noopener" target="_blank">立即办理<span aria-hidden="true"> ↗</span></a>{{ end }}
+      {{ if $outbound }}<a class="sim-btn sim-btn--primary" href="{{ $outbound }}" rel="sponsored nofollow noopener" target="_blank">官方办理<span aria-hidden="true"> ↗</span></a>{{ end }}
     </div>
   </div>
 </article>

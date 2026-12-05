@@ -29,6 +29,24 @@ from .writer import compose_bundle, load_article_config
 
 STAGE = "write-articles"
 
+# 测评避坑三类写作结构：由树节点的 reviewType 选取，注入 prompt 的 {reviewStructure} 槽位。
+# 骨架默认只给结构骨架，不含任何主题词或数字；事实仍只来自 nav 详情与 key-facts。
+REVIEW_STRUCTURES = {
+    "review-single": (
+        "单品测评：先写清这张卡核对到的月租、通用流量、通话与首充/合约/地区条件；"
+        "再写它适合什么人、不适合什么人；最后给出办理前还需自己核对的字段。"
+    ),
+    "review-compare": (
+        "多卡横评：先说明这一组卡的共同前提；再用已核对字段逐项对比月租、通用流量、"
+        "首充、合约期与禁发地区；最后按使用需求分别指出哪张更合适，缺字段处不下结论。"
+    ),
+    "review-pitfall": (
+        "避坑清单：按首充、合约期、定向流量、禁发地区、年龄限制等维度逐条展开；"
+        "每条先写材料里实际写了什么，再写容易被忽略的点，最后给出办理前的核对动作；"
+        "只写有卡片字段支撑的坑，不写传闻。"
+    ),
+}
+
 DEFAULT_RULES = {
     "schema": "article-rules/v1",
     "protectedOrigins": ["manual"],
@@ -276,6 +294,7 @@ def run_write_articles(
     tree_doc = tree_doc if tree_doc is not None else load_json(base / "data" / "tree.json", {})
     nav_doc = nav_doc if nav_doc is not None else load_json(base / "data" / "navlinks.json", {})
     details_doc = details_doc if details_doc is not None else load_json(base / "data" / "nav-details.json", {})
+    key_doc = load_json(base / "data" / "clean" / "key-facts.json", {})
     articles_doc = articles_doc if articles_doc is not None else load_json(base / "data" / "articles.json", {})
     briefs_doc = briefs_doc if briefs_doc is not None else load_json(base / "data" / "briefs.json", {})
     model_config = model_config if model_config is not None else load_json(base / "config" / "model.config.json", {})
@@ -359,7 +378,7 @@ def run_write_articles(
         limit = min(len(nodes), 5)
     nodes = nodes[:int(limit)]
 
-    fact_sheet = build_fact_sheet(details_doc, nav_doc, fact_cfg)
+    fact_sheet = build_fact_sheet(details_doc, nav_doc, fact_cfg, key_doc)
     brief_map = dict((briefs_doc or {}).get("briefs") or {})
     overrides = brief_cfg.get("overrides") or {}
     existing_titles = [str(a.get("title") or "") for a in articles]
@@ -467,7 +486,8 @@ def run_write_articles(
                 citations, exclude=(quality_cfg.get("excludedNumberWords") or []))
             facts = structured_facts + numeric_facts
             allowed_numbers = list(dict.fromkeys(
-                str(f.get("value") or "") for f in numeric_facts))[:40]
+                [str(f.get("value") or "") for f in structured_facts] +
+                [str(f.get("value") or "") for f in numeric_facts]))[:40]
         else:
             structured_facts, numeric_facts, allowed_numbers = [], [], []
         if has_manual:
@@ -504,6 +524,9 @@ def run_write_articles(
         nav_digest = "\n\n".join(
             f"# {p.get('title') or ''}\n{p.get('body') or ''}\n{p.get('intro') or ''}"
             for p in citations)[:digest_chars]
+        # 测评避坑三类槽位：按节点的 reviewType 注入写作结构；无该字段时提示词回退通用结构。
+        review_type = str(node.get("reviewType") or "")
+        review_structure = str(REVIEW_STRUCTURES.get(review_type) or "")
         # 命题卡仅送软背景：reader_situation / core_question 等；must_cover 等强制项不下发。
         brief_soft = {k: v for k, v in (brief.items() if isinstance(brief, dict) else [])
                       if k not in ("must_cover", "must_avoid")}
@@ -514,6 +537,8 @@ def run_write_articles(
             "cardDesc": str((pack.get("comparisons") or [{}])[0].get("title") or label or "相关入口")[:60],
             "navIds": sorted(nav_ids),
             "treeContext": _tree_context(node, node_by_id, tree_doc),
+            "reviewType": review_type,
+            "reviewStructure": review_structure,
             "links": [{"href": cite.get("outbound") or cite.get("url") or "",
                        "rel": "sponsored nofollow noopener", "kind": "outbound"}]
                      if (not is_general and cite and (cite.get("outbound") or cite.get("url"))) else [],
@@ -600,6 +625,8 @@ def run_write_articles(
     report.update({
         "factCount": len(fact_sheet.get("facts") or []),
         "factLayer": fact_sheet.get("factLayer"),
+        "factSources": fact_sheet.get("factSources") or [],
+        "keyFactCount": int(fact_sheet.get("keyFactCount") or 0),
         "articleCount": len(merged),
         "deduped": len(articles) + len(report["generated"]) - len(merged),
         "newOnly": new_only,

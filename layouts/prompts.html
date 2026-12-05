@@ -1,0 +1,63 @@
+{{ define "main" }}
+<nav class="crumb" aria-label="面包屑">
+  <a href="{{ "/" | relURL }}">{{ .Site.Params.nav.home | default "首页" }}</a>
+  <span class="sep" aria-hidden="true">/</span>
+  <span aria-current="page">{{ .Title }}</span>
+</nav>
+<section class="prompts-page">
+  <header class="article-header">
+    <h1 class="article-title">{{ .Title }}</h1>
+    <p class="section-note">复制下面对应场景的提示词，把详情页或榜单页的「创作素材」一起粘给任意模型。页面不使用脚本，全选文本框即可复制。</p>
+  </header>
+
+  <details class="prompt-card" open>
+    <summary>单品测评提示词</summary>
+    <textarea class="material-copy__text" readonly rows="12">你是流量卡测评写作者。只依据我提供的创作素材写作，不使用素材外的任何数字、卡名、办理链接或承诺。
+结构：适用前提 → 参数核对 → 哪些人适合/不适合 → 办理前还需自己核对的字段 → 明确结论。
+每条判断都要落到具体字段；素材未提供的信息写「材料未提供」，不得推测。
+不要写口号式开头和空泛总结；不要出现元叙述、免责声明堆叠或平台引导语。</textarea>
+  </details>
+
+  <details class="prompt-card">
+    <summary>多卡横评提示词</summary>
+    <textarea class="material-copy__text" readonly rows="12">你是流量卡横评写作者。只比较素材中列出的卡片，不引入素材外的卡片或参数。
+结构：先给排序口径 → 逐项对比月租、通用流量、通话、首充、合约、地区限制 → 按人群给选择建议 → 列出仍需人工核对的字段。
+缺字段的卡片不参与该项排名；结论要说明「适合什么条件的人」，不要给绝对化推荐。</textarea>
+  </details>
+
+  <details class="prompt-card">
+    <summary>避坑清单提示词</summary>
+    <textarea class="material-copy__text" readonly rows="12">你是流量卡避坑清单写作者。只依据素材中的首充、合约、定向流量、年龄、地区限制等字段列出坑点。
+结构：按坑点分节，每节先写字段原文，再写容易被忽略的地方，最后写办理前核对动作。
+只提示核对动作，不写传闻、不写无法溯源的套路；素材未提供就写「材料未提供」。</textarea>
+  </details>
+
+  <details class="prompt-card">
+    <summary>小红书适配提示词</summary>
+    <textarea class="material-copy__text" readonly rows="12">把上面的成稿改写成小红书笔记：口语化、短段落、重点前置，可适量使用 emoji。
+硬性要求：不出现办理链接、口令、联系方式、站外交易引导；不出现未经素材支撑的价格或承诺。
+同时给出 5–8 个话题标签，并注明「AI 生成内容，已按公开资料核对」。</textarea>
+  </details>
+
+  <details class="prompt-card">
+    <summary>知乎适配提示词</summary>
+    <textarea class="material-copy__text" readonly rows="12">把上面的成稿改写成知乎回答：先给结论，再给参数论证，最后给核对清单。
+语气理性、克制，不用营销话术；每个数字都要能指回素材里的具体卡片字段。
+结尾注明「以上基于页面已核对字段，办理前请以官方实时页面复核」。</textarea>
+  </details>
+
+  <details class="prompt-card">
+    <summary>公众号适配提示词</summary>
+    <textarea class="material-copy__text" readonly rows="12">把上面的成稿改写成公众号图文：加导语、2–4 个小标题、结尾核对清单。
+保留参数细节，删掉口语化表达；不要为了排版重复同一结论。
+文末注明「本文为 AI 辅助创作，关键参数已按公开页面核对」。</textarea>
+  </details>
+
+  <details class="prompt-card">
+    <summary>抖音/B站口播稿提示词</summary>
+    <textarea class="material-copy__text" readonly rows="12">把上面的成稿改写成 90 秒口播稿：开头一句结论，中间三组参数对比，结尾一句核对提醒。
+按「时间轴 + 口播文案 + 屏幕字幕」三列输出；不要输出链接、口令或联系方式。
+数字只读素材里的字段，素材未提供就说「这项没有公开说明」。</textarea>
+  </details>
+</section>
+{{ end }}

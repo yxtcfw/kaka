@@ -346,9 +346,16 @@ def _build_cards(root: Path, lexicon: dict | None = None) -> tuple[list[dict], d
     navlinks = ((load_json(root / "data" / "navlinks.json", {}) or {}).get("items") or [])
     details = ((load_json(root / "data" / "nav-details.json", {}) or {}).get("pages") or [])
     by_nav_body: dict[str, str] = {}
+    by_nav_date: dict[str, str] = {}
     for page in details:
         if isinstance(page, dict) and page.get("navId"):
-            by_nav_body[str(page["navId"])] = str(page.get("body") or "")
+            nav_id = str(page["navId"])
+            by_nav_body[nav_id] = str(page.get("body") or "")
+            page_date = _seo_date(page.get("checkedAt"), page.get("verifiedAt"))
+            if page_date:
+                by_nav_date[nav_id] = page_date
+    clean_date = _seo_date(
+        (load_json(root / "data" / "clean" / "key-facts.json", {}) or {}).get("generatedAt"))
 
     image_map = _load_image_map(root)
     cards: list[dict] = []
@@ -381,6 +388,7 @@ def _build_cards(root: Path, lexicon: dict | None = None) -> tuple[list[dict], d
             "summary": display_summary, "url": str(nav.get("url") or ""),
             "operator": str(nav.get("operator") or ""),
             "tags": tags, "hasPage": bool(body.strip()), "keyFacts": merged,
+            "checkedDate": by_nav_date.get(nav_id) or clean_date,
             "sim": _sim_view(merged, lexicon),
             **({"spec": dict(view_spec)} if view_spec else {}),
             **({"image": image_map[nav_id]} if image_map.get(nav_id) else {}),
@@ -441,6 +449,7 @@ def _write_nav_pages(root: Path, target: Path, report: dict, *,
                     for card in (cards or []) if isinstance(card, dict) and card.get("navId")}
     details = ((load_json(root / "data" / "nav-details.json", {}) or {}).get("pages") or [])
     articles = ((load_json(root / "data" / "articles.json", {}) or {}).get("articles") or [])
+    material_single = ((load_json(root / "data" / "material-packs.json", {}) or {}).get("single") or {})
     image_map = _load_image_map(root)
     by_nav: dict[str, dict] = {}
     for page in details:
@@ -499,6 +508,7 @@ def _write_nav_pages(root: Path, target: Path, report: dict, *,
             "summary": nav_summary, "tags": tags,
             "category": tags[0] if tags else "", "source": str(page.get("source") or ""),
             "relatedArticles": related.get(nav_id, []),
+            "materialCopy": str((material_single.get(nav_id) or {}).get("copyText") or ""),
         }
         if related_nav:
             params["relatedNav"] = related_nav

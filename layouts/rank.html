@@ -15,6 +15,14 @@
   <nav class="rank-nav" aria-label="榜单导航">
     {{ range .Params.rankNav }}<a href="{{ printf "/ranks/%s/" .slug | relURL }}"{{ if eq $.Params.rankSlug .slug }} aria-current="page"{{ end }}>{{ .title }}</a>{{ end }}
   </nav>
+  {{ with .Params.materialCopy }}
+  <section class="material-copy">
+    <h2>整榜创作素材</h2>
+    <p>本页条目的结构化字段已整理成可复制素材，适合写横评或对比类文章。</p>
+    <textarea class="material-copy__text" readonly rows="16" aria-label="整榜创作素材">{{ . }}</textarea>
+    <p><a class="btn" href="{{ "/prompts/" | relURL }}">查看创作提示词</a></p>
+  </section>
+  {{ end }}
   <div class="nav-grid">
     {{ range .Params.items }}
     {{ partial "simcard.html" (dict "card" .) }}

@@ -31,7 +31,7 @@ listNote = "按用户创建的分类浏览已核对的套餐参数。"
 userCatsTitle = "用户分类"
 sourcesTitle = "事实来源"
 sourcesNote = "正文转录自以下来源，资费与限制以官方实时页面为准。"
-outboundLabel = "查看办理入口"
+outboundLabel = "官方办理"
 # 文章页/地区入口文案（A 类）：模板 default 为中性占位，实例仓在此按主题覆盖。
 articleEntriesTitle = "本文核对过的入口"
 articleEntriesNote = "以上入口的资费与办理条件均转录自已核对的官方详情页，办理前请以官方实时页面为准。"

@@ -1,0 +1,79 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "material-pack/v1",
+  "title": "创作素材包",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "generatedAt", "sourceVersion", "stats", "single", "compare", "pitfall"],
+  "properties": {
+    "schema": {"const": "material-pack/v1"},
+    "generatedAt": {"type": "string"},
+    "sourceVersion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["keyFacts", "catalog", "navDetails"],
+      "properties": {
+        "keyFacts": {"type": "string"},
+        "catalog": {"type": "string"},
+        "navDetails": {"type": "string"}
+      }
+    },
+    "stats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["singleCount", "compareCount", "pitfallCount", "cardCount", "missingByField"],
+      "properties": {
+        "singleCount": {"type": "integer", "minimum": 0},
+        "compareCount": {"type": "integer", "minimum": 0},
+        "pitfallCount": {"type": "integer", "minimum": 0},
+        "cardCount": {"type": "integer", "minimum": 0},
+        "missingByField": {"type": "object", "additionalProperties": {"type": "integer"}}
+      }
+    },
+    "single": {"type": "object", "additionalProperties": {"$ref": "#/definitions/scene"}},
+    "compare": {"type": "object", "additionalProperties": {"$ref": "#/definitions/scene"}},
+    "pitfall": {"type": "object", "additionalProperties": {"$ref": "#/definitions/scene"}}
+  },
+  "definitions": {
+    "scene": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sceneId", "scope", "reviewType", "reviewStructure", "title", "cards", "missing", "evidence", "copyText"],
+      "properties": {
+        "sceneId": {"type": "string"},
+        "scope": {"enum": ["single", "compare", "pitfall"]},
+        "reviewType": {"enum": ["review-single", "review-compare", "review-pitfall"]},
+        "reviewStructure": {"type": "string"},
+        "title": {"type": "string"},
+        "cards": {"type": "array", "items": {"$ref": "#/definitions/card"}},
+        "missing": {"type": "array", "items": {"type": "string"}},
+        "evidence": {"type": "array", "items": {"$ref": "#/definitions/evidence"}},
+        "copyText": {"type": "string"}
+      }
+    },
+    "card": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["navId", "title", "fields", "missing", "bodyDigest", "sourceHash", "generatedAt"],
+      "properties": {
+        "navId": {"type": "string"},
+        "title": {"type": "string"},
+        "fields": {"type": "object", "additionalProperties": {"type": "string"}},
+        "missing": {"type": "array", "items": {"type": "string"}},
+        "bodyDigest": {"type": "string"},
+        "sourceHash": {"type": "string"},
+        "generatedAt": {"type": "string"}
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["navId", "field", "value"],
+      "properties": {
+        "navId": {"type": "string"},
+        "field": {"type": "string"},
+        "value": {"type": "string"}
+      }
+    }
+  }
+}

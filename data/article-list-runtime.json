@@ -9,7 +9,7 @@
       "questionLabels": [
         {
           "id": "q-entry-location",
-          "label": "办理入口在哪里、怎么判断正规"
+          "label": "办理渠道横评与正规性核对"
         }
       ],
       "navCount": 3
@@ -22,7 +22,7 @@
       "questionLabels": [
         {
           "id": "q-cost-pricing",
-          "label": "月租、资费与办理费用怎么核对"
+          "label": "多卡横评：月租与实际成本对比"
         }
       ],
       "navCount": 3
@@ -35,7 +35,7 @@
       "questionLabels": [
         {
           "id": "q-plan-selection",
-          "label": "同需求下怎么选运营商、哪款套餐更划算"
+          "label": "单品测评：这张卡值不值得办"
         }
       ],
       "navCount": 3
@@ -48,7 +48,7 @@
       "questionLabels": [
         {
           "id": "q-claim-risk",
-          "label": "低价与无限流量宣传是否可信、有哪些套路"
+          "label": "低价与大流量宣传的避坑核对"
         }
       ],
       "navCount": 0
@@ -61,7 +61,7 @@
       "questionLabels": [
         {
           "id": "q-entry-location",
-          "label": "办理入口在哪里、怎么判断正规"
+          "label": "办理渠道横评与正规性核对"
         }
       ],
       "navCount": 3
@@ -74,7 +74,7 @@
       "questionLabels": [
         {
           "id": "q-eligibility",
-          "label": "办理条件、年龄与所需材料是什么"
+          "label": "办理资格与年龄限制的避坑核对"
         }
       ],
       "navCount": 0
@@ -87,7 +87,7 @@
       "questionLabels": [
         {
           "id": "q-apply-procedure",
-          "label": "办理流程、申请步骤与审核怎么办"
+          "label": "办理流程与审核环节的避坑核对"
         }
       ],
       "navCount": 0
@@ -100,7 +100,7 @@
       "questionLabels": [
         {
           "id": "q-plan-selection",
-          "label": "同需求下怎么选运营商、哪款套餐更划算"
+          "label": "单品测评：这张卡值不值得办"
         }
       ],
       "navCount": 3
@@ -113,7 +113,7 @@
       "questionLabels": [
         {
           "id": "q-plan-validity",
-          "label": "套餐是否长期有效、能否保留原号码"
+          "label": "单品测评：套餐期限与号码保留条件"
         }
       ],
       "navCount": 3
@@ -126,7 +126,7 @@
       "questionLabels": [
         {
           "id": "q-usage-troubleshoot",
-          "label": "流量不够用、注销或使用异常怎么处理"
+          "label": "使用异常与注销环节的避坑核对"
         }
       ],
       "navCount": 3
@@ -139,7 +139,7 @@
       "questionLabels": [
         {
           "id": "q-spec-params",
-          "label": "流量额度、套餐参数与全国通用范围是什么"
+          "label": "单品测评：流量额度与通用范围核对"
         }
       ],
       "navCount": 3

@@ -1,0 +1,31 @@
+{
+  "schema": "material-pack-config/v1",
+  "_comment": "A 类规则：创作素材字段白名单与场景规模。所有字段值必须来自 key-facts/nav-details，缺失显式标注，不推测。copyText 不含办理链接/口令，供外部分发时安全复制。",
+  "missingText": "材料未提供",
+  "bodyDigestChars": 500,
+  "compareTopN": 10,
+  "byOperatorTopN": 5,
+  "byRegionTopN": 5,
+  "pitfallTopN": 8,
+  "pitfallFields": ["firstCharge", "contract", "denyCodes", "directedFlow", "ageRange"],
+  "fields": {
+    "operator": "运营商",
+    "monthlyFee": "月租",
+    "generalFlow": "通用流量",
+    "directedFlow": "定向流量",
+    "voiceMinutes": "通话",
+    "ageRange": "年龄",
+    "contract": "合约期",
+    "firstCharge": "首充",
+    "shipping": "配送",
+    "activation": "激活",
+    "regionLabel": "地区字段",
+    "regionValue": "地区值",
+    "regionKind": "地区口径",
+    "allowCodes": "可发地区代码",
+    "denyCodes": "禁发地区代码",
+    "partialCodes": "部分限制地区代码",
+    "specialCodes": "特殊地区代码",
+    "costPerformance": "性价比"
+  }
+}

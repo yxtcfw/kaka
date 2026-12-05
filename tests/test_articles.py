@@ -174,6 +174,25 @@ class FactSheetTests(unittest.TestCase):
         sheet = articles.build_fact_sheet({"pages": []}, docs["nav_doc"])
         self.assertEqual(sheet["facts"], [])
 
+    def test_fact_sheet_merges_structured_key_facts(self):
+        docs = sample_docs()
+        cfg = test_fact_cfg()
+        cfg["structuredFields"] = {"monthlyFee": "月租", "generalFlow": "通用流量",
+                                   "firstCharge": "首充"}
+        key_doc = {"items": [{"navId": "nav-1", "title": "明细1",
+                              "monthlyFee": "29", "generalFlow": "100",
+                              "firstCharge": "100元"}]}
+        sheet = articles.build_fact_sheet(docs["details_doc"], docs["nav_doc"], cfg, key_doc)
+        self.assertIn("key-facts", sheet["factSources"])
+        self.assertEqual(sheet["keyFactCount"], 3)
+        structured = [f for f in sheet["facts"] if f.get("source") == "key-facts"]
+        self.assertEqual({f["field"] for f in structured},
+                         {"monthlyFee", "generalFlow", "firstCharge"})
+        values = [f["value"] for f in structured]
+        self.assertIn("29元/月", values)
+        self.assertIn("100GB", values)
+        self.assertIn("[结构化]", articles.fact_sheet_digest(structured, {}))
+
     def test_rank_skips_empty_body_page(self):
         docs = sample_docs()
         docs["details_doc"]["pages"][0]["body"] = ""
@@ -408,11 +427,11 @@ class PromptInputTests(unittest.TestCase):
         self.assertNotIn("{researchNotes}", json.dumps(messages, ensure_ascii=False))
 
     def test_config_prompt_matches_default(self):
-        """配置文件 prompt 与默认契约同步：版本 article-v10、小标题分节。"""
+        """配置文件 prompt 与默认契约同步：版本 article-review-v2、小标题分节。"""
         cfg = articles.load_article_config(REPO)
         blob = json.dumps(cfg, ensure_ascii=False)
         self.assertNotIn("{researchNotes}", blob)
-        self.assertEqual(cfg.get("promptVersion"), "article-v10")
+        self.assertEqual(cfg.get("promptVersion"), "article-review-v2")
         self.assertIn("<<<NAV", cfg.get("user", ""))
         self.assertIn("不要编造材料里没有的事实", cfg.get("system", ""))
         self.assertIn("## 开头", cfg.get("system", ""))  # v10：2–4 个描述性小标题分节
@@ -838,9 +857,9 @@ class ManualReferenceTests(unittest.TestCase):
         self.assertTrue(any(f["gate"] == "number-alignment" for f in bad["failures"]))
 
     def test_v10_prompt_requests_headings_and_meta_records_them(self):
-        """v10：prompt 要求 2–4 个 ## 小标题；模型产出 h2 时文章 meta.hasHeadings=true。"""
+        """测评版：prompt 要求 2–4 个 ## 小标题；模型产出 h2 时文章 meta.hasHeadings=true。"""
         cfg = articles.load_article_config(REPO)
-        self.assertEqual(cfg.get("promptVersion"), "article-v10")
+        self.assertEqual(cfg.get("promptVersion"), "article-review-v2")
         self.assertIn("## 开头", cfg.get("system", ""))
 
         neutral_brief = dict(BRIEF_JSON, must_cover=[], must_avoid=[])
@@ -985,6 +1004,42 @@ class ManualReferenceTests(unittest.TestCase):
         self.assertEqual(report["generated"][0]["id"], "article-n1-2")
         self.assertEqual(report["skippedExisting"], [])
         self.assertEqual(report["regeneratedIds"], [])
+
+
+class ReviewSlotTests(unittest.TestCase):
+    """测评避坑三类槽位：树分类完整、prompt 槽位可填充、输出契约不变。"""
+
+    def test_tree_has_three_review_types(self):
+        tree = json.loads((REPO / "data" / "tree.json").read_text(encoding="utf-8"))
+        concepts = tree.get("concepts") or []
+        self.assertTrue(concepts)
+        by_type: dict[str, list[str]] = {}
+        for c in concepts:
+            rt = str(c.get("reviewType") or "")
+            self.assertIn(rt, ("review-single", "review-compare", "review-pitfall"), c.get("id"))
+            self.assertTrue(str(c.get("reviewTypeLabel") or ""))
+            self.assertTrue(str(c.get("prefLabel") or ""))
+            by_type.setdefault(rt, []).append(str(c.get("id")))
+        self.assertEqual(set(by_type), {"review-single", "review-compare", "review-pitfall"})
+        for ids in by_type.values():
+            self.assertTrue(ids)
+
+    def test_review_slots_preserve_article_contract(self):
+        from articles.writer import build_article_prompt, build_article_schema
+        cfg = articles.writer.load_article_config(REPO)
+        self.assertIn("{reviewType}", cfg["user"])
+        self.assertIn("{reviewStructure}", cfg["system"])
+        self.assertIn("{reviewStructure}", cfg["user"])
+        ctx = {"reviewType": "review-pitfall", "reviewStructure": "避坑清单结构"}
+        messages = build_article_prompt(ctx, cfg)
+        joined = " ".join(m["content"] for m in messages)
+        self.assertIn("review-pitfall", joined)
+        self.assertIn("避坑清单结构", joined)
+        self.assertNotIn("{reviewType}", joined)
+        self.assertNotIn("{reviewStructure}", joined)
+        schema = build_article_schema(ctx, cfg)
+        self.assertEqual(set(schema["properties"]), {"title", "body", "cardDesc"})
+        self.assertTrue(schema["additionalProperties"] is False)
 
 
 if __name__ == "__main__":

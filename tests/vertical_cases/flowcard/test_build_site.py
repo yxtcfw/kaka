@@ -495,7 +495,7 @@ class FrontendTests(unittest.TestCase):
     def test_simcard_uses_sim189_info_layer(self):
         card = (REPO / "layouts" / "partials" / "simcard.html").read_text(encoding="utf-8")
         for token in ("$sim.headline", "$sim.chips", "$sim.metrics", "$sim.blockText",
-                      "$sim.price", "查看详情", "立即办理",
+                      "$sim.price", "查看详情", "官方办理", "$card.checkedDate", "checked-badge",
                       "sponsored nofollow noopener", "flip-card__face--front",
                       'loading="lazy"', "sim-card__metrics"):
             self.assertIn(token, card)
@@ -839,7 +839,7 @@ class FlipCardTests(unittest.TestCase):
 
     def test_name_price_entry_fixed_in_bar(self):
         bar = self.card.split('<div class="nav-card__bar">', 1)[1]
-        for token in ('class="nav-card__title"', '$sim.price', '查看详情', '立即办理',
+        for token in ('class="nav-card__title"', '$sim.price', '查看详情', '官方办理',
                       'sponsored nofollow noopener'):
             self.assertIn(token, bar)
         # 固定条在翻转区之后，不参与 3D 旋转

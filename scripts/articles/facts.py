@@ -1,8 +1,9 @@
-"""articles.facts —— Fact Sheet 与素材包（N5：nav 详情页唯一事实层）。
+"""articles.facts —— Fact Sheet 与素材包。
 
-唯一事实层是 nav 详情页正文（`data/nav-details.json` 的 `pages[].body/intro`）；
-不存在 sources 集合、分级、approved 闸或 L3 限定语。模型自行调研只作表达参考、不落盘，
-不进事实层。所有抽取只取原文，不换算、不补全、不编造。
+事实层由 nav 详情页正文（`data/nav-details.json` 的 `pages[].body/intro`）与
+清洗后的结构化字段（`data/clean/key-facts.json`）共同组成；不存在 sources 集合、
+分级、approved 闸或 L3 限定语。模型自行调研只作表达参考、不落盘，不进事实层。
+所有抽取只取原文与干净字段，不换算、不补全、不编造。
 """
 from __future__ import annotations
 
@@ -16,6 +17,8 @@ DEFAULT_FACT_CONFIG = {
     "schema": "fact-sheet/v1",
     # 骨架默认字段为空：实例仓在 config/fact-sheet.json 按自身主题定义 fields。
     "fields": {},
+    # 结构化字段从 key-facts.json 读取；骨架默认空，实例仓在 config/fact-sheet.json 定义。
+    "structuredFields": {},
     "comparisonCards": 3,
     "navPagesPerNode": 3,
     "minFactsPerNode": 0,
@@ -220,8 +223,57 @@ def numeric_facts_from_pages(pages: Any, exclude: Any = None,
     return facts
 
 
-def build_fact_sheet(details_doc: Any, nav_doc: Any, cfg: dict | None = None) -> dict:
-    """从 nav 详情页确定性抽取事实；无详情页时返回空事实表，不回退到别处。"""
+_KEY_FACT_UNITS = {
+    "monthlyFee": "元/月", "generalFlow": "GB", "directedFlow": "GB", "voiceMinutes": "分钟",
+}
+
+
+def _key_fact_value(key: str, value: Any) -> str:
+    if value is None:
+        return ""
+    if isinstance(value, (list, tuple)):
+        return "、".join(str(x) for x in value)
+    if isinstance(value, dict):
+        return ""
+    text = str(value).strip()
+    if not text:
+        return ""
+    if key == "costPerformance":
+        try:
+            return f"{float(text):.2f}"
+        except ValueError:
+            return text
+    unit = _KEY_FACT_UNITS.get(key)
+    return f"{text}{unit}" if unit and unit not in text else text
+
+
+def _structured_key_facts(key_doc: Any, cfg: dict) -> list[dict]:
+    mapping = cfg.get("structuredFields") or {}
+    if not isinstance(mapping, dict) or not mapping:
+        return []
+    facts: list[dict] = []
+    for item in ((key_doc or {}).get("items") or []):
+        if not isinstance(item, dict):
+            continue
+        nav_id = str(item.get("navId") or "")
+        if not nav_id:
+            continue
+        title = str(item.get("title") or "")
+        for key, label in mapping.items():
+            value = _key_fact_value(str(key), item.get(key))
+            if not value:
+                continue
+            facts.append({
+                "factId": f"kf-{nav_id}-{key}",
+                "field": str(key), "label": str(label), "value": value,
+                "navId": nav_id, "navTitle": title, "source": "key-facts",
+            })
+    return facts
+
+
+def build_fact_sheet(details_doc: Any, nav_doc: Any, cfg: dict | None = None,
+                     key_doc: Any = None) -> dict:
+    """从 nav 详情页与干净事实层确定性抽取事实；无详情页时正文事实为空。"""
     cfg = cfg or DEFAULT_FACT_CONFIG
     card_by_nav = {str(c.get("navId") or ""): c for c in ((nav_doc or {}).get("items") or [])
                    if isinstance(c, dict)}
@@ -238,7 +290,14 @@ def build_fact_sheet(details_doc: Any, nav_doc: Any, cfg: dict | None = None) ->
                 "navId": nav_id,
                 "navTitle": str(page.get("title") or card.get("title") or ""),
             })
-    return {"schema": "fact-sheet/v1", "factLayer": "nav-details", "facts": facts}
+    structured = _structured_key_facts(key_doc, cfg)
+    all_facts = facts + structured
+    sources = ["nav-details"] + (["key-facts"] if structured else [])
+    return {
+        "schema": "fact-sheet/v1", "factLayer": "nav-details",
+        "factSources": sources, "keyFactCount": len(structured),
+        "facts": all_facts,
+    }
 
 
 def rank_nav_pages_for_node(node: dict, nav_doc: Any, details_doc: Any,
@@ -334,8 +393,9 @@ def fact_sheet_digest(facts: list[dict], pack: dict | None,
     lines = []
     for fact in (facts or [])[:60]:
         source = str(fact.get("navId") or fact.get("sourceId") or "")
-        lines.append(f"{fact.get('field')}({source}): {fact.get('value')}" if source
-                     else f"{fact.get('field')}: {fact.get('value')}")
+        prefix = "[结构化]" if fact.get("source") == "key-facts" else ""
+        lines.append(f"{prefix}{fact.get('field')}({source}): {fact.get('value')}" if source
+                     else f"{prefix}{fact.get('field')}: {fact.get('value')}")
     pack = pack or {}
     if pack.get("comparisons"):
         lines.append("同类详情页对比：" + " | ".join(
