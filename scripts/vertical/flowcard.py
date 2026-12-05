@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import re
 import shutil
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable
 
@@ -22,6 +23,7 @@ if str(SCRIPTS) not in sys.path:
 from tree.store import load_json  # noqa: E402
 import api_nav  # noqa: E402
 import collection_rules  # noqa: E402
+import cost_perf  # noqa: E402
 import regions  # noqa: E402
 
 from .base import Vertical, load_lexicon  # noqa: E402
@@ -387,6 +389,11 @@ def _build_cards(root: Path, lexicon: dict | None = None) -> tuple[list[dict], d
     enrich_stat = api_nav.enrich_nav_items(cards, details,
                                            card_desc_max=int(cfg.get("cardDescMax") or 60),
                                            append_labels=False, lexicon=lexicon)
+    # 性价比：通用流量÷月租，构建期写入 spec.costPerformance 并按降序统一排序。
+    # 缺值不伪造、排末尾；下游 runtime / 首页 / 合集 / 地区 / 榜单共用此顺序。
+    for card in cards:
+        cost_perf.enrich_card(card)
+    cards = cost_perf.rank_cards(cards)
     return cards, enrich_stat
 
 
@@ -565,6 +572,34 @@ def _write_rank_pages(root: Path, target: Path, report: dict, *,
     report["generatedTopicPages"] = created
 
 
+def _write_list_meta_runtime(root: Path, report: dict, *, today: str | None = None) -> dict:
+    """构建期写列表页统一排序说明：规则文案 + 构建日期 + 6 个榜单入口。
+
+    数据全部派生自 A 类 config/collections.json 与构建日期，模板只做只读展示，
+    避免排序说明与真实排序漂移、首页榜单入口出现死链。
+    """
+    cfg = load_json(root / "config" / "collections.json", {}) or {}
+    specs = [s for s in (cfg.get("collections") or []) if isinstance(s, dict) and s.get("slug")]
+    rank_links = [{
+        "slug": str(s.get("slug") or ""),
+        "title": str(s.get("shortTitle") or s.get("title") or s["slug"]),
+        "note": str(s.get("tileNote") or ""),
+    } for s in specs]
+    date = str(today or datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d"))
+    doc = {
+        "schema": "list-meta-runtime/v1",
+        "sortRule": str(cfg.get("listSortRule") or ""),
+        "dateLabel": str(cfg.get("listSortDateLabel") or "数据整理日期"),
+        "generatedDate": date,
+        "rankLinks": rank_links,
+    }
+    path = root / "data" / "list-meta-runtime.json"
+    path.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    report["listMetaRuntimeFile"] = str(path.relative_to(root))
+    report["listMetaRankLinks"] = len(rank_links)
+    return doc
+
+
 def _write_regions_runtime(root: Path, report: dict, *,
                            lexicon: dict | None = None) -> dict:
     details = ((load_json(root / "data" / "nav-details.json", {}) or {}).get("pages") or [])
@@ -638,9 +673,9 @@ def _load_home_config(root: Path) -> dict:
 def _home_views(root: Path, cards: list[dict]) -> dict:
     """首页运营商分组精选视图。
 
-    只保留 config/home.json 声明的运营商；每组按 keyFacts 条数降序、同分按 navId
-    升序稳定排序，取前 featuredPerOperator 条。operator 为空的条目不进首页，
-    只在合集页「未分类」分组展示，不编造运营商。
+    只保留 config/home.json 声明的运营商；cards 已由 _build_cards 按性价比降序
+    排好，分桶保序后直接取前 featuredPerOperator 条。operator 为空的条目不进
+    首页，只在合集页「未分类」分组展示，不编造运营商。
     """
     cfg = _load_home_config(root)
     limit = max(0, int(cfg.get("featuredPerOperator") or 12))
@@ -662,8 +697,9 @@ def _home_views(root: Path, cards: list[dict]) -> dict:
 
     groups = []
     for name in names:
-        ranked = sorted(buckets[name],
-                        key=lambda c: (-len(c.get("keyFacts") or []), str(c.get("navId") or "")))
+        # cards 已由 _build_cards 按性价比降序排好，分桶保序；这里直接取前 N，
+        # 不再按 keyFacts 条数重排，确保首页精选与各列表页口径一致。
+        ranked = buckets[name]
         slug = slug_map.get(name, "")
         groups.append({
             "operator": name, "slug": slug, "total": len(ranked),
@@ -804,6 +840,7 @@ class FlowcardVertical(Vertical):
                          front_matter_fn=front_matter_fn, lexicon=lexicon)
         _write_rank_pages(root, target, report, jsonld_pages=jsonld_pages,
                           front_matter_fn=front_matter_fn, lexicon=lexicon)
+        _write_list_meta_runtime(root, report)
         view = _write_regions_runtime(root, report, lexicon=lexicon)
         _write_region_pages(root, target, report, jsonld_pages=jsonld_pages,
                             view=view, cards=cards, front_matter_fn=front_matter_fn)
@@ -833,7 +870,7 @@ __all__ = [
     "_detail_flow_facts", "_order_facts",
     "_price_fact", "_call_fact", "_sim_view", "_build_cards", "_rank_views",
     "_load_home_config", "_home_views", "_write_home_runtime", "_write_collection_pages",
-    "_ledger_stats", "_item_list_jsonld", "_site_base_url", "_seo_date",
+    "_ledger_stats", "_write_list_meta_runtime", "_item_list_jsonld", "_site_base_url", "_seo_date",
     "_seo_description", "_as_id_list", "_load_image_map",
     "_FACT_ORDER", "_SIM_CHIP_TONES", "_SIM_METRICS",
 ]

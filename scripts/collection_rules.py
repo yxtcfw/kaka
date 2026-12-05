@@ -47,8 +47,27 @@ def _strings(value: Any) -> list[str]:
     return []
 
 
+def _field_value(card: dict, field: str) -> list[str]:
+    """点号路径读取嵌套字段（如 spec.costPerformance）；数值统一转字符串。
+
+    缺失或不可读返回空列表，绝不填默认值。顶层字段与旧行为一致。
+    """
+    if not field:
+        return []
+    node: Any = card
+    for part in field.split("."):
+        if not isinstance(node, dict):
+            return []
+        node = node.get(part)
+    if node is None:
+        return []
+    if isinstance(node, (list, tuple)):
+        return _strings(node)
+    return [str(node)]
+
+
 def _values(card: dict, source: str, field: str = "", label: str = "") -> list[str]:
-    """按来源取值：tags / keyFacts / 普通字段（含嵌套 dict 的字符串值）。"""
+    """按来源取值：tags / keyFacts / 普通字段（支持点号路径与数值字段）。"""
     source = (source or "field").lower()
     if source == "tags":
         return _strings(card.get(field or "tags"))
@@ -60,7 +79,7 @@ def _values(card: dict, source: str, field: str = "", label: str = "") -> list[s
                 out.append(str(fact.get("value") or ""))
         return out
     if source == "field":
-        return _strings(card.get(field)) if field else []
+        return _field_value(card, field)
     return []
 
 
@@ -79,6 +98,16 @@ def _match_any(values: Iterable[str], cond: dict) -> bool:
                 return True
         elif op == "equals":
             if text == expected:
+                return True
+        elif op in ("gte", "lte", "gt", "lt", "eq_num"):
+            # 数值比较：值与期望都需可转 float，否则该条不命中（不伪造）。
+            try:
+                left, right = float(text), float(expected)
+            except (ValueError, TypeError):
+                continue
+            if (op == "gte" and left >= right) or (op == "lte" and left <= right) \
+                    or (op == "gt" and left > right) or (op == "lt" and left < right) \
+                    or (op == "eq_num" and left == right):
                 return True
         elif op == "contains":
             if expected and expected in text:

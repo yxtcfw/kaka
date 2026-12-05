@@ -21,6 +21,7 @@
     {{ end }}
   </nav>
   <p class="nav-ledger">共 {{ .Params.total }} 个条目 · 按运营商分组 · 参数以官方实时页面为准</p>
+  {{ partial "list-meta.html" (dict "site" $.Site) }}
   {{ range .Params.groups }}
   <div class="nav-group" id="group-{{ .slug }}">
     <div class="nav-group-head">

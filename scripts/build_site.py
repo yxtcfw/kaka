@@ -572,6 +572,7 @@ def _write_nav_pages(root, target, report, *, jsonld_pages=None, cards=None):
         root, target, report, jsonld_pages=jsonld_pages if jsonld_pages is not None else {},
         cards=cards or [], front_matter_fn=_front_matter)
 _ledger_stats = _vertical_flowcard._ledger_stats
+_write_list_meta_runtime = _vertical_flowcard._write_list_meta_runtime
 _product_jsonld = _vertical_flowcard._product_jsonld
 _spec_facts = _vertical_flowcard._spec_facts
 _detail_flow_facts = _vertical_flowcard._detail_flow_facts

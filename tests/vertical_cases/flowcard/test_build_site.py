@@ -131,7 +131,8 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(len(calls), 1)
         # 唯一允许的 data 写入是构建期 B 类运行时统计/结构化数据，其余 A/B 类文件零改动。
         runtime = {"ledger-runtime.json", "jsonld-runtime.json", "regions-runtime.json",
-                   "nav-cards-runtime.json", "article-list-runtime.json", "home-runtime.json"}
+                   "nav-cards-runtime.json", "article-list-runtime.json", "home-runtime.json",
+                   "list-meta-runtime.json"}
         self.assertEqual({k: v for k, v in data_after.items() if k not in runtime}, data_before)
         self.assertTrue(runtime.issubset(data_after))
         generated = (root / "content" / "generated" / "articles" / "article-n1.md").read_text(encoding="utf-8")
@@ -277,7 +278,8 @@ class NavPageTests(unittest.TestCase):
         self.assertEqual({k: v for k, v in data_after.items()
                           if k not in {"ledger-runtime.json", "jsonld-runtime.json",
                                        "regions-runtime.json", "nav-cards-runtime.json",
-                                       "article-list-runtime.json", "home-runtime.json"}}, data_before)
+                                       "article-list-runtime.json", "home-runtime.json",
+                                       "list-meta-runtime.json"}}, data_before)
 
     def test_article_links_only_to_nav_detail_pages(self):
         root = make_root(with_nav=True)
@@ -417,7 +419,7 @@ class HeroTests(unittest.TestCase):
         self.assertIn('label = "排行"', config)
         self.assertIn('url = "#regions"', config)
         self.assertIn('url = "#entries"', config)
-        self.assertIn('url = "/ranks/low-price/"', config)
+        self.assertIn('url = "/ranks/best-value/"', config)
         # 旧入口已移除
         for gone in ('label = "文章"', 'url = "#categories"', 'url = "/status/"'):
             self.assertNotIn(gone, config)
@@ -439,7 +441,7 @@ class HeroTests(unittest.TestCase):
         config = (REPO / "hugo.toml").read_text(encoding="utf-8")
         self.assertIn("showRanks = false", config)
         base = (REPO / "layouts" / "baseof.html").read_text(encoding="utf-8")
-        self.assertIn('"/ranks/low-price/"', base)  # 顶部导航排行链接保留
+        self.assertIn('"/ranks/best-value/"', base)  # 顶部导航排行链接保留
         index = (REPO / "layouts" / "index.html").read_text(encoding="utf-8")
         self.assertIn('showRanks', index)  # 首页区块仍受开关控制，可回退
 
@@ -557,7 +559,7 @@ class FrontendTests(unittest.TestCase):
 
     def test_full_frontend_components_present(self):
         base = (REPO / "layouts" / "baseof.html").read_text(encoding="utf-8")
-        self.assertIn('"/ranks/low-price/"', base)
+        self.assertIn('"/ranks/best-value/"', base)
         self.assertIn(".Site.Params.nav.rank", base)
         self.assertNotIn('"/search/"', base)
         self.assertNotIn("region-entry", base)
@@ -595,18 +597,19 @@ class RankTopicTests(unittest.TestCase):
         before = {p.name: p.read_bytes() for p in (root / "data").iterdir()}
 
         views = build_site._rank_views(root)
-        self.assertEqual([c["navId"] for c in views["lowPrice"]], ["api-2", "api-1"])
-        self.assertEqual([c["navId"] for c in views["highFlow"]], ["api-1", "api-2"])
+        # 全部榜单按性价比（通用÷月租）降序：api-1=100/29≈3.45 > api-2=50/19≈2.63
+        self.assertEqual([c["navId"] for c in views["bestValue"]], ["api-1", "api-2"])
+        self.assertEqual([c["navId"] for c in views["lowPrice"]], ["api-1", "api-2"])
         self.assertEqual(views["enrich"], {"contractPeriod": 1, "noCitys": 1})
         # 关键信息走结构化 keyFacts，不再重复追加到 tags/summary
-        self.assertEqual(views["lowPrice"][1]["keyFacts"], [
+        self.assertEqual(views["bestValue"][0]["keyFacts"], [
             {"label": "月租", "value": "29元/月"},
             {"label": "通用", "value": "100G"},
             {"label": "合约", "value": "12个月"},
             {"label": "禁发", "value": "2地"},
         ])
-        self.assertNotIn("12个月合约", views["lowPrice"][1]["tags"])
-        self.assertNotIn("禁发2地", views["lowPrice"][1]["tags"])
+        self.assertNotIn("12个月合约", views["bestValue"][0]["tags"])
+        self.assertNotIn("禁发2地", views["bestValue"][0]["tags"])
         self.assertEqual(before, {p.name: p.read_bytes() for p in (root / "data").iterdir()})
 
     def test_rank_and_topic_pages_generated(self):
@@ -627,16 +630,19 @@ class RankTopicTests(unittest.TestCase):
         target.mkdir(parents=True, exist_ok=True)
         report = {}
         build_site._write_rank_pages(root, target, report)
-        self.assertEqual(report["generatedRankPages"], 6)
+        # 只有含性价比信号的子集会生成页：bestValue / lowPrice / leastBlocked
+        self.assertEqual(report["generatedRankPages"], 3)
         self.assertEqual(report["generatedTopicPages"], 1)
-        low = (target / "ranks" / "low-price.md").read_text(encoding="utf-8")
+        low = (target / "ranks" / "best-value.md").read_text(encoding="utf-8")
         self.assertIn('layout: "rank"', low)
-        for slug in ("low-price", "high-flow", "least-blocked", "most-call",
-                     "longest-contract", "widest-age"):
+        for slug in ("best-value", "low-price", "least-blocked"):
             self.assertTrue((target / "ranks" / f"{slug}.md").is_file(), slug)
+        # 无信号的子集不建空壳页
+        for slug in ("high-flow", "most-call", "no-contract"):
+            self.assertFalse((target / "ranks" / f"{slug}.md").exists(), slug)
         least = (target / "ranks" / "least-blocked.md").read_text(encoding="utf-8")
         self.assertIn('rankSlug: "least-blocked"', least)
-        self.assertIn('title: "禁区最少榜单"', least)
+        self.assertIn('title: "少禁区性价比榜"', least)
         topic = (target / "topics" / "n1.md").read_text(encoding="utf-8")
         self.assertIn('layout: "topic"', topic)
         self.assertIn("article-n1", topic)
@@ -652,8 +658,12 @@ class RankTopicTests(unittest.TestCase):
         (root / "data" / "nav-details.json").write_text(
             json.dumps(details, ensure_ascii=False), encoding="utf-8")
         views = build_site._rank_views(root)
-        for key in ("leastBlocked", "mostCall", "longestContract", "widestAge"):
+        # 有性价比信号 + 命中子集的榜单含 api-1
+        for key in ("bestValue", "lowPrice", "leastBlocked"):
             self.assertEqual([c["navId"] for c in views[key]], ["api-1"], key)
+        # 缺字段/未达门槛的子集为空，不伪造
+        for key in ("highFlow", "mostCall", "noContract"):
+            self.assertEqual(views[key], [], key)
         self.assertEqual(views["leastBlocked"][0]["keyFacts"][-1],
                          {"label": "禁发", "value": "3地"})
 
@@ -670,8 +680,10 @@ class RankTopicTests(unittest.TestCase):
                 (root / "data" / "nav-details.json").write_text(
                     json.dumps(details, ensure_ascii=False), encoding="utf-8")
                 views = build_site._rank_views(root)
-                self.assertEqual([c["navId"] for c in views["leastBlocked"]], ["api-2"])
-                specific = next(c for c in views["highFlow"] if c["navId"] == "api-1")
+                # 地区专属文案（仅限/仅发/审核为准）不产生「N地」禁发事实，
+                # 少禁区子集因此不误收；api-2 正文的「广东省,河南省」也不构成 N地。
+                self.assertNotIn("api-1", [c["navId"] for c in views["leastBlocked"]])
+                specific = next(c for c in views["bestValue"] if c["navId"] == "api-1")
                 self.assertNotIn("禁发", [f["label"] for f in specific["keyFacts"]])
 
     def test_least_blocked_counts_fullwidth_commas(self):
@@ -684,8 +696,10 @@ class RankTopicTests(unittest.TestCase):
         (root / "data" / "nav-details.json").write_text(
             json.dumps(details, ensure_ascii=False), encoding="utf-8")
         views = build_site._rank_views(root)
-        self.assertEqual([c["navId"] for c in views["leastBlocked"]], ["api-2", "api-1"])
-        self.assertEqual(views["leastBlocked"][1]["keyFacts"][-1],
+        # 全角逗号正确计数为 5 地，api-1 命中「≤5地」少禁区子集；
+        # api-2 缺流量无性价比信号，不进任何榜单。
+        self.assertEqual([c["navId"] for c in views["leastBlocked"]], ["api-1"])
+        self.assertEqual(views["leastBlocked"][0]["keyFacts"][-1],
                          {"label": "禁发", "value": "5地"})
 
     def test_rank_gate_empty_data_no_fabrication(self):
@@ -706,21 +720,27 @@ class RankTopicTests(unittest.TestCase):
         for token in ('class="rank-nav"', ".Params.rankNav", ".Params.rankSlug", "aria-current"):
             self.assertIn(token, rank)
         index = (REPO / "layouts" / "index.html").read_text(encoding="utf-8")
-        for slug in ("low-price", "high-flow", "least-blocked", "most-call",
-                     "longest-contract", "widest-age"):
-            self.assertIn(f"/ranks/{slug}/", index)
+        self.assertIn('$meta.rankLinks', index)  # 榜单入口数据驱动，不在模板硬编码 slug
+        self.assertNotIn('"longest-contract"', index)
+        self.assertNotIn('"widest-age"', index)
         base = (REPO / "layouts" / "baseof.html").read_text(encoding="utf-8")
-        self.assertIn('"/ranks/low-price/"', base)
+        self.assertIn('"/ranks/best-value/"', base)
 
     def test_rank_rules_come_from_config(self):
         doc = json.loads((REPO / "config" / "collections.json").read_text(encoding="utf-8"))
         self.assertEqual([s["slug"] for s in doc["collections"]], [
-            "low-price", "high-flow", "least-blocked",
-            "most-call", "longest-contract", "widest-age"])
+            "best-value", "low-price", "high-flow",
+            "most-call", "least-blocked", "no-contract"])
+        for spec in doc["collections"]:
+            self.assertEqual(spec["value"]["field"], "spec.costPerformance")
         root = make_root(with_nav=True)
+        # 给 api-2 补流量信号，使两卡都有性价比（best-value 无筛选）
+        nav = json.loads((root / "data" / "navlinks.json").read_text(encoding="utf-8"))
+        nav["items"][1]["tags"].append("50G通用")
+        (root / "data" / "navlinks.json").write_text(json.dumps(nav, ensure_ascii=False), encoding="utf-8")
         cfg_path = root / "config" / "collections.json"
         cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
-        cfg["collections"] = [dict(cfg["collections"][1], slug="custom-flow",
+        cfg["collections"] = [dict(cfg["collections"][0], slug="custom-flow",
                                    viewKey="customFlow", title="自定义榜单")]
         cfg_path.write_text(json.dumps(cfg, ensure_ascii=False), encoding="utf-8")
         views = build_site._rank_views(root)

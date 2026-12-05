@@ -1,0 +1,38 @@
+{
+  "schema": "list-meta-runtime/v1",
+  "sortRule": "按性价比（通用流量÷月租，G/元）降序；缺月租或流量的条目排末尾，不参与榜单",
+  "dateLabel": "数据整理日期",
+  "generatedDate": "2026-12-05",
+  "rankLinks": [
+    {
+      "slug": "best-value",
+      "title": "性价比最高",
+      "note": "全站性价比降序"
+    },
+    {
+      "slug": "low-price",
+      "title": "低月租性价比",
+      "note": "月租≤29元 · 性价比降序"
+    },
+    {
+      "slug": "high-flow",
+      "title": "大流量性价比",
+      "note": "流量≥300G · 性价比降序"
+    },
+    {
+      "slug": "most-call",
+      "title": "通话性价比",
+      "note": "通话≥400分钟 · 性价比降序"
+    },
+    {
+      "slug": "least-blocked",
+      "title": "少禁区性价比",
+      "note": "禁发≤5地 · 性价比降序"
+    },
+    {
+      "slug": "no-contract",
+      "title": "无合约性价比",
+      "note": "无合约 · 性价比降序"
+    }
+  ]
+}

@@ -66,8 +66,8 @@ regionPickerManualNote = "也可在顶部「选择地区」中自行切换。"
   note = "查看全部套餐"
 [[params.heroEntries]]
   label = "排行"
-  url = "/ranks/low-price/"
-  note = "月租最低榜"
+  url = "/ranks/best-value/"
+  note = "性价比总榜"
 
 [params.topicLabels]
   "topic:operators" = "运营商"

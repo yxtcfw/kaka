@@ -21,6 +21,7 @@
     <span class="sep">·</span>部分城市 <strong>{{ .Params.cityLimitedCount }}</strong>
     <span class="sep">·</span>明确不办 <strong>{{ .Params.blockedCount }}</strong>
   </p>
+  {{ partial "list-meta.html" (dict "site" $.Site) }}
 
   <div class="section-head"><h2 class="section-title">全省可办理</h2></div>
   {{ with .Params.regionAvailable }}

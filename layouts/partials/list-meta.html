@@ -1,0 +1,9 @@
+{{/* 列表页统一说明：排序规则 + 数据整理日期。读构建期 list-meta-runtime，模板零硬编码。
+     调用方须传 dict "site" .Site（首页 entries 区块在 with 作用域内，不能直接传 .）。 */}}
+{{ $meta := index .site.Data "list-meta-runtime" | default dict }}
+{{ with $meta.sortRule }}
+<p class="nav-ledger list-meta-note">
+  <span class="list-meta-note__rule">排序：{{ . }}</span>
+  {{ with $meta.generatedDate }}<span class="sep">·</span><span class="list-meta-note__date">{{ $meta.dateLabel | default "数据整理日期" }} <time datetime="{{ . }}">{{ . }}</time></span>{{ end }}
+</p>
+{{ end }}

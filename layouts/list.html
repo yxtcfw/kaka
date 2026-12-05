@@ -12,6 +12,7 @@
 <section>
   <h1>{{ .Title }}</h1>
   <p class="section-note">{{ .Site.Params.listNote | default "按用户创建的分类浏览已核对的条目参数。" }}</p>
+  {{ partial "list-meta.html" (dict "site" $.Site) }}
 
   {{ with $userCats }}
   <div class="section-head"><h2 class="section-title">{{ $.Site.Params.userCatsTitle | default "用户分类" }}</h2></div>

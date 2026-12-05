@@ -32,9 +32,13 @@ def make_root(cfg=None):
     return tmp, root
 
 
-def card(nav_id, operator, facts=1):
-    return {"navId": nav_id, "operator": operator,
-            "keyFacts": [{"label": f"f{i}", "value": str(i)} for i in range(facts)]}
+def card(nav_id, operator, facts=1, fee=None, flow=None):
+    c = {"navId": nav_id, "operator": operator,
+         "keyFacts": [{"label": f"f{i}", "value": str(i)} for i in range(facts)]}
+    if fee is not None or flow is not None:
+        c["tags"] = ([f"{fee}元/月"] if fee is not None else []) + \
+                    ([f"{flow}G通用"] if flow is not None else [])
+    return c
 
 
 class HomeViewsTests(unittest.TestCase):
@@ -53,21 +57,32 @@ class HomeViewsTests(unittest.TestCase):
         self.assertEqual({c["navId"] for c in view["unclassified"]["items"]},
                          {"x-1", "n-1", "n-2"})
 
-    def test_featured_sorted_by_fact_count_then_navid(self):
+    def test_featured_sorted_by_cost_performance_then_navid(self):
         tmp, root = make_root()
         self.addCleanup(tmp.cleanup)
-        cards = [card("m-2", "移动", 3), card("m-1", "移动", 3),
-                 card("m-3", "移动", 5), card("m-4", "移动", 1)]
+        # 性价比 = 通用/月租：m-1=10.0, m-3=5.0, m-2/m-4 无信号按 navId 排末尾
+        cards = [card("m-2", "移动", 3), card("m-1", "移动", 3, fee=19, flow=190),
+                 card("m-3", "移动", 5, fee=29, flow=145), card("m-4", "移动", 1)]
+        # _home_views 依赖 _build_cards 已排序，这里显式模拟构建期排序
+        import cost_perf
+        for c in cards:
+            cost_perf.enrich_card(c)
+        cards = cost_perf.rank_cards(cards)
         view = V._home_views(root, cards)
         mobile = view["groups"][0]
-        self.assertEqual([c["navId"] for c in mobile["featured"]], ["m-3", "m-1"])
+        self.assertEqual([c["navId"] for c in mobile["featured"]], ["m-1", "m-3"])
         self.assertEqual(mobile["total"], 4)
 
     def test_featured_limit_configurable(self):
         cfg = dict(HOME_CFG, featuredPerOperator=1)
         tmp, root = make_root(cfg)
         self.addCleanup(tmp.cleanup)
-        view = V._home_views(root, [card("u-2", "联通", 2), card("u-1", "联通", 4)])
+        import cost_perf
+        cards = [card("u-2", "联通", 2, fee=29, flow=100), card("u-1", "联通", 4, fee=19, flow=190)]
+        for c in cards:
+            cost_perf.enrich_card(c)
+        cards = cost_perf.rank_cards(cards)
+        view = V._home_views(root, cards)
         self.assertEqual([c["navId"] for c in view["groups"][1]["featured"]], ["u-1"])
         self.assertEqual(view["featuredTotal"], 1)
 
@@ -190,7 +205,9 @@ class HomeViewsTests(unittest.TestCase):
             json.dumps({"pages": [{"navId": "m-1", "body": "月租：99元/月"}]}, ensure_ascii=False),
             encoding="utf-8")
         cards, _ = V._build_cards(root, {})
-        self.assertEqual(cards[0]["spec"], {"monthlyFee": "29", "generalFlow": "192"})
+        self.assertEqual(cards[0]["spec"]["monthlyFee"], "29")
+        self.assertEqual(cards[0]["spec"]["generalFlow"], "192")
+        self.assertEqual(cards[0]["spec"]["costPerformance"], 6.62)
         self.assertIn({"label": "月租", "value": "29元/月"}, cards[0]["keyFacts"])
         self.assertNotIn({"label": "月租", "value": "99元/月"}, cards[0]["keyFacts"])
 

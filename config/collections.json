@@ -1,108 +1,126 @@
 {
   "schema": "collections/v1",
-  "_comment": "A 类榜单规则：与骨架 collection_rules.py 共用声明式引擎。viewKey 保持既有视图键，确保页面与报告口径不变。",
+  "_comment": "A 类榜单规则：全部榜单按性价比（通用流量÷月租，G/元）降序，各页用不同筛选子集避免内容重复。性价比由 cost_perf.py 构建期写入 spec.costPerformance，缺值不进榜。声明式引擎与骨架共用。",
+  "listSortRule": "按性价比（通用流量÷月租，G/元）降序；缺月租或流量的条目排末尾，不参与榜单",
+  "listSortDateLabel": "数据整理日期",
   "collections": [
     {
-      "slug": "low-price",
-      "viewKey": "lowPrice",
-      "shortTitle": "月租最低",
-      "title": "低月租榜单",
-      "note": "按已核对套餐的月租费用升序排列，资费以官方实时页面为准。",
+      "slug": "best-value",
+      "viewKey": "bestValue",
+      "shortTitle": "性价比最高",
+      "tileNote": "全站性价比降序",
+      "title": "性价比总榜",
+      "note": "按通用流量÷月租（G/元）降序排列，值越高越划算；缺月租或流量的条目不参与，资费以官方实时页面为准。",
       "limit": 12,
       "filter": [],
       "value": {
-        "source": "tags",
-        "field": "tags",
-        "pattern": "^(\\d+(?:\\.\\d+)?)元/月$",
+        "source": "field",
+        "field": "spec.costPerformance",
+        "pattern": "^(\\d+(?:\\.\\d+)?)$",
         "group": 1,
         "cast": "float"
       },
-      "sort": {"direction": "asc", "missing": "last", "tieBreak": "input"}
+      "sort": {"direction": "desc", "missing": "skip", "tieBreak": "navId"}
+    },
+    {
+      "slug": "low-price",
+      "viewKey": "lowPrice",
+      "shortTitle": "低月租性价比",
+      "tileNote": "月租≤29元 · 性价比降序",
+      "title": "低月租性价比榜",
+      "note": "月租 29 元及以下的套餐，按通用流量÷月租降序排列；资费以官方实时页面为准。",
+      "limit": 12,
+      "filter": [
+        {"source": "field", "field": "spec.monthlyFee", "op": "lte", "value": "29"}
+      ],
+      "value": {
+        "source": "field",
+        "field": "spec.costPerformance",
+        "pattern": "^(\\d+(?:\\.\\d+)?)$",
+        "group": 1,
+        "cast": "float"
+      },
+      "sort": {"direction": "desc", "missing": "skip", "tieBreak": "navId"}
     },
     {
       "slug": "high-flow",
       "viewKey": "highFlow",
-      "shortTitle": "流量最多",
-      "title": "大流量榜单",
-      "note": "按已核对套餐的通用流量降序排列，资费以官方实时页面为准。",
+      "shortTitle": "大流量性价比",
+      "tileNote": "流量≥300G · 性价比降序",
+      "title": "大流量性价比榜",
+      "note": "通用流量 300G 及以上的套餐，按通用流量÷月租降序排列；资费以官方实时页面为准。",
       "limit": 12,
-      "filter": [],
+      "filter": [
+        {"source": "field", "field": "spec.generalFlow", "op": "gte", "value": "300"}
+      ],
       "value": {
-        "source": "tags",
-        "field": "tags",
-        "pattern": "^(\\d+(?:\\.\\d+)?)G通用$",
+        "source": "field",
+        "field": "spec.costPerformance",
+        "pattern": "^(\\d+(?:\\.\\d+)?)$",
         "group": 1,
         "cast": "float"
       },
-      "sort": {"direction": "desc", "missing": "last", "tieBreak": "input"}
-    },
-    {
-      "slug": "least-blocked",
-      "viewKey": "leastBlocked",
-      "shortTitle": "禁区最少",
-      "title": "禁区最少榜单",
-      "note": "按官方详情的禁发地区数升序排列；仅收录明确标注禁发地区的套餐，范围以官方实时审核为准。",
-      "limit": 12,
-      "filter": [],
-      "value": {
-        "source": "keyFacts",
-        "label": "禁发",
-        "pattern": "^(\\d+)地$",
-        "group": 1,
-        "cast": "int"
-      },
-      "sort": {"direction": "asc", "missing": "skip"}
+      "sort": {"direction": "desc", "missing": "skip", "tieBreak": "navId"}
     },
     {
       "slug": "most-call",
       "viewKey": "mostCall",
-      "shortTitle": "通话最多",
-      "title": "通话最多榜单",
-      "note": "按已核对套餐的通话分钟降序排列；无通话字段的条目不参与。",
+      "shortTitle": "通话性价比",
+      "tileNote": "通话≥400分钟 · 性价比降序",
+      "title": "通话性价比榜",
+      "note": "含 400 分钟及以上通话的套餐，按通用流量÷月租降序排列；通话以官方实时页面为准。",
       "limit": 12,
-      "filter": [],
+      "filter": [
+        {"source": "field", "field": "spec.voiceMinutes", "op": "gte", "value": "400"}
+      ],
       "value": {
-        "source": "keyFacts",
-        "label": "通话",
-        "pattern": "^(\\d+(?:\\.\\d+)?)分钟$",
+        "source": "field",
+        "field": "spec.costPerformance",
+        "pattern": "^(\\d+(?:\\.\\d+)?)$",
         "group": 1,
         "cast": "float"
       },
-      "sort": {"direction": "desc", "missing": "skip"}
+      "sort": {"direction": "desc", "missing": "skip", "tieBreak": "navId"}
     },
     {
-      "slug": "longest-contract",
-      "viewKey": "longestContract",
-      "shortTitle": "合约最长",
-      "title": "合约最长榜单",
-      "note": "按已核对套餐的合约月数降序排列；长期等模糊表述不参与。",
+      "slug": "least-blocked",
+      "viewKey": "leastBlocked",
+      "shortTitle": "少禁区性价比",
+      "tileNote": "禁发≤5地 · 性价比降序",
+      "title": "少禁区性价比榜",
+      "note": "明确标注禁发 5 个及以下地区的套餐，按通用流量÷月租降序排列；禁发范围以官方实时审核为准。",
       "limit": 12,
-      "filter": [],
+      "filter": [
+        {"source": "keyFacts", "label": "禁发", "op": "match", "pattern": "^[0-5]地$"}
+      ],
       "value": {
-        "source": "keyFacts",
-        "label": "合约",
-        "pattern": "^(\\d+)个月$",
+        "source": "field",
+        "field": "spec.costPerformance",
+        "pattern": "^(\\d+(?:\\.\\d+)?)$",
         "group": 1,
-        "cast": "int"
+        "cast": "float"
       },
-      "sort": {"direction": "desc", "missing": "skip"}
+      "sort": {"direction": "desc", "missing": "skip", "tieBreak": "navId"}
     },
     {
-      "slug": "widest-age",
-      "viewKey": "widestAge",
-      "shortTitle": "年龄最宽",
-      "title": "年龄覆盖最广榜单",
-      "note": "按已核对套餐的年龄区间跨度降序排列；无法解析的条目不参与。",
+      "slug": "no-contract",
+      "viewKey": "noContract",
+      "shortTitle": "无合约性价比",
+      "tileNote": "无合约 · 性价比降序",
+      "title": "无合约性价比榜",
+      "note": "合约期标注为「无」的套餐，按通用流量÷月租降序排列；合约条款以官方实时页面为准。",
       "limit": 12,
-      "filter": [],
+      "filter": [
+        {"source": "keyFacts", "label": "合约", "op": "equals", "value": "无"}
+      ],
       "value": {
-        "source": "keyFacts",
-        "label": "年龄",
-        "pattern": "^(\\d+)-(\\d+)周?岁$",
+        "source": "field",
+        "field": "spec.costPerformance",
+        "pattern": "^(\\d+(?:\\.\\d+)?)$",
         "group": 1,
-        "cast": "span"
+        "cast": "float"
       },
-      "sort": {"direction": "desc", "missing": "skip"}
+      "sort": {"direction": "desc", "missing": "skip", "tieBreak": "navId"}
     }
   ]
 }

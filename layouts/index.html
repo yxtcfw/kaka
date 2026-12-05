@@ -46,12 +46,10 @@
     <p class="section-note">{{ $site.Params.ranksNote | default "按已核对的客观参数排序，缺字段的条目不参与" }}</p>
   </div>
   <div class="tile-grid">
-    <a class="tile" href="{{ "/ranks/low-price/" | relURL }}"><span class="tile-title">月租最低</span><span class="tile-note">按月租升序</span></a>
-    <a class="tile" href="{{ "/ranks/high-flow/" | relURL }}"><span class="tile-title">流量最多</span><span class="tile-note">按通用流量降序</span></a>
-    <a class="tile" href="{{ "/ranks/least-blocked/" | relURL }}"><span class="tile-title">禁区最少</span><span class="tile-note">按禁发地区数升序</span></a>
-    <a class="tile" href="{{ "/ranks/most-call/" | relURL }}"><span class="tile-title">通话最多</span><span class="tile-note">按通话分钟降序</span></a>
-    <a class="tile" href="{{ "/ranks/longest-contract/" | relURL }}"><span class="tile-title">合约最长</span><span class="tile-note">按合约月数降序</span></a>
-    <a class="tile" href="{{ "/ranks/widest-age/" | relURL }}"><span class="tile-title">年龄最宽</span><span class="tile-note">按年龄跨度降序</span></a>
+    {{ $meta := index $site.Data "list-meta-runtime" | default dict }}
+    {{ range $meta.rankLinks | default (slice) }}
+    <a class="tile" href="{{ printf "/ranks/%s/" .slug | relURL }}"><span class="tile-title">{{ .title }}</span><span class="tile-note">{{ .note }}</span></a>
+    {{ end }}
   </div>
 </section>
 {{ end }}
@@ -94,6 +92,7 @@
     {{ with $stats.lastChecked }}<span class="sep">·</span>最近核查 <strong>{{ . }}</strong>{{ end }}
     <span class="sep">·</span>{{ $.Site.Params.ledgerNote | default "参数转录自官方详情，逐条可核对" }}
   </p>
+  {{ partial "list-meta.html" (dict "site" $site) }}
 
   <div class="nav-grid">
     {{ range $featured }}{{ partial "simcard.html" (dict "card" .) }}{{ end }}
