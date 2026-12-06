@@ -508,12 +508,12 @@ class FrontendTests(unittest.TestCase):
             self.assertIn('partial "simcard.html"', caller)
             self.assertNotIn('partial "navcard.html"', caller)
 
-    def test_navlinks_v3_has_no_legacy_top_level_fields(self):
+    def test_navlinks_v5_has_no_unknown_top_level_fields(self):
         doc = json.loads((REPO / "data" / "navlinks.json").read_text(encoding="utf-8"))
         self.assertEqual(doc["schema"], "navlinks/v5")
-        # source 审计标注；spec 是 v5 从接口原文直接抽取的前端字段
+        # source 审计标注；spec 是接口原文抽取字段；clean/urlKey 是清洗层审计与去重键
         allowed = {"navId", "title", "summary", "url", "image", "tags", "source",
-                   "operator", "detailRef", "spec"}
+                   "operator", "detailRef", "spec", "clean", "urlKey"}
         for item in doc["items"]:
             self.assertTrue(set(item.keys()).issubset(allowed), item.get("navId"))
             self.assertTrue(item.get("navId"))
