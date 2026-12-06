@@ -4920,6 +4920,36 @@
       "source": "so360-suggest",
       "query": "低价流量卡资费办理",
       "collectedAt": "2026-12-06"
+    },
+    {
+      "term": "联通29元流量卡办理",
+      "source": "baidu-suggest",
+      "query": "29元流量卡办理",
+      "collectedAt": "2026-12-06"
+    },
+    {
+      "term": "移动流量卡推荐办理什么套餐",
+      "source": "baidu-suggest",
+      "query": "移动流量卡推荐办理",
+      "collectedAt": "2026-12-06"
+    },
+    {
+      "term": "电信流量卡办理套餐",
+      "source": "baidu-suggest",
+      "query": "电信流量卡办理",
+      "collectedAt": "2026-12-06"
+    },
+    {
+      "term": "电信流量卡资费办理多少钱",
+      "source": "baidu-suggest",
+      "query": "电信流量卡资费办理",
+      "collectedAt": "2026-12-06"
+    },
+    {
+      "term": "电信流量卡19元套餐办理",
+      "source": "baidu-suggest",
+      "query": "电信流量卡资费办理",
+      "collectedAt": "2026-12-06"
     }
   ],
   "meta": {
@@ -4992,7 +5022,7 @@
       }
     ],
     "counts": {
-      "baidu-suggest": 418,
+      "baidu-suggest": 423,
       "bing-suggest": 59,
       "so360-suggest": 342,
       "taobao-suggest": 1

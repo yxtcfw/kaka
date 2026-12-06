@@ -1,24 +1,16 @@
 {
   "schemaVersion": "model.state/v1",
-  "updatedAt": "2026-12-06T12:47:06+08:00",
+  "updatedAt": "2026-12-06T17:35:59+08:00",
   "keys": {
     "1f448143": {
       "provider": "openrouter",
-      "cooldownUntil": null,
-      "lastErrorCode": null,
+      "cooldownUntil": "2026-12-06T17:36:38+08:00",
+      "lastErrorCode": "http_429",
       "lastUsedAt": "2026-12-06T12:47:06+08:00",
-      "failCount": 1
+      "failCount": 2
     }
   },
   "attempts": [
-    {
-      "at": "2026-11-29T20:40:45+08:00",
-      "provider": "openrouter",
-      "model": "baidu/ernie-5.5-flash-preview:free",
-      "keyFingerprint": "1f448143",
-      "outcome": "success",
-      "code": null
-    },
     {
       "at": "2026-11-29T20:40:46+08:00",
       "provider": "openrouter",
@@ -810,6 +802,14 @@
       "keyFingerprint": "1f448143",
       "outcome": "success",
       "code": null
+    },
+    {
+      "at": "2026-12-06T17:35:53+08:00",
+      "provider": "openrouter",
+      "model": "baidu/ernie-5.5-flash-preview:free",
+      "keyFingerprint": "1f448143",
+      "outcome": "error",
+      "code": "http_429:key"
     }
   ]
 }
