@@ -1,56 +1,16 @@
 {
   "schemaVersion": "model.state/v1",
-  "updatedAt": "2026-12-05T14:29:25+08:00",
+  "updatedAt": "2026-12-06T12:47:06+08:00",
   "keys": {
     "1f448143": {
       "provider": "openrouter",
       "cooldownUntil": null,
       "lastErrorCode": null,
-      "lastUsedAt": "2026-12-05T14:29:25+08:00",
+      "lastUsedAt": "2026-12-06T12:47:06+08:00",
       "failCount": 1
     }
   },
   "attempts": [
-    {
-      "at": "2026-11-29T17:53:50+08:00",
-      "provider": "openrouter",
-      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "keyFingerprint": "1f448143",
-      "outcome": "skipped",
-      "code": "cooling"
-    },
-    {
-      "at": "2026-11-29T17:53:50+08:00",
-      "provider": "openrouter",
-      "model": "openrouter/free",
-      "keyFingerprint": "1f448143",
-      "outcome": "skipped",
-      "code": "cooling"
-    },
-    {
-      "at": "2026-11-29T20:39:38+08:00",
-      "provider": "openrouter",
-      "model": "baidu/ernie-5.5-flash-preview:free",
-      "keyFingerprint": "1f448143",
-      "outcome": "success",
-      "code": null
-    },
-    {
-      "at": "2026-11-29T20:40:14+08:00",
-      "provider": "openrouter",
-      "model": "baidu/ernie-5.5-flash-preview:free",
-      "keyFingerprint": "1f448143",
-      "outcome": "success",
-      "code": null
-    },
-    {
-      "at": "2026-11-29T20:40:31+08:00",
-      "provider": "openrouter",
-      "model": "baidu/ernie-5.5-flash-preview:free",
-      "keyFingerprint": "1f448143",
-      "outcome": "success",
-      "code": null
-    },
     {
       "at": "2026-11-29T20:40:45+08:00",
       "provider": "openrouter",
@@ -805,6 +765,46 @@
     },
     {
       "at": "2026-12-05T14:29:25+08:00",
+      "provider": "openrouter",
+      "model": "baidu/ernie-5.5-flash-preview:free",
+      "keyFingerprint": "1f448143",
+      "outcome": "success",
+      "code": null
+    },
+    {
+      "at": "2026-12-06T12:44:18+08:00",
+      "provider": "openrouter",
+      "model": "baidu/ernie-5.5-flash-preview:free",
+      "keyFingerprint": "1f448143",
+      "outcome": "error",
+      "code": "empty_content:model"
+    },
+    {
+      "at": "2026-12-06T12:44:48+08:00",
+      "provider": "openrouter",
+      "model": "openrouter/free",
+      "keyFingerprint": "1f448143",
+      "outcome": "error",
+      "code": "empty_content:model"
+    },
+    {
+      "at": "2026-12-06T12:45:31+08:00",
+      "provider": "openrouter",
+      "model": "baidu/ernie-5.5-flash-preview:free",
+      "keyFingerprint": "1f448143",
+      "outcome": "error",
+      "code": "bad_json:model"
+    },
+    {
+      "at": "2026-12-06T12:46:28+08:00",
+      "provider": "openrouter",
+      "model": "openrouter/free",
+      "keyFingerprint": "1f448143",
+      "outcome": "error",
+      "code": "empty_content:model"
+    },
+    {
+      "at": "2026-12-06T12:47:06+08:00",
       "provider": "openrouter",
       "model": "baidu/ernie-5.5-flash-preview:free",
       "keyFingerprint": "1f448143",

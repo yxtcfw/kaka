@@ -143,6 +143,19 @@
         }
       ],
       "navCount": 3
+    },
+    {
+      "id": "article-q-plan-validity-2",
+      "title": "电信飞关卡【19元240G+400分钟】测评：19元要每月领券，49个月后回到29元",
+      "cardDesc": "电信飞关卡19元/月，240GB通用+400分钟，激活时首充100元，合约12个月，仅限郑州。",
+      "displayDate": "2026-12-06",
+      "questionLabels": [
+        {
+          "id": "q-plan-validity",
+          "label": "单品测评：套餐期限与号码保留条件"
+        }
+      ],
+      "navCount": 3
     }
   ]
 }

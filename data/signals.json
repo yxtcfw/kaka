@@ -4824,6 +4824,102 @@
       "source": "so360-suggest",
       "query": "低价大流量卡办理",
       "collectedAt": "2026-12-05"
+    },
+    {
+      "term": "大流量卡办理自选号码",
+      "source": "baidu-suggest",
+      "query": "大流量卡办理",
+      "collectedAt": "2026-12-06"
+    },
+    {
+      "term": "如何办理流量卡中国移动",
+      "source": "baidu-suggest",
+      "query": "移动大流量卡办理",
+      "collectedAt": "2026-12-06"
+    },
+    {
+      "term": "电信29元235g流量卡",
+      "source": "baidu-suggest",
+      "query": "电信29元流量卡办理",
+      "collectedAt": "2026-12-06"
+    },
+    {
+      "term": "电信大流量卡有哪些",
+      "source": "baidu-suggest",
+      "query": "电信大流量卡办理",
+      "collectedAt": "2026-12-06"
+    },
+    {
+      "term": "低资费高流量卡",
+      "source": "baidu-suggest",
+      "query": "低价流量卡资费办理",
+      "collectedAt": "2026-12-06"
+    },
+    {
+      "term": "低价大流量卡退场",
+      "source": "baidu-suggest",
+      "query": "低价大流量卡办理",
+      "collectedAt": "2026-12-06"
+    },
+    {
+      "term": "29元200g通用流量卡",
+      "source": "so360-suggest",
+      "query": "29元流量卡办理",
+      "collectedAt": "2026-12-06"
+    },
+    {
+      "term": "29元200g流量卡是真的吗",
+      "source": "so360-suggest",
+      "query": "29元流量卡办理",
+      "collectedAt": "2026-12-06"
+    },
+    {
+      "term": "大流量卡办理官网",
+      "source": "so360-suggest",
+      "query": "大流量卡办理",
+      "collectedAt": "2026-12-06"
+    },
+    {
+      "term": "大流量卡办理需要多少钱",
+      "source": "so360-suggest",
+      "query": "大流量卡办理",
+      "collectedAt": "2026-12-06"
+    },
+    {
+      "term": "大流量卡办理流程",
+      "source": "so360-suggest",
+      "query": "大流量卡办理",
+      "collectedAt": "2026-12-06"
+    },
+    {
+      "term": "联通39元200g流量卡",
+      "source": "so360-suggest",
+      "query": "联通29元流量卡办理",
+      "collectedAt": "2026-12-06"
+    },
+    {
+      "term": "中国联通29元流量王套餐",
+      "source": "so360-suggest",
+      "query": "联通29元流量卡办理",
+      "collectedAt": "2026-12-06"
+    },
+    {
+      "term": "低价流量卡资费办理是什么意思",
+      "source": "so360-suggest",
+      "query": "低价流量卡资费办理",
+      "collectedAt": "2026-12-06"
+    },
+    {
+      "term": "低价流量卡资费办理平台",
+      "source": "so360-suggest",
+      "query": "低价流量卡资费办理",
+      "collectedAt": "2026-12-06"
+    },
+    {
+      "term": "低价流量卡资费办理官网",
+      "source": "so360-suggest",
+      "query": "低价流量卡资费办理",
+      "collectedAt": "2026-12-06"
     }
   ],
   "meta": {
@@ -4836,14 +4932,18 @@
     "degraded": [
       {
         "platform": "bing",
-        "reason": "2 条查询失败（已保留成功项）",
+        "reason": "27 条查询失败（已保留成功项）",
         "failures": [
           {
-            "query": "移动低月租流量卡办理",
+            "query": "流量卡资费办理",
             "reason": "bing 无有效词条"
           },
           {
-            "query": "低价流量卡资费办理",
+            "query": "流量卡怎么选办理",
+            "reason": "bing 无有效词条"
+          },
+          {
+            "query": "低月租流量卡办理",
             "reason": "bing 无有效词条"
           }
         ]
@@ -4868,19 +4968,19 @@
       },
       {
         "platform": "sogou",
-        "reason": "全部查询失败：fetch guard error: network (<urlopen error Tunnel connection failed: 502 Bad Gateway>)",
+        "reason": "全部查询失败：fetch guard error: network (<urlopen error [Errno -2] Name or service not known>)",
         "failures": [
           {
             "query": "流量卡办理",
-            "reason": "fetch guard error: network (<urlopen error Tunnel connection failed: 502 Bad Gateway>)"
+            "reason": "fetch guard error: network (<urlopen error [Errno -2] Name or service not known>)"
           },
           {
             "query": "流量卡资费办理",
-            "reason": "fetch guard error: network (<urlopen error Tunnel connection failed: 502 Bad Gateway>)"
+            "reason": "fetch guard error: network (<urlopen error [Errno -2] Name or service not known>)"
           },
           {
             "query": "29元流量卡办理",
-            "reason": "fetch guard error: network (<urlopen error Tunnel connection failed: 502 Bad Gateway>)"
+            "reason": "fetch guard error: network (<urlopen error [Errno -2] Name or service not known>)"
           }
         ]
       }
@@ -4892,9 +4992,9 @@
       }
     ],
     "counts": {
-      "baidu-suggest": 412,
+      "baidu-suggest": 418,
       "bing-suggest": 59,
-      "so360-suggest": 332,
+      "so360-suggest": 342,
       "taobao-suggest": 1
     },
     "lastRunProviders": [
