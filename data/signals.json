@@ -4950,6 +4950,36 @@
       "source": "baidu-suggest",
       "query": "电信流量卡资费办理",
       "collectedAt": "2026-12-06"
+    },
+    {
+      "term": "流量卡咋办理",
+      "source": "baidu-suggest",
+      "query": "流量卡资费办理",
+      "collectedAt": "2026-12-07"
+    },
+    {
+      "term": "流量卡免费办理入口",
+      "source": "baidu-suggest",
+      "query": "流量卡资费办理",
+      "collectedAt": "2026-12-07"
+    },
+    {
+      "term": "大流量卡办理入口电信",
+      "source": "baidu-suggest",
+      "query": "大流量卡办理",
+      "collectedAt": "2026-12-07"
+    },
+    {
+      "term": "联通29元流量卡",
+      "source": "baidu-suggest",
+      "query": "联通29元流量卡办理",
+      "collectedAt": "2026-12-07"
+    },
+    {
+      "term": "联通9元流量卡",
+      "source": "baidu-suggest",
+      "query": "联通29元流量卡办理",
+      "collectedAt": "2026-12-07"
     }
   ],
   "meta": {
@@ -5022,7 +5052,7 @@
       }
     ],
     "counts": {
-      "baidu-suggest": 423,
+      "baidu-suggest": 428,
       "bing-suggest": 59,
       "so360-suggest": 342,
       "taobao-suggest": 1

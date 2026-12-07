@@ -156,6 +156,19 @@
         }
       ],
       "navCount": 3
+    },
+    {
+      "id": "article-q-cost-pricing",
+      "title": "28元320G、39元60G、39元140G：三张卡的月租、首充与合约逐项核对",
+      "cardDesc": "28元320G的江西专享卡、39元60G的广电飞润卡、39元140G的电信云朵卡，逐项核对月租、通用流量、首充、合约期与",
+      "displayDate": "2026-12-07",
+      "questionLabels": [
+        {
+          "id": "q-cost-pricing",
+          "label": "多卡横评：月租与实际成本对比"
+        }
+      ],
+      "navCount": 3
     }
   ]
 }
