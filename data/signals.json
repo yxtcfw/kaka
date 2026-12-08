@@ -4980,6 +4980,66 @@
       "source": "baidu-suggest",
       "query": "联通29元流量卡办理",
       "collectedAt": "2026-12-07"
+    },
+    {
+      "term": "月租19元流量卡办理入口",
+      "source": "baidu-suggest",
+      "query": "低月租流量卡办理",
+      "collectedAt": "2026-12-08"
+    },
+    {
+      "term": "河南移动流量卡办理",
+      "source": "baidu-suggest",
+      "query": "移动流量卡办理",
+      "collectedAt": "2026-12-08"
+    },
+    {
+      "term": "移动正规流量卡",
+      "source": "baidu-suggest",
+      "query": "移动正规流量卡办理",
+      "collectedAt": "2026-12-08"
+    },
+    {
+      "term": "联通月租低流量多的套餐",
+      "source": "baidu-suggest",
+      "query": "联通低月租流量卡办理",
+      "collectedAt": "2026-12-08"
+    },
+    {
+      "term": "大流量卡办理入口200g",
+      "source": "so360-suggest",
+      "query": "大流量卡办理",
+      "collectedAt": "2026-12-08"
+    },
+    {
+      "term": "移动流量卡办理电话号码",
+      "source": "so360-suggest",
+      "query": "移动流量卡办理",
+      "collectedAt": "2026-12-08"
+    },
+    {
+      "term": "移动29元流量卡办理网点查询",
+      "source": "so360-suggest",
+      "query": "移动29元流量卡办理",
+      "collectedAt": "2026-12-08"
+    },
+    {
+      "term": "移动大流量卡办理价格",
+      "source": "so360-suggest",
+      "query": "移动大流量卡办理",
+      "collectedAt": "2026-12-08"
+    },
+    {
+      "term": "联通流量卡怎么选办理性价比高",
+      "source": "so360-suggest",
+      "query": "联通流量卡怎么选办理",
+      "collectedAt": "2026-12-08"
+    },
+    {
+      "term": "电信大流量卡办理营业厅",
+      "source": "so360-suggest",
+      "query": "电信大流量卡办理",
+      "collectedAt": "2026-12-08"
     }
   ],
   "meta": {
@@ -5052,9 +5112,9 @@
       }
     ],
     "counts": {
-      "baidu-suggest": 428,
+      "baidu-suggest": 432,
       "bing-suggest": 59,
-      "so360-suggest": 342,
+      "so360-suggest": 348,
       "taobao-suggest": 1
     },
     "lastRunProviders": [

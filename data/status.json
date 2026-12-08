@@ -1,7 +1,7 @@
 {
   "schema": "status/v1",
   "stage": "content-pipeline",
-  "generatedAt": "2026-12-07T10:34:32.956498+00:00",
+  "generatedAt": "2026-12-08T12:39:31.606003+00:00",
   "dryRun": false,
   "network": true,
   "provider": "openrouter",
@@ -72,11 +72,11 @@
       "skipped": false,
       "outcome": "success",
       "counts": {
-        "generated": 1,
-        "modelCalls": 1,
+        "generated": 0,
+        "modelCalls": 4,
         "articleCount": 13
       },
-      "reason": "generated=1 modelCalls=1 articleCount=13"
+      "reason": "generated=0 modelCalls=4 articleCount=13 qualityRejects=4 skippedNoMaterial=1"
     },
     {
       "stage": "build",
@@ -87,8 +87,8 @@
   ],
   "ci": {
     "workflow": "content-pipeline",
-    "runId": "47794046364",
-    "sha": "aa296ff3eb80b79a34555acd52fe59483aede8d1",
+    "runId": "48053905209",
+    "sha": "078cea561a92bdd6671981329c9ef2480d61fecc",
     "event": "schedule",
     "ref": "refs/heads/main"
   }
