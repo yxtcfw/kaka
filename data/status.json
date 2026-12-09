@@ -1,7 +1,7 @@
 {
   "schema": "status/v1",
   "stage": "content-pipeline",
-  "generatedAt": "2026-12-08T12:39:31.606003+00:00",
+  "generatedAt": "2026-12-09T13:34:13.515250+00:00",
   "dryRun": false,
   "network": true,
   "provider": "openrouter",
@@ -87,8 +87,8 @@
   ],
   "ci": {
     "workflow": "content-pipeline",
-    "runId": "48053905209",
-    "sha": "078cea561a92bdd6671981329c9ef2480d61fecc",
+    "runId": "48305267103",
+    "sha": "1791869b9be9d6bb1023f49f2ec690f398c49de4",
     "event": "schedule",
     "ref": "refs/heads/main"
   }
