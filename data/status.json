@@ -1,7 +1,7 @@
 {
   "schema": "status/v1",
   "stage": "content-pipeline",
-  "generatedAt": "2026-12-09T13:34:13.515250+00:00",
+  "generatedAt": "2026-12-10T15:34:31.149059+00:00",
   "dryRun": false,
   "network": true,
   "provider": "openrouter",
@@ -43,17 +43,17 @@
     },
     {
       "stage": "sync",
-      "ok": false,
+      "ok": true,
       "skipped": false,
-      "outcome": "failure",
-      "reason": "continue-on-error：降级不阻断流水线；写 data/navlinks.json 与 nav-details.json；无独立报告产物"
+      "outcome": "success",
+      "reason": "写 data/navlinks.json 与 nav-details.json；无独立报告产物"
     },
     {
       "stage": "images",
-      "ok": false,
+      "ok": true,
       "skipped": false,
-      "outcome": "failure",
-      "reason": "continue-on-error：降级不阻断流水线；写 data/nav-images.json；无独立报告产物"
+      "outcome": "success",
+      "reason": "写 data/nav-images.json；无独立报告产物"
     },
     {
       "stage": "topics",
@@ -72,11 +72,11 @@
       "skipped": false,
       "outcome": "success",
       "counts": {
-        "generated": 0,
+        "generated": 1,
         "modelCalls": 4,
-        "articleCount": 13
+        "articleCount": 14
       },
-      "reason": "generated=0 modelCalls=4 articleCount=13 qualityRejects=4 skippedNoMaterial=1"
+      "reason": "generated=1 modelCalls=4 articleCount=14 qualityRejects=3 skippedNoMaterial=1"
     },
     {
       "stage": "build",
@@ -87,8 +87,8 @@
   ],
   "ci": {
     "workflow": "content-pipeline",
-    "runId": "48305267103",
-    "sha": "1791869b9be9d6bb1023f49f2ec690f398c49de4",
+    "runId": "48579828075",
+    "sha": "e56189dd280ee1b6417dab0165b9c7542232f013",
     "event": "schedule",
     "ref": "refs/heads/main"
   }

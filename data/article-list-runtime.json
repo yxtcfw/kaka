@@ -169,6 +169,19 @@
         }
       ],
       "navCount": 3
+    },
+    {
+      "id": "article-q-apply-procedure-2",
+      "title": "三张流量卡办理前核对：首充拆分、合约期、地区年龄与激活审核",
+      "cardDesc": "移动30元180G、广电19元130G+200分钟、联通29元150G三卡的首充、合约、定向流量、禁发地区、年龄和激活要",
+      "displayDate": "2026-12-10",
+      "questionLabels": [
+        {
+          "id": "q-apply-procedure",
+          "label": "办理流程与审核环节的避坑核对"
+        }
+      ],
+      "navCount": 3
     }
   ]
 }

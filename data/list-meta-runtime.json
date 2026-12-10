@@ -2,7 +2,7 @@
   "schema": "list-meta-runtime/v1",
   "sortRule": "按性价比（通用流量÷月租，G/元）降序；缺月租或流量的条目排末尾，不参与榜单",
   "dateLabel": "数据整理日期",
-  "generatedDate": "2026-12-09",
+  "generatedDate": "2026-12-10",
   "rankLinks": [
     {
       "slug": "best-value",

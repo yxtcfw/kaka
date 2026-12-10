@@ -5094,6 +5094,84 @@
       "source": "so360-suggest",
       "query": "电信流量卡推荐办理",
       "collectedAt": "2026-12-09"
+    },
+    {
+      "term": "流量卡办理哪个比较划算",
+      "source": "baidu-suggest",
+      "query": "流量卡办理",
+      "collectedAt": "2026-12-10"
+    },
+    {
+      "term": "29元流量卡办理移动",
+      "source": "baidu-suggest",
+      "query": "29元流量卡办理",
+      "collectedAt": "2026-12-10"
+    },
+    {
+      "term": "广电29元流量卡办理",
+      "source": "baidu-suggest",
+      "query": "29元流量卡办理",
+      "collectedAt": "2026-12-10"
+    },
+    {
+      "term": "联通大流量卡办理29元套餐",
+      "source": "baidu-suggest",
+      "query": "联通大流量卡办理",
+      "collectedAt": "2026-12-10"
+    },
+    {
+      "term": "电信流量卡办理渠道",
+      "source": "baidu-suggest",
+      "query": "电信流量卡办理",
+      "collectedAt": "2026-12-10"
+    },
+    {
+      "term": "中国电信大流量卡办理",
+      "source": "baidu-suggest",
+      "query": "电信大流量卡办理",
+      "collectedAt": "2026-12-10"
+    },
+    {
+      "term": "流量卡怎么选择",
+      "source": "so360-suggest",
+      "query": "流量卡怎么选办理",
+      "collectedAt": "2026-12-10"
+    },
+    {
+      "term": "中国移动流量卡与流量包有什么区别",
+      "source": "so360-suggest",
+      "query": "移动流量卡怎么选办理",
+      "collectedAt": "2026-12-10"
+    },
+    {
+      "term": "移动正规流量卡办理官网",
+      "source": "so360-suggest",
+      "query": "移动正规流量卡办理",
+      "collectedAt": "2026-12-10"
+    },
+    {
+      "term": "电信流量卡资费办理网点",
+      "source": "so360-suggest",
+      "query": "电信流量卡资费办理",
+      "collectedAt": "2026-12-10"
+    },
+    {
+      "term": "电信流量卡怎么选办理最便宜",
+      "source": "so360-suggest",
+      "query": "电信流量卡怎么选办理",
+      "collectedAt": "2026-12-10"
+    },
+    {
+      "term": "电信流量卡怎么选办理最划算",
+      "source": "so360-suggest",
+      "query": "电信流量卡怎么选办理",
+      "collectedAt": "2026-12-10"
+    },
+    {
+      "term": "电信低月租流量卡办理需要什么条件",
+      "source": "so360-suggest",
+      "query": "电信低月租流量卡办理",
+      "collectedAt": "2026-12-10"
     }
   ],
   "meta": {
@@ -5166,9 +5244,9 @@
       }
     ],
     "counts": {
-      "baidu-suggest": 432,
+      "baidu-suggest": 438,
       "bing-suggest": 59,
-      "so360-suggest": 357,
+      "so360-suggest": 364,
       "taobao-suggest": 1
     },
     "lastRunProviders": [

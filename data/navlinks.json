@@ -12204,7 +12204,7 @@
       "navId": "api-6061",
       "title": "福建联通专属卡【46元200G+450分钟】仅发福州/厦门",
       "summary": "联通 46元200G+450分钟，通用200G·通话450分钟",
-      "url": "https://lingqu.haokalingqu.cn/pdetails?tk=c8570adcb7030e9b&pro=3ac4a7f3129b2721",
+      "url": "https://web.haokalingqu.com/pdetails?tk=c8570adcb7030e9b&pro=3ac4a7f3129b2721",
       "tags": [
         "联通套餐",
         "联通",
@@ -12245,6 +12245,12 @@
         "image": "",
         "costPerformance": 4.35,
         "hasDetail": true
+      },
+      "spec": {
+        "monthlyFee": "46",
+        "generalFlow": "200",
+        "voiceMinutes": "450",
+        "ageRange": "18-27"
       }
     },
     {
@@ -18263,6 +18269,109 @@
         "image": "",
         "costPerformance": 6.92,
         "hasDetail": true
+      }
+    },
+    {
+      "navId": "api-6064",
+      "title": "广东专属卡【39元145G】",
+      "summary": "电信 39元145G+0.15元/分钟，通用145G·年龄18-65岁",
+      "url": "https://web.haokalingqu.com/pdetails?tk=c8570adcb7030e9b&pro=305c3369b4388517",
+      "source": "flowcard",
+      "operator": "电信",
+      "tags": [
+        "电信套餐",
+        "电信",
+        "39元/月",
+        "145G通用"
+      ],
+      "spec": {
+        "monthlyFee": "39",
+        "generalFlow": "145",
+        "ageRange": "18-65"
+      }
+    },
+    {
+      "navId": "api-6063",
+      "title": "山西电信省内专属卡【39元150G+300分钟】仅限太原",
+      "summary": "电信 39元月租享30G全国流量+100G山西省内流量+20G太原市内+300分钟，通用150G·通话300分钟·年龄1",
+      "url": "https://web.haokalingqu.com/pdetails?tk=c8570adcb7030e9b&pro=e41deab96b75e745",
+      "source": "flowcard",
+      "operator": "电信",
+      "tags": [
+        "电信套餐",
+        "电信",
+        "39元/月",
+        "150G通用",
+        "300分钟"
+      ],
+      "spec": {
+        "monthlyFee": "39",
+        "generalFlow": "150",
+        "voiceMinutes": "300",
+        "ageRange": "18-65"
+      }
+    },
+    {
+      "navId": "api-6062",
+      "title": "河北联通省内专享卡【39元200G+200分钟】",
+      "summary": "联通 39元200G+200分钟，通用200G·通话200分钟·年龄18-29岁",
+      "url": "https://web.haokalingqu.com/pdetails?tk=c8570adcb7030e9b&pro=13092419c6b07f9a",
+      "source": "flowcard",
+      "operator": "联通",
+      "tags": [
+        "联通套餐",
+        "联通",
+        "39元/月",
+        "200G通用",
+        "200分钟"
+      ],
+      "spec": {
+        "monthlyFee": "39",
+        "generalFlow": "200",
+        "voiceMinutes": "200",
+        "ageRange": "18-29"
+      }
+    },
+    {
+      "navId": "api-6057",
+      "title": "河南联通专属卡【39元240G+400分钟】",
+      "summary": "联通 39元40G全国通用+200G省内流量+400分钟，通用240G·通话400分钟·年龄18-60岁",
+      "url": "https://web.haokalingqu.com/pdetails?tk=c8570adcb7030e9b&pro=6a65cb7641c0c317",
+      "source": "flowcard",
+      "operator": "联通",
+      "tags": [
+        "联通套餐",
+        "联通",
+        "39元/月",
+        "240G通用",
+        "400分钟"
+      ],
+      "spec": {
+        "monthlyFee": "39",
+        "generalFlow": "240",
+        "voiceMinutes": "400",
+        "ageRange": "18-60"
+      }
+    },
+    {
+      "navId": "api-5866",
+      "title": "联通飞龄卡【39元235G+200分钟】",
+      "summary": "联通 39元235G+200分钟，通用235G·通话200分钟·年龄18-30岁",
+      "url": "https://web.haokalingqu.com/pdetails?tk=c8570adcb7030e9b&pro=1adda009950a37ec",
+      "source": "flowcard",
+      "operator": "联通",
+      "tags": [
+        "联通套餐",
+        "联通",
+        "39元/月",
+        "235G通用",
+        "200分钟"
+      ],
+      "spec": {
+        "monthlyFee": "39",
+        "generalFlow": "235",
+        "voiceMinutes": "200",
+        "ageRange": "18-30"
       }
     }
   ],
