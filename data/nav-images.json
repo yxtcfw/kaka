@@ -51,6 +51,10 @@
       "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261011/85514b409b9247b0a6a8c2250d1ac804.jpg"
     },
     {
+      "navId": "api-4545",
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261013/9a30a94dc39945639aaf9618f1a61d1f.jpg"
+    },
+    {
       "navId": "api-4633",
       "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261016/3fe8ad5b413c45a48e48d0b9cfa5ee20.jpg"
     },
@@ -215,10 +219,6 @@
       "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261122/0044d2e748b74d4eb8be6a13687d05fd.jpg"
     },
     {
-      "navId": "api-6057",
-      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261129/5c740c3a4cdb4d5e81b6e0bbbbe4db0d.jpg"
-    },
-    {
       "navId": "api-6061",
       "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261128/1a85052e45cd4af3836952bbe1b80488.jpg"
     },
@@ -233,6 +233,10 @@
     {
       "navId": "api-6064",
       "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261130/d54be384a23d42629a4502d5c70beae3.jpg"
+    },
+    {
+      "navId": "api-6094",
+      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261201/67be00499f524c5aafae16cc4c119684.jpg"
     }
   ],
   "missing": [
@@ -249,6 +253,7 @@
     "api-5685",
     "api-5818",
     "api-5819",
+    "api-6057",
     "api-6095",
     "api-6099",
     "api-6240",

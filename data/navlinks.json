@@ -18373,6 +18373,46 @@
         "voiceMinutes": "200",
         "ageRange": "18-30"
       }
+    },
+    {
+      "navId": "api-4545",
+      "title": "河北移动专享卡【39元200G+200分钟】",
+      "summary": "移动 39元200G+200分钟，通用200G·通话200分钟·年龄18-30岁",
+      "url": "https://web.haokalingqu.com/pdetails?tk=c8570adcb7030e9b&pro=a1fb826f277c79b6",
+      "source": "flowcard",
+      "operator": "移动",
+      "tags": [
+        "移动套餐",
+        "移动",
+        "39元/月",
+        "200G通用",
+        "200分钟"
+      ],
+      "spec": {
+        "monthlyFee": "39",
+        "generalFlow": "200",
+        "voiceMinutes": "200",
+        "ageRange": "18-30"
+      }
+    },
+    {
+      "navId": "api-6094",
+      "title": "广电飞糖卡【29元230G】",
+      "summary": "广电 29元200G参加活动免费领取30G，通用230G·年龄18-65岁",
+      "url": "https://web.haokalingqu.com/pdetails?tk=c8570adcb7030e9b&pro=2d940a05d55c4d4e",
+      "source": "flowcard",
+      "operator": "广电",
+      "tags": [
+        "广电套餐",
+        "广电",
+        "29元/月",
+        "230G通用"
+      ],
+      "spec": {
+        "monthlyFee": "29",
+        "generalFlow": "230",
+        "ageRange": "18-65"
+      }
     }
   ],
   "_cleanMeta": {

@@ -182,6 +182,19 @@
         }
       ],
       "navCount": 3
+    },
+    {
+      "id": "article-q-plan-selection-2",
+      "title": "移动飞坤卡测评：39元155GB与100分钟的办理条件",
+      "cardDesc": "移动飞坤卡：39元/月，155GB通用流量，100分钟通话，18-27周岁，合约12个月，工作人员处一次性首充100元，",
+      "displayDate": "2026-12-11",
+      "questionLabels": [
+        {
+          "id": "q-plan-selection",
+          "label": "单品测评：这张卡值不值得办"
+        }
+      ],
+      "navCount": 3
     }
   ]
 }

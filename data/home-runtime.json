@@ -4,7 +4,7 @@
     {
       "operator": "移动",
       "slug": "mobile",
-      "total": 50,
+      "total": 51,
       "featured": [
         {
           "navId": "lm3-7501",
@@ -3427,7 +3427,7 @@
     {
       "operator": "广电",
       "slug": "broadcast",
-      "total": 72,
+      "total": 73,
       "featured": [
         {
           "navId": "api-5076",
@@ -4519,16 +4519,16 @@
           "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261021/57dc222105634cac8d20a16e818bc113.jpg"
         },
         {
-          "navId": "lm3-7286",
-          "title": "56589-广电天津乐道卡",
-          "summary": "天津乐道卡29元包230G+250分钟",
-          "url": "https://lm3.cn/about?from=3%40C%40%40roqropCr%3BrtCA%3BBBDC%3BoDD%3E%3BtAFGqort%3FBs%3F3%40C%40%40&codeNumber=56589",
+          "navId": "api-6094",
+          "title": "广电飞糖卡【29元230G】",
+          "summary": "广电 29元200G参加活动免费领取30G，通用230G·年龄18-65岁",
+          "url": "https://web.haokalingqu.com/pdetails?tk=c8570adcb7030e9b&pro=2d940a05d55c4d4e",
           "operator": "广电",
           "tags": [
-            "lm3",
+            "广电套餐",
             "广电",
-            "18-60周岁",
-            "可发:仅发天津"
+            "29元/月",
+            "230G通用"
           ],
           "hasPage": true,
           "keyFacts": [
@@ -4537,28 +4537,32 @@
               "value": "29元/月"
             },
             {
+              "label": "期限",
+              "value": "次月起41元"
+            },
+            {
               "label": "通用",
               "value": "230G"
             },
             {
-              "label": "通话",
-              "value": "250分钟"
-            },
-            {
               "label": "年龄",
-              "value": "18-60周岁"
+              "value": "18-65"
             },
             {
               "label": "合约",
-              "value": "12个月"
+              "value": "半年"
             },
             {
               "label": "配送",
-              "value": "线下派送"
+              "value": "菜鸟/京东/邮政随机"
             },
             {
               "label": "激活",
-              "value": "快递员上门激活"
+              "value": "快递激活"
+            },
+            {
+              "label": "禁发",
+              "value": "18地"
             }
           ],
           "checkedDate": "2026-12-05",
@@ -4567,8 +4571,13 @@
             "price": "¥29",
             "chips": [
               {
+                "label": "期限",
+                "value": "次月起41元",
+                "tone": "price"
+              },
+              {
                 "label": "合约",
-                "value": "12个月",
+                "value": "半年",
                 "tone": "amber"
               },
               {
@@ -4577,13 +4586,8 @@
                 "tone": "brand"
               },
               {
-                "label": "通话",
-                "value": "250分钟",
-                "tone": "green"
-              },
-              {
                 "label": "年龄",
-                "value": "18-60周岁",
+                "value": "18-65",
                 "tone": "muted"
               }
             ],
@@ -4598,25 +4602,22 @@
               },
               {
                 "label": "通话分钟",
-                "value": "250分钟"
+                "value": "—"
               },
               {
                 "label": "合约期",
-                "value": "12个月"
+                "value": "半年"
               }
             ],
-            "blockText": ""
+            "blockText": "禁发 18 个地区，其余地区可发"
           },
           "spec": {
             "monthlyFee": "29",
             "generalFlow": "230",
-            "voiceMinutes": "250",
-            "ageRange": "18-60周岁",
-            "contractTerm": "12个月",
-            "delivery": "线下派送",
-            "prepay": "激活当月快递处一次性首充100元",
+            "ageRange": "18-65",
             "costPerformance": 7.93
-          }
+          },
+          "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261201/67be00499f524c5aafae16cc4c119684.jpg"
         }
       ],
       "collectionUrl": "/collections/all/#group-broadcast"
@@ -5683,6 +5684,6 @@
       }
     ]
   },
-  "total": 346,
+  "total": 348,
   "featuredTotal": 48
 }

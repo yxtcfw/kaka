@@ -2,10 +2,10 @@
   "schema": "regions-runtime/v2",
   "summary": {
     "provinceCount": 31,
-    "itemCount": 346,
+    "itemCount": 348,
     "classified": {
-      "allowlist": 169,
-      "denylist": 37,
+      "allowlist": 170,
+      "denylist": 38,
       "unknown": 140
     },
     "unclassified": [
@@ -299,6 +299,7 @@
       "short": "北京",
       "slug": "beijing",
       "available": [
+        "api-6094",
         "api-5260",
         "haoka87-2594",
         "lm3-7452",
@@ -456,6 +457,7 @@
         "haoka87-2593",
         "xv1-14293",
         "api-3763",
+        "api-4545",
         "api-4814",
         "api-4933",
         "api-5191",
@@ -621,9 +623,9 @@
       "partial": [
         "api-5866"
       ],
-      "availableCount": 4,
+      "availableCount": 5,
       "cityLimitedCount": 1,
-      "blockedCount": 305
+      "blockedCount": 306
     },
     {
       "code": "120000",
@@ -634,6 +636,7 @@
         "lm3-7287",
         "xv1-13472",
         "api-4779",
+        "api-6094",
         "haoka87-2576",
         "lm3-7286",
         "xv1-13473",
@@ -795,6 +798,7 @@
         "haoka87-2593",
         "xv1-14293",
         "api-3763",
+        "api-4545",
         "api-4814",
         "api-4933",
         "api-6062",
@@ -946,9 +950,9 @@
         "xv1-14397"
       ],
       "partial": [],
-      "availableCount": 33,
+      "availableCount": 34,
       "cityLimitedCount": 0,
-      "blockedCount": 277
+      "blockedCount": 278
     },
     {
       "code": "130000",
@@ -972,6 +976,7 @@
         "lm3-7380",
         "lm3-7435",
         "api-5470",
+        "api-4545",
         "api-5191",
         "api-6062",
         "api-6095",
@@ -995,6 +1000,11 @@
       "cityLimited": [
         {
           "navId": "api-4779",
+          "scopeText": "除河北省承德市、河北省秦皇岛、河北省邢台市外可办",
+          "scopeKind": "cityDeny"
+        },
+        {
+          "navId": "api-6094",
           "scopeText": "除河北省承德市、河北省秦皇岛、河北省邢台市外可办",
           "scopeKind": "cityDeny"
         },
@@ -1293,13 +1303,14 @@
       ],
       "partial": [
         "api-4779",
+        "api-6094",
         "api-5260",
         "api-4933",
         "lm3-7067",
         "api-3684"
       ],
-      "availableCount": 35,
-      "cityLimitedCount": 5,
+      "availableCount": 36,
+      "cityLimitedCount": 6,
       "blockedCount": 270
     },
     {
@@ -1309,6 +1320,7 @@
       "slug": "shanxi",
       "available": [
         "api-4779",
+        "api-6094",
         "api-6240",
         "lm3-7515",
         "lm3-7518",
@@ -1495,6 +1507,7 @@
         "haoka87-2593",
         "xv1-14293",
         "api-3763",
+        "api-4545",
         "api-4814",
         "api-4933",
         "api-6062",
@@ -1645,9 +1658,9 @@
         "lm3-7468",
         "lm3-7484"
       ],
-      "availableCount": 31,
+      "availableCount": 32,
       "cityLimitedCount": 4,
-      "blockedCount": 275
+      "blockedCount": 276
     },
     {
       "code": "150000",
@@ -1735,6 +1748,7 @@
         "lm3-7483",
         "xv1-14305",
         "api-4779",
+        "api-6094",
         "haoka87-2576",
         "lm3-7286",
         "xv1-13473",
@@ -1819,6 +1833,7 @@
         "haoka87-2593",
         "xv1-14293",
         "api-3763",
+        "api-4545",
         "api-4814",
         "api-4933",
         "api-5191",
@@ -1972,7 +1987,7 @@
       "partial": [],
       "availableCount": 28,
       "cityLimitedCount": 0,
-      "blockedCount": 282
+      "blockedCount": 284
     },
     {
       "code": "210000",
@@ -1981,6 +1996,7 @@
       "slug": "liaoning",
       "available": [
         "api-4779",
+        "api-6094",
         "api-6240",
         "lm3-7515",
         "lm3-7518",
@@ -2135,6 +2151,7 @@
         "haoka87-2593",
         "xv1-14293",
         "api-3763",
+        "api-4545",
         "api-4814",
         "api-4933",
         "api-5191",
@@ -2295,9 +2312,9 @@
         "xv1-14397"
       ],
       "partial": [],
-      "availableCount": 10,
+      "availableCount": 11,
       "cityLimitedCount": 0,
-      "blockedCount": 300
+      "blockedCount": 301
     },
     {
       "code": "220000",
@@ -2306,6 +2323,7 @@
       "slug": "jilin",
       "available": [
         "api-4779",
+        "api-6094",
         "api-6240",
         "api-4633",
         "lm3-7515",
@@ -2473,6 +2491,7 @@
         "haoka87-2593",
         "xv1-14293",
         "api-3763",
+        "api-4545",
         "api-4814",
         "api-4933",
         "api-5191",
@@ -2627,9 +2646,9 @@
       "partial": [
         "lm3-7501"
       ],
-      "availableCount": 22,
+      "availableCount": 23,
       "cityLimitedCount": 1,
-      "blockedCount": 287
+      "blockedCount": 288
     },
     {
       "code": "230000",
@@ -2637,6 +2656,7 @@
       "short": "黑龙江",
       "slug": "heilongjiang",
       "available": [
+        "api-6094",
         "api-6240",
         "lm3-7515",
         "lm3-7518",
@@ -2800,6 +2820,7 @@
         "haoka87-2593",
         "xv1-14293",
         "api-3763",
+        "api-4545",
         "api-4814",
         "api-4933",
         "api-5191",
@@ -2959,9 +2980,9 @@
       "partial": [
         "api-3684"
       ],
-      "availableCount": 11,
+      "availableCount": 12,
       "cityLimitedCount": 1,
-      "blockedCount": 298
+      "blockedCount": 299
     },
     {
       "code": "310000",
@@ -2969,6 +2990,7 @@
       "short": "上海",
       "slug": "shanghai",
       "available": [
+        "api-6094",
         "api-6240",
         "lm3-7515",
         "lm3-7518",
@@ -3138,6 +3160,7 @@
         "haoka87-2593",
         "xv1-14293",
         "api-3763",
+        "api-4545",
         "api-4814",
         "api-4933",
         "api-6062",
@@ -3284,9 +3307,9 @@
         "xv1-14397"
       ],
       "partial": [],
-      "availableCount": 33,
+      "availableCount": 34,
       "cityLimitedCount": 0,
-      "blockedCount": 277
+      "blockedCount": 278
     },
     {
       "code": "320000",
@@ -3393,6 +3416,7 @@
         "lm3-7483",
         "xv1-14305",
         "api-4779",
+        "api-6094",
         "haoka87-2576",
         "lm3-7286",
         "xv1-13473",
@@ -3480,6 +3504,7 @@
         "haoka87-2593",
         "xv1-14293",
         "api-3763",
+        "api-4545",
         "api-4814",
         "api-4933",
         "api-6062",
@@ -3633,7 +3658,7 @@
       ],
       "availableCount": 26,
       "cityLimitedCount": 4,
-      "blockedCount": 280
+      "blockedCount": 282
     },
     {
       "code": "330000",
@@ -3642,6 +3667,7 @@
       "slug": "zhejiang",
       "available": [
         "api-4779",
+        "api-6094",
         "api-6240",
         "lm3-7515",
         "lm3-7518",
@@ -3837,6 +3863,7 @@
         "haoka87-2593",
         "xv1-14293",
         "api-3763",
+        "api-4545",
         "api-4814",
         "api-4933",
         "api-6062",
@@ -3983,9 +4010,9 @@
         "lm3-7254",
         "lm3-7356"
       ],
-      "availableCount": 35,
+      "availableCount": 36,
       "cityLimitedCount": 5,
-      "blockedCount": 270
+      "blockedCount": 271
     },
     {
       "code": "340000",
@@ -3994,6 +4021,7 @@
       "slug": "anhui",
       "available": [
         "api-4779",
+        "api-6094",
         "api-6240",
         "api-3941",
         "api-4633",
@@ -4174,6 +4202,7 @@
         "haoka87-2593",
         "xv1-14293",
         "api-3763",
+        "api-4545",
         "api-4814",
         "api-4933",
         "api-6062",
@@ -4320,9 +4349,9 @@
         "api-4494",
         "lm3-7189"
       ],
-      "availableCount": 37,
+      "availableCount": 38,
       "cityLimitedCount": 2,
-      "blockedCount": 271
+      "blockedCount": 272
     },
     {
       "code": "350000",
@@ -4330,6 +4359,7 @@
       "short": "福建",
       "slug": "fujian",
       "available": [
+        "api-6094",
         "api-6240",
         "lm3-7515",
         "lm3-7518",
@@ -4541,6 +4571,7 @@
         "lm3-7522",
         "xv1-14293",
         "api-3763",
+        "api-4545",
         "api-4814",
         "api-4933",
         "api-6062",
@@ -4692,9 +4723,9 @@
         "lm3-7485",
         "api-3684"
       ],
-      "availableCount": 35,
+      "availableCount": 36,
       "cityLimitedCount": 9,
-      "blockedCount": 266
+      "blockedCount": 267
     },
     {
       "code": "360000",
@@ -4744,6 +4775,11 @@
         "api-3684"
       ],
       "cityLimited": [
+        {
+          "navId": "api-6094",
+          "scopeText": "除江西省萍乡市、江西省景德镇外可办",
+          "scopeKind": "cityDeny"
+        },
         {
           "navId": "api-5260",
           "scopeText": "除江西省萍乡市、江西省景德镇外可办",
@@ -4876,6 +4912,7 @@
         "haoka87-2593",
         "xv1-14293",
         "api-3763",
+        "api-4545",
         "api-4814",
         "api-4933",
         "api-6062",
@@ -5022,11 +5059,12 @@
         "xv1-14397"
       ],
       "partial": [
+        "api-6094",
         "api-5260"
       ],
       "availableCount": 40,
-      "cityLimitedCount": 1,
-      "blockedCount": 269
+      "cityLimitedCount": 2,
+      "blockedCount": 270
     },
     {
       "code": "370000",
@@ -5086,6 +5124,11 @@
       "cityLimited": [
         {
           "navId": "api-4779",
+          "scopeText": "除山东省泰安市外可办",
+          "scopeKind": "cityDeny"
+        },
+        {
+          "navId": "api-6094",
           "scopeText": "除山东省泰安市外可办",
           "scopeKind": "cityDeny"
         },
@@ -5258,6 +5301,7 @@
         "haoka87-2593",
         "xv1-14293",
         "api-3763",
+        "api-4545",
         "api-4814",
         "api-4933",
         "api-6062",
@@ -5391,6 +5435,7 @@
       ],
       "partial": [
         "api-4779",
+        "api-6094",
         "lm3-7267",
         "lm3-7398",
         "api-4954",
@@ -5402,8 +5447,8 @@
         "api-3867"
       ],
       "availableCount": 48,
-      "cityLimitedCount": 10,
-      "blockedCount": 252
+      "cityLimitedCount": 11,
+      "blockedCount": 253
     },
     {
       "code": "410000",
@@ -5413,6 +5458,7 @@
       "available": [
         "xv1-14306",
         "xv1-14305",
+        "api-6094",
         "api-6057",
         "api-5060",
         "api-5061",
@@ -5611,6 +5657,7 @@
         "haoka87-2593",
         "xv1-14293",
         "api-3763",
+        "api-4545",
         "api-4814",
         "api-4933",
         "api-6062",
@@ -5763,9 +5810,9 @@
         "lm3-7417",
         "lm3-7483"
       ],
-      "availableCount": 32,
+      "availableCount": 33,
       "cityLimitedCount": 7,
-      "blockedCount": 271
+      "blockedCount": 272
     },
     {
       "code": "420000",
@@ -5776,6 +5823,7 @@
         "api-5450",
         "haoka87-2613",
         "xv1-14220",
+        "api-6094",
         "api-6240",
         "api-4633",
         "xv1-14223",
@@ -5999,6 +6047,7 @@
         "lm3-7522",
         "haoka87-2593",
         "xv1-14293",
+        "api-4545",
         "api-4814",
         "api-4933",
         "api-6062",
@@ -6145,9 +6194,9 @@
         "api-5828",
         "api-4419"
       ],
-      "availableCount": 43,
+      "availableCount": 44,
       "cityLimitedCount": 11,
-      "blockedCount": 256
+      "blockedCount": 257
     },
     {
       "code": "430000",
@@ -6156,6 +6205,7 @@
       "slug": "hunan",
       "available": [
         "api-4779",
+        "api-6094",
         "api-6240",
         "api-3941",
         "api-4633",
@@ -6326,6 +6376,7 @@
         "haoka87-2593",
         "xv1-14293",
         "api-3763",
+        "api-4545",
         "api-4814",
         "api-4933",
         "api-6062",
@@ -6470,9 +6521,9 @@
         "xv1-14397"
       ],
       "partial": [],
-      "availableCount": 40,
+      "availableCount": 41,
       "cityLimitedCount": 0,
-      "blockedCount": 270
+      "blockedCount": 271
     },
     {
       "code": "440000",
@@ -6480,6 +6531,7 @@
       "short": "广东",
       "slug": "guangdong",
       "available": [
+        "api-6094",
         "api-6240",
         "lm3-7515",
         "lm3-7518",
@@ -6703,6 +6755,7 @@
         "haoka87-2593",
         "xv1-14293",
         "api-3763",
+        "api-4545",
         "api-4814",
         "api-4933",
         "api-6062",
@@ -6847,9 +6900,9 @@
         "lm3-7382",
         "lm3-7384"
       ],
-      "availableCount": 34,
+      "availableCount": 35,
       "cityLimitedCount": 10,
-      "blockedCount": 266
+      "blockedCount": 267
     },
     {
       "code": "450000",
@@ -6858,6 +6911,7 @@
       "slug": "guangxi",
       "available": [
         "api-4779",
+        "api-6094",
         "api-6240",
         "api-3941",
         "api-4633",
@@ -7059,6 +7113,7 @@
         "haoka87-2593",
         "xv1-14293",
         "api-3763",
+        "api-4545",
         "api-4814",
         "api-4933",
         "api-6062",
@@ -7209,9 +7264,9 @@
         "lm3-7525",
         "kakatx-15588"
       ],
-      "availableCount": 37,
+      "availableCount": 38,
       "cityLimitedCount": 7,
-      "blockedCount": 266
+      "blockedCount": 267
     },
     {
       "code": "460000",
@@ -7220,6 +7275,7 @@
       "slug": "hainan",
       "available": [
         "api-4779",
+        "api-6094",
         "api-6240",
         "lm3-7515",
         "lm3-7518",
@@ -7388,6 +7444,7 @@
         "haoka87-2593",
         "xv1-14293",
         "api-3763",
+        "api-4545",
         "api-4814",
         "api-4933",
         "api-6062",
@@ -7534,9 +7591,9 @@
         "xv1-14397"
       ],
       "partial": [],
-      "availableCount": 34,
+      "availableCount": 35,
       "cityLimitedCount": 0,
-      "blockedCount": 276
+      "blockedCount": 277
     },
     {
       "code": "500000",
@@ -7551,6 +7608,7 @@
         "lm3-7340",
         "lm3-7462",
         "xv1-14307",
+        "api-6094",
         "api-5261",
         "haoka87-2616",
         "lm3-7334",
@@ -7716,6 +7774,7 @@
         "lm3-7522",
         "haoka87-2593",
         "api-3763",
+        "api-4545",
         "api-4933",
         "api-6062",
         "haoka87-6438",
@@ -7859,9 +7918,9 @@
         "xv1-14397"
       ],
       "partial": [],
-      "availableCount": 55,
+      "availableCount": 56,
       "cityLimitedCount": 0,
-      "blockedCount": 255
+      "blockedCount": 256
     },
     {
       "code": "510000",
@@ -7982,6 +8041,11 @@
         },
         {
           "navId": "api-4779",
+          "scopeText": "除四川省甘孜藏族自治州、四川省凉山彝族自治州外可办",
+          "scopeKind": "cityDeny"
+        },
+        {
+          "navId": "api-6094",
           "scopeText": "除四川省甘孜藏族自治州、四川省凉山彝族自治州外可办",
           "scopeKind": "cityDeny"
         },
@@ -8136,6 +8200,7 @@
         "haoka87-2593",
         "xv1-14293",
         "api-3763",
+        "api-4545",
         "api-4814",
         "api-4933",
         "api-6062",
@@ -8297,6 +8362,7 @@
         "lm3-7344",
         "lm3-7373",
         "api-4779",
+        "api-6094",
         "api-5260",
         "kakatx-15504",
         "kakatx-15505",
@@ -8312,8 +8378,8 @@
         "api-3684"
       ],
       "availableCount": 54,
-      "cityLimitedCount": 25,
-      "blockedCount": 231
+      "cityLimitedCount": 26,
+      "blockedCount": 232
     },
     {
       "code": "520000",
@@ -8322,6 +8388,7 @@
       "slug": "guizhou",
       "available": [
         "api-4779",
+        "api-6094",
         "api-6240",
         "api-3941",
         "api-4633",
@@ -8501,6 +8568,7 @@
         "haoka87-2593",
         "xv1-14293",
         "api-3763",
+        "api-4545",
         "api-4814",
         "api-4933",
         "api-6062",
@@ -8653,9 +8721,9 @@
         "lm3-7304",
         "lm3-7261"
       ],
-      "availableCount": 31,
+      "availableCount": 32,
       "cityLimitedCount": 3,
-      "blockedCount": 276
+      "blockedCount": 277
     },
     {
       "code": "530000",
@@ -8687,6 +8755,11 @@
         },
         {
           "navId": "api-4779",
+          "scopeText": "除云南省临沧市、云南省德宏傣族景颇族自治州、云南省西双版纳傣族自治州、云南省保山市、云南省普洱市、云南省怒江傈僳族自治州外可办",
+          "scopeKind": "cityDeny"
+        },
+        {
+          "navId": "api-6094",
           "scopeText": "除云南省临沧市、云南省德宏傣族景颇族自治州、云南省西双版纳傣族自治州、云南省保山市、云南省普洱市、云南省怒江傈僳族自治州外可办",
           "scopeKind": "cityDeny"
         },
@@ -8851,6 +8924,7 @@
         "haoka87-2593",
         "xv1-14293",
         "api-3763",
+        "api-4545",
         "api-4814",
         "api-4933",
         "api-6062",
@@ -9009,6 +9083,7 @@
       "partial": [
         "lm3-7526",
         "api-4779",
+        "api-6094",
         "api-5260",
         "lm3-7473",
         "lm3-7389",
@@ -9016,8 +9091,8 @@
         "api-3684"
       ],
       "availableCount": 15,
-      "cityLimitedCount": 7,
-      "blockedCount": 288
+      "cityLimitedCount": 8,
+      "blockedCount": 289
     },
     {
       "code": "540000",
@@ -9076,6 +9151,7 @@
         "lm3-7483",
         "xv1-14305",
         "api-4779",
+        "api-6094",
         "haoka87-2576",
         "lm3-7286",
         "xv1-13473",
@@ -9174,6 +9250,7 @@
         "haoka87-2593",
         "xv1-14293",
         "api-3763",
+        "api-4545",
         "api-4814",
         "api-4933",
         "api-5191",
@@ -9341,7 +9418,7 @@
       "partial": [],
       "availableCount": 0,
       "cityLimitedCount": 0,
-      "blockedCount": 310
+      "blockedCount": 312
     },
     {
       "code": "610000",
@@ -9350,6 +9427,7 @@
       "slug": "shaanxi",
       "available": [
         "api-4779",
+        "api-6094",
         "api-6240",
         "api-3941",
         "api-4633",
@@ -9537,6 +9615,7 @@
         "haoka87-2593",
         "xv1-14293",
         "api-3763",
+        "api-4545",
         "api-4814",
         "api-4933",
         "api-6062",
@@ -9681,9 +9760,9 @@
         "lm3-7461",
         "lm3-7464"
       ],
-      "availableCount": 38,
+      "availableCount": 39,
       "cityLimitedCount": 3,
-      "blockedCount": 269
+      "blockedCount": 270
     },
     {
       "code": "620000",
@@ -9692,6 +9771,7 @@
       "slug": "gansu",
       "available": [
         "api-4779",
+        "api-6094",
         "api-6240",
         "api-3941",
         "api-4633",
@@ -9858,6 +9938,7 @@
         "haoka87-2593",
         "xv1-14293",
         "api-3763",
+        "api-4545",
         "api-4814",
         "api-4933",
         "api-6062",
@@ -10006,9 +10087,9 @@
         "xv1-14397"
       ],
       "partial": [],
-      "availableCount": 36,
+      "availableCount": 37,
       "cityLimitedCount": 0,
-      "blockedCount": 274
+      "blockedCount": 275
     },
     {
       "code": "630000",
@@ -10017,6 +10098,7 @@
       "slug": "qinghai",
       "available": [
         "api-4779",
+        "api-6094",
         "api-6240",
         "lm3-7515",
         "lm3-7518",
@@ -10182,6 +10264,7 @@
         "haoka87-2593",
         "xv1-14293",
         "api-3763",
+        "api-4545",
         "api-4814",
         "api-4933",
         "api-6062",
@@ -10331,9 +10414,9 @@
         "xv1-14397"
       ],
       "partial": [],
-      "availableCount": 31,
+      "availableCount": 32,
       "cityLimitedCount": 0,
-      "blockedCount": 279
+      "blockedCount": 280
     },
     {
       "code": "640000",
@@ -10342,6 +10425,7 @@
       "slug": "ningxia",
       "available": [
         "api-4779",
+        "api-6094",
         "api-6240",
         "lm3-7515",
         "lm3-7518",
@@ -10504,6 +10588,7 @@
         "haoka87-2593",
         "xv1-14293",
         "api-3763",
+        "api-4545",
         "api-4814",
         "api-4933",
         "api-6062",
@@ -10656,9 +10741,9 @@
         "xv1-14397"
       ],
       "partial": [],
-      "availableCount": 28,
+      "availableCount": 29,
       "cityLimitedCount": 0,
-      "blockedCount": 282
+      "blockedCount": 283
     },
     {
       "code": "650000",
@@ -10733,6 +10818,7 @@
         "lm3-7483",
         "xv1-14305",
         "api-4779",
+        "api-6094",
         "haoka87-2576",
         "lm3-7286",
         "xv1-13473",
@@ -10829,6 +10915,7 @@
         "haoka87-2593",
         "xv1-14293",
         "api-3763",
+        "api-4545",
         "api-4814",
         "api-4933",
         "api-5191",
@@ -10999,7 +11086,7 @@
       ],
       "availableCount": 0,
       "cityLimitedCount": 3,
-      "blockedCount": 307
+      "blockedCount": 309
     }
   ]
 }
