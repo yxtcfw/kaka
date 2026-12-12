@@ -195,6 +195,19 @@
         }
       ],
       "navCount": 3
+    },
+    {
+      "id": "article-q-plan-validity-3",
+      "title": "电信飞耳卡29元240G测评：200G省内流量有效期4年，49个月后只剩40G全国",
+      "cardDesc": "电信飞耳卡：29元/月，40G全国通用+200G河南省内+400分钟，限郑州0371范围、18-30岁，合约12个月，4",
+      "displayDate": "2026-12-12",
+      "questionLabels": [
+        {
+          "id": "q-plan-validity",
+          "label": "单品测评：套餐期限与号码保留条件"
+        }
+      ],
+      "navCount": 3
     }
   ]
 }

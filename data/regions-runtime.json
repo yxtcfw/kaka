@@ -5908,17 +5908,17 @@
         },
         {
           "navId": "api-5825",
-          "scopeText": "仅武汉、孝感、十堰、宜昌可办",
+          "scopeText": "仅武汉、孝感、十堰、宜昌、咸宁、襄阳可办",
           "scopeKind": "cityAllow"
         },
         {
           "navId": "api-5828",
-          "scopeText": "仅武汉、孝感、十堰、宜昌可办",
+          "scopeText": "仅武汉、孝感、十堰、宜昌、咸宁、襄阳可办",
           "scopeKind": "cityAllow"
         },
         {
           "navId": "api-4419",
-          "scopeText": "仅十堰、宜昌可办",
+          "scopeText": "仅武汉、孝感、十堰、宜昌、咸宁、襄阳可办",
           "scopeKind": "cityAllow"
         }
       ],

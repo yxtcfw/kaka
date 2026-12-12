@@ -5250,6 +5250,24 @@
       "source": "so360-suggest",
       "query": "低价流量卡办理",
       "collectedAt": "2026-12-11"
+    },
+    {
+      "term": "移动流量卡资费办理平台",
+      "source": "so360-suggest",
+      "query": "移动流量卡资费办理",
+      "collectedAt": "2026-12-12"
+    },
+    {
+      "term": "移动流量卡推荐办理哪个",
+      "source": "so360-suggest",
+      "query": "移动流量卡推荐办理",
+      "collectedAt": "2026-12-12"
+    },
+    {
+      "term": "低价大流量卡办理官网",
+      "source": "so360-suggest",
+      "query": "低价大流量卡办理",
+      "collectedAt": "2026-12-12"
     }
   ],
   "meta": {
@@ -5324,7 +5342,7 @@
     "counts": {
       "baidu-suggest": 439,
       "bing-suggest": 59,
-      "so360-suggest": 376,
+      "so360-suggest": 379,
       "taobao-suggest": 1
     },
     "lastRunProviders": [
