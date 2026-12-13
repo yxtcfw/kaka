@@ -208,6 +208,19 @@
         }
       ],
       "navCount": 3
+    },
+    {
+      "id": "article-q-cost-pricing-2",
+      "title": "江西广电专享卡、广电飞润卡与电信云朵卡月租流量对比",
+      "cardDesc": "三卡月租、通用流量、首充、合约期与地区限制逐项对比，缺失字段不下结论。",
+      "displayDate": "2026-12-13",
+      "questionLabels": [
+        {
+          "id": "q-cost-pricing",
+          "label": "多卡横评：月租与实际成本对比"
+        }
+      ],
+      "navCount": 3
     }
   ]
 }

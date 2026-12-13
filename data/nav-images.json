@@ -127,10 +127,6 @@
       "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261108/6412867d6fe8495a94ebc9fc4fae2d8d.jpg"
     },
     {
-      "navId": "api-5191",
-      "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261109/83be987f58914de3b5fb4b23f1284629.jpg"
-    },
-    {
       "navId": "api-5260",
       "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261021/ea5e943c378a409e9cb96e35ede9dd7f.jpg"
     },
@@ -244,6 +240,7 @@
     "api-3763",
     "api-4292",
     "api-5061",
+    "api-5191",
     "api-5262",
     "api-5421",
     "api-5469",

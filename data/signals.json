@@ -5268,6 +5268,96 @@
       "source": "so360-suggest",
       "query": "低价大流量卡办理",
       "collectedAt": "2026-12-12"
+    },
+    {
+      "term": "大流量卡办理教程",
+      "source": "baidu-suggest",
+      "query": "大流量卡办理",
+      "collectedAt": "2026-12-13"
+    },
+    {
+      "term": "流量卡联通",
+      "source": "baidu-suggest",
+      "query": "流量卡推荐办理",
+      "collectedAt": "2026-12-13"
+    },
+    {
+      "term": "移动流量卡去哪里办理",
+      "source": "baidu-suggest",
+      "query": "移动流量卡资费办理",
+      "collectedAt": "2026-12-13"
+    },
+    {
+      "term": "中国移动有流量卡吗怎么办理",
+      "source": "baidu-suggest",
+      "query": "移动大流量卡办理",
+      "collectedAt": "2026-12-13"
+    },
+    {
+      "term": "移动卡月租低流量多的套餐",
+      "source": "baidu-suggest",
+      "query": "移动低月租流量卡办理",
+      "collectedAt": "2026-12-13"
+    },
+    {
+      "term": "联通流量卡",
+      "source": "baidu-suggest",
+      "query": "联通流量卡怎么选办理",
+      "collectedAt": "2026-12-13"
+    },
+    {
+      "term": "联通卡最低月租8元怎么办理",
+      "source": "baidu-suggest",
+      "query": "联通低月租流量卡办理",
+      "collectedAt": "2026-12-13"
+    },
+    {
+      "term": "电信流量卡自选号码",
+      "source": "baidu-suggest",
+      "query": "电信流量卡怎么选办理",
+      "collectedAt": "2026-12-13"
+    },
+    {
+      "term": "电信正规流量卡办理入口",
+      "source": "baidu-suggest",
+      "query": "电信正规流量卡办理",
+      "collectedAt": "2026-12-13"
+    },
+    {
+      "term": "电信流量卡办理19元",
+      "source": "baidu-suggest",
+      "query": "电信正规流量卡办理",
+      "collectedAt": "2026-12-13"
+    },
+    {
+      "term": "29元300g流量卡办理入口",
+      "source": "baidu-suggest",
+      "query": "低价29元流量卡办理",
+      "collectedAt": "2026-12-13"
+    },
+    {
+      "term": "29元280G流量卡办理入口",
+      "source": "baidu-suggest",
+      "query": "低价29元流量卡办理",
+      "collectedAt": "2026-12-13"
+    },
+    {
+      "term": "移动流量卡怎么收费标准",
+      "source": "so360-suggest",
+      "query": "移动流量卡资费办理",
+      "collectedAt": "2026-12-13"
+    },
+    {
+      "term": "电信正规流量卡办理条件",
+      "source": "so360-suggest",
+      "query": "电信正规流量卡办理",
+      "collectedAt": "2026-12-13"
+    },
+    {
+      "term": "低价大流量卡办理方法",
+      "source": "so360-suggest",
+      "query": "低价大流量卡办理",
+      "collectedAt": "2026-12-13"
     }
   ],
   "meta": {
@@ -5340,9 +5430,9 @@
       }
     ],
     "counts": {
-      "baidu-suggest": 439,
+      "baidu-suggest": 451,
       "bing-suggest": 59,
-      "so360-suggest": 379,
+      "so360-suggest": 382,
       "taobao-suggest": 1
     },
     "lastRunProviders": [
