@@ -221,6 +221,19 @@
         }
       ],
       "navCount": 3
+    },
+    {
+      "id": "article-q-spec-params-2",
+      "title": "电信飞关卡19元240G+400分钟测评：郑州范围、商户券与流量构成核对",
+      "cardDesc": "电信飞关卡19元240G+400分钟，仅限郑州0371范围，18-30岁，首充100元，合约12个月。",
+      "displayDate": "2026-12-14",
+      "questionLabels": [
+        {
+          "id": "q-spec-params",
+          "label": "单品测评：流量额度与通用范围核对"
+        }
+      ],
+      "navCount": 3
     }
   ]
 }

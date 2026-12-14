@@ -13254,6 +13254,12 @@
         "image": "",
         "costPerformance": 3.85,
         "hasDetail": true
+      },
+      "spec": {
+        "monthlyFee": "39",
+        "generalFlow": "150",
+        "voiceMinutes": "200",
+        "ageRange": "18-26"
       }
     },
     {
@@ -18412,6 +18418,429 @@
         "monthlyFee": "29",
         "generalFlow": "230",
         "ageRange": "18-65"
+      }
+    },
+    {
+      "navId": "api-6416",
+      "title": "广电飞花卡4.0【29元192G】",
+      "summary": "广电 29元192G高速流量，通用192G·年龄18-65岁",
+      "url": "https://web.haokalingqu.com/pdetails?tk=c8570adcb7030e9b&pro=8ef948a4c7ef143a",
+      "source": "flowcard",
+      "operator": "广电",
+      "tags": [
+        "广电套餐",
+        "广电",
+        "29元/月",
+        "192G通用"
+      ],
+      "spec": {
+        "monthlyFee": "29",
+        "generalFlow": "192",
+        "ageRange": "18-65"
+      }
+    },
+    {
+      "navId": "api-6853",
+      "title": "联通四川专享卡【39元240G+200分钟】",
+      "summary": "联通 39元240G+200分钟，通用240G·通话200分钟·年龄18-65岁",
+      "url": "https://web.haokalingqu.com/pdetails?tk=c8570adcb7030e9b&pro=bd72686b4ae16955",
+      "source": "flowcard",
+      "operator": "联通",
+      "tags": [
+        "联通套餐",
+        "联通",
+        "39元/月",
+        "240G通用",
+        "200分钟"
+      ],
+      "spec": {
+        "monthlyFee": "39",
+        "generalFlow": "240",
+        "voiceMinutes": "200",
+        "ageRange": "18-65"
+      }
+    },
+    {
+      "navId": "api-6848",
+      "title": "联通飞越卡【29元150G+300分钟】",
+      "summary": "联通 29元150G通用流量+300分钟，通用150G·通话300分钟·年龄18-25岁",
+      "url": "https://web.haokalingqu.com/pdetails?tk=c8570adcb7030e9b&pro=801dbe0977c18708",
+      "source": "flowcard",
+      "operator": "联通",
+      "tags": [
+        "联通套餐",
+        "联通",
+        "29元/月",
+        "150G通用",
+        "300分钟"
+      ],
+      "spec": {
+        "monthlyFee": "29",
+        "generalFlow": "150",
+        "voiceMinutes": "300",
+        "ageRange": "18-25"
+      }
+    },
+    {
+      "navId": "api-6847",
+      "title": "联通飞松卡【29元100G+200分钟】",
+      "summary": "联通 29元100G通用流量+200分钟，通用100G·通话200分钟·年龄18-30岁",
+      "url": "https://web.haokalingqu.com/pdetails?tk=c8570adcb7030e9b&pro=518ab01b23949df8",
+      "source": "flowcard",
+      "operator": "联通",
+      "tags": [
+        "联通套餐",
+        "联通",
+        "29元/月",
+        "100G通用",
+        "200分钟"
+      ],
+      "spec": {
+        "monthlyFee": "29",
+        "generalFlow": "100",
+        "voiceMinutes": "200",
+        "ageRange": "18-30"
+      }
+    },
+    {
+      "navId": "api-6849",
+      "title": "浙江移动专享卡【39元100G+1700分钟】仅发宁波",
+      "summary": "移动 39元100G流量+1700分钟通话，通用70G·通话1700分钟·年龄18-65岁",
+      "url": "https://web.haokalingqu.com/pdetails?tk=c8570adcb7030e9b&pro=6c6fd8cf367dfc0c",
+      "source": "flowcard",
+      "operator": "移动",
+      "tags": [
+        "移动套餐",
+        "移动",
+        "39元/月",
+        "70G通用",
+        "1700分钟"
+      ],
+      "spec": {
+        "monthlyFee": "39",
+        "generalFlow": "70",
+        "directionalFlow": "30",
+        "voiceMinutes": "1700",
+        "ageRange": "18-65"
+      }
+    },
+    {
+      "navId": "api-6846",
+      "title": "广东专享卡【39元200G+100分钟】",
+      "summary": "电信 39元200G+100分钟，通用200G·通话100分钟·年龄18-60岁",
+      "url": "https://web.haokalingqu.com/pdetails?tk=c8570adcb7030e9b&pro=1977a1a3007b3dc7",
+      "source": "flowcard",
+      "operator": "电信",
+      "tags": [
+        "电信套餐",
+        "电信",
+        "39元/月",
+        "200G通用",
+        "100分钟"
+      ],
+      "spec": {
+        "monthlyFee": "39",
+        "generalFlow": "200",
+        "voiceMinutes": "100",
+        "ageRange": "18-60"
+      }
+    },
+    {
+      "navId": "api-6755",
+      "title": "广电飞瑜卡【29元192G】",
+      "summary": "广电 29元192G高速流量，通用192G·年龄18-65岁",
+      "url": "https://web.haokalingqu.com/pdetails?tk=c8570adcb7030e9b&pro=db013bda7b9d6f11",
+      "source": "flowcard",
+      "operator": "广电",
+      "tags": [
+        "广电套餐",
+        "广电",
+        "29元/月",
+        "192G通用"
+      ],
+      "spec": {
+        "monthlyFee": "29",
+        "generalFlow": "192",
+        "ageRange": "18-65"
+      }
+    },
+    {
+      "navId": "api-6632",
+      "title": "合肥移动专享卡【39元155G+100分钟】",
+      "summary": "移动 39元/月=155G+100分钟，通用155G·通话100分钟·年龄18-27岁",
+      "url": "https://web.haokalingqu.com/pdetails?tk=c8570adcb7030e9b&pro=365a37441b0f8983",
+      "source": "flowcard",
+      "operator": "移动",
+      "tags": [
+        "移动套餐",
+        "移动",
+        "39元/月",
+        "155G通用",
+        "100分钟"
+      ],
+      "spec": {
+        "monthlyFee": "39",
+        "generalFlow": "155",
+        "voiceMinutes": "100",
+        "ageRange": "18-27"
+      }
+    },
+    {
+      "navId": "api-6537",
+      "title": "联通399元包年卡【每月300G+300分钟】【仅发山东】",
+      "summary": "联通 月均33元260G省内通用+40G全国通用+300分钟，通用300G·通话300分钟·年龄18-55岁·需照片",
+      "url": "https://web.haokalingqu.com/pdetails?tk=c8570adcb7030e9b&pro=10f3436bb1724698",
+      "source": "flowcard",
+      "operator": "联通",
+      "tags": [
+        "联通套餐",
+        "联通",
+        "399元/月",
+        "300G通用",
+        "300分钟"
+      ],
+      "spec": {
+        "monthlyFee": "399",
+        "generalFlow": "300",
+        "voiceMinutes": "300",
+        "ageRange": "18-55"
+      }
+    },
+    {
+      "navId": "api-6536",
+      "title": "联通梦鲍卡 【39元180G+200分钟】仅发湖北",
+      "summary": "联通 39元180G+200分钟，通用180G·通话200分钟·年龄18-65岁",
+      "url": "https://web.haokalingqu.com/pdetails?tk=c8570adcb7030e9b&pro=5bf1772b2d42355c",
+      "source": "flowcard",
+      "operator": "联通",
+      "tags": [
+        "联通套餐",
+        "联通",
+        "39元/月",
+        "180G通用",
+        "200分钟"
+      ],
+      "spec": {
+        "monthlyFee": "39",
+        "generalFlow": "180",
+        "voiceMinutes": "200",
+        "ageRange": "18-65"
+      }
+    },
+    {
+      "navId": "api-6535",
+      "title": "广电梦糖卡【29元230G】",
+      "summary": "广电 29元200G参加活动免费领取30G，通用230G·年龄18-65岁",
+      "url": "https://web.haokalingqu.com/pdetails?tk=c8570adcb7030e9b&pro=cbd73ea46f853d70",
+      "source": "flowcard",
+      "operator": "广电",
+      "tags": [
+        "广电套餐",
+        "广电",
+        "29元/月",
+        "230G通用"
+      ],
+      "spec": {
+        "monthlyFee": "29",
+        "generalFlow": "230",
+        "ageRange": "18-65"
+      }
+    },
+    {
+      "navId": "api-6533",
+      "title": "电信梦商卡【39元110G+100分钟】仅发江苏",
+      "summary": "电信 39元110G+100分钟，通用110G·通话100分钟·年龄18-60岁",
+      "url": "https://web.haokalingqu.com/pdetails?tk=c8570adcb7030e9b&pro=a4b0fc9a9bf3aab0",
+      "source": "flowcard",
+      "operator": "电信",
+      "tags": [
+        "电信套餐",
+        "电信",
+        "39元/月",
+        "110G通用",
+        "100分钟"
+      ],
+      "spec": {
+        "monthlyFee": "39",
+        "generalFlow": "110",
+        "voiceMinutes": "100",
+        "ageRange": "18-60"
+      }
+    },
+    {
+      "navId": "api-6530",
+      "title": "联通飞中卡【首年29元180G+200分钟】",
+      "summary": "联通 29元180G+200分钟，通用180G·通话200分钟·年龄18-60岁",
+      "url": "https://web.haokalingqu.com/pdetails?tk=c8570adcb7030e9b&pro=c49271c6c8ffc9ed",
+      "source": "flowcard",
+      "operator": "联通",
+      "tags": [
+        "联通套餐",
+        "联通",
+        "29元/月",
+        "180G通用",
+        "200分钟"
+      ],
+      "spec": {
+        "monthlyFee": "29",
+        "generalFlow": "180",
+        "voiceMinutes": "200",
+        "ageRange": "18-60"
+      }
+    },
+    {
+      "navId": "api-6508",
+      "title": "移动梦川卡【29.9元170G+100分钟】仅发成都",
+      "summary": "移动 29.9元包含170G通用+100分钟，通用170G·通话100分钟·年龄18-60岁",
+      "url": "https://web.haokalingqu.com/pdetails?tk=c8570adcb7030e9b&pro=bb0afc2b4b17887e",
+      "source": "flowcard",
+      "operator": "移动",
+      "tags": [
+        "移动套餐",
+        "移动",
+        "30元/月",
+        "170G通用",
+        "100分钟"
+      ],
+      "spec": {
+        "monthlyFee": "30",
+        "generalFlow": "170",
+        "voiceMinutes": "100",
+        "ageRange": "18-60"
+      }
+    },
+    {
+      "navId": "api-6505",
+      "title": "广电梦花卡【29元192G】",
+      "summary": "广电 29元192G通用流量，通用192G·年龄18-65岁",
+      "url": "https://web.haokalingqu.com/pdetails?tk=c8570adcb7030e9b&pro=a9d80e2ad3f7a294",
+      "source": "flowcard",
+      "operator": "广电",
+      "tags": [
+        "广电套餐",
+        "广电",
+        "29元/月",
+        "192G通用"
+      ],
+      "spec": {
+        "monthlyFee": "29",
+        "generalFlow": "192",
+        "ageRange": "18-65"
+      }
+    },
+    {
+      "navId": "api-6460",
+      "title": "联通飞锟卡【19元80G+100分钟+会员】",
+      "summary": "联通 19元80G+100分钟+会员，通用80G·通话100分钟·年龄18-30岁",
+      "url": "https://web.haokalingqu.com/pdetails?tk=c8570adcb7030e9b&pro=067be2cbb050caa8",
+      "source": "flowcard",
+      "operator": "联通",
+      "tags": [
+        "联通套餐",
+        "联通",
+        "19元/月",
+        "80G通用",
+        "100分钟"
+      ],
+      "spec": {
+        "monthlyFee": "19",
+        "generalFlow": "80",
+        "voiceMinutes": "100",
+        "ageRange": "18-30"
+      }
+    },
+    {
+      "navId": "api-6390",
+      "title": "安徽移动专属卡【39元160G+100分钟】",
+      "summary": "移动 39元160G通用流量+100分钟，通用160G·通话100分钟·年龄18-28岁",
+      "url": "https://web.haokalingqu.com/pdetails?tk=c8570adcb7030e9b&pro=d8b9682aba530bb9",
+      "source": "flowcard",
+      "operator": "移动",
+      "tags": [
+        "移动套餐",
+        "移动",
+        "39元/月",
+        "160G通用",
+        "100分钟"
+      ],
+      "spec": {
+        "monthlyFee": "39",
+        "generalFlow": "160",
+        "voiceMinutes": "100",
+        "ageRange": "18-28"
+      }
+    },
+    {
+      "navId": "api-6228",
+      "title": "广电飞糖卡2.0【29元230G】",
+      "summary": "广电 29元200G参加活动免费领取30G，通用230G·年龄18-65岁",
+      "url": "https://web.haokalingqu.com/pdetails?tk=c8570adcb7030e9b&pro=3e5828a5bde1acea",
+      "source": "flowcard",
+      "operator": "广电",
+      "tags": [
+        "广电套餐",
+        "广电",
+        "29元/月",
+        "230G通用"
+      ],
+      "spec": {
+        "monthlyFee": "29",
+        "generalFlow": "230",
+        "ageRange": "18-65"
+      }
+    },
+    {
+      "navId": "api-6098",
+      "title": "四川省内移动专属卡【39.9元255G+200分钟】仅发成都",
+      "summary": "移动 39.9元255G+200分钟，通用255G·通话200分钟·年龄18-60岁",
+      "url": "https://web.haokalingqu.com/pdetails?tk=c8570adcb7030e9b&pro=fe6f0e2da47602a0",
+      "source": "flowcard",
+      "operator": "移动",
+      "tags": [
+        "移动套餐",
+        "移动",
+        "40元/月",
+        "255G通用",
+        "200分钟"
+      ],
+      "spec": {
+        "monthlyFee": "40",
+        "generalFlow": "255",
+        "voiceMinutes": "200",
+        "ageRange": "18-60"
+      }
+    },
+    {
+      "navId": "api-6096",
+      "title": "江西下单链接N【代客下单】",
+      "summary": "电信 39元185G，通用0G·年龄21-64岁",
+      "url": "https://web.haokalingqu.com/pdetails?tk=c8570adcb7030e9b&pro=847ddc9eb49f5676",
+      "source": "flowcard",
+      "operator": "电信",
+      "tags": [
+        "电信套餐",
+        "电信",
+        "39元/月"
+      ],
+      "spec": {
+        "monthlyFee": "39",
+        "ageRange": "21-64"
+      }
+    },
+    {
+      "navId": "api-6097",
+      "title": "广东下单链接N【代客下单】",
+      "summary": "电信 广东入单链接 【代客下单】，通用0G·年龄18-60岁",
+      "url": "https://web.haokalingqu.com/pdetails?tk=c8570adcb7030e9b&pro=a956660f5cd9e1a8",
+      "source": "flowcard",
+      "operator": "电信",
+      "tags": [
+        "电信套餐",
+        "电信",
+        "0元/月"
+      ],
+      "spec": {
+        "ageRange": "18-60"
       }
     }
   ],

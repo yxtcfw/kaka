@@ -4,7 +4,7 @@
     {
       "operator": "移动",
       "slug": "mobile",
-      "total": 51,
+      "total": 56,
       "featured": [
         {
           "navId": "lm3-7501",
@@ -687,6 +687,114 @@
           }
         },
         {
+          "navId": "api-6098",
+          "title": "四川省内移动专属卡【39.9元255G+200分钟】仅发成都",
+          "summary": "移动 39.9元255G+200分钟，通用255G·通话200分钟·年龄18-60岁",
+          "url": "https://web.haokalingqu.com/pdetails?tk=c8570adcb7030e9b&pro=fe6f0e2da47602a0",
+          "operator": "移动",
+          "tags": [
+            "移动套餐",
+            "移动",
+            "40元/月",
+            "255G通用",
+            "200分钟"
+          ],
+          "hasPage": true,
+          "keyFacts": [
+            {
+              "label": "月租",
+              "value": "40元/月"
+            },
+            {
+              "label": "期限",
+              "value": "次月起 39.9元"
+            },
+            {
+              "label": "通用",
+              "value": "255G"
+            },
+            {
+              "label": "通话",
+              "value": "200分钟"
+            },
+            {
+              "label": "年龄",
+              "value": "18-60"
+            },
+            {
+              "label": "合约",
+              "value": "12个月"
+            },
+            {
+              "label": "配送",
+              "value": "本地上门"
+            },
+            {
+              "label": "激活",
+              "value": "面对面激活"
+            }
+          ],
+          "checkedDate": "2026-12-05",
+          "sim": {
+            "headline": "¥40/月 · 255G",
+            "price": "¥40",
+            "chips": [
+              {
+                "label": "期限",
+                "value": "次月起 39.9元",
+                "tone": "price"
+              },
+              {
+                "label": "合约",
+                "value": "12个月",
+                "tone": "amber"
+              },
+              {
+                "label": "通用",
+                "value": "255G",
+                "tone": "brand"
+              },
+              {
+                "label": "通话",
+                "value": "200分钟",
+                "tone": "green"
+              },
+              {
+                "label": "年龄",
+                "value": "18-60",
+                "tone": "muted"
+              }
+            ],
+            "metrics": [
+              {
+                "label": "月租费用",
+                "value": "¥40"
+              },
+              {
+                "label": "通用流量",
+                "value": "255G"
+              },
+              {
+                "label": "通话分钟",
+                "value": "200分钟"
+              },
+              {
+                "label": "合约期",
+                "value": "12个月"
+              }
+            ],
+            "blockText": ""
+          },
+          "spec": {
+            "monthlyFee": "40",
+            "generalFlow": "255",
+            "voiceMinutes": "200",
+            "ageRange": "18-60",
+            "costPerformance": 6.38
+          },
+          "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261120/e34f89125b554114a670e54c01c18869.jpg"
+        },
+        {
           "navId": "api-4127",
           "title": "移动专属卡【30元180G】",
           "summary": "移动 30元50全国通用+130G省内通用，通用180G",
@@ -1030,93 +1138,6 @@
             "prepay": "激活当月快递处一次性首充200/300元",
             "costPerformance": 5.69
           }
-        },
-        {
-          "navId": "kakatx-15585",
-          "title": "中国移动-冬柏卡仅发四川成都",
-          "summary": "激活当月交付时一次性充值200/300元可享受以下优惠不充值无法享受\n\n\n①激活首月月租按天折算扣除，套餐内容按天折算到…",
-          "url": "https://haoka.kakatx.com/web/#/pages/detail/index1?goods_id=15585",
-          "operator": "移动",
-          "tags": [
-            "kakatx",
-            "四川",
-            "170",
-            "0",
-            "100"
-          ],
-          "hasPage": true,
-          "keyFacts": [
-            {
-              "label": "月租",
-              "value": "29.9元/月"
-            },
-            {
-              "label": "通用",
-              "value": "170G"
-            },
-            {
-              "label": "通话",
-              "value": "100分钟"
-            },
-            {
-              "label": "年龄",
-              "value": "18-60"
-            },
-            {
-              "label": "配送",
-              "value": "工作人员上门"
-            }
-          ],
-          "checkedDate": "2026-12-05",
-          "sim": {
-            "headline": "¥29.9/月 · 170G",
-            "price": "¥29.9",
-            "chips": [
-              {
-                "label": "通用",
-                "value": "170G",
-                "tone": "brand"
-              },
-              {
-                "label": "通话",
-                "value": "100分钟",
-                "tone": "green"
-              },
-              {
-                "label": "年龄",
-                "value": "18-60",
-                "tone": "muted"
-              }
-            ],
-            "metrics": [
-              {
-                "label": "月租费用",
-                "value": "¥29.9"
-              },
-              {
-                "label": "通用流量",
-                "value": "170G"
-              },
-              {
-                "label": "通话分钟",
-                "value": "100分钟"
-              },
-              {
-                "label": "合约期",
-                "value": "—"
-              }
-            ],
-            "blockText": ""
-          },
-          "spec": {
-            "monthlyFee": "29.9",
-            "generalFlow": "170",
-            "voiceMinutes": "100",
-            "ageRange": "18-60",
-            "delivery": "工作人员上门",
-            "prepay": "激活当月交付时一次性充值200/300元",
-            "costPerformance": 5.69
-          }
         }
       ],
       "collectionUrl": "/collections/all/#group-mobile"
@@ -1124,7 +1145,7 @@
     {
       "operator": "联通",
       "slug": "unicom",
-      "total": 143,
+      "total": 150,
       "featured": [
         {
           "navId": "haoka87-6430",
@@ -2253,7 +2274,7 @@
     {
       "operator": "电信",
       "slug": "telecom",
-      "total": 67,
+      "total": 71,
       "featured": [
         {
           "navId": "api-5827",
@@ -2353,8 +2374,7 @@
             "voiceMinutes": "400",
             "ageRange": "18-30",
             "costPerformance": 12.63
-          },
-          "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261121/d174b76a60524616b5a49a262ea7282e.jpg"
+          }
         },
         {
           "navId": "lm3-7414",
@@ -2741,8 +2761,7 @@
             "voiceMinutes": "400",
             "ageRange": "18-30",
             "costPerformance": 8.28
-          },
-          "image": "https://haokaapi.lot-ml.com/upload/ProductUpDateImage/20261121/4c9f2d02c23246768fb71d26e717d23e.jpg"
+          }
         },
         {
           "navId": "lm3-7415",
@@ -3427,7 +3446,7 @@
     {
       "operator": "广电",
       "slug": "broadcast",
-      "total": 73,
+      "total": 78,
       "featured": [
         {
           "navId": "api-5076",
@@ -5684,6 +5703,6 @@
       }
     ]
   },
-  "total": 348,
+  "total": 369,
   "featuredTotal": 48
 }

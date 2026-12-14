@@ -5358,6 +5358,36 @@
       "source": "so360-suggest",
       "query": "低价大流量卡办理",
       "collectedAt": "2026-12-13"
+    },
+    {
+      "term": "月租低流量多的卡办理",
+      "source": "baidu-suggest",
+      "query": "低月租流量卡办理",
+      "collectedAt": "2026-12-14"
+    },
+    {
+      "term": "月租低流量多的卡办理入口",
+      "source": "baidu-suggest",
+      "query": "移动低月租流量卡办理",
+      "collectedAt": "2026-12-14"
+    },
+    {
+      "term": "电信流量卡套餐资费介绍表",
+      "source": "baidu-suggest",
+      "query": "电信流量卡资费办理",
+      "collectedAt": "2026-12-14"
+    },
+    {
+      "term": "电信流量卡免费在线申请办理入口",
+      "source": "baidu-suggest",
+      "query": "电信流量卡资费办理",
+      "collectedAt": "2026-12-14"
+    },
+    {
+      "term": "电信流量卡235g全国通用",
+      "source": "baidu-suggest",
+      "query": "电信流量卡怎么选办理",
+      "collectedAt": "2026-12-14"
     }
   ],
   "meta": {
@@ -5430,7 +5460,7 @@
       }
     ],
     "counts": {
-      "baidu-suggest": 451,
+      "baidu-suggest": 456,
       "bing-suggest": 59,
       "so360-suggest": 382,
       "taobao-suggest": 1
